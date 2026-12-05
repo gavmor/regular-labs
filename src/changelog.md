@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-05
+
+- [A verifiable-reward training smoke stops before training](2026-12-05-rlvr-no-run.html) — no training run: storage approval, a locked environment, a training pipeline and verified egress are missing. Five unit tests and 24 verifier cases pass; baseline and post-training correctness remain null.
+
 
 
 ## 2026-11-23

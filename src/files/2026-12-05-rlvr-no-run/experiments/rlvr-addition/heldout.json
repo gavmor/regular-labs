@@ -1,0 +1,322 @@
+[
+  {
+    "a": 31,
+    "b": 69,
+    "prompt": "Compute 31 + 69. Reply with only the integer."
+  },
+  {
+    "a": 53,
+    "b": 56,
+    "prompt": "Compute 53 + 56. Reply with only the integer."
+  },
+  {
+    "a": 16,
+    "b": 85,
+    "prompt": "Compute 16 + 85. Reply with only the integer."
+  },
+  {
+    "a": 49,
+    "b": 85,
+    "prompt": "Compute 49 + 85. Reply with only the integer."
+  },
+  {
+    "a": 24,
+    "b": 92,
+    "prompt": "Compute 24 + 92. Reply with only the integer."
+  },
+  {
+    "a": 24,
+    "b": 40,
+    "prompt": "Compute 24 + 40. Reply with only the integer."
+  },
+  {
+    "a": 90,
+    "b": 95,
+    "prompt": "Compute 90 + 95. Reply with only the integer."
+  },
+  {
+    "a": 93,
+    "b": 94,
+    "prompt": "Compute 93 + 94. Reply with only the integer."
+  },
+  {
+    "a": 48,
+    "b": 64,
+    "prompt": "Compute 48 + 64. Reply with only the integer."
+  },
+  {
+    "a": 38,
+    "b": 97,
+    "prompt": "Compute 38 + 97. Reply with only the integer."
+  },
+  {
+    "a": 40,
+    "b": 42,
+    "prompt": "Compute 40 + 42. Reply with only the integer."
+  },
+  {
+    "a": 16,
+    "b": 17,
+    "prompt": "Compute 16 + 17. Reply with only the integer."
+  },
+  {
+    "a": 30,
+    "b": 89,
+    "prompt": "Compute 30 + 89. Reply with only the integer."
+  },
+  {
+    "a": 27,
+    "b": 74,
+    "prompt": "Compute 27 + 74. Reply with only the integer."
+  },
+  {
+    "a": 58,
+    "b": 79,
+    "prompt": "Compute 58 + 79. Reply with only the integer."
+  },
+  {
+    "a": 12,
+    "b": 19,
+    "prompt": "Compute 12 + 19. Reply with only the integer."
+  },
+  {
+    "a": 71,
+    "b": 80,
+    "prompt": "Compute 71 + 80. Reply with only the integer."
+  },
+  {
+    "a": 22,
+    "b": 75,
+    "prompt": "Compute 22 + 75. Reply with only the integer."
+  },
+  {
+    "a": 84,
+    "b": 92,
+    "prompt": "Compute 84 + 92. Reply with only the integer."
+  },
+  {
+    "a": 28,
+    "b": 75,
+    "prompt": "Compute 28 + 75. Reply with only the integer."
+  },
+  {
+    "a": 25,
+    "b": 83,
+    "prompt": "Compute 25 + 83. Reply with only the integer."
+  },
+  {
+    "a": 53,
+    "b": 98,
+    "prompt": "Compute 53 + 98. Reply with only the integer."
+  },
+  {
+    "a": 72,
+    "b": 87,
+    "prompt": "Compute 72 + 87. Reply with only the integer."
+  },
+  {
+    "a": 17,
+    "b": 48,
+    "prompt": "Compute 17 + 48. Reply with only the integer."
+  },
+  {
+    "a": 30,
+    "b": 71,
+    "prompt": "Compute 30 + 71. Reply with only the integer."
+  },
+  {
+    "a": 33,
+    "b": 62,
+    "prompt": "Compute 33 + 62. Reply with only the integer."
+  },
+  {
+    "a": 29,
+    "b": 78,
+    "prompt": "Compute 29 + 78. Reply with only the integer."
+  },
+  {
+    "a": 26,
+    "b": 63,
+    "prompt": "Compute 26 + 63. Reply with only the integer."
+  },
+  {
+    "a": 34,
+    "b": 47,
+    "prompt": "Compute 34 + 47. Reply with only the integer."
+  },
+  {
+    "a": 22,
+    "b": 46,
+    "prompt": "Compute 22 + 46. Reply with only the integer."
+  },
+  {
+    "a": 44,
+    "b": 76,
+    "prompt": "Compute 44 + 76. Reply with only the integer."
+  },
+  {
+    "a": 44,
+    "b": 89,
+    "prompt": "Compute 44 + 89. Reply with only the integer."
+  },
+  {
+    "a": 36,
+    "b": 60,
+    "prompt": "Compute 36 + 60. Reply with only the integer."
+  },
+  {
+    "a": 22,
+    "b": 86,
+    "prompt": "Compute 22 + 86. Reply with only the integer."
+  },
+  {
+    "a": 61,
+    "b": 79,
+    "prompt": "Compute 61 + 79. Reply with only the integer."
+  },
+  {
+    "a": 73,
+    "b": 81,
+    "prompt": "Compute 73 + 81. Reply with only the integer."
+  },
+  {
+    "a": 20,
+    "b": 48,
+    "prompt": "Compute 20 + 48. Reply with only the integer."
+  },
+  {
+    "a": 61,
+    "b": 83,
+    "prompt": "Compute 61 + 83. Reply with only the integer."
+  },
+  {
+    "a": 12,
+    "b": 13,
+    "prompt": "Compute 12 + 13. Reply with only the integer."
+  },
+  {
+    "a": 18,
+    "b": 25,
+    "prompt": "Compute 18 + 25. Reply with only the integer."
+  },
+  {
+    "a": 22,
+    "b": 89,
+    "prompt": "Compute 22 + 89. Reply with only the integer."
+  },
+  {
+    "a": 38,
+    "b": 43,
+    "prompt": "Compute 38 + 43. Reply with only the integer."
+  },
+  {
+    "a": 21,
+    "b": 94,
+    "prompt": "Compute 21 + 94. Reply with only the integer."
+  },
+  {
+    "a": 47,
+    "b": 49,
+    "prompt": "Compute 47 + 49. Reply with only the integer."
+  },
+  {
+    "a": 26,
+    "b": 45,
+    "prompt": "Compute 26 + 45. Reply with only the integer."
+  },
+  {
+    "a": 45,
+    "b": 49,
+    "prompt": "Compute 45 + 49. Reply with only the integer."
+  },
+  {
+    "a": 46,
+    "b": 50,
+    "prompt": "Compute 46 + 50. Reply with only the integer."
+  },
+  {
+    "a": 21,
+    "b": 98,
+    "prompt": "Compute 21 + 98. Reply with only the integer."
+  },
+  {
+    "a": 72,
+    "b": 89,
+    "prompt": "Compute 72 + 89. Reply with only the integer."
+  },
+  {
+    "a": 45,
+    "b": 70,
+    "prompt": "Compute 45 + 70. Reply with only the integer."
+  },
+  {
+    "a": 52,
+    "b": 97,
+    "prompt": "Compute 52 + 97. Reply with only the integer."
+  },
+  {
+    "a": 85,
+    "b": 91,
+    "prompt": "Compute 85 + 91. Reply with only the integer."
+  },
+  {
+    "a": 82,
+    "b": 86,
+    "prompt": "Compute 82 + 86. Reply with only the integer."
+  },
+  {
+    "a": 86,
+    "b": 90,
+    "prompt": "Compute 86 + 90. Reply with only the integer."
+  },
+  {
+    "a": 29,
+    "b": 89,
+    "prompt": "Compute 29 + 89. Reply with only the integer."
+  },
+  {
+    "a": 71,
+    "b": 78,
+    "prompt": "Compute 71 + 78. Reply with only the integer."
+  },
+  {
+    "a": 82,
+    "b": 97,
+    "prompt": "Compute 82 + 97. Reply with only the integer."
+  },
+  {
+    "a": 10,
+    "b": 36,
+    "prompt": "Compute 10 + 36. Reply with only the integer."
+  },
+  {
+    "a": 14,
+    "b": 24,
+    "prompt": "Compute 14 + 24. Reply with only the integer."
+  },
+  {
+    "a": 60,
+    "b": 97,
+    "prompt": "Compute 60 + 97. Reply with only the integer."
+  },
+  {
+    "a": 45,
+    "b": 56,
+    "prompt": "Compute 45 + 56. Reply with only the integer."
+  },
+  {
+    "a": 52,
+    "b": 61,
+    "prompt": "Compute 52 + 61. Reply with only the integer."
+  },
+  {
+    "a": 98,
+    "b": 98,
+    "prompt": "Compute 98 + 98. Reply with only the integer."
+  },
+  {
+    "a": 10,
+    "b": 84,
+    "prompt": "Compute 10 + 84. Reply with only the integer."
+  }
+]

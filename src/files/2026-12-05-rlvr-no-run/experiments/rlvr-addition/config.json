@@ -1,0 +1,20 @@
+{
+  "canonical_pair_overlap": 0,
+  "evaluation": {
+    "batch_size": 1,
+    "decode": "greedy",
+    "do_sample": false,
+    "max_new_tokens": 16,
+    "num_beams": 1,
+    "truncation": "caller must record token-limit termination; truncated outputs are incorrect"
+  },
+  "heldout_count": 64,
+  "prompt_token_ids": "not generated: pinned tokenizer not yet available",
+  "split_seed": "rlvr-add-v1",
+  "split_sha256": {
+    "heldout": "f6ba39b1b1e359f6dd229274de35eb9f9a9cc38ff84738c3fb6a1960c858d268",
+    "train": "505edcd037b8bf11f912ab2ee840a3885815acf7d3e5356103553da76cf5033b"
+  },
+  "train_count": 256,
+  "train_reward_rejected_heldout_count": 64
+}
