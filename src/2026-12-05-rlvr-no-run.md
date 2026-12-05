@@ -8,7 +8,7 @@ Can a small open-weight model complete a bounded reinforcement-learning run usin
 
 ## Method
 
-The proposed model is [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), revision `7ae557604adf67be50417f59c2c2f167def9a775`, Apache-2.0, with 0.49 billion parameters. The proposed trainer is [TRL 0.22.1 GRPOTrainer](https://huggingface.co/docs/trl/v0.22.1/grpo_trainer), Apache-2.0. Synthetic two-digit integer addition is generated locally, not taken from a third-party dataset; the generator follows the repository's existing license. The [protocol](files/2026-12-05-rlvr-no-run/docs/rlvr-smoke-protocol.md) records the proposed package versions; their complete dependency closure and image digest are not tested or locked.
+The proposed model is [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), revision `7ae557604adf67be50417f59c2c2f167def9a775`, Apache-2.0, with 0.49 billion parameters. The proposed trainer is [TRL 0.22.1 GRPOTrainer](https://huggingface.co/docs/trl/v0.22.1/grpo_trainer), Apache-2.0. Synthetic two-digit integer addition is generated locally, not taken from a third-party dataset; the generator follows the repository's existing license. The [protocol](files/2026-12-05-rlvr-no-run/docs/rlvr-smoke-protocol.html) records the proposed package versions; their complete dependency closure and image digest are not tested or locked.
 
 A deterministic SHA-256 ordering of canonical operand pairs selects 256 training and 64 held-out examples. Prompts ask for only the integer. The guarded training reward permits only training pairs and accepts a correct canonical ASCII integer, with leading or trailing ASCII whitespace; extra text, alternative digits, signs, leading zeroes, multiple answers and truncation fail. A separately implemented held-out checker uses decimal carry addition. The test gate requires no pair overlap, false accepts, false rejects, exceptions or disagreements on the adversarial corpus.
 
@@ -44,6 +44,6 @@ Calendar time from the original ask: null, because the ask timestamp is not esta
 
 ## Files
 
-- [Protocol and planned run configuration](files/2026-12-05-rlvr-no-run/docs/rlvr-smoke-protocol.md) and [no-run evidence](files/2026-12-05-rlvr-no-run/docs/rlvr-smoke-run-status.md).
+- [Protocol and planned run configuration](files/2026-12-05-rlvr-no-run/docs/rlvr-smoke-protocol.html) and [no-run evidence](files/2026-12-05-rlvr-no-run/docs/rlvr-smoke-run-status.html).
 - [Verifier and split generator](files/2026-12-05-rlvr-no-run/rlvr_addition.py), [audit script](files/2026-12-05-rlvr-no-run/rlvr_audit.py), [unit tests](files/2026-12-05-rlvr-no-run/tests/test_rlvr_addition.py), [configuration](files/2026-12-05-rlvr-no-run/experiments/rlvr-addition/config.json), [training split](files/2026-12-05-rlvr-no-run/experiments/rlvr-addition/train.json) and [held-out split](files/2026-12-05-rlvr-no-run/experiments/rlvr-addition/heldout.json). The code and test artifacts are from commit `0352724159510c8e56de3ad1549c9b150d728a3f`; the no-run note is from `cb0606cf9e294054272cec72a3cd67a3fe209dc5`.
 - No RLVR workflow file exists to download: the pipeline is an unmet prerequisite, not an executed artifact.
