@@ -10,6 +10,7 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [Sixteen GRPO steps move three held-out answers, because a 0.5B model already knows addition](2026-12-06-rlvr-addition-smoke.html)
 - [A verifiable-reward training smoke stops before training](2026-12-05-rlvr-no-run.html)
 
 - [Every Pi memory extension lifts local readers from 16% to 50–66% on a LongMemEval-S pilot, and the choice of reader barely moves the score](2026-11-23-pi-memory-plugins-longmemeval-pilot.html)

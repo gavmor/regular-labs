@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-06
+
+- [Sixteen GRPO steps move three held-out answers, because a 0.5B model already knows addition](2026-12-06-rlvr-addition-smoke.html) — the RLVR addition smoke completes end to end: 53/64 held-out exact correct before training, 56/64 after, three gains and no losses, 16 steps in 12.4 s at 4.66 GiB peak. Twelve of sixteen steps carry no learning signal because the model already answers the task.
+
 ## 2026-12-05
 
 - [A verifiable-reward training smoke stops before training](2026-12-05-rlvr-no-run.html) — no training run: storage approval, a locked environment, a training pipeline and verified egress are missing. Five unit tests and 24 verifier cases pass; baseline and post-training correctness remain null.
