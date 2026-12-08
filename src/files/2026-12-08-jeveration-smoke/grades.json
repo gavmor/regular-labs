@@ -1,0 +1,17 @@
+{
+  "reviewer": "visual review by agent, 2026-12-08",
+  "rubric": "2 recognizable and broadly follows prompt; 1 partly recognizable but major elements missing or wrong; 0 blank, obvious noise, or unrecognizable",
+  "overall": "fail",
+  "reason": "Prompt 02 receives grade 1: no bakery context and sign text is illegible. Protocol requires grade 2 for all eight.",
+  "grades": [
+    {"index": 0, "image": "00.png", "grade": 2, "observation": "Red teapot on a wooden table by a bright window; teapot has an anomalous second spout/handle."},
+    {"index": 1, "image": "01.png", "grade": 2, "observation": "Yellow bicycle on a rainy city street at night with reflections."},
+    {"index": 2, "image": "02.png", "grade": 1, "observation": "Green door with sign-like graphic; no recognizable bakery context, and lettering is distorted and does not read OPEN."},
+    {"index": 3, "image": "03.png", "grade": 2, "observation": "Recognizable fox in an autumn woodland, in a painted illustration style."},
+    {"index": 4, "image": "04.png", "grade": 2, "observation": "Silver wristwatch close-up on dark blue fabric; dial lettering is distorted."},
+    {"index": 5, "image": "05.png", "grade": 2, "observation": "Astronaut in worn, patched-looking suit tending plants with red tomato-like fruit on reddish terrain."},
+    {"index": 6, "image": "06.png", "grade": 2, "observation": "Blue cube, red sphere and yellow pointed form; yellow shape is faceted rather than a clean circular cone."},
+    {"index": 7, "image": "07.png", "grade": 2, "observation": "Aerial winding river between green mountains under a sunrise-colored sky."}
+  ],
+  "note": "Subjective assessment; raw harness results.json is unchanged and retains its pre-review null grades and verdict."
+}

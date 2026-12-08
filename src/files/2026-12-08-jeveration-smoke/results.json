@@ -1,0 +1,336 @@
+{
+  "status": "completed_measurements",
+  "overall": null,
+  "prompts": [
+    {
+      "index": 0,
+      "prompt": "A red ceramic teapot on a wooden table, lit by a window.",
+      "warmup_ms": [
+        10372.710755036678,
+        105.56592798093334
+      ],
+      "measured_ms": [
+        106.36330401757732,
+        103.94961899146438,
+        108.4760200465098,
+        101.62970400415361,
+        99.69933802494779
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 103.94961899146438,
+      "image": "00.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 7507.66064453125,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.9985518538638917,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    },
+    {
+      "index": 1,
+      "prompt": "A rainy city street at night with reflections and a yellow bicycle.",
+      "warmup_ms": [
+        114.05804101377726,
+        101.75374301616102
+      ],
+      "measured_ms": [
+        102.47185901971534,
+        103.21402095723897,
+        104.7699159826152,
+        103.2607450033538,
+        105.53509503370151
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 103.2607450033538,
+      "image": "01.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 2648.86865234375,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.9757506386863206,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    },
+    {
+      "index": 2,
+      "prompt": "A hand-painted sign reading \"OPEN\" on the door of a small bakery.",
+      "warmup_ms": [
+        105.89995700865984,
+        102.99833305180073
+      ],
+      "measured_ms": [
+        105.22504802793264,
+        115.78395700780675,
+        105.85887497290969,
+        104.68981898156926,
+        105.3007940063253
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 105.3007940063253,
+      "image": "02.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 3598.0185546875,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.9716855648402442,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    },
+    {
+      "index": 3,
+      "prompt": "A watercolor illustration of a fox walking through an autumn forest.",
+      "warmup_ms": [
+        106.75922001246363,
+        105.65014701569453
+      ],
+      "measured_ms": [
+        107.20554302679375,
+        107.77646501082927,
+        106.07149702263996,
+        105.39504804182798,
+        106.35808599181473
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 106.35808599181473,
+      "image": "03.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 3787.5908203125,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.9785836127215786,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    },
+    {
+      "index": 4,
+      "prompt": "A close-up photograph of a silver wristwatch on dark blue fabric.",
+      "warmup_ms": [
+        102.42895100964233,
+        102.2797969635576
+      ],
+      "measured_ms": [
+        104.26714702043682,
+        102.726069977507,
+        100.60550400521606,
+        101.12299304455519,
+        105.62695801490918
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 102.726069977507,
+      "image": "04.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 3163.529052734375,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.9794097842275415,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    },
+    {
+      "index": 5,
+      "prompt": "A scruffy astronaut in patched clothing tending tomato plants on Mars.",
+      "warmup_ms": [
+        103.11358299804851,
+        103.42265997314826
+      ],
+      "measured_ms": [
+        102.94287098804489,
+        105.95438303425908,
+        106.16054100682959,
+        104.41393597284332,
+        104.17813097592443
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 104.41393597284332,
+      "image": "05.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 5022.0869140625,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.9882901273107968,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    },
+    {
+      "index": 6,
+      "prompt": "Three colorful geometric blocks: a blue cube, a red sphere, and a yellow cone.",
+      "warmup_ms": [
+        104.79530901648104,
+        104.4586049974896
+      ],
+      "measured_ms": [
+        105.77408695826307,
+        102.53047803416848,
+        102.54633700242266,
+        104.30245200404897,
+        102.68273303518072
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 102.68273303518072,
+      "image": "06.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 6276.619140625,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.998186838046307,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    },
+    {
+      "index": 7,
+      "prompt": "An aerial view of a winding river through green mountains at sunrise.",
+      "warmup_ms": [
+        105.40488502010703,
+        101.33539699018002
+      ],
+      "measured_ms": [
+        109.96674798661843,
+        106.85557598480955,
+        105.99976597586647,
+        103.32291899248958,
+        104.50861300341785
+      ],
+      "warmup_backbone_calls": [
+        1,
+        1
+      ],
+      "measured_backbone_calls": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "median_ms": 105.99976597586647,
+      "image": "07.png",
+      "validity": {
+        "dimensions_rgb_uint8_ok": true,
+        "pixel_variance": 5418.27587890625,
+        "nonconstant": true,
+        "horizontal_neighbor_correlation": 0.9983147646932895,
+        "noise_assessment": "visual review required",
+        "eyeball_grade": null,
+        "eyeball_observation": null
+      }
+    }
+  ],
+  "error": null,
+  "optional_image_to_image": null,
+  "optional_janus_pro_7b": null,
+  "unverified": [
+    "All separately loaded backbone, tokenizer and CLIP file digests and runtime image digest require independent capture.",
+    "Visual review not performed."
+  ],
+  "provenance": {
+    "repo_commit": "cf74be36efe522bdf49adc3326fe233190731812",
+    "checkpoint_revision_claimed": "48c66dceebe76fbfa588072547d5360f8029ee29",
+    "checkpoint_revision_verified": null,
+    "checkpoint_sha256": "93ed4b40ac245922bb59159e8643f5444f8b028473e671227ded848eba27b694",
+    "decoder_sha256": "362f6d6f27febacf55cfa28d4d09e0d0fe481117c2f120dc274ddc0a6f3d11d4",
+    "prompt_hash": "sha256:5b204ec6702382769ac363a4786e149f6cce05a8ff0538780924395107652514",
+    "torch_version": "2.7.1+cu126",
+    "backbone": "/tmp/build/6cfa948c/jev-inputs/backbone",
+    "tatitok": "/tmp/build/6cfa948c/jev-inputs/tatitok",
+    "clip": "/tmp/build/6cfa948c/jev-inputs/clip",
+    "additional_weight_digests": null,
+    "runtime_image_digest": null
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3090",
+    "capacity_bytes": 25289555968
+  },
+  "forward_evidence": {
+    "counter_target": "jeveration.model.backbone_forward",
+    "static": "pipeline.py:text_to_image -> model.py:sample_codes -> code_logits -> decide -> backbone.py:backbone_forward; backbone_forward iterates each LM layer once without calling lm.forward.",
+    "scope": "backbone traversal only; excludes decoder and text tower"
+  },
+  "primary_latency_ms": 106.35808599181473,
+  "peak_allocated_bytes": 15247855104,
+  "peak_reserved_bytes": 15357444096,
+  "overall_reason": "Visual grading and required provenance not yet complete"
+}

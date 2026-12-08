@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-08
+
+- [Jeveration is fast on a 3090, but one of eight prompts fails the visual smoke test](2026-12-08-jeveration-smoke.html) — worst warm median 106.36 ms, one backbone traversal, seven of eight prompts graded 2.
+
 ## 2026-12-06
 
 - [Sixteen GRPO steps move three held-out answers, because a 0.5B model already knows addition](2026-12-06-rlvr-addition-smoke.html) — the RLVR addition smoke completes end to end: 53/64 held-out exact correct before training, 56/64 after, three gains and no losses, 16 steps in 12.4 s at 4.66 GiB peak. Twelve of sixteen steps carry no learning signal because the model already answers the task.

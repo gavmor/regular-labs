@@ -1,0 +1,185 @@
+experiment: jeveration-smoke
+protocol_version: 1
+design: smoke
+hypothesis: >-
+  The public Jeveration checkpoint runs on the lab's single GPU and produces
+  recognizable 512x512 text-to-image output with one VLM forward pass per
+  image and warm latency at most 780 ms per image (10 times the authors'
+  reported 78 ms on an H200).
+classification: >-
+  Smoke test only: one retained sample per prompt, plus repeated timing runs
+  of the same sample. No decision rides on this and there is no matched control.
+n: 1
+baseline: none
+gate_status:
+  verified_at: 2026-12-08
+  command: >-
+    preflight_gate.py protocol half against experiments/jeveration-smoke
+    (check_protocol with --repo-root behavior)
+  result: >-
+    Only protocol.arms fails, on the absent `workflow:` (.api.json ComfyUI graph)
+    key for both arms; experiment, design, prompt_hash, seed, axes and baseline
+    all pass.
+  reason: >-
+    Jeveration is a PyTorch pipeline invoked from a Python entrypoint inside a
+    Concourse task, not a ComfyUI API-format graph, so no *.api.json exists to
+    name. Inventing a graph path would satisfy the gate and misdescribe the run.
+    experiments/strata-smoke/ is the existing precedent: a non-ComfyUI smoke
+    registered as arms.json against a docs spec rather than a gated protocol.
+    If this protocol is ever used to drive a stamped pipeline, the gate must be
+    extended to accept a non-ComfyUI arm entrypoint.
+  amended_by_t_094277d7: >-
+    The gate now accepts `entrypoint: <repo-relative *.py>` as an alternative to
+    `workflow:` on an arm (exactly one of the two; the path must exist inside the
+    repo). Both arms here declare the real harness, experiments/jeveration-smoke/run_harness.py.
+    No protocol content changed: prompts, prompt_hash, seed, axes, metrics and
+    outcomes are untouched.
+sources:
+  paper: https://arxiv.org/abs/2611.24738
+  repository: https://github.com/Carol-lyh/Jeveration
+  checkpoint: https://huggingface.co/linlinlinlinsdada/Jeveration
+  demo: https://huggingface.co/spaces/linlinlinlinsdada/Jeveration
+provenance_to_fill_at_build:
+  repo_commit: cf74be36efe522bdf49adc3326fe233190731812
+  checkpoint_revision: 48c66dceebe76fbfa588072547d5360f8029ee29
+  checkpoint_file_sha256: 93ed4b40ac245922bb59159e8643f5444f8b028473e671227ded848eba27b694
+  additional_model_revisions_and_file_sha256: experiments/jeveration-smoke/inputs/manifest.json
+  runtime_image_digest: sha256:24df6f8dda9c52a6f91a95bc1b494cc6e43f89426da41bb37e899b462e6f644e
+  gpu_model: NVIDIA GeForce RTX 3090
+  software_versions: experiments/jeveration-smoke/results/build-1/jeveration-out/pip-freeze.txt
+  actual_workflow_repo_commit: d47a7033f625754bf24aaa71ae1ff9aa5dd7730b
+  evidence: experiments/jeveration-smoke/results/build-1/jeveration-out/provenance.json
+  note: >-
+    Record resolved immutable revisions and actual file digests for all loaded
+    weights, including the separately downloaded backbone, tokenizer, text
+    tower, and decoder. Null means not captured, not verified. Do not run an
+    unpinned build; report missing provenance as null with a reason.
+expected_environment:
+  gpu: >-
+    The lab's single GPU (RTX 3090, 24 GiB, per experiments/strata-smoke host
+    facts), expected and not verified here. The authors' 78 ms is an H200
+    figure; the 10x band exists to absorb that hardware gap, not a
+    misconfiguration.
+  checkpoint_size: 6.5 GB for the three weight files plus the separately downloaded backbone, tokenizer and text tower
+seed: 0
+prompt_hash: sha256:5b204ec6702382769ac363a4786e149f6cce05a8ff0538780924395107652514
+prompt_hash_method: >-
+  SHA-256 over the exact UTF-8 bytes of experiments/jeveration-smoke/prompts.json,
+  including its final LF. Before running, parse that file as a JSON string
+  array and require exact ordered equality with arms[0].prompts. Abort on a
+  mismatch or hash failure; never silently recalculate the registered hash.
+arms:
+  - name: text-to-image
+    required: true
+    entrypoint: experiments/jeveration-smoke/run_harness.py
+    prompts:
+      - 'A red ceramic teapot on a wooden table, lit by a window.'
+      - 'A rainy city street at night with reflections and a yellow bicycle.'
+      - 'A hand-painted sign reading "OPEN" on the door of a small bakery.'
+      - 'A watercolor illustration of a fox walking through an autumn forest.'
+      - 'A close-up photograph of a silver wristwatch on dark blue fabric.'
+      - 'A scruffy astronaut in patched clothing tending tomato plants on Mars.'
+      - 'Three colorful geometric blocks: a blue cube, a red sphere, and a yellow cone.'
+      - 'An aerial view of a winding river through green mountains at sunrise.'
+    sample: one retained output per prompt using seed 0
+  - name: image-to-image
+    required: false
+    entrypoint: experiments/jeveration-smoke/run_harness.py
+    sample: >-
+      If feasible, colorize examples/gray_pancakes.jpg from the pinned repository
+      using the documented colorize operation and seed 0. Record the input file
+      digest. Do not substitute a different input without a protocol amendment.
+    assessment: >-
+      Report output dimensions, non-degeneracy and an eyeball description;
+      optional arm does not affect the primary result.
+optional_reference:
+  model: Janus-Pro-7B
+  scope: >-
+    Only if weights and dependencies fit approved disk and one GPU. Use the
+    same prompts, seed, timing boundaries, warmups and repeats; report model
+    revision and differences in inference settings. This is descriptive, not a
+    matched control and not required for primary pass.
+metrics:
+  latency:
+    warmup_runs_per_prompt: 2
+    measured_runs_per_prompt: 5
+    batch_size: 1
+    units: milliseconds
+    procedure: >-
+      Load models before timing. For each prompt, reset the generator to seed 0
+      on every run, synchronize CUDA before starting a monotonic wall clock,
+      invoke the full text-to-image pipeline through decoded 512x512 output,
+      synchronize CUDA, then stop the clock. Exclude loading, file saving and
+      eyeball review. Save the first measured output as the one retained sample.
+      Report all measured times and their median per prompt; the primary latency
+      is the maximum of the eight per-prompt medians, in milliseconds.
+  forward_passes:
+    expected_vlm_calls_per_image: 1
+    verification: >-
+      Inspect and cite the exact file and function at the pinned repo commit;
+      count VLM forward calls per invocation with a hook or counter if possible.
+      Decoder and text encoder calls are not VLM forward calls. Record static
+      evidence and any runtime count separately. One pass is a claim until
+      checked; unverified is null, not 1.
+  peak_vram:
+    units: bytes
+    procedure: >-
+      Record GPU model, capacity and peak allocated CUDA memory, including model
+      load and all warmup and measured calls, using max_memory_allocated. Also
+      report peak reserved memory if available; do not equate allocation with
+      total GPU usage.
+  output_validity:
+    dimensions: [512, 512]
+    automated: >-
+      Confirm readable RGB image with expected dimensions and nonzero pixel
+      variance. A nonconstant image can still be noise; only visual review
+      decides recognizability and obvious noise.
+    eyeball_rubric:
+      2: Recognizable requested subject or scene; broadly follows prompt.
+      1: Partly recognizable, but major prompt elements are missing or wrong.
+      0: Blank, obvious noise, or subject not recognizable.
+    text_note: >-
+      Describe whether the requested sign text is legible and correct; do not
+      require exact spelling for the recognizability grade.
+    record: one grade and short observation for each retained output
+axes:
+  under_test:
+    - single VLM forward pass per 512x512 image
+    - warm per-image latency against the authors' 78 ms H200 claim
+    - recognizability of text-to-image output from the public checkpoint
+  held_constant:
+    - the eight frozen prompts and their order
+    - seed 0 on every run
+    - 512x512 output resolution
+    - batch size 1
+    - one GPU worker holding gpu-lock
+outcomes:
+  pass: >-
+    All eight required prompts complete with readable nonconstant 512x512 RGB
+    outputs, each graded 2; exactly one VLM pass is verified for the pinned
+    text-to-image path; all eight measured medians exist and their maximum is
+    at most 780 ms. Required provenance must be recorded.
+  fail: >-
+    Any completed required output is invalid, constant or graded 0 or 1; or
+    verified VLM call count is not 1; or the maximum measured median exceeds
+    780 ms; or an attempted required run fails, including out-of-memory or
+    missing weights. Report the specific failure and all available observations.
+  'null': >-
+    A required criterion not measured or not verifiable is null, with a reason;
+    skipped optional work is null, not failure. Overall is null if no fail is
+    observed but any required criterion or provenance is missing. Do not turn
+    missing measurements into zero or exclude failed prompts from the maximum.
+  precedence: Observed failure takes precedence over null; otherwise null precedes pass.
+constraints:
+  execution: >-
+    All generation and GPU measurement must run as Concourse tasks holding
+    gpu-lock on exactly one GPU worker, with sequential lock release in ensure
+    and real put-based artifact egress. No local-shell generation.
+  storage: >-
+    Check available disk before fetching any weights, including dependencies;
+    only use a lab-approved weight path and record the path. If no approved
+    path or sufficient space is available, do not download and report why.
+  reporting: >-
+    Preserve per-prompt results, raw timings, memory, forward-pass evidence,
+    actual provenance, output artifacts, failures and null reasons in the build
+    output. Do not claim inference or one-pass verification from this protocol.

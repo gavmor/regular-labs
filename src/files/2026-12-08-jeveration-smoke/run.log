@@ -1,0 +1,10 @@
+=== run-harness start 2026-12-08T18:51:54Z ===
+name, memory.total [MiB], memory.used [MiB], driver_version
+NVIDIA GeForce RTX 3090, 24576 MiB, 1401 MiB, 595.112.07
+=== harness: python workflow-repo/experiments/jeveration-smoke/run_harness.py --repo /tmp/build/6cfa948c/source-tree/Jeveration --weights /tmp/build/6cfa948c/jev-inputs/checkpoint/jeveration.pt --decoder /tmp/build/6cfa948c/jev-inputs/checkpoint/decoder512.pt --backbone /tmp/build/6cfa948c/jev-inputs/backbone --tatitok /tmp/build/6cfa948c/jev-inputs/tatitok --clip /tmp/build/6cfa948c/jev-inputs/clip --protocol workflow-repo/experiments/jeveration-smoke/protocol.yml --output /tmp/build/6cfa948c/jeveration-out/harness --checkpoint-revision 48c66dceebe76fbfa588072547d5360f8029ee29 ===
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+attention mode is flash
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]Loading weights:  80%|███████▉  | 575/723 [00:00<00:00, 5735.84it/s]Loading weights: 100%|██████████| 723/723 [00:00<00:00, 6198.31it/s]
+/tmp/build/6cfa948c/source-tree/Jeveration/jeveration/pipeline.py:58: UserWarning: 1 linear-attention kernel(s) keep their autotuning, because the installed flash-linear-attention or this GPU does not offer the configuration of jeveration/config.py: chunk_gated_delta_rule_fwd_kernel_h_blockdim64. One seed can then give slightly different results in different processes.
+  warnings.warn(f"{len(left)} linear-attention kernel(s) keep their autotuning, because the installed "
+=== harness exited rc=0 at 2026-12-08T18:52:42Z ===

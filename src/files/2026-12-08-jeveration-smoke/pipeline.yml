@@ -1,0 +1,361 @@
+# jeveration-smoke pipeline -- N=1 smoke of the public Jeveration checkpoint (protocol.yml, design: smoke).
+#
+# Cut from concourse/templates/experiment-pipeline-template.yml, with the pieces that are specific to a NON-ComfyUI
+# arm swapped in (a PyTorch pipeline run by experiments/jeveration-smoke/run_harness.py instead of a graph
+# submitted to comfyui-local). Everything the template makes structural is kept and is checked by the pre-flight gate
+# on every build:
+#   * merge-commit-guard, disk-hygiene, arm-readiness, preflight-gate all run BEFORE `put: gpu-lock {acquire: true}`
+#   * the gpu-lock release is the FIRST step of a sequential `ensure:` -- never in_parallel
+#   * egress is both halves: the shared egress-to-immich task AND a job-level put of its `egress-assets/` output
+#
+# What differs from the ComfyUI template, and why
+#   * Inputs are staged, immutable and verified. The GPU task runs a third-party repo, so it gets NO credentials and
+#     NO network assumption (HF_HUB_OFFLINE=1 in the image). A pre-lock task pulls the pinned files from MinIO
+#     (bench-models/jeveration-smoke/<version>/) and sha256-verifies every one against inputs/SHA256SUMS; the GPU
+#     task consumes the verified volume. An unpinned or missing file is a red build before the lock is taken.
+#   * The runtime image is pulled by DIGEST from the lab registry (experiments/jeveration-smoke/image/).
+#   * No flush-vram: that step POSTs to comfyui-local's /free, which this job never touched. The harness runs in
+#     its own task container; its VRAM is gone when the container exits, and the lock is released before anything else.
+#   * Partial results are first-class. The ensure block packages whatever the GPU step left behind, puts it to S3,
+#     reads it back and compares sha256, and only then stages Immich. A crashed or timed-out run is egressed too;
+#     the build is still red (the GPU step's own exit code decides that).
+#
+# SETTING THIS PIPELINE (vars are committed in pipeline.vars.yml; secrets come from concourse/.secrets/vars.yml)
+#   fly -t lab set-pipeline -p exp-jeveration-smoke -c experiments/jeveration-smoke/pipeline.yml \
+#     -l concourse/vars.default.yml -l concourse/.secrets/vars.yml \
+#     -l experiments/jeveration-smoke/pipeline.vars.yml -v workflow_repo_branch=wt/t_094277d7
+#   fly -t lab unpause-pipeline -p exp-jeveration-smoke
+#   fly -t lab trigger-job -j exp-jeveration-smoke/run-jeveration-smoke -w     # deliberate; not automatic
+
+resource_types:
+  - name: immich-api
+    type: registry-image
+    source:
+      repository: ghcr.io/gavmor/immich-concourse-resource
+      tag: ((immich_resource_version))
+
+resources:
+  - name: workflow-repo
+    type: git
+    icon: source-repository
+    source:
+      uri: git@github.com:gavmor/comfyui-workflows.git
+      branch: ((workflow_repo_branch))
+      private_key: ((workflow_repo_private_key))
+
+  - name: gpu-lock
+    type: pool
+    icon: lock
+    source:
+      uri: git@github.com:gavmor/concourse-locks.git
+      branch: main
+      pool: gpu
+      private_key: ((gpu_lock_repo_private_key))
+
+  # Runtime image, built by experiments/jeveration-smoke/image/build.sh and pinned by digest in the get step.
+  - name: jeveration-image
+    type: registry-image
+    icon: docker
+    source:
+      repository: ((jeveration_image_repo))
+      tag: ((jeveration_image_tag))
+      insecure: true
+
+  - name: aws-cli-image
+    type: registry-image
+    icon: docker
+    source:
+      repository: amazon/aws-cli
+      tag: ((aws_cli_image_tag))
+
+  # Durable results: s3://bench-results/jeveration-smoke/results/jeveration-smoke-results-<stamp>-<commit8>.tar.gz
+  - name: jeveration-results
+    type: s3
+    icon: archive-outline
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((jeveration_results_bucket))
+      regexp: ((jeveration_results_prefix))/jeveration-smoke-results-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+      use_path_style: true
+
+  - name: local-immich-gallery
+    type: immich-api
+    icon: image-multiple
+    source:
+      host: ((immich_url))
+      api_key: ((immich_api_key))
+
+jobs:
+  - name: run-jeveration-smoke
+    serial_groups: [gpu]
+    plan:
+      # Deliberate trigger only: a run burns the single 3090 and writes into a named Immich album.
+      - get: workflow-repo
+      - get: jeveration-image
+        version: { digest: ((jeveration_image_digest)) }
+        params: { format: rootfs }
+      - get: aws-cli-image
+        version: { digest: ((aws_cli_image_digest)) }
+        params: { format: rootfs }
+
+      # ---- pre-GPU gates. No lock held. -----------------------------------------------------------------------
+
+      # ADR 0020 merge-commit guard, byte-identical to the stamped template's.
+      - task: merge-commit-guard
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: alpine, tag: "3.20" }
+          inputs:
+            - name: workflow-repo
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                apk add --no-cache git >/dev/null
+                cd workflow-repo
+                PARENT_COUNT=$(( $(git rev-list --parents -n1 HEAD | wc -w) - 1 ))
+                echo "--- HEAD $(git rev-parse --short HEAD): $PARENT_COUNT parent(s) ---"
+                git log -1 --oneline HEAD
+                if [ "$PARENT_COUNT" -gt 1 ]; then
+                  echo "FAIL: HEAD is a merge commit ($PARENT_COUNT parents)." >&2
+                  echo "      A merge authors no experiment content, so the protocol" >&2
+                  echo "      pre-registered here and the assets this build would" >&2
+                  echo "      produce cannot be attributed to one commit." >&2
+                  echo "      Land the work as a single-parent commit (squash, rebase" >&2
+                  echo "      or fast-forward), or trigger from the authoring commit." >&2
+                  echo "      docs/adr/0020-merge-commits-are-not-a-change-detection-signal.md" >&2
+                  exit 1
+                fi
+                echo "--- single-parent HEAD: attributable, proceeding ---"
+
+      # Disk hygiene BEFORE any weights are fetched (protocol constraint: check disk before fetching). The worker
+      # volume receives the ~18 GiB of verified inputs plus the ~12 GiB image; the floor leaves room for both and
+      # for the 5% reserve. A param so it can be raised without editing the task.
+      - task: disk-hygiene
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: alpine, tag: "3.20" }
+          params:
+            MIN_FREE_GB: ((jeveration_min_free_gb))
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                echo "--- worker volume usage ---"
+                df -Pk .
+                FREE_KB=$(df -Pk . | awk 'NR==2 {print $4}')
+                case "$FREE_KB" in
+                  ''|*[!0-9]*)
+                    echo "FAIL: could not read free space from df -Pk" >&2
+                    exit 1
+                    ;;
+                esac
+                FREE_GB=$(( FREE_KB / 1024 / 1024 ))
+                echo "--- free: ${FREE_GB} GiB, floor: ${MIN_FREE_GB} GiB ---"
+                if [ "$FREE_GB" -lt "$MIN_FREE_GB" ]; then
+                  echo "FAIL: only ${FREE_GB} GiB free, under the ${MIN_FREE_GB} GiB floor." >&2
+                  echo "      Reclaim space on the worker before fetching weights or holding gpu-lock." >&2
+                  exit 1
+                fi
+                echo "--- disk hygiene OK ---"
+
+      # Every declared arm's entrypoint must exist inside the repo and parse as Python.
+      - task: arm-readiness
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: alpine, tag: "3.20" }
+          inputs:
+            - name: workflow-repo
+          params:
+            EXPERIMENT_NAME: jeveration-smoke
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                apk add --no-cache python3 py3-yaml >/dev/null
+                cd workflow-repo
+                python3 concourse/scripts/list-experiment-arms.py \
+                  "experiments/$EXPERIMENT_NAME/protocol.yml" \
+                  --check --repo-root .
+
+      # The pre-flight gate: protocol fields AND this pipeline's structure. Pure file parsing.
+      - task: preflight-gate
+        file: workflow-repo/concourse/tasks/preflight-gate/task.yml
+        input_mapping:
+          repo: workflow-repo
+          experiment: workflow-repo
+          pipeline: workflow-repo
+        params:
+          EXPERIMENT_NAME: jeveration-smoke
+          PIPELINE_FILE: experiments/jeveration-smoke/pipeline.yml
+
+      # Fetch, then verify, the pinned inputs. Still no lock. Credentials live only in this step.
+      - task: fetch-inputs
+        image: aws-cli-image
+        timeout: 30m
+        params:
+          S3_ENDPOINT: ((minio_endpoint))
+          S3_URI: s3://bench-models/jeveration-smoke/((jeveration_inputs_version))
+          AWS_ACCESS_KEY_ID: ((minio_access_key))
+          AWS_SECRET_ACCESS_KEY: ((minio_secret_key))
+          AWS_DEFAULT_REGION: us-east-1
+        config:
+          platform: linux
+          inputs:
+            - name: workflow-repo
+          outputs:
+            - name: jev-inputs
+          run:
+            path: bash
+            args: [workflow-repo/experiments/jeveration-smoke/ci/fetch_inputs.sh]
+
+      - task: verify-inputs
+        image: jeveration-image
+        timeout: 20m
+        params:
+          SOURCE_COMMIT: ((jeveration_source_commit))
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: safe.directory
+          GIT_CONFIG_VALUE_0: "*"
+        config:
+          platform: linux
+          inputs:
+            - name: workflow-repo
+            - name: jev-inputs
+          outputs:
+            - name: source-tree
+          run:
+            path: bash
+            args: [workflow-repo/experiments/jeveration-smoke/ci/verify_inputs.sh]
+
+      # ---- GPU. Everything above has already passed. ----------------------------------------------------------
+
+      - put: gpu-lock
+        params: { acquire: true }
+
+      - do:
+          - task: run-harness
+            image: jeveration-image
+            timeout: ((jeveration_gpu_timeout))
+            params:
+              NVIDIA_VISIBLE_DEVICES: all
+              NVIDIA_DRIVER_CAPABILITIES: compute,utility
+              RUNTIME_IMAGE_DIGEST: ((jeveration_image_repo))@((jeveration_image_digest))
+              CHECKPOINT_REVISION: ((jeveration_checkpoint_revision))
+              IMAGE_TO_IMAGE: ((jeveration_image_to_image))
+              GIT_CONFIG_COUNT: "1"
+              GIT_CONFIG_KEY_0: safe.directory
+              GIT_CONFIG_VALUE_0: "*"
+            config:
+              platform: linux
+              inputs:
+                - name: workflow-repo
+                - name: jev-inputs
+                - name: source-tree
+              outputs:
+                - name: jeveration-out
+              run:
+                path: bash
+                args: [workflow-repo/experiments/jeveration-smoke/ci/run_harness.sh]
+
+        # SEQUENTIAL, never in_parallel. Release FIRST. Everything after it is egress of whatever the GPU step left,
+        # in the order that protects the most: S3 bundle (partial results survive), read-back verify, then Immich.
+        ensure:
+          do:
+            - put: gpu-lock
+              params: { release: gpu-lock }
+
+            - task: package-results
+              image: jeveration-image
+              timeout: 15m
+              params:
+                GIT_CONFIG_COUNT: "1"
+                GIT_CONFIG_KEY_0: safe.directory
+                GIT_CONFIG_VALUE_0: "*"
+              config:
+                platform: linux
+                inputs:
+                  - name: workflow-repo
+                  - name: jeveration-out
+                outputs:
+                  - name: results-bundle
+                  - name: bundle-meta
+                  - name: immich-assets
+                run:
+                  path: bash
+                  args:
+                    - -ec
+                    - |
+                      export WORKFLOW_REPO_COMMIT=$(git -C workflow-repo rev-parse HEAD)
+                      python workflow-repo/experiments/jeveration-smoke/ci/package_results.py
+
+            - put: jeveration-results
+              params:
+                file: results-bundle/jeveration-smoke-results-*.tar.gz
+
+            - task: verify-s3-egress
+              image: jeveration-image
+              timeout: 10m
+              params:
+                VERIFY: s3
+              config:
+                platform: linux
+                inputs:
+                  - name: workflow-repo
+                  - name: bundle-meta
+                  - name: jeveration-results
+                run:
+                  path: python
+                  args: [workflow-repo/experiments/jeveration-smoke/ci/verify_egress.py]
+
+            # Immich, half one: stage each PNG next to its MANDATORY description sidecar (package-results wrote them).
+            - task: prepare-immich-egress
+              file: workflow-repo/concourse/tasks/egress-to-immich/task.yml
+              input_mapping:
+                repo: workflow-repo
+                assets: immich-assets
+                workflows: workflow-repo
+              params:
+                ALBUM: "Experiment: jeveration-smoke"
+                TAGS: '["Concourse Render","Experiment","jeveration-smoke"]'
+                VISIBILITY: timeline
+                EXTENSIONS: "png"
+
+            # Half two. `album` MUST equal the task's ALBUM; the gate compares the two.
+            - put: local-immich-gallery
+              no_get: true
+              params:
+                glob: "egress-assets/*"
+                album: "Experiment: jeveration-smoke"
+                visibility: "timeline"
+                tags: ["Concourse Render", "Experiment", "jeveration-smoke"]
+
+            - task: verify-immich-egress
+              image: jeveration-image
+              timeout: 10m
+              params:
+                VERIFY: immich
+                ALBUM: "Experiment: jeveration-smoke"
+                IMMICH_URL: ((immich_url))
+                IMMICH_API_KEY: ((immich_api_key))
+              config:
+                platform: linux
+                inputs:
+                  - name: workflow-repo
+                  - name: bundle-meta
+                run:
+                  path: python
+                  args: [workflow-repo/experiments/jeveration-smoke/ci/verify_egress.py]
