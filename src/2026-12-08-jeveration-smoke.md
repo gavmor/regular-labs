@@ -2,6 +2,12 @@
 
 *Status: smoke-tested, N=1 per prompt. One-pass and timing criteria pass; the combined hypothesis is not supported because one output fails the registered visual criterion.*
 
+**Post-hoc amendment — 8 December 2026:** The original “not supported” summary overstated the negative; the formal outcome is unchanged. **Mostly supported, formally failed on the strict all-eight rule.** The speed criterion passed with a large margin: worst warm median 106.36 ms versus the 780 ms limit. The one-pass criterion also passed, with one backbone traversal per measured call. Seven of eight images were recognizable and graded 2. Image 02, the bakery with a green door and “OPEN” sign, was graded 1: it lacked recognizable bakery context and its lettering was garbled. Exact spelling was not required for grade 2; the missing context was the reason for the grade.
+
+This is a smoke test (N=8, single seed), not an estimate of general reliability. A larger follow-up is queued (follow-up card link to be added).
+
+Formal outcome: fail per protocol.yml outcomes.fail: any output graded 0 or 1
+
 ## The question
 
 [Jeveration](https://carol-lyh.github.io/Jeveration/) claims a whole 512 px image in one forward pass and reports 78 ms on an H200. Can the released checkpoint produce recognizable images on the lab GPU in one pass and within ten times that latency?
