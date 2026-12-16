@@ -132,6 +132,34 @@
    "acc": 0.7541666666666667,
    "parsed": 240,
    "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|pi-none": {
+   "n": 240,
+   "correct": 142,
+   "acc": 0.5916666666666667,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|pi-memory": {
+   "n": 240,
+   "correct": 202,
+   "acc": 0.8416666666666667,
+   "parsed": 238,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|pi-mem": {
+   "n": 240,
+   "correct": 202,
+   "acc": 0.8416666666666667,
+   "parsed": 239,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|pi-mem0": {
+   "n": 240,
+   "correct": 204,
+   "acc": 0.85,
+   "parsed": 239,
+   "errors": 1
   }
  },
  "transfer": [
@@ -473,6 +501,211 @@
     }
    },
    "verdict": "indeterminate"
+  }
+ ],
+ "extensions": [
+  {
+   "arm": "pi-none",
+   "acc": {
+    "n": 240,
+    "correct": 142,
+    "acc": 0.5916666666666667,
+    "parsed": 240,
+    "errors": 0
+   },
+   "with_memory_call": 0,
+   "median_ms": 1720,
+   "mean_input_tokens": 113,
+   "vs_zeroshot": {
+    "gained": 18,
+    "lost": 14,
+    "p": 0.5966148958541453
+   },
+   "vs_pi_none": null,
+   "vs_fewshot": {
+    "gained": 13,
+    "lost": 65,
+    "p": 1.807703105408552e-09
+   },
+   "vs_knn": {
+    "gained": 15,
+    "lost": 63,
+    "p": 3.748661169432698e-08
+   },
+   "winner_vs_arm": {
+    "seed0:bc23ff5e": {
+     "gained": 70,
+     "lost": 12,
+     "p": 4.1079115101301e-11
+    },
+    "seed1:95c6c8a9": {
+     "gained": 65,
+     "lost": 12,
+     "p": 5.917714592428801e-10
+    },
+    "seed2:4f947afa": {
+     "gained": 62,
+     "lost": 12,
+     "p": 2.8555486161534817e-09
+    }
+   },
+   "verdict": "memory beats extension"
+  },
+  {
+   "arm": "pi-memory",
+   "acc": {
+    "n": 240,
+    "correct": 202,
+    "acc": 0.8416666666666667,
+    "parsed": 238,
+    "errors": 0
+   },
+   "with_memory_call": 240,
+   "median_ms": 8349,
+   "mean_input_tokens": 8770,
+   "vs_zeroshot": {
+    "gained": 72,
+    "lost": 8,
+    "p": 5.375095844566712e-14
+   },
+   "vs_pi_none": {
+    "gained": 66,
+    "lost": 6,
+    "p": 7.255748219519502e-14
+   },
+   "vs_fewshot": {
+    "gained": 17,
+    "lost": 9,
+    "p": 0.16863754391670227
+   },
+   "vs_knn": {
+    "gained": 17,
+    "lost": 5,
+    "p": 0.01690053939819336
+   },
+   "winner_vs_arm": {
+    "seed0:bc23ff5e": {
+     "gained": 12,
+     "lost": 14,
+     "p": 0.8450189828872681
+    },
+    "seed1:95c6c8a9": {
+     "gained": 10,
+     "lost": 17,
+     "p": 0.24778856337070465
+    },
+    "seed2:4f947afa": {
+     "gained": 8,
+     "lost": 18,
+     "p": 0.07551869750022888
+    }
+   },
+   "verdict": "indeterminate",
+   "helps": true
+  },
+  {
+   "arm": "pi-mem",
+   "acc": {
+    "n": 240,
+    "correct": 202,
+    "acc": 0.8416666666666667,
+    "parsed": 239,
+    "errors": 0
+   },
+   "with_memory_call": 229,
+   "median_ms": 7100,
+   "mean_input_tokens": 5037,
+   "vs_zeroshot": {
+    "gained": 73,
+    "lost": 9,
+    "p": 1.3767370902215938e-13
+   },
+   "vs_pi_none": {
+    "gained": 68,
+    "lost": 8,
+    "p": 5.632907524806409e-13
+   },
+   "vs_fewshot": {
+    "gained": 21,
+    "lost": 13,
+    "p": 0.22948101302608848
+   },
+   "vs_knn": {
+    "gained": 22,
+    "lost": 10,
+    "p": 0.050102459732443094
+   },
+   "winner_vs_arm": {
+    "seed0:bc23ff5e": {
+     "gained": 16,
+     "lost": 18,
+     "p": 0.8641662404406816
+    },
+    "seed1:95c6c8a9": {
+     "gained": 15,
+     "lost": 22,
+     "p": 0.3240086000878364
+    },
+    "seed2:4f947afa": {
+     "gained": 12,
+     "lost": 22,
+     "p": 0.12144948495551944
+    }
+   },
+   "verdict": "indeterminate",
+   "helps": true
+  },
+  {
+   "arm": "pi-mem0",
+   "acc": {
+    "n": 240,
+    "correct": 204,
+    "acc": 0.85,
+    "parsed": 239,
+    "errors": 1
+   },
+   "with_memory_call": 239,
+   "median_ms": 4936,
+   "mean_input_tokens": 1239,
+   "vs_zeroshot": {
+    "gained": 73,
+    "lost": 7,
+    "p": 5.79510097338583e-15
+   },
+   "vs_pi_none": {
+    "gained": 69,
+    "lost": 7,
+    "p": 6.417967005513454e-14
+   },
+   "vs_fewshot": {
+    "gained": 17,
+    "lost": 7,
+    "p": 0.06391465663909912
+   },
+   "vs_knn": {
+    "gained": 18,
+    "lost": 4,
+    "p": 0.004343509674072266
+   },
+   "winner_vs_arm": {
+    "seed0:bc23ff5e": {
+     "gained": 11,
+     "lost": 15,
+     "p": 0.557197093963623
+    },
+    "seed1:95c6c8a9": {
+     "gained": 9,
+     "lost": 18,
+     "p": 0.12207812070846558
+    },
+    "seed2:4f947afa": {
+     "gained": 9,
+     "lost": 21,
+     "p": 0.04277394525706768
+    }
+   },
+   "verdict": "indeterminate",
+   "helps": true
   }
  ],
  "fewshot_vs_knn": {

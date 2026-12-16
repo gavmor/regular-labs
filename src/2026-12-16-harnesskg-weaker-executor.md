@@ -1,6 +1,6 @@
 # Plain few-shot matches a HarnessKG memory's 20-point lift on a 9B executor, and seven builder turns of evolution do not beat a seed build
 
-*Status: complete, three search seeds on one dataset. A builder-authored hypergraph memory is compared with no memory on three executors, and each search's winner with its own generation-0 build on 240 held-out items: the memory adds 20 to 22 points for every executor (p < 10⁻⁷), and the winners differ from the better seed build of their run by −1, +5 and −2 items (p ≥ 0.23). On the 9B executor the same 120 training items as plain few-shot or nearest-neighbour examples score 80.8% and 79.2%, and no winner is distinguishable from either (p ≥ 0.13).*
+*Status: complete, three search seeds on one dataset. A builder-authored hypergraph memory is compared with no memory on three executors, and each search's winner with its own generation-0 build on 240 held-out items: the memory adds 20 to 22 points for every executor (p < 10⁻⁷), and the winners differ from the better seed build of their run by −1, +5 and −2 items (p ≥ 0.23). On the 9B executor the same 120 training items as plain few-shot or nearest-neighbour examples score 80.8% and 79.2%, and no winner is distinguishable from either (p ≥ 0.13). Three general Pi memory extensions given the same training items score 84.2% to 85.0% there, each above Pi with no tools (p < 10⁻¹²); the winners trail them by 2 to 12 items and the pre-set rule returns indeterminate for all three.*
 
 ## The question
 
@@ -167,7 +167,7 @@ Reverse transfer, on the same 240 items with Haiku 4.5 as executor. The 9B-selec
 
 ### Memory, no memory and the training items alone on the 9B executor
 
-The 9B executor on the same 240 test items under thirteen contexts: none, two that hold training items with no graph, the graph selected under Haiku 4.5, and the two seed builds and the winner of each search run. A fourteenth arm, the nearest training item's label, makes no executor call.
+The 9B executor on the same 240 test items under thirteen contexts: none, two that hold training items with no graph, the graph selected under Haiku 4.5, and the two seed builds and the winner of each search run. A fourteenth arm, the nearest training item's label, makes no executor call. The four Pi conversation arms follow in the next subsection, and the figure after it shows all eighteen.
 
 With no memory it answers 138 of 240 (57.5%, 95% interval 51.2–63.6). With any of the ten graphs it answers 187 to 201 (77.9% to 83.8%), and the lowest of those intervals starts at 72.3%. Item by item, each graph gains 61 to 72 items the executor misses on its own and loses 7 to 17 it gets right on its own; every sign test is at p < 10⁻⁷. The smallest net gain, 49 items, is seven times the largest difference between two seed builds of one run.
 
@@ -183,14 +183,44 @@ By the decision rule memory is **indeterminate** against all three baselines: no
 
 One few-shot call runs past the 180 s limit on all three attempts and one nearest-neighbour reply is cut off before its JSON closes; both count as wrong.
 
+### Pi's memory extensions on the 9B executor
+
+The same 240 test items, with the 9B executor running one Pi conversation per item. The writer leaves each extension a different store, and the reader uses each differently. Input tokens are summed over the turns of a conversation:
+
+| Arm | Stored by the writer | Items with a memory call | Memory calls per item | Median time per item | Input tokens per item |
+|---|---|---|---|---|---|
+| Pi, no tools | — | 0 | 0 | 1.7 s | 113 |
+| `pi-memory` | one markdown file, 31 KB | 240 | 3.05 | 8.3 s | 8,770 |
+| `pi-mem` | 13 observations, 36 KB as exported | 229 | 3.33 | 7.1 s | 5,037 |
+| `pi-mem0` | 116 memories, 21 KB | 239 | 2.21 | 4.9 s | 1,239 |
+
+In all three stores the writer paraphrases each case into a symptom list with its diagnosis and adds notes on what tells diagnoses apart; none of the 120 training texts appears verbatim in the `pi-memory` file. The reader also makes 16 write calls, 6 under `pi-memory` and 10 under `pi-mem`. Each conversation starts from a fresh copy of the snapshot, so nothing it writes reaches another item.
+
+Each arm against Pi with no tools and against the three search winners. In the winner columns the count is items the winner gains and loses against the arm:
+
+| Arm | Correct | 95% interval | Against Pi with no tools: gained / lost | p | Seed 0 winner against it (p) | Seed 1 winner (p) | Seed 2 winner (p) |
+|---|---|---|---|---|---|---|---|
+| Pi, no tools | 142 (59.2%) | 52.9–65.2 | | | 70 / 12 (4 × 10⁻¹¹) | 65 / 12 (6 × 10⁻¹⁰) | 62 / 12 (3 × 10⁻⁹) |
+| `pi-memory` | 202 (84.2%) | 79.0–88.2 | 66 / 6 | 7 × 10⁻¹⁴ | 12 / 14 (0.85) | 10 / 17 (0.25) | 8 / 18 (0.076) |
+| `pi-mem` | 202 (84.2%) | 79.0–88.2 | 68 / 8 | 6 × 10⁻¹³ | 16 / 18 (0.86) | 15 / 22 (0.32) | 12 / 22 (0.12) |
+| `pi-mem0` | 204 (85.0%) | 79.9–89.0 | 69 / 7 | 6 × 10⁻¹⁴ | 11 / 15 (0.56) | 9 / 18 (0.12) | 9 / 21 (0.043) |
+
+Pi with no tools does not differ from the package's zero-shot prompt (18 gained, 14 lost, p = 0.60), so the two prompt frames start from the same place. By the decision rule every extension **helps**, and memory is **indeterminate** against all three: no extension beats every winner. The winners net −2, −7 and −10 items against `pi-memory` and against `pi-mem`, and −4, −9 and −12 against `pi-mem0`. One of the nine comparisons, the seed 2 winner against `pi-mem0`, is at p < 0.05, with no correction for nine tests.
+
+Against the baselines, `pi-memory` and `pi-mem0` beat nearest-neighbour examples (17 gained and 5 lost, p = 0.017; 18 and 4, p = 0.004) and `pi-mem` sits on the line (22 and 10, p = 0.050). None beats few-shot (p ≥ 0.064).
+
+Two `pi-memory` replies and one `pi-mem` reply do not parse, and one `pi-mem0` conversation runs past the 180 s limit; all four count as wrong.
+
 <figure>
-  <img src="images/2026-12-16-harnesskg-weaker-executor/memory-lift.svg" alt="Horizontal bar chart of accuracy on 240 held-out test items for the Ornith 1.5 9B executor, with 95 percent intervals. No memory: 138 of 240, 57.5 percent. Nearest neighbour's label with no executor: 181, 75.4 percent. Nearest-neighbour examples in the memory's budget: 190, 79.2 percent. Few-shot with all 120 training items: 194, 80.8 percent. Graph selected under Haiku 4.5: 187, 77.9 percent. Seed 0 run: builds at 194 and 201, winner at 200. Seed 1 run: builds at 188 and 190, winner at 195. Seed 2 run: builds at 188 and 194, winner at 192. Every bar but the first lies between 75.4 and 83.8 percent, and the intervals of the baselines and the graphs overlap one another.">
-  <figcaption>Bars are accuracy on the 240 held-out test items, whiskers are 95% Wilson intervals, and the dashed line is the no-memory score. The right-hand column gives items correct, then items gained and lost against no memory on the same items. Green bars hold training items with no graph; the hatched one makes no executor call. Grey bars are generation-0 builds, blue bars are search winners. Calls that run past the time limit count as wrong: one each under few-shot, the Haiku-selected graph and build <code>b6d2ed0b</code>.</figcaption>
+  <img src="images/2026-12-16-harnesskg-weaker-executor/memory-lift.svg" alt="Horizontal bar chart of accuracy on 240 held-out test items for the Ornith 1.5 9B executor, with 95 percent intervals. No memory: 138 of 240, 57.5 percent. Nearest neighbour's label with no executor: 181, 75.4 percent. Nearest-neighbour examples in the memory's budget: 190, 79.2 percent. Few-shot with all 120 training items: 194, 80.8 percent. Graph selected under Haiku 4.5: 187, 77.9 percent. Seed 0 run: builds at 194 and 201, winner at 200. Seed 1 run: builds at 188 and 190, winner at 195. Seed 2 run: builds at 188 and 194, winner at 192. Pi agent with no tools: 142, 59.2 percent. Pi agent with pi-memory: 202, 84.2 percent. With pi-mem: 202, 84.2 percent. With pi-mem0: 204, 85.0 percent. Every bar but the two with no memory lies between 75.4 and 85.0 percent, and the intervals of the baselines, the extensions and the graphs overlap one another.">
+  <figcaption>Bars are accuracy on the 240 held-out test items, whiskers are 95% Wilson intervals, and the dashed line is the no-memory score. The right-hand column gives items correct, then items gained and lost against no memory on the same items. Orange bars have no memory: the package's zero-shot prompt and a Pi conversation with no tools. Green bars hold training items with no graph; the hatched one makes no executor call. Purple bars are Pi conversations with one memory extension's tools. Grey bars are generation-0 builds, blue bars are search winners. Calls that run past the time limit count as wrong: one each under few-shot, <code>pi-mem0</code>, the Haiku-selected graph and build <code>b6d2ed0b</code>.</figcaption>
 </figure>
 
 ## The training items carry the gain
 
 **The graph does not show a gain over the training items it is built from.** On the 9B executor, the 120 training items placed in the prompt as plain examples score 80.8%, and the nearest of them inside the memory's own 9,000-character budget score 79.2%. The ten graphs score 77.9% to 83.8%, and no winner is distinguishable from either baseline. Returning the label of the nearest training item, with no model call, scores 75.4%. Most of the 20-point lift over no memory is therefore available from the training items by retrieval alone. What the builder's cues, confusable-label notes and rules add on top of the example cases is at most a few items here, and 240 items cannot resolve it.
+
+**General memory extensions do as well with the same items.** Three Pi memory extensions with no structure specific to classification, each filled in one five-minute pass by the model that builds the graphs, score 84.2% to 85.0% with the 9B model retrieving through their tools. The best of the ten graphs scores 83.8%, and the three winners trail the extensions by 2 to 12 items of 240. That is not a demonstrated loss: one of nine comparisons reaches p < 0.05, uncorrected. It is also a comparison of whole systems, not of stored content. An extension reader makes two to three tool calls and chooses its own queries, where a graph is one fixed context and one call. What the result does show is that on this task neither the hypergraph structure nor the search earns a measurable edge over a general-purpose memory given the same 120 cases.
 
 **Transfer holds, in both directions.** A memory written by Sonnet 4.6 and selected with Haiku 4.5 as executor adds 20 to 22 points on held-out items for Haiku 4.5, for `gpt-oss-20b` and for a local 9B model, with no change to the graph. A memory selected with the 9B model as executor does the same for Haiku 4.5, and is not distinguishable from the one selected under Haiku itself (+9 items, p = 0.15). The paper's portability claim reproduces in this implementation. The baselines run on the 9B executor only, so for the other two executors this experiment does not separate what the example cases carry from what the builder's guidance carries.
 
@@ -204,6 +234,7 @@ One few-shot call runs past the 180 s limit on all three attempts and one neares
 
 - **One task, one weak executor, three seeds.** Symptom2Disease has 24 classes of templated patient descriptions, and only exact duplicates are removed, so train and test share phrasing. Nothing here says how the search behaves on a task where a seed build lands near 50%.
 - **Baselines on one executor, specified late.** The few-shot and nearest-neighbour arms run on the 9B executor only. Their definitions are fixed before any of them is scored on the test items, but with the memory arms' test scores already known. Haiku 4.5 or `gpt-oss-20b` may use the builder's guidance better than a 9B model does.
+- **Extension arms: one write, one read, another protocol.** Each snapshot is written once and each test item is read once; the reader is not deterministic and nothing is repeated, so the 2-item spread among the extensions says nothing about their order. The reader runs a multi-turn conversation in Pi's prompt frame, so the arms differ from the graphs in more than what is stored. The arms are specified with every other test result already known. Why two extensions beat nearest-neighbour examples is not tested: the writer's notes on telling diagnoses apart and the reader's repeated queries are both candidates.
 - **A task that suits the baselines.** All 120 training items fit in a 25,000-character prompt, and the shared phrasing between train and test is what lets the nearest item's label reach 75%. With thousands of training items the few-shot arm is not available, and where labels turn on rules more than on resemblance, raw nearest cases may do worse. Neither is tested.
 - **Small differences.** With 240 test items, a paired difference of a few points between two graphs is not resolvable; the indeterminate verdicts do not show that evolution has no effect, only that any effect is smaller than the seed-to-seed spread.
 - **The gate itself is not run.** v0.1.1 has no such option. The verdict comes from reading one negative promotion in an ungated search, and rejecting that promotion would have changed which parents the later generations drew.
@@ -221,6 +252,7 @@ The obvious next experiment is the same design on a task with a partial-credit m
 - **Executor rate.** About 3 s per call with the card to itself, and a median of 8.3 s when three jobs share the server's one request slot. The held-out pass is 2,640 calls in 3 h 01 min, the first 46 minutes of it shared with the searches.
 - **Peak memory.** 12,055 MiB of 24,576 MiB (49% of the 3090) with the model loaded at a 65,536-token context, sampled during the runs; the model accounts for 9.6 GiB of it.
 - **Baselines.** A later addition: 480 executor calls in 28 minutes on the 9B model and no builder call. A few-shot call takes a median of 1.7 s, because the 120 examples are the same prefix for every query and the server reuses it; a nearest-neighbour call takes 2.2 s.
+- **Extension arms.** A later addition again. Writing the three snapshots takes 289 to 328 s of Sonnet 4.6 each, side by side, at 14,409 to 17,876 output tokens. Reading is 960 Pi conversations on the 9B model in 1 h 37 min. Per item an extension costs 4.9 to 8.3 s and 1,239 to 8,770 input tokens. A graph costs one prompt of about 9,400 characters, and about 3 s with the card to itself.
 - **Calendar time.** 5 h 59 min from the ask (2026-12-16 04:58 UTC) to the last test arm (10:57 UTC): 40 minutes to gate executors and build splits, then the searches and the test pass overlapping.
 
 Failed and wasted runs:
@@ -230,6 +262,9 @@ Failed and wasted runs:
 - Groq's tokens-per-minute limit drops 14 of 125 calls in the first `gpt-oss-20b` graph arm on V; that arm is re-run and the re-run is the one reported.
 - Repeating the two test calls that exceed 180 s holds the server's single slot for about three minutes each and stalls the arm running beside them.
 - One few-shot test item runs to the 180 s limit on all three attempts and holds the slot for 12 minutes.
+- The LongMemEval pilot's writer, Gemini 3.5 Flash-Lite, returns 402 on both routes, so Sonnet 4.6 writes the extension snapshots.
+- The first smoke of `pi-mem0`, on three validation items, reads from a different directory than the one the snapshot is written in, and the reader sees an empty memory: the extension keys memories by project path. Reads now restore the snapshot to its original path.
+- In the same smoke the reader answers in prose after its tool calls, and the replies do not parse. The JSON format instruction is moved to follow the patient description, as in the package's executor prompt.
 
 API spend is not metered.
 
@@ -244,6 +279,8 @@ Everything is in [`files/2026-12-16-harnesskg-weaker-executor/`](files/2026-12-1
 - `seedN-build1-kg_spec.json`, `seedN-build2-kg_spec.json`, `seedN-winner-kg_spec.json` and `seedN-winner-graph.json` — the two seed specifications, the winning specification and its compiled graph for each run, for example [`seed2-winner-kg_spec.json`](files/2026-12-16-harnesskg-weaker-executor/seed2-winner-kg_spec.json) and [`seed2-winner-graph.json`](files/2026-12-16-harnesskg-weaker-executor/seed2-winner-graph.json)
 - [`analyze.py`](files/2026-12-16-harnesskg-weaker-executor/analyze.py) and [`analyze-output.txt`](files/2026-12-16-harnesskg-weaker-executor/analyze-output.txt) — promotions, their deltas, and the spend under negative-V_sel lineages
 - [`baselines.ts`](files/2026-12-16-harnesskg-weaker-executor/baselines.ts) and [`nn-label.ts`](files/2026-12-16-harnesskg-weaker-executor/nn-label.ts) — the few-shot and nearest-neighbour contexts, and the scorer for the nearest neighbour's label
+- [`plugin_arms.py`](files/2026-12-16-harnesskg-weaker-executor/plugin_arms.py) and [`score-reads.ts`](files/2026-12-16-harnesskg-weaker-executor/score-reads.ts) — the writer and reader harness for the three Pi memory extensions, and the scorer for its replies
+- [`pi-memory-MEMORY.md`](files/2026-12-16-harnesskg-weaker-executor/pi-memory-MEMORY.md), [`pi-mem-observations.json`](files/2026-12-16-harnesskg-weaker-executor/pi-mem-observations.json) and [`pi-mem0-memories.json`](files/2026-12-16-harnesskg-weaker-executor/pi-mem0-memories.json) — what the writer stores in each extension
 - [`gate.ts`](files/2026-12-16-harnesskg-weaker-executor/gate.ts) and [`compile-seeds.ts`](files/2026-12-16-harnesskg-weaker-executor/compile-seeds.ts) — the Pi command that scores a model on a split with or without a graph, and the script that compiles the seed specifications for the test pass
 - [`validation-items.json`](files/2026-12-16-harnesskg-weaker-executor/validation-items.json) and [`test-items.json`](files/2026-12-16-harnesskg-weaker-executor/test-items.json) — per-item gold label, prediction and score for every arm
 - [`test-stats.py`](files/2026-12-16-harnesskg-weaker-executor/test-stats.py) and [`test-summary.json`](files/2026-12-16-harnesskg-weaker-executor/test-summary.json) — the paired sign tests

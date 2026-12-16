@@ -2,9 +2,10 @@
 """Render the memory-against-no-memory figure for the HarnessKG weaker-executor report.
 
 One bar per context given to the 9B executor on the 240 held-out test items: no memory, three
-baselines that use the training items without a graph (one of them with no executor call), the graph
-selected under Haiku 4.5, and each search run's two seed builds and winner. Whiskers are 95% Wilson
-intervals; the right-hand column is the paired count against no memory on the same items.
+baselines that use the training items without a graph (one of them with no executor call), Pi with
+no tools and with each of three general memory extensions, the graph selected under Haiku 4.5, and
+each search run's two seed builds and winner. Whiskers are 95% Wilson intervals; the right-hand
+column is the paired count against no memory on the same items.
 
     uv run --no-project --with matplotlib python make_harnesskg_memory_lift_figure.py <files-dir> <out.svg>
 
@@ -20,7 +21,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-GREEN, ORANGE, GREY, BLUE = "#2f6f4f", "#b4642f", "#7a7a7a", "#3b6ea5"
+GREEN, ORANGE, GREY, BLUE, PURPLE = "#2f6f4f", "#b4642f", "#7a7a7a", "#3b6ea5", "#7b5ea7"
 ORNITH = "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0"
 NO_EXECUTOR = "none"
 OPS = {"mutate": "mutation", "crossover": "crossover"}
@@ -59,9 +60,13 @@ def main():
         ("nearest neighbour's label, no executor", "nn-label", GREEN),
         ("nearest-neighbour examples, same budget", "knn", GREEN),
         ("few-shot, all 120 training items", "fewshot", GREEN),
+        ("Pi agent, no tools", "pi-none", ORANGE),
+        ("Pi agent + pi-memory", "pi-memory", PURPLE),
+        ("Pi agent + pi-mem", "pi-mem", PURPLE),
+        ("Pi agent + pi-mem0", "pi-mem0", PURPLE),
         ("graph selected under Haiku 4.5", "haiku-graph", GREY),
     ]
-    breaks = {1, 4, 5}
+    breaks = {1, 4, 8, 9}
     for r in summary["runs"]:
         s = r["run"]
         arms += [
@@ -71,7 +76,7 @@ def main():
         ]
         breaks.add(len(arms))
 
-    fig, ax = plt.subplots(figsize=(10.5, 6.6))
+    fig, ax = plt.subplots(figsize=(10.5, 8.2))
     y, ticks = 0.0, []
     for i, (label, mode, colour) in enumerate(arms):
         if i in breaks:
@@ -99,7 +104,7 @@ def main():
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("accuracy on the 240 held-out test items (%), 95% Wilson interval")
-    ax.set_title("Ornith 1.5 9B with no memory, with the training items alone, and with each HarnessKG graph", fontsize=11, loc="left")
+    ax.set_title("Ornith 1.5 9B: no memory, the training items alone, Pi's memory extensions, and each HarnessKG graph", fontsize=11, loc="left")
     ax.grid(axis="x", alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
 

@@ -52,10 +52,10 @@ def pair(a, b):
 
 arms = load(
     "test-ornith-a.json", "test-ornith-b.json", "test-ornith-c.json", "test-haiku.json", "test-haiku-rev.json", "test-groq.json",
-    "test-ornith-baselines.json", "test-nn-label.json",
+    "test-ornith-baselines.json", "test-nn-label.json", "plugins/test-plugins.json",
 )
 # A call that errors (two 9B calls run past the 180 s limit, and do so again on a repeat) scores 0, as in the search.
-out = {"arms": {}, "transfer": [], "runs": [], "reverse": None, "baselines": []}
+out = {"arms": {}, "transfer": [], "runs": [], "reverse": None, "baselines": [], "extensions": []}
 
 print("arm accuracy on test (240):")
 for (model, mode), rows in arms.items():
@@ -145,5 +145,43 @@ for name, key in (("fewshot", (ORNITH, "fewshot")), ("knn", (ORNITH, "knn")), ("
 if (ORNITH, "fewshot") in arms and (ORNITH, "knn") in arms:
     out["fewshot_vs_knn"] = pair(arms[(ORNITH, "knn")], arms[(ORNITH, "fewshot")])
     print(f"  few-shot against nearest-neighbour examples: +{out['fewshot_vs_knn']['gained']} / -{out['fewshot_vs_knn']['lost']} p={out['fewshot_vs_knn']['p']:.2g}")
+
+print("\nPi memory extensions (9B executor reading through each extension's tools):")
+null = arms.get((ORNITH, "pi-none"))
+for name in ("pi-none", "pi-memory", "pi-mem", "pi-mem0"):
+    key = (ORNITH, name)
+    if key not in arms or null is None:
+        print(f"  {name}: arm missing")
+        continue
+    rows = arms[key]
+    vs = {f"seed{r['run']}:{r['winner']}": pair(rows, arms[(ORNITH, f"seed{r['run']}:{r['winner']}")]) for r in out["runs"]}
+    wins = [v for v in vs.values() if v["p"] < 0.05 and v["gained"] > v["lost"]]
+    losses = [v for v in vs.values() if v["p"] < 0.05 and v["lost"] > v["gained"]]
+    row = {
+        "arm": name,
+        "acc": acc(rows),
+        "with_memory_call": sum(1 for x in rows.values() if x.get("memoryCalls", 0) > 0),
+        "median_ms": sorted(x["ms"] for x in rows.values())[len(rows) // 2],
+        "mean_input_tokens": round(sum(x.get("inputTokens", 0) for x in rows.values()) / len(rows)),
+        "vs_zeroshot": pair(zs, rows),
+        "vs_pi_none": pair(null, rows) if name != "pi-none" else None,
+        "vs_fewshot": pair(arms[(ORNITH, "fewshot")], rows),
+        "vs_knn": pair(arms[(ORNITH, "knn")], rows),
+        "winner_vs_arm": vs,
+        "verdict": "memory beats extension" if len(wins) == len(vs) else "extension beats memory" if len(losses) == len(vs) else "indeterminate",
+    }
+    if name != "pi-none":
+        h = row["vs_pi_none"]
+        row["helps"] = h["p"] < 0.05 and h["gained"] > h["lost"]
+    out["extensions"].append(row)
+    a = row["acc"]
+    print(f"  {name:9} {a['correct']}/{a['n']} ({100*a['acc']:.1f}%) parsed {a['parsed']} errors {a['errors']}  memory call in {row['with_memory_call']}  median {row['median_ms']} ms  input tokens {row['mean_input_tokens']}")
+    if name != "pi-none":
+        h = row["vs_pi_none"]
+        print(f"            vs Pi with no tools: +{h['gained']} / -{h['lost']} p={h['p']:.2g}  helps={row['helps']}  -> {row['verdict']}")
+    for label, v in (("zero-shot", row["vs_zeroshot"]), ("few-shot", row["vs_fewshot"]), ("nearest-neighbour examples", row["vs_knn"])):
+        print(f"            {name} vs {label}: +{v['gained']} / -{v['lost']} p={v['p']:.2g}")
+    for w, v in vs.items():
+        print(f"            winner {w} vs {name}: +{v['gained']} / -{v['lost']} p={v['p']:.2g}")
 
 json.dump(out, open(os.path.join(BASE, "test-summary.json"), "w"), indent=1)
