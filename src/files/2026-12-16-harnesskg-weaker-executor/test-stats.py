@@ -50,9 +50,12 @@ def pair(a, b):
     return {"gained": gain, "lost": loss, "p": sign_p(gain, loss)}
 
 
-arms = load("test-ornith-a.json", "test-ornith-b.json", "test-ornith-c.json", "test-haiku.json", "test-haiku-rev.json", "test-groq.json")
+arms = load(
+    "test-ornith-a.json", "test-ornith-b.json", "test-ornith-c.json", "test-haiku.json", "test-haiku-rev.json", "test-groq.json",
+    "test-ornith-baselines.json", "test-nn-label.json",
+)
 # A call that errors (two 9B calls run past the 180 s limit, and do so again on a repeat) scores 0, as in the search.
-out = {"arms": {}, "transfer": [], "runs": [], "reverse": None}
+out = {"arms": {}, "transfer": [], "runs": [], "reverse": None, "baselines": []}
 
 print("arm accuracy on test (240):")
 for (model, mode), rows in arms.items():
@@ -114,5 +117,33 @@ if rev in arms and (HAIKU, "zeroshot") in arms:
     }
     r = out["reverse"]
     print(f"\nreverse transfer, 9B-selected graph on Haiku: {r['acc']['correct']}/{r['acc']['n']} ({100*r['acc']['acc']:.1f}%)  vs zero-shot +{r['vs_zeroshot']['gained']}/-{r['vs_zeroshot']['lost']} p={r['vs_zeroshot']['p']:.1e}  vs Haiku-selected graph +{r['vs_haiku_graph']['gained']}/-{r['vs_haiku_graph']['lost']} p={r['vs_haiku_graph']['p']:.2f}")
+
+print("\nmemory against baselines that use the training items without a graph (9B executor's test items):")
+zs = arms[(ORNITH, "zeroshot")]
+for name, key in (("fewshot", (ORNITH, "fewshot")), ("knn", (ORNITH, "knn")), ("nn-label", ("none", "nn-label"))):
+    if key not in arms:
+        print(f"  {name}: arm missing")
+        continue
+    # winner against baseline: items the winner gains and loses relative to the baseline
+    vs = {f"seed{r['run']}:{r['winner']}": pair(arms[key], arms[(ORNITH, f"seed{r['run']}:{r['winner']}")]) for r in out["runs"]}
+    wins = [v for v in vs.values() if v["p"] < 0.05 and v["gained"] > v["lost"]]
+    losses = [v for v in vs.values() if v["p"] < 0.05 and v["lost"] > v["gained"]]
+    verdict = "memory beats baseline" if len(wins) == len(vs) else "baseline beats memory" if len(losses) == len(vs) else "indeterminate"
+    row = {
+        "baseline": name,
+        "acc": acc(arms[key]),
+        "vs_zeroshot": pair(zs, arms[key]),
+        "haiku_graph_vs_baseline": pair(arms[key], arms[(ORNITH, "haiku-graph")]),
+        "winner_vs_baseline": vs,
+        "verdict": verdict,
+    }
+    out["baselines"].append(row)
+    a, z = row["acc"], row["vs_zeroshot"]
+    print(f"  {name:9} {a['correct']}/{a['n']} ({100*a['acc']:.1f}%) parsed {a['parsed']} errors {a['errors']}  vs zero-shot +{z['gained']}/-{z['lost']} p={z['p']:.1e}  -> {verdict}")
+    for w, v in vs.items():
+        print(f"            winner {w} vs {name}: +{v['gained']} / -{v['lost']} p={v['p']:.2g}")
+if (ORNITH, "fewshot") in arms and (ORNITH, "knn") in arms:
+    out["fewshot_vs_knn"] = pair(arms[(ORNITH, "knn")], arms[(ORNITH, "fewshot")])
+    print(f"  few-shot against nearest-neighbour examples: +{out['fewshot_vs_knn']['gained']} / -{out['fewshot_vs_knn']['lost']} p={out['fewshot_vs_knn']['p']:.2g}")
 
 json.dump(out, open(os.path.join(BASE, "test-summary.json"), "w"), indent=1)

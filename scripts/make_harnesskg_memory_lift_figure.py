@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render the memory-against-no-memory figure for the HarnessKG weaker-executor report.
 
-One bar per context given to the 9B executor on the 240 held-out test items: no memory, the graph
+One bar per context given to the 9B executor on the 240 held-out test items: no memory, three
+baselines that use the training items without a graph (one of them with no executor call), the graph
 selected under Haiku 4.5, and each search run's two seed builds and winner. Whiskers are 95% Wilson
 intervals; the right-hand column is the paired count against no memory on the same items.
 
@@ -21,6 +22,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 GREEN, ORANGE, GREY, BLUE = "#2f6f4f", "#b4642f", "#7a7a7a", "#3b6ea5"
 ORNITH = "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0"
+NO_EXECUTOR = "none"
 OPS = {"mutate": "mutation", "crossover": "crossover"}
 
 
@@ -48,12 +50,18 @@ def main():
     hits = {
         arm["mode"]: {r["index"]: bool(r.get("score")) for r in arm["rows"]}
         for arm in json.loads((files / "test-items.json").read_text())
-        if arm["model"] == ORNITH
+        if arm["model"] in (ORNITH, NO_EXECUTOR)
     }
     base = hits["zeroshot"]
 
-    arms = [("no memory", "zeroshot", ORANGE), ("graph selected under Haiku 4.5", "haiku-graph", GREY)]
-    breaks = {2}
+    arms = [
+        ("no memory", "zeroshot", ORANGE),
+        ("nearest neighbour's label, no executor", "nn-label", GREEN),
+        ("nearest-neighbour examples, same budget", "knn", GREEN),
+        ("few-shot, all 120 training items", "fewshot", GREEN),
+        ("graph selected under Haiku 4.5", "haiku-graph", GREY),
+    ]
+    breaks = {1, 4, 5}
     for r in summary["runs"]:
         s = r["run"]
         arms += [
@@ -63,7 +71,7 @@ def main():
         ]
         breaks.add(len(arms))
 
-    fig, ax = plt.subplots(figsize=(10.5, 5.4))
+    fig, ax = plt.subplots(figsize=(10.5, 6.6))
     y, ticks = 0.0, []
     for i, (label, mode, colour) in enumerate(arms):
         if i in breaks:
@@ -73,7 +81,9 @@ def main():
         lo, hi = wilson(k, n)
         gained = sum(h[j] and not base[j] for j in h)
         lost = sum(base[j] and not h[j] for j in h)
-        ax.barh(y, 100 * k / n, height=0.72, color=colour, alpha=0.85, zorder=2)
+        # The one arm that makes no executor call is drawn hollow.
+        hollow = mode == "nn-label"
+        ax.barh(y, 100 * k / n, height=0.72, color="none" if hollow else colour, edgecolor=colour, hatch="///" if hollow else None, alpha=0.85, zorder=2)
         ax.errorbar(100 * k / n, y, xerr=[[100 * (k / n - lo)], [100 * (hi - k / n)]], color="black", capsize=3, linewidth=1.1, zorder=3)
         paired = "" if mode == "zeroshot" else f"    +{gained} / −{lost}"
         ax.text(102, y, f"{k}/{n}  {pct(k, n)}%{paired}", va="center", fontsize=9, clip_on=False)
@@ -89,7 +99,7 @@ def main():
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("accuracy on the 240 held-out test items (%), 95% Wilson interval")
-    ax.set_title("Ornith 1.5 9B with no memory and with each HarnessKG graph", fontsize=11, loc="left")
+    ax.set_title("Ornith 1.5 9B with no memory, with the training items alone, and with each HarnessKG graph", fontsize=11, loc="left")
     ax.grid(axis="x", alpha=0.25)
     ax.spines[["top", "right"]].set_visible(False)
 

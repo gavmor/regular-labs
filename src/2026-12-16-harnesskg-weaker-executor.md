@@ -1,6 +1,6 @@
 # A HarnessKG memory lifts three frozen executors by 20 points, and seven builder turns of evolution do not beat a seed build on held-out items
 
-*Status: complete, three search seeds on one dataset. A builder-authored hypergraph memory is compared with no memory on three executors, and each search's winner with its own generation-0 build on 240 held-out items: the memory adds 20 to 22 points for every executor (p < 10⁻⁷), and the winners differ from the better seed build of their run by −1, +5 and −2 items (p ≥ 0.23).*
+*Status: complete, three search seeds on one dataset. A builder-authored hypergraph memory is compared with no memory on three executors, and each search's winner with its own generation-0 build on 240 held-out items: the memory adds 20 to 22 points for every executor (p < 10⁻⁷), and the winners differ from the better seed build of their run by −1, +5 and −2 items (p ≥ 0.23). On the 9B executor the same 120 training items as plain few-shot or nearest-neighbour examples score 80.8% and 79.2%, and no winner is distinguishable from either (p ≥ 0.13).*
 
 ## The question
 
@@ -23,6 +23,10 @@ That gives three things to measure on a weaker executor with a selection fold fo
 1. **Transfer.** Does the memory selected under Haiku 4.5 help a different executor, served unmodified?
 2. **Evolution against generation 0.** When seeds land below ceiling, does the search's winner beat its own generation-0 builds on items neither the builder nor the search has touched?
 3. **The gate.** Do promotions that lower V_sel lead to winners, and what do the generations spent under them cost?
+
+A fourth is added once those three are answered:
+
+4. **Memory against the training items alone.** Does the graph beat the same 120 training items placed in the prompt as plain examples?
 
 ## Method
 
@@ -155,20 +159,34 @@ Reverse transfer, on the same 240 items with Haiku 4.5 as executor. The 9B-selec
   <figcaption>Left: every fully evaluated candidate of each run on that run's selection fold. Right: the two seed builds and the winner of each run on the held-out test items, against the same executor with no memory and with the graph selected under Haiku 4.5. All ten graph arms sit within six points of one another and at least 20 points above zero-shot.</figcaption>
 </figure>
 
-### Memory against no memory on the 9B executor
+### Memory, no memory and the training items alone on the 9B executor
 
-The 9B executor on the same 240 test items under eleven contexts: none, the graph selected under Haiku 4.5, and the two seed builds and the winner of each search run.
+The 9B executor on the same 240 test items under thirteen contexts: none, two that hold training items with no graph, the graph selected under Haiku 4.5, and the two seed builds and the winner of each search run. A fourteenth arm, the nearest training item's label, makes no executor call.
 
 With no memory it answers 138 of 240 (57.5%, 95% interval 51.2–63.6). With any of the ten graphs it answers 187 to 201 (77.9% to 83.8%), and the lowest of those intervals starts at 72.3%. Item by item, each graph gains 61 to 72 items the executor misses on its own and loses 7 to 17 it gets right on its own; every sign test is at p < 10⁻⁷. The smallest net gain, 49 items, is seven times the largest difference between two seed builds of one run.
 
+The training items with no graph, each against no memory and against the three search winners. In the winner columns the count is items the winner gains and loses against the baseline:
+
+| Context | Correct | 95% interval | Against no memory: gained / lost | p | Seed 0 winner against it (p) | Seed 1 winner (p) | Seed 2 winner (p) |
+|---|---|---|---|---|---|---|---|
+| few-shot, all 120 training items | 194 (80.8%) | 75.4–85.3 | 67 / 11 | 6 × 10⁻¹¹ | 19 / 13 (0.38) | 15 / 14 (1.00) | 17 / 19 (0.87) |
+| nearest-neighbour examples, 9,000 characters | 190 (79.2%) | 73.6–83.8 | 65 / 13 | 2 × 10⁻⁹ | 23 / 13 (0.13) | 17 / 12 (0.46) | 19 / 17 (0.87) |
+| nearest neighbour's label, no executor | 181 (75.4%) | 69.6–80.4 | 69 / 26 | 1 × 10⁻⁵ | 34 / 15 (0.009) | 30 / 16 (0.054) | 32 / 21 (0.17) |
+
+By the decision rule memory is **indeterminate** against all three baselines: none loses to every winner. The winners net +6, +1 and −2 items against few-shot and +10, +5 and +2 against nearest-neighbour examples, the size of the 2 to 7 items between two seed builds of one run. Across all ten graphs the net against few-shot runs from −7 to +7. Few-shot and nearest-neighbour examples do not differ from each other (9 gained, 5 lost, p = 0.42). The nearest neighbour's label, with no model reading the query, is 18 points above the executor with no memory, and one winner of three beats it at p < 0.05.
+
+One few-shot call runs past the 180 s limit on all three attempts and one nearest-neighbour reply is cut off before its JSON closes; both count as wrong.
+
 <figure>
-  <img src="images/2026-12-16-harnesskg-weaker-executor/memory-lift.svg" alt="Horizontal bar chart of accuracy for the Ornith 1.5 9B executor on 240 held-out test items, with 95 percent intervals. No memory: 138 of 240, 57.5 percent. Graph selected under Haiku 4.5: 187, 77.9 percent, 66 items gained and 17 lost against no memory. Seed 0 run: builds at 194 and 201, winner at 200. Seed 1 run: builds at 188 and 190, winner at 195. Seed 2 run: builds at 188 and 194, winner at 192. Every graph bar lies between 77.9 and 83.8 percent, and no graph interval overlaps the no-memory interval.">
-  <figcaption>Bars are accuracy on the 240 held-out test items, whiskers are 95% Wilson intervals, and the dashed line is the no-memory score. The right-hand column gives items correct, then items gained and lost against no memory on the same items. Grey bars are generation-0 builds, blue bars are search winners. The two calls that run past the time limit count as wrong, one under the Haiku-selected graph and one under build <code>b6d2ed0b</code>.</figcaption>
+  <img src="images/2026-12-16-harnesskg-weaker-executor/memory-lift.svg" alt="Horizontal bar chart of accuracy on 240 held-out test items for the Ornith 1.5 9B executor, with 95 percent intervals. No memory: 138 of 240, 57.5 percent. Nearest neighbour's label with no executor: 181, 75.4 percent. Nearest-neighbour examples in the memory's budget: 190, 79.2 percent. Few-shot with all 120 training items: 194, 80.8 percent. Graph selected under Haiku 4.5: 187, 77.9 percent. Seed 0 run: builds at 194 and 201, winner at 200. Seed 1 run: builds at 188 and 190, winner at 195. Seed 2 run: builds at 188 and 194, winner at 192. Every bar but the first lies between 75.4 and 83.8 percent, and the intervals of the baselines and the graphs overlap one another.">
+  <figcaption>Bars are accuracy on the 240 held-out test items, whiskers are 95% Wilson intervals, and the dashed line is the no-memory score. The right-hand column gives items correct, then items gained and lost against no memory on the same items. Green bars hold training items with no graph; the hatched one makes no executor call. Grey bars are generation-0 builds, blue bars are search winners. Calls that run past the time limit count as wrong: one each under few-shot, the Haiku-selected graph and build <code>b6d2ed0b</code>.</figcaption>
 </figure>
 
-## The first build carries the gain
+## The training items carry the gain
 
-**Transfer holds, in both directions.** A memory written by Sonnet 4.6 and selected with Haiku 4.5 as executor adds 20 to 22 points on held-out items for Haiku 4.5, for `gpt-oss-20b` and for a local 9B model, with no change to the graph. A memory selected with the 9B model as executor does the same for Haiku 4.5, and is not distinguishable from the one selected under Haiku itself (+9 items, p = 0.15). The paper's portability claim reproduces in this implementation.
+**The graph does not show a gain over the training items it is built from.** On the 9B executor, the 120 training items placed in the prompt as plain examples score 80.8%, and the nearest of them inside the memory's own 9,000-character budget score 79.2%. The ten graphs score 77.9% to 83.8%, and no winner is distinguishable from either baseline. Returning the label of the nearest training item, with no model call, scores 75.4%. Most of the 20-point lift over no memory is therefore available from the training items by retrieval alone. What the builder's cues, confusable-label notes and rules add on top of the example cases is at most a few items here, and 240 items cannot resolve it.
+
+**Transfer holds, in both directions.** A memory written by Sonnet 4.6 and selected with Haiku 4.5 as executor adds 20 to 22 points on held-out items for Haiku 4.5, for `gpt-oss-20b` and for a local 9B model, with no change to the graph. A memory selected with the 9B model as executor does the same for Haiku 4.5, and is not distinguishable from the one selected under Haiku itself (+9 items, p = 0.15). The paper's portability claim reproduces in this implementation. The baselines run on the 9B executor only, so for the other two executors this experiment does not separate what the example cases carry from what the builder's guidance carries.
 
 **Evolution does not show a gain over generation 0.** The winners look better than their seeds on the fold that selects them, by 2, 0 and 3 items of 100. On items nothing has touched the difference is −1, +5 and −2 of 240, two items of 720 in total, and smaller than the difference between two independent seed builds in two of three runs. The selection fold picks the better of two seeds correctly in all three runs, so it is a usable ranking signal at a spread of several items; what it cannot do is confirm a 2-to-3-item edge found by taking the best of five or six candidates on those same 100 items.
 
@@ -179,7 +197,8 @@ With no memory it answers 138 of 240 (57.5%, 95% interval 51.2–63.6). With any
 ## What this does not settle
 
 - **One task, one weak executor, three seeds.** Symptom2Disease has 24 classes of templated patient descriptions, and only exact duplicates are removed, so train and test share phrasing. Nothing here says how the search behaves on a task where a seed build lands near 50%.
-- **No baseline that uses the training items another way.** Memory is compared with nothing. The same 120 training items as plain few-shot examples, or nearest-neighbour retrieval over them, are not run, so the lift is not attributed to the hypergraph structure over simpler uses of the same data.
+- **Baselines on one executor, specified late.** The few-shot and nearest-neighbour arms run on the 9B executor only. Their definitions are fixed before any of them is scored on the test items, but with the memory arms' test scores already known. Haiku 4.5 or `gpt-oss-20b` may use the builder's guidance better than a 9B model does.
+- **A task that suits the baselines.** All 120 training items fit in a 25,000-character prompt, and the shared phrasing between train and test is what lets the nearest item's label reach 75%. With thousands of training items the few-shot arm is not available, and where labels turn on rules more than on resemblance, raw nearest cases may do worse. Neither is tested.
 - **Small differences.** With 240 test items, a paired difference of a few points between two graphs is not resolvable; the indeterminate verdicts do not show that evolution has no effect, only that any effect is smaller than the seed-to-seed spread.
 - **The gate itself is not run.** v0.1.1 has no such option. The verdict comes from reading one negative promotion in an ungated search, and rejecting that promotion would have changed which parents the later generations drew.
 - **No paired test on the selection fold.** The search saves per-candidate scores on V, not per-item results, so promotions are compared in net items only.
@@ -192,9 +211,10 @@ The obvious next experiment is the same design on a task with a partial-credit m
 
 ## Cost
 
-- **Compute against output.** The three searches run side by side in 3 h 04 min: 27 builder turns totalling 11,629 s of Sonnet 4.6 time, and 2,780 executor calls on the 9B model. The part that carries the gain is one seed build, about 200 s of builder time, plus 125 validation calls. The other eight builder turns of a run, a second seed build and seven turns of evolution, cost about an hour of builder time and return a graph that the held-out items cannot tell from that seed.
+- **Compute against output.** The three searches run side by side in 3 h 04 min: 27 builder turns totalling 11,629 s of Sonnet 4.6 time, and 2,780 executor calls on the 9B model. The part that carries the gain is one seed build, about 200 s of builder time, plus 125 validation calls. The other eight builder turns of a run, a second seed build and seven turns of evolution, cost about an hour of builder time and return a graph that the held-out items cannot tell from that seed. The few-shot baseline lands in the same range with no builder call at all.
 - **Executor rate.** About 3 s per call with the card to itself, and a median of 8.3 s when three jobs share the server's one request slot. The held-out pass is 2,640 calls in 3 h 01 min, the first 46 minutes of it shared with the searches.
 - **Peak memory.** 12,055 MiB of 24,576 MiB (49% of the 3090) with the model loaded at a 65,536-token context, sampled during the runs; the model accounts for 9.6 GiB of it.
+- **Baselines.** A later addition: 480 executor calls in 28 minutes on the 9B model and no builder call. A few-shot call takes a median of 1.7 s, because the 120 examples are the same prefix for every query and the server reuses it; a nearest-neighbour call takes 2.2 s.
 - **Calendar time.** 5 h 59 min from the ask (2026-12-16 04:58 UTC) to the last test arm (10:57 UTC): 40 minutes to gate executors and build splits, then the searches and the test pass overlapping.
 
 Failed and wasted runs:
@@ -203,6 +223,7 @@ Failed and wasted runs:
 - The first gate of the 9B model runs with thinking enabled; every call reaches the 180 s limit and the gate is stopped. Sending `reasoning_effort: "none"` brings a call to 2–4 s.
 - Groq's tokens-per-minute limit drops 14 of 125 calls in the first `gpt-oss-20b` graph arm on V; that arm is re-run and the re-run is the one reported.
 - Repeating the two test calls that exceed 180 s holds the server's single slot for about three minutes each and stalls the arm running beside them.
+- One few-shot test item runs to the 180 s limit on all three attempts and holds the slot for 12 minutes.
 
 API spend is not metered.
 
@@ -216,6 +237,7 @@ Everything is in [`files/2026-12-16-harnesskg-weaker-executor/`](files/2026-12-1
 - `seedN-search_result.json` and `seedN-progress.jsonl` for N = [0](files/2026-12-16-harnesskg-weaker-executor/seed0-search_result.json), [1](files/2026-12-16-harnesskg-weaker-executor/seed1-search_result.json), [2](files/2026-12-16-harnesskg-weaker-executor/seed2-search_result.json) — per-candidate F₀ and V_sel scores, builder turn timings and the event log of each run ([0](files/2026-12-16-harnesskg-weaker-executor/seed0-progress.jsonl), [1](files/2026-12-16-harnesskg-weaker-executor/seed1-progress.jsonl), [2](files/2026-12-16-harnesskg-weaker-executor/seed2-progress.jsonl))
 - `seedN-build1-kg_spec.json`, `seedN-build2-kg_spec.json`, `seedN-winner-kg_spec.json` and `seedN-winner-graph.json` — the two seed specifications, the winning specification and its compiled graph for each run, for example [`seed2-winner-kg_spec.json`](files/2026-12-16-harnesskg-weaker-executor/seed2-winner-kg_spec.json) and [`seed2-winner-graph.json`](files/2026-12-16-harnesskg-weaker-executor/seed2-winner-graph.json)
 - [`analyze.py`](files/2026-12-16-harnesskg-weaker-executor/analyze.py) and [`analyze-output.txt`](files/2026-12-16-harnesskg-weaker-executor/analyze-output.txt) — promotions, their deltas, and the spend under negative-V_sel lineages
+- [`baselines.ts`](files/2026-12-16-harnesskg-weaker-executor/baselines.ts) and [`nn-label.ts`](files/2026-12-16-harnesskg-weaker-executor/nn-label.ts) — the few-shot and nearest-neighbour contexts, and the scorer for the nearest neighbour's label
 - [`gate.ts`](files/2026-12-16-harnesskg-weaker-executor/gate.ts) and [`compile-seeds.ts`](files/2026-12-16-harnesskg-weaker-executor/compile-seeds.ts) — the Pi command that scores a model on a split with or without a graph, and the script that compiles the seed specifications for the test pass
 - [`validation-items.json`](files/2026-12-16-harnesskg-weaker-executor/validation-items.json) and [`test-items.json`](files/2026-12-16-harnesskg-weaker-executor/test-items.json) — per-item gold label, prediction and score for every arm
 - [`test-stats.py`](files/2026-12-16-harnesskg-weaker-executor/test-stats.py) and [`test-summary.json`](files/2026-12-16-harnesskg-weaker-executor/test-summary.json) — the paired sign tests

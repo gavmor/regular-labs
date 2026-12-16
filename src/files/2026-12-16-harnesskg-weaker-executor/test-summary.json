@@ -111,6 +111,27 @@
    "acc": 0.8083333333333333,
    "parsed": 239,
    "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|fewshot": {
+   "n": 240,
+   "correct": 194,
+   "acc": 0.8083333333333333,
+   "parsed": 239,
+   "errors": 1
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|knn": {
+   "n": 240,
+   "correct": 190,
+   "acc": 0.7916666666666666,
+   "parsed": 239,
+   "errors": 0
+  },
+  "none|nn-label": {
+   "n": 240,
+   "correct": 181,
+   "acc": 0.7541666666666667,
+   "parsed": 240,
+   "errors": 0
   }
  },
  "transfer": [
@@ -337,5 +358,126 @@
    "lost": 11,
    "p": 0.14961278438568115
   }
+ },
+ "baselines": [
+  {
+   "baseline": "fewshot",
+   "acc": {
+    "n": 240,
+    "correct": 194,
+    "acc": 0.8083333333333333,
+    "parsed": 239,
+    "errors": 1
+   },
+   "vs_zeroshot": {
+    "gained": 67,
+    "lost": 11,
+    "p": 6.11831045524052e-11
+   },
+   "haiku_graph_vs_baseline": {
+    "gained": 12,
+    "lost": 19,
+    "p": 0.28104151505976915
+   },
+   "winner_vs_baseline": {
+    "seed0:bc23ff5e": {
+     "gained": 19,
+     "lost": 13,
+     "p": 0.37708558747544885
+    },
+    "seed1:95c6c8a9": {
+     "gained": 15,
+     "lost": 14,
+     "p": 1.0
+    },
+    "seed2:4f947afa": {
+     "gained": 17,
+     "lost": 19,
+     "p": 0.8679394004284404
+    }
+   },
+   "verdict": "indeterminate"
+  },
+  {
+   "baseline": "knn",
+   "acc": {
+    "n": 240,
+    "correct": 190,
+    "acc": 0.7916666666666666,
+    "parsed": 239,
+    "errors": 0
+   },
+   "vs_zeroshot": {
+    "gained": 65,
+    "lost": 13,
+    "p": 1.807703105408552e-09
+   },
+   "haiku_graph_vs_baseline": {
+    "gained": 13,
+    "lost": 16,
+    "p": 0.711071103811264
+   },
+   "winner_vs_baseline": {
+    "seed0:bc23ff5e": {
+     "gained": 23,
+     "lost": 13,
+     "p": 0.13249816396273673
+    },
+    "seed1:95c6c8a9": {
+     "gained": 17,
+     "lost": 12,
+     "p": 0.45825831964612007
+    },
+    "seed2:4f947afa": {
+     "gained": 19,
+     "lost": 17,
+     "p": 0.8679394004284404
+    }
+   },
+   "verdict": "indeterminate"
+  },
+  {
+   "baseline": "nn-label",
+   "acc": {
+    "n": 240,
+    "correct": 181,
+    "acc": 0.7541666666666667,
+    "parsed": 240,
+    "errors": 0
+   },
+   "vs_zeroshot": {
+    "gained": 69,
+    "lost": 26,
+    "p": 1.182808848491514e-05
+   },
+   "haiku_graph_vs_baseline": {
+    "gained": 27,
+    "lost": 21,
+    "p": 0.4708790136217118
+   },
+   "winner_vs_baseline": {
+    "seed0:bc23ff5e": {
+     "gained": 34,
+     "lost": 15,
+     "p": 0.009399241523873059
+    },
+    "seed1:95c6c8a9": {
+     "gained": 30,
+     "lost": 16,
+     "p": 0.054076031858869555
+    },
+    "seed2:4f947afa": {
+     "gained": 32,
+     "lost": 21,
+     "p": 0.16897782228771874
+    }
+   },
+   "verdict": "indeterminate"
+  }
+ ],
+ "fewshot_vs_knn": {
+  "gained": 9,
+  "lost": 5,
+  "p": 0.4239501953125
  }
 }
