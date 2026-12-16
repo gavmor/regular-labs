@@ -149,6 +149,17 @@ Reverse transfer, on the same 240 items with Haiku 4.5 as executor. The 9B-selec
   <figcaption>Left: every fully evaluated candidate of each run on that run's selection fold. Right: the two seed builds and the winner of each run on the held-out test items, against the same executor with no memory and with the graph selected under Haiku 4.5. All ten graph arms sit within six points of one another and at least 20 points above zero-shot.</figcaption>
 </figure>
 
+### Memory against no memory on the 9B executor
+
+The 9B executor on the same 240 test items under eleven contexts: none, the graph selected under Haiku 4.5, and the two seed builds and the winner of each search run.
+
+With no memory it answers 138 of 240 (57.5%, 95% interval 51.2–63.6). With any of the ten graphs it answers 187 to 201 (77.9% to 83.8%), and the lowest of those intervals starts at 72.3%. Item by item, each graph gains 61 to 72 items the executor misses on its own and loses 7 to 17 it gets right on its own; every sign test is at p < 10⁻⁷. The smallest net gain, 49 items, is seven times the largest difference between two seed builds of one run.
+
+<figure>
+  <img src="images/2026-12-16-harnesskg-weaker-executor/memory-lift.svg" alt="Horizontal bar chart of accuracy for the Ornith 1.5 9B executor on 240 held-out test items, with 95 percent intervals. No memory: 138 of 240, 57.5 percent. Graph selected under Haiku 4.5: 187, 77.9 percent, 66 items gained and 17 lost against no memory. Seed 0 run: builds at 194 and 201, winner at 200. Seed 1 run: builds at 188 and 190, winner at 195. Seed 2 run: builds at 188 and 194, winner at 192. Every graph bar lies between 77.9 and 83.8 percent, and no graph interval overlaps the no-memory interval.">
+  <figcaption>Bars are accuracy on the 240 held-out test items, whiskers are 95% Wilson intervals, and the dashed line is the no-memory score. The right-hand column gives items correct, then items gained and lost against no memory on the same items. Grey bars are generation-0 builds, blue bars are search winners. The two calls that run past the time limit count as wrong, one under the Haiku-selected graph and one under build <code>b6d2ed0b</code>.</figcaption>
+</figure>
+
 ## The first build carries the gain
 
 **Transfer holds, in both directions.** A memory written by Sonnet 4.6 and selected with Haiku 4.5 as executor adds 20 to 22 points on held-out items for Haiku 4.5, for `gpt-oss-20b` and for a local 9B model, with no change to the graph. A memory selected with the 9B model as executor does the same for Haiku 4.5, and is not distinguishable from the one selected under Haiku itself (+9 items, p = 0.15). The paper's portability claim reproduces in this implementation.
@@ -162,6 +173,7 @@ Reverse transfer, on the same 240 items with Haiku 4.5 as executor. The 9B-selec
 ## What this does not settle
 
 - **One task, one weak executor, three seeds.** Symptom2Disease has 24 classes of templated patient descriptions, and only exact duplicates are removed, so train and test share phrasing. Nothing here says how the search behaves on a task where a seed build lands near 50%.
+- **No baseline that uses the training items another way.** Memory is compared with nothing. The same 120 training items as plain few-shot examples, or nearest-neighbour retrieval over them, are not run, so the lift is not attributed to the hypergraph structure over simpler uses of the same data.
 - **Small differences.** With 240 test items, a paired difference of a few points between two graphs is not resolvable; the indeterminate verdicts do not show that evolution has no effect, only that any effect is smaller than the seed-to-seed spread.
 - **The gate itself is not run.** v0.1.1 has no such option. The verdict comes from reading one negative promotion in an ungated search, and rejecting that promotion would have changed which parents the later generations drew.
 - **No paired test on the selection fold.** The search saves per-candidate scores on V, not per-item results, so promotions are compared in net items only.
@@ -201,4 +213,4 @@ Everything is in [`files/2026-12-16-harnesskg-weaker-executor/`](files/2026-12-1
 - [`gate.ts`](files/2026-12-16-harnesskg-weaker-executor/gate.ts) and [`compile-seeds.ts`](files/2026-12-16-harnesskg-weaker-executor/compile-seeds.ts) — the Pi command that scores a model on a split with or without a graph, and the script that compiles the seed specifications for the test pass
 - [`validation-items.json`](files/2026-12-16-harnesskg-weaker-executor/validation-items.json) and [`test-items.json`](files/2026-12-16-harnesskg-weaker-executor/test-items.json) — per-item gold label, prediction and score for every arm
 - [`test-stats.py`](files/2026-12-16-harnesskg-weaker-executor/test-stats.py) and [`test-summary.json`](files/2026-12-16-harnesskg-weaker-executor/test-summary.json) — the paired sign tests
-- `scripts/make_harnesskg_weaker_executor_figure.py` in the site repository — the figure script
+- `scripts/make_harnesskg_weaker_executor_figure.py` and `scripts/make_harnesskg_memory_lift_figure.py` in the site repository — the figure scripts
