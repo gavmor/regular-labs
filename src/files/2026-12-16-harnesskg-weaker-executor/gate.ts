@@ -31,6 +31,8 @@ interface GateConfig {
   /** Named graphs; a mode equal to a key here renders context from that graph. */
   graphs?: Record<string, string>;
   modes: string[];
+  /** Score only the items with these indices; all items when omitted. */
+  indices?: number[];
   concurrency: number;
   out: string;
 }
@@ -56,7 +58,8 @@ export default function gate(pi: ExtensionAPI) {
       const cfgPath = resolve(ctx.cwd, args.trim());
       const cfg = JSON.parse(readFileSync(cfgPath, "utf8")) as GateConfig;
       const abs = (p: string) => resolve(cfgPath, "..", p);
-      const val = await readJsonl(abs(cfg.valPath));
+      const keep = cfg.indices ? new Set(cfg.indices) : null;
+      const val = (await readJsonl(abs(cfg.valPath))).filter((item) => !keep || keep.has(item.index));
       const labels = await readLabels(abs(cfg.labelsPath));
       const zsContext = `**Valid diagnoses** (answer with exactly one, copied verbatim):\n${labels.map((l) => `- ${l}`).join("\n")}`;
       const baselines = cfg.trainPath

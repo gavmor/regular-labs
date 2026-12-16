@@ -1,0 +1,3824 @@
+[
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "zeroshot",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 1042,
+        "replyChars": 679,
+        "ms": 7448
+      },
+      {
+        "index": 1,
+        "promptChars": 1039,
+        "replyChars": 706,
+        "ms": 1923
+      },
+      {
+        "index": 2,
+        "promptChars": 1043,
+        "replyChars": 641,
+        "ms": 1810
+      },
+      {
+        "index": 3,
+        "promptChars": 1068,
+        "replyChars": 575,
+        "ms": 1748
+      },
+      {
+        "index": 4,
+        "promptChars": 1009,
+        "replyChars": 712,
+        "ms": 1906
+      },
+      {
+        "index": 5,
+        "promptChars": 1053,
+        "replyChars": 799,
+        "ms": 2327
+      },
+      {
+        "index": 6,
+        "promptChars": 1002,
+        "replyChars": 681,
+        "ms": 1965
+      },
+      {
+        "index": 7,
+        "promptChars": 1059,
+        "replyChars": 569,
+        "ms": 1691
+      },
+      {
+        "index": 8,
+        "promptChars": 1071,
+        "replyChars": 682,
+        "ms": 2070
+      },
+      {
+        "index": 9,
+        "promptChars": 1019,
+        "replyChars": 771,
+        "ms": 2138
+      },
+      {
+        "index": 10,
+        "promptChars": 1044,
+        "replyChars": 386,
+        "ms": 1134
+      },
+      {
+        "index": 11,
+        "promptChars": 1024,
+        "replyChars": 487,
+        "ms": 1357
+      },
+      {
+        "index": 12,
+        "promptChars": 1029,
+        "replyChars": 512,
+        "ms": 1514
+      },
+      {
+        "index": 13,
+        "promptChars": 1063,
+        "replyChars": 682,
+        "ms": 1996
+      },
+      {
+        "index": 14,
+        "promptChars": 1037,
+        "replyChars": 426,
+        "ms": 1186
+      },
+      {
+        "index": 15,
+        "promptChars": 1065,
+        "replyChars": 598,
+        "ms": 1583
+      },
+      {
+        "index": 16,
+        "promptChars": 1135,
+        "replyChars": 586,
+        "ms": 1749
+      },
+      {
+        "index": 17,
+        "promptChars": 1112,
+        "replyChars": 641,
+        "ms": 1855
+      },
+      {
+        "index": 18,
+        "promptChars": 1078,
+        "replyChars": 919,
+        "ms": 2924
+      },
+      {
+        "index": 19,
+        "promptChars": 1039,
+        "replyChars": 643,
+        "ms": 1901
+      },
+      {
+        "index": 21,
+        "promptChars": 1024,
+        "replyChars": 499,
+        "ms": 1366
+      },
+      {
+        "index": 23,
+        "promptChars": 1037,
+        "replyChars": 674,
+        "ms": 1859
+      },
+      {
+        "index": 24,
+        "promptChars": 1030,
+        "replyChars": 531,
+        "ms": 1615
+      },
+      {
+        "index": 26,
+        "promptChars": 1007,
+        "replyChars": 704,
+        "ms": 1984
+      },
+      {
+        "index": 27,
+        "promptChars": 1053,
+        "replyChars": 640,
+        "ms": 1774
+      },
+      {
+        "index": 29,
+        "promptChars": 1086,
+        "replyChars": 622,
+        "ms": 1829
+      },
+      {
+        "index": 30,
+        "promptChars": 1098,
+        "replyChars": 662,
+        "ms": 1746
+      },
+      {
+        "index": 31,
+        "promptChars": 997,
+        "replyChars": 475,
+        "ms": 1402
+      },
+      {
+        "index": 32,
+        "promptChars": 1054,
+        "replyChars": 589,
+        "ms": 1633
+      },
+      {
+        "index": 33,
+        "promptChars": 1003,
+        "replyChars": 501,
+        "ms": 1421
+      },
+      {
+        "index": 36,
+        "promptChars": 1068,
+        "replyChars": 548,
+        "ms": 1522
+      },
+      {
+        "index": 37,
+        "promptChars": 1061,
+        "replyChars": 595,
+        "ms": 1712
+      },
+      {
+        "index": 38,
+        "promptChars": 1051,
+        "replyChars": 564,
+        "ms": 1541
+      },
+      {
+        "index": 40,
+        "promptChars": 1007,
+        "replyChars": 511,
+        "ms": 1555
+      },
+      {
+        "index": 44,
+        "promptChars": 1067,
+        "replyChars": 635,
+        "ms": 1868
+      },
+      {
+        "index": 45,
+        "promptChars": 1035,
+        "replyChars": 507,
+        "ms": 1459
+      },
+      {
+        "index": 48,
+        "promptChars": 1011,
+        "replyChars": 525,
+        "ms": 1488
+      },
+      {
+        "index": 51,
+        "promptChars": 990,
+        "replyChars": 766,
+        "ms": 2057
+      },
+      {
+        "index": 54,
+        "promptChars": 1000,
+        "replyChars": 538,
+        "ms": 1635
+      },
+      {
+        "index": 59,
+        "promptChars": 1084,
+        "replyChars": 544,
+        "ms": 1584
+      },
+      {
+        "index": 61,
+        "promptChars": 1058,
+        "replyChars": 1137,
+        "ms": 3286
+      },
+      {
+        "index": 62,
+        "promptChars": 1044,
+        "replyChars": 462,
+        "ms": 1432
+      },
+      {
+        "index": 67,
+        "promptChars": 1095,
+        "replyChars": 702,
+        "ms": 1904
+      },
+      {
+        "index": 71,
+        "promptChars": 975,
+        "replyChars": 456,
+        "ms": 1327
+      },
+      {
+        "index": 72,
+        "promptChars": 1124,
+        "replyChars": 843,
+        "ms": 2158
+      },
+      {
+        "index": 74,
+        "promptChars": 1108,
+        "replyChars": 724,
+        "ms": 1972
+      },
+      {
+        "index": 83,
+        "promptChars": 1012,
+        "replyChars": 522,
+        "ms": 1451
+      },
+      {
+        "index": 105,
+        "promptChars": 1091,
+        "replyChars": 632,
+        "ms": 1664
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "knn",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9511,
+        "replyChars": 620,
+        "ms": 2260
+      },
+      {
+        "index": 1,
+        "promptChars": 9590,
+        "replyChars": 711,
+        "ms": 2384
+      },
+      {
+        "index": 2,
+        "promptChars": 9471,
+        "replyChars": 607,
+        "ms": 2190
+      },
+      {
+        "index": 3,
+        "promptChars": 9532,
+        "replyChars": 747,
+        "ms": 2515
+      },
+      {
+        "index": 4,
+        "promptChars": 9480,
+        "replyChars": 757,
+        "ms": 2594
+      },
+      {
+        "index": 5,
+        "promptChars": 9600,
+        "replyChars": 592,
+        "ms": 2428
+      },
+      {
+        "index": 6,
+        "promptChars": 9427,
+        "replyChars": 527,
+        "ms": 2033
+      },
+      {
+        "index": 7,
+        "promptChars": 9536,
+        "replyChars": 448,
+        "ms": 1973
+      },
+      {
+        "index": 8,
+        "promptChars": 9517,
+        "replyChars": 595,
+        "ms": 2235
+      },
+      {
+        "index": 9,
+        "promptChars": 9534,
+        "replyChars": 513,
+        "ms": 2046
+      },
+      {
+        "index": 10,
+        "promptChars": 9542,
+        "replyChars": 458,
+        "ms": 1758
+      },
+      {
+        "index": 11,
+        "promptChars": 9581,
+        "replyChars": 643,
+        "ms": 2225
+      },
+      {
+        "index": 12,
+        "promptChars": 9556,
+        "replyChars": 546,
+        "ms": 2099
+      },
+      {
+        "index": 13,
+        "promptChars": 9606,
+        "replyChars": 494,
+        "ms": 1964
+      },
+      {
+        "index": 14,
+        "promptChars": 9504,
+        "replyChars": 477,
+        "ms": 1818
+      },
+      {
+        "index": 15,
+        "promptChars": 9609,
+        "replyChars": 705,
+        "ms": 2374
+      },
+      {
+        "index": 16,
+        "promptChars": 9660,
+        "replyChars": 826,
+        "ms": 2925
+      },
+      {
+        "index": 17,
+        "promptChars": 9587,
+        "replyChars": 588,
+        "ms": 2265
+      },
+      {
+        "index": 18,
+        "promptChars": 9563,
+        "replyChars": 726,
+        "ms": 2497
+      },
+      {
+        "index": 19,
+        "promptChars": 9517,
+        "replyChars": 694,
+        "ms": 2372
+      },
+      {
+        "index": 21,
+        "promptChars": 9482,
+        "replyChars": 485,
+        "ms": 2012
+      },
+      {
+        "index": 23,
+        "promptChars": 9544,
+        "replyChars": 413,
+        "ms": 1699
+      },
+      {
+        "index": 24,
+        "promptChars": 9576,
+        "replyChars": 287,
+        "ms": 1466
+      },
+      {
+        "index": 26,
+        "promptChars": 9423,
+        "replyChars": 508,
+        "ms": 2150
+      },
+      {
+        "index": 27,
+        "promptChars": 9614,
+        "replyChars": 646,
+        "ms": 2151
+      },
+      {
+        "index": 29,
+        "promptChars": 9468,
+        "replyChars": 749,
+        "ms": 2649
+      },
+      {
+        "index": 30,
+        "promptChars": 9603,
+        "replyChars": 637,
+        "ms": 2143
+      },
+      {
+        "index": 31,
+        "promptChars": 9381,
+        "replyChars": 426,
+        "ms": 1807
+      },
+      {
+        "index": 32,
+        "promptChars": 9608,
+        "replyChars": 621,
+        "ms": 2375
+      },
+      {
+        "index": 33,
+        "promptChars": 9470,
+        "replyChars": 639,
+        "ms": 2486
+      },
+      {
+        "index": 36,
+        "promptChars": 9547,
+        "replyChars": 650,
+        "ms": 2320
+      },
+      {
+        "index": 37,
+        "promptChars": 9544,
+        "replyChars": 810,
+        "ms": 2862
+      },
+      {
+        "index": 38,
+        "promptChars": 9475,
+        "replyChars": 556,
+        "ms": 2068
+      },
+      {
+        "index": 40,
+        "promptChars": 9526,
+        "replyChars": 457,
+        "ms": 1965
+      },
+      {
+        "index": 44,
+        "promptChars": 9462,
+        "replyChars": 578,
+        "ms": 2229
+      },
+      {
+        "index": 45,
+        "promptChars": 9435,
+        "replyChars": 599,
+        "ms": 2470
+      },
+      {
+        "index": 48,
+        "promptChars": 9492,
+        "replyChars": 724,
+        "ms": 2402
+      },
+      {
+        "index": 51,
+        "promptChars": 9407,
+        "replyChars": 708,
+        "ms": 2470
+      },
+      {
+        "index": 54,
+        "promptChars": 9475,
+        "replyChars": 468,
+        "ms": 2008
+      },
+      {
+        "index": 59,
+        "promptChars": 9487,
+        "replyChars": 574,
+        "ms": 2315
+      },
+      {
+        "index": 61,
+        "promptChars": 9604,
+        "replyChars": 459,
+        "ms": 2067
+      },
+      {
+        "index": 62,
+        "promptChars": 9562,
+        "replyChars": 434,
+        "ms": 2028
+      },
+      {
+        "index": 67,
+        "promptChars": 9586,
+        "replyChars": 667,
+        "ms": 2680
+      },
+      {
+        "index": 71,
+        "promptChars": 9379,
+        "replyChars": 566,
+        "ms": 2120
+      },
+      {
+        "index": 72,
+        "promptChars": 9634,
+        "replyChars": 552,
+        "ms": 2185
+      },
+      {
+        "index": 74,
+        "promptChars": 9641,
+        "replyChars": 420,
+        "ms": 1651
+      },
+      {
+        "index": 83,
+        "promptChars": 9412,
+        "replyChars": 317,
+        "ms": 1394
+      },
+      {
+        "index": 105,
+        "promptChars": 9595,
+        "replyChars": 661,
+        "ms": 2288
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "haiku-graph",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9241,
+        "replyChars": 865,
+        "ms": 3200
+      },
+      {
+        "index": 1,
+        "promptChars": 9361,
+        "replyChars": 525,
+        "ms": 2108
+      },
+      {
+        "index": 2,
+        "promptChars": 9304,
+        "replyChars": 1071,
+        "ms": 3475
+      },
+      {
+        "index": 3,
+        "promptChars": 9526,
+        "replyChars": 959,
+        "ms": 3096
+      },
+      {
+        "index": 4,
+        "promptChars": 9245,
+        "replyChars": 912,
+        "ms": 2976
+      },
+      {
+        "index": 5,
+        "promptChars": 9467,
+        "replyChars": 1075,
+        "ms": 3747
+      },
+      {
+        "index": 6,
+        "promptChars": 9113,
+        "replyChars": 710,
+        "ms": 2577
+      },
+      {
+        "index": 7,
+        "promptChars": 9412,
+        "replyChars": 699,
+        "ms": 2685
+      },
+      {
+        "index": 8,
+        "promptChars": 9627,
+        "replyChars": 707,
+        "ms": 2709
+      },
+      {
+        "index": 9,
+        "promptChars": 9410,
+        "replyChars": 884,
+        "ms": 3081
+      },
+      {
+        "index": 10,
+        "promptChars": 9366,
+        "replyChars": 935,
+        "ms": 3176
+      },
+      {
+        "index": 11,
+        "promptChars": 9445,
+        "replyChars": 554,
+        "ms": 2165
+      },
+      {
+        "index": 12,
+        "promptChars": 9229,
+        "replyChars": 1348,
+        "ms": 5154
+      },
+      {
+        "index": 13,
+        "promptChars": 9209,
+        "replyChars": 650,
+        "ms": 2488
+      },
+      {
+        "index": 14,
+        "promptChars": 9299,
+        "replyChars": 824,
+        "ms": 3092
+      },
+      {
+        "index": 15,
+        "promptChars": 9277,
+        "replyChars": 922,
+        "ms": 3471
+      },
+      {
+        "index": 16,
+        "promptChars": 9260,
+        "replyChars": 963,
+        "ms": 3505
+      },
+      {
+        "index": 17,
+        "promptChars": 9512,
+        "replyChars": 845,
+        "ms": 3330
+      },
+      {
+        "index": 18,
+        "promptChars": 9385,
+        "replyChars": 1001,
+        "ms": 3386
+      },
+      {
+        "index": 19,
+        "promptChars": 9358,
+        "replyChars": 828,
+        "ms": 2851
+      },
+      {
+        "index": 21,
+        "promptChars": 9376,
+        "replyChars": 588,
+        "ms": 2529
+      },
+      {
+        "index": 23,
+        "promptChars": 9160,
+        "replyChars": 605,
+        "ms": 2433
+      },
+      {
+        "index": 24,
+        "promptChars": 8954,
+        "replyChars": 647,
+        "ms": 2638
+      },
+      {
+        "index": 26,
+        "promptChars": 9311,
+        "replyChars": 955,
+        "ms": 3633
+      },
+      {
+        "index": 27,
+        "promptChars": 9569,
+        "replyChars": 940,
+        "ms": 3175
+      },
+      {
+        "index": 29,
+        "promptChars": 9478,
+        "replyChars": 736,
+        "ms": 2794
+      },
+      {
+        "index": 30,
+        "promptChars": 9330,
+        "replyChars": 744,
+        "ms": 2705
+      },
+      {
+        "index": 31,
+        "promptChars": 9385,
+        "replyChars": 688,
+        "ms": 2829
+      },
+      {
+        "index": 32,
+        "promptChars": 9520,
+        "replyChars": 1326,
+        "ms": 4456
+      },
+      {
+        "index": 33,
+        "promptChars": 9323,
+        "replyChars": 904,
+        "ms": 3230
+      },
+      {
+        "index": 36,
+        "promptChars": 9224,
+        "replyChars": 1030,
+        "ms": 3624
+      },
+      {
+        "index": 37,
+        "promptChars": 9617,
+        "replyChars": 1021,
+        "ms": 3425
+      },
+      {
+        "index": 38,
+        "promptChars": 9595,
+        "replyChars": 528,
+        "ms": 2257
+      },
+      {
+        "index": 40,
+        "promptChars": 9413,
+        "replyChars": 661,
+        "ms": 2630
+      },
+      {
+        "index": 44,
+        "promptChars": 9326,
+        "replyChars": 793,
+        "ms": 3066
+      },
+      {
+        "index": 45,
+        "promptChars": 9253,
+        "replyChars": 725,
+        "ms": 2728
+      },
+      {
+        "index": 48,
+        "promptChars": 9376,
+        "replyChars": 673,
+        "ms": 2638
+      },
+      {
+        "index": 51,
+        "promptChars": 9298,
+        "replyChars": 824,
+        "ms": 2929
+      },
+      {
+        "index": 54,
+        "promptChars": 9096,
+        "replyChars": 777,
+        "ms": 2929
+      },
+      {
+        "index": 59,
+        "promptChars": 9302,
+        "replyChars": 695,
+        "ms": 2666
+      },
+      {
+        "index": 61,
+        "promptChars": 9328,
+        "replyChars": 1538,
+        "ms": 4752
+      },
+      {
+        "index": 62,
+        "promptChars": 9188,
+        "replyChars": 639,
+        "ms": 2595
+      },
+      {
+        "index": 67,
+        "promptChars": 9389,
+        "replyChars": 583,
+        "ms": 2476
+      },
+      {
+        "index": 71,
+        "promptChars": 9402,
+        "replyChars": 1314,
+        "ms": 4633
+      },
+      {
+        "index": 72,
+        "promptChars": 9533,
+        "replyChars": 845,
+        "ms": 2805
+      },
+      {
+        "index": 74,
+        "promptChars": 9168,
+        "replyChars": 738,
+        "ms": 2575
+      },
+      {
+        "index": 83,
+        "promptChars": 9242,
+        "replyChars": 692,
+        "ms": 2519
+      },
+      {
+        "index": 105,
+        "promptChars": 9346,
+        "replyChars": 589,
+        "ms": 2256
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed0:5c0cec00",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9419,
+        "replyChars": 670,
+        "ms": 2549
+      },
+      {
+        "index": 1,
+        "promptChars": 9390,
+        "replyChars": 903,
+        "ms": 2950
+      },
+      {
+        "index": 2,
+        "promptChars": 9365,
+        "replyChars": 640,
+        "ms": 2536
+      },
+      {
+        "index": 3,
+        "promptChars": 9621,
+        "replyChars": 776,
+        "ms": 2578
+      },
+      {
+        "index": 4,
+        "promptChars": 9567,
+        "replyChars": 755,
+        "ms": 2543
+      },
+      {
+        "index": 5,
+        "promptChars": 9619,
+        "replyChars": 1134,
+        "ms": 3865
+      },
+      {
+        "index": 6,
+        "promptChars": 9251,
+        "replyChars": 665,
+        "ms": 2699
+      },
+      {
+        "index": 7,
+        "promptChars": 9591,
+        "replyChars": 796,
+        "ms": 3057
+      },
+      {
+        "index": 8,
+        "promptChars": 9324,
+        "replyChars": 1003,
+        "ms": 3431
+      },
+      {
+        "index": 9,
+        "promptChars": 9289,
+        "replyChars": 1057,
+        "ms": 3612
+      },
+      {
+        "index": 10,
+        "promptChars": 9315,
+        "replyChars": 737,
+        "ms": 2617
+      },
+      {
+        "index": 11,
+        "promptChars": 9353,
+        "replyChars": 681,
+        "ms": 2575
+      },
+      {
+        "index": 12,
+        "promptChars": 9524,
+        "replyChars": 841,
+        "ms": 3204
+      },
+      {
+        "index": 13,
+        "promptChars": 9560,
+        "replyChars": 633,
+        "ms": 2577
+      },
+      {
+        "index": 14,
+        "promptChars": 9336,
+        "replyChars": 970,
+        "ms": 3352
+      },
+      {
+        "index": 15,
+        "promptChars": 9333,
+        "replyChars": 856,
+        "ms": 3232
+      },
+      {
+        "index": 16,
+        "promptChars": 9431,
+        "replyChars": 952,
+        "ms": 3377
+      },
+      {
+        "index": 17,
+        "promptChars": 9565,
+        "replyChars": 693,
+        "ms": 2715
+      },
+      {
+        "index": 18,
+        "promptChars": 9463,
+        "replyChars": 769,
+        "ms": 2693
+      },
+      {
+        "index": 19,
+        "promptChars": 9330,
+        "replyChars": 766,
+        "ms": 2780
+      },
+      {
+        "index": 21,
+        "promptChars": 9381,
+        "replyChars": 665,
+        "ms": 2475
+      },
+      {
+        "index": 23,
+        "promptChars": 9385,
+        "replyChars": 652,
+        "ms": 2478
+      },
+      {
+        "index": 24,
+        "promptChars": 9272,
+        "replyChars": 702,
+        "ms": 2799
+      },
+      {
+        "index": 26,
+        "promptChars": 9301,
+        "replyChars": 709,
+        "ms": 2752
+      },
+      {
+        "index": 27,
+        "promptChars": 9257,
+        "replyChars": 1363,
+        "ms": 4220
+      },
+      {
+        "index": 29,
+        "promptChars": 9417,
+        "replyChars": 1007,
+        "ms": 3503
+      },
+      {
+        "index": 30,
+        "promptChars": 9509,
+        "replyChars": 661,
+        "ms": 2479
+      },
+      {
+        "index": 31,
+        "promptChars": 9275,
+        "replyChars": 796,
+        "ms": 2955
+      },
+      {
+        "index": 32,
+        "promptChars": 9263,
+        "replyChars": 691,
+        "ms": 2596
+      },
+      {
+        "index": 33,
+        "promptChars": 9207,
+        "replyChars": 888,
+        "ms": 3116
+      },
+      {
+        "index": 36,
+        "promptChars": 9598,
+        "replyChars": 790,
+        "ms": 2913
+      },
+      {
+        "index": 37,
+        "promptChars": 9242,
+        "replyChars": 1091,
+        "ms": 3544
+      },
+      {
+        "index": 38,
+        "promptChars": 9548,
+        "replyChars": 727,
+        "ms": 2838
+      },
+      {
+        "index": 40,
+        "promptChars": 9327,
+        "replyChars": 889,
+        "ms": 3031
+      },
+      {
+        "index": 44,
+        "promptChars": 9259,
+        "replyChars": 678,
+        "ms": 2900
+      },
+      {
+        "index": 45,
+        "promptChars": 9380,
+        "replyChars": 642,
+        "ms": 2526
+      },
+      {
+        "index": 48,
+        "promptChars": 9250,
+        "replyChars": 784,
+        "ms": 2707
+      },
+      {
+        "index": 51,
+        "promptChars": 9547,
+        "replyChars": 595,
+        "ms": 2441
+      },
+      {
+        "index": 54,
+        "promptChars": 9541,
+        "replyChars": 897,
+        "ms": 3179
+      },
+      {
+        "index": 59,
+        "promptChars": 9377,
+        "replyChars": 892,
+        "ms": 3186
+      },
+      {
+        "index": 61,
+        "promptChars": 9401,
+        "replyChars": 868,
+        "ms": 3356
+      },
+      {
+        "index": 62,
+        "promptChars": 9528,
+        "replyChars": 822,
+        "ms": 3205
+      },
+      {
+        "index": 67,
+        "promptChars": 9371,
+        "replyChars": 1022,
+        "ms": 3710
+      },
+      {
+        "index": 71,
+        "promptChars": 9282,
+        "replyChars": 1445,
+        "ms": 5080
+      },
+      {
+        "index": 72,
+        "promptChars": 9385,
+        "replyChars": 888,
+        "ms": 2922
+      },
+      {
+        "index": 74,
+        "promptChars": 9294,
+        "replyChars": 627,
+        "ms": 2269
+      },
+      {
+        "index": 83,
+        "promptChars": 9421,
+        "replyChars": 640,
+        "ms": 2494
+      },
+      {
+        "index": 105,
+        "promptChars": 9623,
+        "replyChars": 742,
+        "ms": 2608
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed0:87db765e",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9347,
+        "replyChars": 806,
+        "ms": 3066
+      },
+      {
+        "index": 1,
+        "promptChars": 9472,
+        "replyChars": 759,
+        "ms": 2618
+      },
+      {
+        "index": 2,
+        "promptChars": 9565,
+        "replyChars": 764,
+        "ms": 2669
+      },
+      {
+        "index": 3,
+        "promptChars": 9367,
+        "replyChars": 797,
+        "ms": 2741
+      },
+      {
+        "index": 4,
+        "promptChars": 9540,
+        "replyChars": 838,
+        "ms": 2778
+      },
+      {
+        "index": 5,
+        "promptChars": 9581,
+        "replyChars": 913,
+        "ms": 2992
+      },
+      {
+        "index": 6,
+        "promptChars": 9384,
+        "replyChars": 863,
+        "ms": 2911
+      },
+      {
+        "index": 7,
+        "promptChars": 9579,
+        "replyChars": 526,
+        "ms": 2093
+      },
+      {
+        "index": 8,
+        "promptChars": 9498,
+        "replyChars": 747,
+        "ms": 2897
+      },
+      {
+        "index": 9,
+        "promptChars": 9253,
+        "replyChars": 1001,
+        "ms": 3360
+      },
+      {
+        "index": 10,
+        "promptChars": 9312,
+        "replyChars": 833,
+        "ms": 3013
+      },
+      {
+        "index": 11,
+        "promptChars": 9541,
+        "replyChars": 676,
+        "ms": 2422
+      },
+      {
+        "index": 12,
+        "promptChars": 9204,
+        "replyChars": 945,
+        "ms": 3213
+      },
+      {
+        "index": 13,
+        "promptChars": 9488,
+        "replyChars": 706,
+        "ms": 2642
+      },
+      {
+        "index": 14,
+        "promptChars": 9393,
+        "replyChars": 739,
+        "ms": 2768
+      },
+      {
+        "index": 15,
+        "promptChars": 9597,
+        "replyChars": 714,
+        "ms": 2595
+      },
+      {
+        "index": 16,
+        "promptChars": 9456,
+        "replyChars": 879,
+        "ms": 3127
+      },
+      {
+        "index": 17,
+        "promptChars": 9469,
+        "replyChars": 809,
+        "ms": 2905
+      },
+      {
+        "index": 18,
+        "promptChars": 9405,
+        "replyChars": 792,
+        "ms": 2556
+      },
+      {
+        "index": 19,
+        "promptChars": 9358,
+        "replyChars": 995,
+        "ms": 3433
+      },
+      {
+        "index": 21,
+        "promptChars": 9428,
+        "replyChars": 646,
+        "ms": 2490
+      },
+      {
+        "index": 23,
+        "promptChars": 9336,
+        "replyChars": 843,
+        "ms": 2891
+      },
+      {
+        "index": 24,
+        "promptChars": 9272,
+        "replyChars": 503,
+        "ms": 2303
+      },
+      {
+        "index": 26,
+        "promptChars": 9274,
+        "replyChars": 774,
+        "ms": 2844
+      },
+      {
+        "index": 27,
+        "promptChars": 9549,
+        "replyChars": 1031,
+        "ms": 3406
+      },
+      {
+        "index": 29,
+        "promptChars": 9335,
+        "replyChars": 700,
+        "ms": 2763
+      },
+      {
+        "index": 30,
+        "promptChars": 9448,
+        "replyChars": 641,
+        "ms": 2348
+      },
+      {
+        "index": 31,
+        "promptChars": 9306,
+        "replyChars": 960,
+        "ms": 3279
+      },
+      {
+        "index": 32,
+        "promptChars": 9243,
+        "replyChars": 788,
+        "ms": 2697
+      },
+      {
+        "index": 33,
+        "promptChars": 9493,
+        "replyChars": 708,
+        "ms": 2481
+      },
+      {
+        "index": 36,
+        "promptChars": 9319,
+        "replyChars": 896,
+        "ms": 3088
+      },
+      {
+        "index": 37,
+        "promptChars": 9563,
+        "replyChars": 1065,
+        "ms": 3438
+      },
+      {
+        "index": 38,
+        "promptChars": 9278,
+        "replyChars": 863,
+        "ms": 2844
+      },
+      {
+        "index": 40,
+        "promptChars": 9315,
+        "replyChars": 865,
+        "ms": 2927
+      },
+      {
+        "index": 44,
+        "promptChars": 9206,
+        "replyChars": 770,
+        "ms": 2869
+      },
+      {
+        "index": 45,
+        "promptChars": 9450,
+        "replyChars": 560,
+        "ms": 2296
+      },
+      {
+        "index": 48,
+        "promptChars": 9280,
+        "replyChars": 891,
+        "ms": 3005
+      },
+      {
+        "index": 51,
+        "promptChars": 9177,
+        "replyChars": 996,
+        "ms": 3053
+      },
+      {
+        "index": 54,
+        "promptChars": 9386,
+        "replyChars": 544,
+        "ms": 2254
+      },
+      {
+        "index": 59,
+        "promptChars": 9479,
+        "replyChars": 787,
+        "ms": 2850
+      },
+      {
+        "index": 61,
+        "promptChars": 9343,
+        "replyChars": 1145,
+        "ms": 3814
+      },
+      {
+        "index": 62,
+        "promptChars": 9307,
+        "replyChars": 674,
+        "ms": 2623
+      },
+      {
+        "index": 67,
+        "promptChars": 9354,
+        "replyChars": 628,
+        "ms": 2455
+      },
+      {
+        "index": 71,
+        "promptChars": 9173,
+        "replyChars": 1361,
+        "ms": 4520
+      },
+      {
+        "index": 72,
+        "promptChars": 9299,
+        "replyChars": 855,
+        "ms": 2919
+      },
+      {
+        "index": 74,
+        "promptChars": 9419,
+        "replyChars": 769,
+        "ms": 2585
+      },
+      {
+        "index": 83,
+        "promptChars": 9274,
+        "replyChars": 857,
+        "ms": 3170
+      },
+      {
+        "index": 105,
+        "promptChars": 9450,
+        "replyChars": 793,
+        "ms": 2708
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed0:bc23ff5e",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9419,
+        "replyChars": 670,
+        "ms": 2568
+      },
+      {
+        "index": 1,
+        "promptChars": 9289,
+        "replyChars": 821,
+        "ms": 2758
+      },
+      {
+        "index": 2,
+        "promptChars": 9392,
+        "replyChars": 974,
+        "ms": 3254
+      },
+      {
+        "index": 3,
+        "promptChars": 9223,
+        "replyChars": 659,
+        "ms": 2350
+      },
+      {
+        "index": 4,
+        "promptChars": 9235,
+        "replyChars": 744,
+        "ms": 2365
+      },
+      {
+        "index": 5,
+        "promptChars": 9619,
+        "replyChars": 1134,
+        "ms": 3880
+      },
+      {
+        "index": 6,
+        "promptChars": 9547,
+        "replyChars": 651,
+        "ms": 2772
+      },
+      {
+        "index": 7,
+        "promptChars": 9601,
+        "replyChars": 696,
+        "ms": 2754
+      },
+      {
+        "index": 8,
+        "promptChars": 9324,
+        "replyChars": 1003,
+        "ms": 3437
+      },
+      {
+        "index": 9,
+        "promptChars": 9289,
+        "replyChars": 1057,
+        "ms": 3614
+      },
+      {
+        "index": 10,
+        "promptChars": 9461,
+        "replyChars": 753,
+        "ms": 2585
+      },
+      {
+        "index": 11,
+        "promptChars": 9424,
+        "replyChars": 625,
+        "ms": 2387
+      },
+      {
+        "index": 12,
+        "promptChars": 9240,
+        "replyChars": 737,
+        "ms": 2823
+      },
+      {
+        "index": 13,
+        "promptChars": 9560,
+        "replyChars": 633,
+        "ms": 2574
+      },
+      {
+        "index": 14,
+        "promptChars": 9336,
+        "replyChars": 970,
+        "ms": 3342
+      },
+      {
+        "index": 15,
+        "promptChars": 9333,
+        "replyChars": 856,
+        "ms": 3218
+      },
+      {
+        "index": 16,
+        "promptChars": 9352,
+        "replyChars": 986,
+        "ms": 3531
+      },
+      {
+        "index": 17,
+        "promptChars": 9565,
+        "replyChars": 693,
+        "ms": 2690
+      },
+      {
+        "index": 18,
+        "promptChars": 9446,
+        "replyChars": 719,
+        "ms": 2472
+      },
+      {
+        "index": 19,
+        "promptChars": 9423,
+        "replyChars": 882,
+        "ms": 3068
+      },
+      {
+        "index": 21,
+        "promptChars": 9381,
+        "replyChars": 665,
+        "ms": 2458
+      },
+      {
+        "index": 23,
+        "promptChars": 9385,
+        "replyChars": 652,
+        "ms": 2457
+      },
+      {
+        "index": 24,
+        "promptChars": 9272,
+        "replyChars": 702,
+        "ms": 2787
+      },
+      {
+        "index": 26,
+        "promptChars": 9189,
+        "replyChars": 861,
+        "ms": 3248
+      },
+      {
+        "index": 27,
+        "promptChars": 9264,
+        "replyChars": 1164,
+        "ms": 3623
+      },
+      {
+        "index": 29,
+        "promptChars": 9331,
+        "replyChars": 980,
+        "ms": 3416
+      },
+      {
+        "index": 30,
+        "promptChars": 9509,
+        "replyChars": 661,
+        "ms": 2460
+      },
+      {
+        "index": 31,
+        "promptChars": 9305,
+        "replyChars": 577,
+        "ms": 2373
+      },
+      {
+        "index": 32,
+        "promptChars": 9334,
+        "replyChars": 1674,
+        "ms": 5497
+      },
+      {
+        "index": 33,
+        "promptChars": 9207,
+        "replyChars": 888,
+        "ms": 3091
+      },
+      {
+        "index": 36,
+        "promptChars": 9598,
+        "replyChars": 790,
+        "ms": 2907
+      },
+      {
+        "index": 37,
+        "promptChars": 9242,
+        "replyChars": 1091,
+        "ms": 3511
+      },
+      {
+        "index": 38,
+        "promptChars": 9250,
+        "replyChars": 781,
+        "ms": 2940
+      },
+      {
+        "index": 40,
+        "promptChars": 9327,
+        "replyChars": 889,
+        "ms": 3007
+      },
+      {
+        "index": 44,
+        "promptChars": 9259,
+        "replyChars": 678,
+        "ms": 2833
+      },
+      {
+        "index": 45,
+        "promptChars": 9380,
+        "replyChars": 642,
+        "ms": 2487
+      },
+      {
+        "index": 48,
+        "promptChars": 9250,
+        "replyChars": 784,
+        "ms": 2697
+      },
+      {
+        "index": 51,
+        "promptChars": 9546,
+        "replyChars": 595,
+        "ms": 2430
+      },
+      {
+        "index": 54,
+        "promptChars": 9541,
+        "replyChars": 897,
+        "ms": 3176
+      },
+      {
+        "index": 59,
+        "promptChars": 9377,
+        "replyChars": 892,
+        "ms": 3174
+      },
+      {
+        "index": 61,
+        "promptChars": 9368,
+        "replyChars": 992,
+        "ms": 3823
+      },
+      {
+        "index": 62,
+        "promptChars": 9528,
+        "replyChars": 822,
+        "ms": 3191
+      },
+      {
+        "index": 67,
+        "promptChars": 9371,
+        "replyChars": 1022,
+        "ms": 3658
+      },
+      {
+        "index": 71,
+        "promptChars": 9506,
+        "replyChars": 1224,
+        "ms": 4011
+      },
+      {
+        "index": 72,
+        "promptChars": 9385,
+        "replyChars": 888,
+        "ms": 2859
+      },
+      {
+        "index": 74,
+        "promptChars": 9294,
+        "replyChars": 627,
+        "ms": 2237
+      },
+      {
+        "index": 83,
+        "promptChars": 9421,
+        "replyChars": 640,
+        "ms": 2492
+      },
+      {
+        "index": 105,
+        "promptChars": 9623,
+        "replyChars": 742,
+        "ms": 2606
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed1:49970dc0",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9280,
+        "replyChars": 642,
+        "ms": 2467
+      },
+      {
+        "index": 1,
+        "promptChars": 9328,
+        "replyChars": 563,
+        "ms": 2052
+      },
+      {
+        "index": 2,
+        "promptChars": 9260,
+        "replyChars": 905,
+        "ms": 2917
+      },
+      {
+        "index": 3,
+        "promptChars": 9603,
+        "replyChars": 1170,
+        "ms": 3579
+      },
+      {
+        "index": 4,
+        "promptChars": 9106,
+        "replyChars": 789,
+        "ms": 2601
+      },
+      {
+        "index": 5,
+        "promptChars": 9373,
+        "replyChars": 811,
+        "ms": 2983
+      },
+      {
+        "index": 6,
+        "promptChars": 9263,
+        "replyChars": 1075,
+        "ms": 3567
+      },
+      {
+        "index": 7,
+        "promptChars": 9603,
+        "replyChars": 911,
+        "ms": 3149
+      },
+      {
+        "index": 8,
+        "promptChars": 9346,
+        "replyChars": 664,
+        "ms": 2653
+      },
+      {
+        "index": 9,
+        "promptChars": 9329,
+        "replyChars": 771,
+        "ms": 2895
+      },
+      {
+        "index": 10,
+        "promptChars": 9414,
+        "replyChars": 877,
+        "ms": 3121
+      },
+      {
+        "index": 11,
+        "promptChars": 9267,
+        "replyChars": 530,
+        "ms": 2093
+      },
+      {
+        "index": 12,
+        "promptChars": 9210,
+        "replyChars": 774,
+        "ms": 2781
+      },
+      {
+        "index": 13,
+        "promptChars": 9451,
+        "replyChars": 637,
+        "ms": 2293
+      },
+      {
+        "index": 14,
+        "promptChars": 9416,
+        "replyChars": 807,
+        "ms": 2895
+      },
+      {
+        "index": 15,
+        "promptChars": 9267,
+        "replyChars": 839,
+        "ms": 2903
+      },
+      {
+        "index": 16,
+        "promptChars": 9661,
+        "replyChars": 927,
+        "ms": 3248
+      },
+      {
+        "index": 17,
+        "promptChars": 9462,
+        "replyChars": 751,
+        "ms": 2740
+      },
+      {
+        "index": 18,
+        "promptChars": 9365,
+        "replyChars": 899,
+        "ms": 3057
+      },
+      {
+        "index": 19,
+        "promptChars": 9256,
+        "replyChars": 562,
+        "ms": 2189
+      },
+      {
+        "index": 21,
+        "promptChars": 9284,
+        "replyChars": 749,
+        "ms": 2750
+      },
+      {
+        "index": 23,
+        "promptChars": 9462,
+        "replyChars": 497,
+        "ms": 2167
+      },
+      {
+        "index": 24,
+        "promptChars": 9593,
+        "replyChars": 636,
+        "ms": 2541
+      },
+      {
+        "index": 26,
+        "promptChars": 9308,
+        "replyChars": 720,
+        "ms": 2815
+      },
+      {
+        "index": 27,
+        "promptChars": 9294,
+        "replyChars": 940,
+        "ms": 3218
+      },
+      {
+        "index": 29,
+        "promptChars": 9605,
+        "replyChars": 1027,
+        "ms": 3635
+      },
+      {
+        "index": 30,
+        "promptChars": 9336,
+        "replyChars": 627,
+        "ms": 2338
+      },
+      {
+        "index": 31,
+        "promptChars": 9513,
+        "replyChars": 724,
+        "ms": 2614
+      },
+      {
+        "index": 32,
+        "promptChars": 9270,
+        "replyChars": 685,
+        "ms": 2584
+      },
+      {
+        "index": 33,
+        "promptChars": 9306,
+        "replyChars": 823,
+        "ms": 2675
+      },
+      {
+        "index": 36,
+        "promptChars": 9563,
+        "replyChars": 741,
+        "ms": 2676
+      },
+      {
+        "index": 37,
+        "promptChars": 9284,
+        "replyChars": 978,
+        "ms": 3335
+      },
+      {
+        "index": 38,
+        "promptChars": 9326,
+        "replyChars": 862,
+        "ms": 3028
+      },
+      {
+        "index": 40,
+        "promptChars": 9554,
+        "replyChars": 774,
+        "ms": 2795
+      },
+      {
+        "index": 44,
+        "promptChars": 9304,
+        "replyChars": 744,
+        "ms": 2880
+      },
+      {
+        "index": 45,
+        "promptChars": 9362,
+        "replyChars": 749,
+        "ms": 2639
+      },
+      {
+        "index": 48,
+        "promptChars": 9335,
+        "replyChars": 903,
+        "ms": 3158
+      },
+      {
+        "index": 51,
+        "promptChars": 9327,
+        "replyChars": 874,
+        "ms": 2789
+      },
+      {
+        "index": 54,
+        "promptChars": 9306,
+        "replyChars": 907,
+        "ms": 3113
+      },
+      {
+        "index": 59,
+        "promptChars": 9334,
+        "replyChars": 883,
+        "ms": 3160
+      },
+      {
+        "index": 61,
+        "promptChars": 9335,
+        "replyChars": 867,
+        "ms": 3002
+      },
+      {
+        "index": 62,
+        "promptChars": 9445,
+        "replyChars": 724,
+        "ms": 2731
+      },
+      {
+        "index": 67,
+        "promptChars": 9327,
+        "replyChars": 775,
+        "ms": 3085
+      },
+      {
+        "index": 71,
+        "promptChars": 9506,
+        "replyChars": 1071,
+        "ms": 3678
+      },
+      {
+        "index": 72,
+        "promptChars": 9423,
+        "replyChars": 862,
+        "ms": 2667
+      },
+      {
+        "index": 74,
+        "promptChars": 9325,
+        "replyChars": 824,
+        "ms": 2660
+      },
+      {
+        "index": 83,
+        "promptChars": 9339,
+        "replyChars": 770,
+        "ms": 2698
+      },
+      {
+        "index": 105,
+        "promptChars": 9529,
+        "replyChars": 775,
+        "ms": 2770
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed1:87fa92c9",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9260,
+        "replyChars": 735,
+        "ms": 2582
+      },
+      {
+        "index": 1,
+        "promptChars": 9453,
+        "replyChars": 742,
+        "ms": 2334
+      },
+      {
+        "index": 2,
+        "promptChars": 9450,
+        "replyChars": 789,
+        "ms": 2827
+      },
+      {
+        "index": 3,
+        "promptChars": 9343,
+        "replyChars": 1509,
+        "ms": 4751
+      },
+      {
+        "index": 4,
+        "promptChars": 9251,
+        "replyChars": 777,
+        "ms": 2665
+      },
+      {
+        "index": 5,
+        "promptChars": 9458,
+        "replyChars": 820,
+        "ms": 2936
+      },
+      {
+        "index": 6,
+        "promptChars": 9313,
+        "replyChars": 996,
+        "ms": 3433
+      },
+      {
+        "index": 7,
+        "promptChars": 9252,
+        "replyChars": 698,
+        "ms": 2659
+      },
+      {
+        "index": 8,
+        "promptChars": 9273,
+        "replyChars": 835,
+        "ms": 2977
+      },
+      {
+        "index": 9,
+        "promptChars": 9414,
+        "replyChars": 999,
+        "ms": 3368
+      },
+      {
+        "index": 10,
+        "promptChars": 9413,
+        "replyChars": 688,
+        "ms": 2514
+      },
+      {
+        "index": 11,
+        "promptChars": 9314,
+        "replyChars": 741,
+        "ms": 2589
+      },
+      {
+        "index": 12,
+        "promptChars": 9381,
+        "replyChars": 1010,
+        "ms": 3549
+      },
+      {
+        "index": 13,
+        "promptChars": 9552,
+        "replyChars": 713,
+        "ms": 2743
+      },
+      {
+        "index": 14,
+        "promptChars": 9311,
+        "replyChars": 913,
+        "ms": 3166
+      },
+      {
+        "index": 15,
+        "promptChars": 9391,
+        "replyChars": 1061,
+        "ms": 3388
+      },
+      {
+        "index": 16,
+        "promptChars": 9398,
+        "replyChars": 775,
+        "ms": 2762
+      },
+      {
+        "index": 17,
+        "promptChars": 9520,
+        "replyChars": 742,
+        "ms": 2678
+      },
+      {
+        "index": 18,
+        "promptChars": 9498,
+        "replyChars": 866,
+        "ms": 3140
+      },
+      {
+        "index": 19,
+        "promptChars": 9322,
+        "replyChars": 952,
+        "ms": 3046
+      },
+      {
+        "index": 21,
+        "promptChars": 9275,
+        "replyChars": 761,
+        "ms": 2735
+      },
+      {
+        "index": 23,
+        "promptChars": 9473,
+        "replyChars": 613,
+        "ms": 2418
+      },
+      {
+        "index": 24,
+        "promptChars": 9303,
+        "replyChars": 795,
+        "ms": 2940
+      },
+      {
+        "index": 26,
+        "promptChars": 9545,
+        "replyChars": 804,
+        "ms": 2994
+      },
+      {
+        "index": 27,
+        "promptChars": 9619,
+        "replyChars": 893,
+        "ms": 2906
+      },
+      {
+        "index": 29,
+        "promptChars": 9587,
+        "replyChars": 785,
+        "ms": 2957
+      },
+      {
+        "index": 30,
+        "promptChars": 9467,
+        "replyChars": 631,
+        "ms": 2426
+      },
+      {
+        "index": 31,
+        "promptChars": 9252,
+        "replyChars": 752,
+        "ms": 2831
+      },
+      {
+        "index": 32,
+        "promptChars": 9529,
+        "replyChars": 804,
+        "ms": 2789
+      },
+      {
+        "index": 33,
+        "promptChars": 9261,
+        "replyChars": 714,
+        "ms": 2596
+      },
+      {
+        "index": 36,
+        "promptChars": 9318,
+        "replyChars": 798,
+        "ms": 2885
+      },
+      {
+        "index": 37,
+        "promptChars": 9282,
+        "replyChars": 1087,
+        "ms": 3398
+      },
+      {
+        "index": 38,
+        "promptChars": 9324,
+        "replyChars": 865,
+        "ms": 3112
+      },
+      {
+        "index": 40,
+        "promptChars": 9556,
+        "replyChars": 538,
+        "ms": 2207
+      },
+      {
+        "index": 44,
+        "promptChars": 9297,
+        "replyChars": 742,
+        "ms": 3049
+      },
+      {
+        "index": 45,
+        "promptChars": 9402,
+        "replyChars": 713,
+        "ms": 2716
+      },
+      {
+        "index": 48,
+        "promptChars": 9342,
+        "replyChars": 891,
+        "ms": 2944
+      },
+      {
+        "index": 51,
+        "promptChars": 9333,
+        "replyChars": 861,
+        "ms": 2958
+      },
+      {
+        "index": 54,
+        "promptChars": 9534,
+        "replyChars": 640,
+        "ms": 2583
+      },
+      {
+        "index": 59,
+        "promptChars": 9355,
+        "replyChars": 1050,
+        "ms": 3649
+      },
+      {
+        "index": 61,
+        "promptChars": 9325,
+        "replyChars": 709,
+        "ms": 2406
+      },
+      {
+        "index": 62,
+        "promptChars": 9267,
+        "replyChars": 555,
+        "ms": 2310
+      },
+      {
+        "index": 67,
+        "promptChars": 9455,
+        "replyChars": 677,
+        "ms": 2776
+      },
+      {
+        "index": 71,
+        "promptChars": 9198,
+        "replyChars": 1690,
+        "ms": 5394
+      },
+      {
+        "index": 72,
+        "promptChars": 9412,
+        "replyChars": 1054,
+        "ms": 3443
+      },
+      {
+        "index": 74,
+        "promptChars": 9376,
+        "replyChars": 829,
+        "ms": 2730
+      },
+      {
+        "index": 83,
+        "promptChars": 9217,
+        "replyChars": 928,
+        "ms": 3022
+      },
+      {
+        "index": 105,
+        "promptChars": 9336,
+        "replyChars": 763,
+        "ms": 2617
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed1:95c6c8a9",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9341,
+        "replyChars": 808,
+        "ms": 2927
+      },
+      {
+        "index": 1,
+        "promptChars": 9499,
+        "replyChars": 883,
+        "ms": 2981
+      },
+      {
+        "index": 2,
+        "promptChars": 9480,
+        "replyChars": 706,
+        "ms": 2584
+      },
+      {
+        "index": 3,
+        "promptChars": 9593,
+        "replyChars": 1089,
+        "ms": 3351
+      },
+      {
+        "index": 4,
+        "promptChars": 9340,
+        "replyChars": 701,
+        "ms": 2328
+      },
+      {
+        "index": 5,
+        "promptChars": 9417,
+        "replyChars": 548,
+        "ms": 2198
+      },
+      {
+        "index": 6,
+        "promptChars": 9271,
+        "replyChars": 765,
+        "ms": 2719
+      },
+      {
+        "index": 7,
+        "promptChars": 9273,
+        "replyChars": 751,
+        "ms": 2762
+      },
+      {
+        "index": 8,
+        "promptChars": 9598,
+        "replyChars": 808,
+        "ms": 3097
+      },
+      {
+        "index": 9,
+        "promptChars": 9412,
+        "replyChars": 781,
+        "ms": 2761
+      },
+      {
+        "index": 10,
+        "promptChars": 9348,
+        "replyChars": 761,
+        "ms": 2817
+      },
+      {
+        "index": 11,
+        "promptChars": 9288,
+        "replyChars": 856,
+        "ms": 3028
+      },
+      {
+        "index": 12,
+        "promptChars": 9314,
+        "replyChars": 870,
+        "ms": 3057
+      },
+      {
+        "index": 13,
+        "promptChars": 9245,
+        "replyChars": 629,
+        "ms": 2505
+      },
+      {
+        "index": 14,
+        "promptChars": 9418,
+        "replyChars": 560,
+        "ms": 2207
+      },
+      {
+        "index": 15,
+        "promptChars": 9379,
+        "replyChars": 1096,
+        "ms": 3712
+      },
+      {
+        "index": 16,
+        "promptChars": 9419,
+        "replyChars": 794,
+        "ms": 2829
+      },
+      {
+        "index": 17,
+        "promptChars": 9642,
+        "replyChars": 950,
+        "ms": 3280
+      },
+      {
+        "index": 18,
+        "promptChars": 9550,
+        "replyChars": 822,
+        "ms": 3061
+      },
+      {
+        "index": 19,
+        "promptChars": 9446,
+        "replyChars": 708,
+        "ms": 2460
+      },
+      {
+        "index": 21,
+        "promptChars": 9283,
+        "replyChars": 760,
+        "ms": 2654
+      },
+      {
+        "index": 23,
+        "promptChars": 9333,
+        "replyChars": 608,
+        "ms": 2376
+      },
+      {
+        "index": 24,
+        "promptChars": 9266,
+        "replyChars": 632,
+        "ms": 2501
+      },
+      {
+        "index": 26,
+        "promptChars": 9553,
+        "replyChars": 704,
+        "ms": 2707
+      },
+      {
+        "index": 27,
+        "promptChars": 9305,
+        "replyChars": 1149,
+        "ms": 3502
+      },
+      {
+        "index": 29,
+        "promptChars": 9333,
+        "replyChars": 655,
+        "ms": 2519
+      },
+      {
+        "index": 30,
+        "promptChars": 9385,
+        "replyChars": 771,
+        "ms": 2742
+      },
+      {
+        "index": 31,
+        "promptChars": 9541,
+        "replyChars": 929,
+        "ms": 3225
+      },
+      {
+        "index": 32,
+        "promptChars": 9611,
+        "replyChars": 793,
+        "ms": 2752
+      },
+      {
+        "index": 33,
+        "promptChars": 9356,
+        "replyChars": 706,
+        "ms": 2599
+      },
+      {
+        "index": 36,
+        "promptChars": 9284,
+        "replyChars": 805,
+        "ms": 2903
+      },
+      {
+        "index": 37,
+        "promptChars": 9328,
+        "replyChars": 1332,
+        "ms": 3950
+      },
+      {
+        "index": 38,
+        "promptChars": 9369,
+        "replyChars": 1048,
+        "ms": 3565
+      },
+      {
+        "index": 40,
+        "promptChars": 9334,
+        "replyChars": 626,
+        "ms": 2362
+      },
+      {
+        "index": 44,
+        "promptChars": 9428,
+        "replyChars": 864,
+        "ms": 3255
+      },
+      {
+        "index": 45,
+        "promptChars": 9410,
+        "replyChars": 741,
+        "ms": 2653
+      },
+      {
+        "index": 48,
+        "promptChars": 9483,
+        "replyChars": 916,
+        "ms": 3158
+      },
+      {
+        "index": 51,
+        "promptChars": 9314,
+        "replyChars": 889,
+        "ms": 3184
+      },
+      {
+        "index": 54,
+        "promptChars": 9562,
+        "replyChars": 584,
+        "ms": 2331
+      },
+      {
+        "index": 59,
+        "promptChars": 9319,
+        "replyChars": 1116,
+        "ms": 3945
+      },
+      {
+        "index": 61,
+        "promptChars": 9311,
+        "replyChars": 1383,
+        "ms": 4300
+      },
+      {
+        "index": 62,
+        "promptChars": 9240,
+        "replyChars": 519,
+        "ms": 2217
+      },
+      {
+        "index": 67,
+        "promptChars": 9464,
+        "replyChars": 917,
+        "ms": 3573
+      },
+      {
+        "index": 71,
+        "promptChars": 9337,
+        "replyChars": 2415,
+        "ms": 7661
+      },
+      {
+        "index": 72,
+        "promptChars": 9349,
+        "replyChars": 872,
+        "ms": 3058
+      },
+      {
+        "index": 74,
+        "promptChars": 9460,
+        "replyChars": 772,
+        "ms": 2562
+      },
+      {
+        "index": 83,
+        "promptChars": 9359,
+        "replyChars": 811,
+        "ms": 2802
+      },
+      {
+        "index": 105,
+        "promptChars": 9640,
+        "replyChars": 613,
+        "ms": 2134
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed2:4f947afa",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9392,
+        "replyChars": 835,
+        "ms": 3102
+      },
+      {
+        "index": 1,
+        "promptChars": 9396,
+        "replyChars": 1057,
+        "ms": 3159
+      },
+      {
+        "index": 2,
+        "promptChars": 9377,
+        "replyChars": 961,
+        "ms": 3175
+      },
+      {
+        "index": 3,
+        "promptChars": 9464,
+        "replyChars": 740,
+        "ms": 2578
+      },
+      {
+        "index": 4,
+        "promptChars": 9376,
+        "replyChars": 788,
+        "ms": 2559
+      },
+      {
+        "index": 5,
+        "promptChars": 9482,
+        "replyChars": 970,
+        "ms": 3337
+      },
+      {
+        "index": 6,
+        "promptChars": 9375,
+        "replyChars": 832,
+        "ms": 3052
+      },
+      {
+        "index": 7,
+        "promptChars": 9393,
+        "replyChars": 654,
+        "ms": 2536
+      },
+      {
+        "index": 8,
+        "promptChars": 9280,
+        "replyChars": 772,
+        "ms": 2898
+      },
+      {
+        "index": 9,
+        "promptChars": 9562,
+        "replyChars": 981,
+        "ms": 3599
+      },
+      {
+        "index": 10,
+        "promptChars": 9370,
+        "replyChars": 768,
+        "ms": 2772
+      },
+      {
+        "index": 11,
+        "promptChars": 9486,
+        "replyChars": 565,
+        "ms": 2224
+      },
+      {
+        "index": 12,
+        "promptChars": 9533,
+        "replyChars": 746,
+        "ms": 2741
+      },
+      {
+        "index": 13,
+        "promptChars": 9626,
+        "replyChars": 996,
+        "ms": 3502
+      },
+      {
+        "index": 14,
+        "promptChars": 9259,
+        "replyChars": 833,
+        "ms": 3161
+      },
+      {
+        "index": 15,
+        "promptChars": 9303,
+        "replyChars": 753,
+        "ms": 2721
+      },
+      {
+        "index": 16,
+        "promptChars": 9351,
+        "replyChars": 884,
+        "ms": 3127
+      },
+      {
+        "index": 17,
+        "promptChars": 9316,
+        "replyChars": 993,
+        "ms": 3477
+      },
+      {
+        "index": 18,
+        "promptChars": 9589,
+        "replyChars": 810,
+        "ms": 2850
+      },
+      {
+        "index": 19,
+        "promptChars": 9507,
+        "replyChars": 666,
+        "ms": 2430
+      },
+      {
+        "index": 21,
+        "promptChars": 9221,
+        "replyChars": 731,
+        "ms": 2611
+      },
+      {
+        "index": 23,
+        "promptChars": 9445,
+        "replyChars": 621,
+        "ms": 2424
+      },
+      {
+        "index": 24,
+        "promptChars": 9258,
+        "replyChars": 791,
+        "ms": 2942
+      },
+      {
+        "index": 26,
+        "promptChars": 9252,
+        "replyChars": 674,
+        "ms": 2807
+      },
+      {
+        "index": 27,
+        "promptChars": 9354,
+        "replyChars": 896,
+        "ms": 3079
+      },
+      {
+        "index": 29,
+        "promptChars": 9644,
+        "replyChars": 679,
+        "ms": 2649
+      },
+      {
+        "index": 30,
+        "promptChars": 9518,
+        "replyChars": 1187,
+        "ms": 3891
+      },
+      {
+        "index": 31,
+        "promptChars": 9321,
+        "replyChars": 783,
+        "ms": 2783
+      },
+      {
+        "index": 32,
+        "promptChars": 9316,
+        "replyChars": 750,
+        "ms": 2823
+      },
+      {
+        "index": 33,
+        "promptChars": 9435,
+        "replyChars": 866,
+        "ms": 2986
+      },
+      {
+        "index": 36,
+        "promptChars": 9340,
+        "replyChars": 800,
+        "ms": 2629
+      },
+      {
+        "index": 37,
+        "promptChars": 9366,
+        "replyChars": 808,
+        "ms": 2820
+      },
+      {
+        "index": 38,
+        "promptChars": 9274,
+        "replyChars": 554,
+        "ms": 2309
+      },
+      {
+        "index": 40,
+        "promptChars": 9324,
+        "replyChars": 665,
+        "ms": 2473
+      },
+      {
+        "index": 44,
+        "promptChars": 9457,
+        "replyChars": 781,
+        "ms": 3083
+      },
+      {
+        "index": 45,
+        "promptChars": 9334,
+        "replyChars": 789,
+        "ms": 2826
+      },
+      {
+        "index": 48,
+        "promptChars": 9381,
+        "replyChars": 787,
+        "ms": 2865
+      },
+      {
+        "index": 51,
+        "promptChars": 9205,
+        "replyChars": 712,
+        "ms": 2787
+      },
+      {
+        "index": 54,
+        "promptChars": 9426,
+        "replyChars": 760,
+        "ms": 2750
+      },
+      {
+        "index": 59,
+        "promptChars": 9412,
+        "replyChars": 902,
+        "ms": 3154
+      },
+      {
+        "index": 61,
+        "promptChars": 9407,
+        "replyChars": 1463,
+        "ms": 4585
+      },
+      {
+        "index": 62,
+        "promptChars": 9565,
+        "replyChars": 758,
+        "ms": 2902
+      },
+      {
+        "index": 67,
+        "promptChars": 9460,
+        "replyChars": 776,
+        "ms": 2794
+      },
+      {
+        "index": 71,
+        "promptChars": 9475,
+        "replyChars": 774,
+        "ms": 2969
+      },
+      {
+        "index": 72,
+        "promptChars": 9376,
+        "replyChars": 661,
+        "ms": 2334
+      },
+      {
+        "index": 74,
+        "promptChars": 9281,
+        "replyChars": 741,
+        "ms": 2505
+      },
+      {
+        "index": 83,
+        "promptChars": 9318,
+        "replyChars": 917,
+        "ms": 2959
+      },
+      {
+        "index": 105,
+        "promptChars": 9626,
+        "replyChars": 770,
+        "ms": 2630
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed2:68620465",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9264,
+        "replyChars": 953,
+        "ms": 3144
+      },
+      {
+        "index": 1,
+        "promptChars": 9364,
+        "replyChars": 705,
+        "ms": 2475
+      },
+      {
+        "index": 2,
+        "promptChars": 9298,
+        "replyChars": 1014,
+        "ms": 3171
+      },
+      {
+        "index": 3,
+        "promptChars": 9346,
+        "replyChars": 1101,
+        "ms": 3395
+      },
+      {
+        "index": 4,
+        "promptChars": 9265,
+        "replyChars": 815,
+        "ms": 2696
+      },
+      {
+        "index": 5,
+        "promptChars": 9288,
+        "replyChars": 847,
+        "ms": 2965
+      },
+      {
+        "index": 6,
+        "promptChars": 9357,
+        "replyChars": 852,
+        "ms": 3034
+      },
+      {
+        "index": 7,
+        "promptChars": 9392,
+        "replyChars": 781,
+        "ms": 2917
+      },
+      {
+        "index": 8,
+        "promptChars": 9237,
+        "replyChars": 816,
+        "ms": 3020
+      },
+      {
+        "index": 9,
+        "promptChars": 9296,
+        "replyChars": 1071,
+        "ms": 3679
+      },
+      {
+        "index": 10,
+        "promptChars": 9408,
+        "replyChars": 802,
+        "ms": 2687
+      },
+      {
+        "index": 11,
+        "promptChars": 9355,
+        "replyChars": 598,
+        "ms": 2260
+      },
+      {
+        "index": 12,
+        "promptChars": 9269,
+        "replyChars": 885,
+        "ms": 3075
+      },
+      {
+        "index": 13,
+        "promptChars": 9520,
+        "replyChars": 730,
+        "ms": 2906
+      },
+      {
+        "index": 14,
+        "promptChars": 9257,
+        "replyChars": 840,
+        "ms": 3136
+      },
+      {
+        "index": 15,
+        "promptChars": 9429,
+        "replyChars": 1025,
+        "ms": 3419
+      },
+      {
+        "index": 16,
+        "promptChars": 9413,
+        "replyChars": 590,
+        "ms": 2395
+      },
+      {
+        "index": 17,
+        "promptChars": 9648,
+        "replyChars": 822,
+        "ms": 2957
+      },
+      {
+        "index": 18,
+        "promptChars": 9449,
+        "replyChars": 810,
+        "ms": 2869
+      },
+      {
+        "index": 19,
+        "promptChars": 9366,
+        "replyChars": 818,
+        "ms": 2958
+      },
+      {
+        "index": 21,
+        "promptChars": 9548,
+        "replyChars": 678,
+        "ms": 2409
+      },
+      {
+        "index": 23,
+        "promptChars": 9456,
+        "replyChars": 701,
+        "ms": 2606
+      },
+      {
+        "index": 24,
+        "promptChars": 9559,
+        "replyChars": 644,
+        "ms": 2473
+      },
+      {
+        "index": 26,
+        "promptChars": 9501,
+        "replyChars": 732,
+        "ms": 2913
+      },
+      {
+        "index": 27,
+        "promptChars": 9309,
+        "replyChars": 907,
+        "ms": 2969
+      },
+      {
+        "index": 29,
+        "promptChars": 9247,
+        "replyChars": 815,
+        "ms": 2946
+      },
+      {
+        "index": 30,
+        "promptChars": 9525,
+        "replyChars": 777,
+        "ms": 2573
+      },
+      {
+        "index": 31,
+        "promptChars": 9180,
+        "replyChars": 791,
+        "ms": 2720
+      },
+      {
+        "index": 32,
+        "promptChars": 9364,
+        "replyChars": 625,
+        "ms": 2497
+      },
+      {
+        "index": 33,
+        "promptChars": 9251,
+        "replyChars": 625,
+        "ms": 2407
+      },
+      {
+        "index": 36,
+        "promptChars": 9258,
+        "replyChars": 772,
+        "ms": 2891
+      },
+      {
+        "index": 37,
+        "promptChars": 9322,
+        "replyChars": 903,
+        "ms": 3044
+      },
+      {
+        "index": 38,
+        "promptChars": 9316,
+        "replyChars": 704,
+        "ms": 2619
+      },
+      {
+        "index": 40,
+        "promptChars": 9296,
+        "replyChars": 660,
+        "ms": 2521
+      },
+      {
+        "index": 44,
+        "promptChars": 9281,
+        "replyChars": 1057,
+        "ms": 3804
+      },
+      {
+        "index": 45,
+        "promptChars": 9495,
+        "replyChars": 669,
+        "ms": 2461
+      },
+      {
+        "index": 48,
+        "promptChars": 9274,
+        "replyChars": 837,
+        "ms": 2661
+      },
+      {
+        "index": 51,
+        "promptChars": 9287,
+        "replyChars": 944,
+        "ms": 3363
+      },
+      {
+        "index": 54,
+        "promptChars": 9324,
+        "replyChars": 924,
+        "ms": 3031
+      },
+      {
+        "index": 59,
+        "promptChars": 9573,
+        "replyChars": 788,
+        "ms": 2865
+      },
+      {
+        "index": 61,
+        "promptChars": 9286,
+        "replyChars": 1217,
+        "ms": 4031
+      },
+      {
+        "index": 62,
+        "promptChars": 9566,
+        "replyChars": 612,
+        "ms": 2457
+      },
+      {
+        "index": 67,
+        "promptChars": 9453,
+        "replyChars": 692,
+        "ms": 2698
+      },
+      {
+        "index": 71,
+        "promptChars": 9246,
+        "replyChars": 1485,
+        "ms": 4760
+      },
+      {
+        "index": 72,
+        "promptChars": 9665,
+        "replyChars": 880,
+        "ms": 3143
+      },
+      {
+        "index": 74,
+        "promptChars": 9588,
+        "replyChars": 765,
+        "ms": 2644
+      },
+      {
+        "index": 83,
+        "promptChars": 9312,
+        "replyChars": 580,
+        "ms": 2327
+      },
+      {
+        "index": 105,
+        "promptChars": 9335,
+        "replyChars": 626,
+        "ms": 2391
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "seed2:b6d2ed0b",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 9593,
+        "replyChars": 632,
+        "ms": 2472
+      },
+      {
+        "index": 1,
+        "promptChars": 9397,
+        "replyChars": 821,
+        "ms": 2679
+      },
+      {
+        "index": 2,
+        "promptChars": 9554,
+        "replyChars": 824,
+        "ms": 2801
+      },
+      {
+        "index": 3,
+        "promptChars": 9358,
+        "replyChars": 1071,
+        "ms": 3229
+      },
+      {
+        "index": 4,
+        "promptChars": 9422,
+        "replyChars": 627,
+        "ms": 2215
+      },
+      {
+        "index": 5,
+        "promptChars": 9548,
+        "replyChars": 1010,
+        "ms": 3356
+      },
+      {
+        "index": 6,
+        "promptChars": 9401,
+        "replyChars": 627,
+        "ms": 2355
+      },
+      {
+        "index": 7,
+        "promptChars": 9582,
+        "replyChars": 794,
+        "ms": 3052
+      },
+      {
+        "index": 8,
+        "promptChars": 9475,
+        "replyChars": 744,
+        "ms": 2700
+      },
+      {
+        "index": 9,
+        "promptChars": 9356,
+        "replyChars": 870,
+        "ms": 3138
+      },
+      {
+        "index": 10,
+        "promptChars": 9450,
+        "replyChars": 729,
+        "ms": 2727
+      },
+      {
+        "index": 11,
+        "promptChars": 9471,
+        "replyChars": 611,
+        "ms": 2296
+      },
+      {
+        "index": 12,
+        "promptChars": 9482,
+        "replyChars": 793,
+        "ms": 2868
+      },
+      {
+        "index": 13,
+        "promptChars": 9460,
+        "replyChars": 1008,
+        "ms": 3554
+      },
+      {
+        "index": 14,
+        "promptChars": 9439,
+        "replyChars": 563,
+        "ms": 2085
+      },
+      {
+        "index": 15,
+        "promptChars": 9190,
+        "replyChars": 704,
+        "ms": 2820
+      },
+      {
+        "index": 16,
+        "promptChars": 9322,
+        "replyChars": 1003,
+        "ms": 3452
+      },
+      {
+        "index": 17,
+        "promptChars": 9373,
+        "replyChars": 789,
+        "ms": 2916
+      },
+      {
+        "index": 18,
+        "promptChars": 9510,
+        "replyChars": 948,
+        "ms": 3125
+      },
+      {
+        "index": 19,
+        "promptChars": 9411,
+        "replyChars": 880,
+        "ms": 3017
+      },
+      {
+        "index": 21,
+        "promptChars": 9181,
+        "replyChars": 675,
+        "ms": 2512
+      },
+      {
+        "index": 23,
+        "promptChars": 9524,
+        "replyChars": 747,
+        "ms": 2692
+      },
+      {
+        "index": 24,
+        "promptChars": 9252,
+        "replyChars": 582,
+        "ms": 2393
+      },
+      {
+        "index": 26,
+        "promptChars": 9160,
+        "replyChars": 897,
+        "ms": 3185
+      },
+      {
+        "index": 27,
+        "promptChars": 9423,
+        "replyChars": 1022,
+        "ms": 3336
+      },
+      {
+        "index": 29,
+        "promptChars": 9335,
+        "replyChars": 795,
+        "ms": 2882
+      },
+      {
+        "index": 30,
+        "promptChars": 9447,
+        "replyChars": 829,
+        "ms": 2851
+      },
+      {
+        "index": 31,
+        "promptChars": 9334,
+        "replyChars": 739,
+        "ms": 2785
+      },
+      {
+        "index": 32,
+        "promptChars": 9283,
+        "replyChars": 852,
+        "ms": 3038
+      },
+      {
+        "index": 33,
+        "promptChars": 9387,
+        "replyChars": 653,
+        "ms": 2412
+      },
+      {
+        "index": 36,
+        "promptChars": 9446,
+        "replyChars": 711,
+        "ms": 2457
+      },
+      {
+        "index": 37,
+        "promptChars": 9441,
+        "replyChars": 910,
+        "ms": 3105
+      },
+      {
+        "index": 38,
+        "promptChars": 9551,
+        "replyChars": 1655,
+        "ms": 4994
+      },
+      {
+        "index": 40,
+        "promptChars": 9532,
+        "replyChars": 850,
+        "ms": 2906
+      },
+      {
+        "index": 44,
+        "promptChars": 9336,
+        "replyChars": 742,
+        "ms": 2714
+      },
+      {
+        "index": 45,
+        "promptChars": 9279,
+        "replyChars": 620,
+        "ms": 2337
+      },
+      {
+        "index": 48,
+        "promptChars": 9075,
+        "replyChars": 908,
+        "ms": 2859
+      },
+      {
+        "index": 51,
+        "promptChars": 9291,
+        "replyChars": 864,
+        "ms": 3078
+      },
+      {
+        "index": 54,
+        "promptChars": 9354,
+        "replyChars": 897,
+        "ms": 3127
+      },
+      {
+        "index": 59,
+        "promptChars": 9379,
+        "replyChars": 913,
+        "ms": 3222
+      },
+      {
+        "index": 61,
+        "promptChars": 9571,
+        "replyChars": 1003,
+        "ms": 3411
+      },
+      {
+        "index": 62,
+        "promptChars": 9267,
+        "replyChars": 541,
+        "ms": 2278
+      },
+      {
+        "index": 67,
+        "promptChars": 9361,
+        "replyChars": 1048,
+        "ms": 3786
+      },
+      {
+        "index": 71,
+        "promptChars": 9423,
+        "replyChars": 756,
+        "ms": 2702
+      },
+      {
+        "index": 72,
+        "promptChars": 9428,
+        "replyChars": 1995,
+        "ms": 5502
+      },
+      {
+        "index": 74,
+        "promptChars": 9529,
+        "replyChars": 764,
+        "ms": 2577
+      },
+      {
+        "index": 83,
+        "promptChars": 9413,
+        "replyChars": 1107,
+        "ms": 3564
+      },
+      {
+        "index": 105,
+        "promptChars": 9364,
+        "replyChars": 772,
+        "ms": 2480
+      }
+    ]
+  },
+  {
+    "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+    "mode": "fewshot",
+    "rows": [
+      {
+        "index": 0,
+        "promptChars": 25322,
+        "replyChars": 647,
+        "ms": 3156
+      },
+      {
+        "index": 1,
+        "promptChars": 25319,
+        "replyChars": 553,
+        "ms": 1652
+      },
+      {
+        "index": 2,
+        "promptChars": 25323,
+        "replyChars": 497,
+        "ms": 1523
+      },
+      {
+        "index": 3,
+        "promptChars": 25348,
+        "replyChars": 528,
+        "ms": 1653
+      },
+      {
+        "index": 4,
+        "promptChars": 25289,
+        "replyChars": 423,
+        "ms": 1317
+      },
+      {
+        "index": 5,
+        "promptChars": 25333,
+        "replyChars": 549,
+        "ms": 1865
+      },
+      {
+        "index": 6,
+        "promptChars": 25282,
+        "replyChars": 549,
+        "ms": 1707
+      },
+      {
+        "index": 7,
+        "promptChars": 25339,
+        "replyChars": 336,
+        "ms": 1217
+      },
+      {
+        "index": 8,
+        "promptChars": 25351,
+        "replyChars": 460,
+        "ms": 1487
+      },
+      {
+        "index": 9,
+        "promptChars": 25299,
+        "replyChars": 541,
+        "ms": 1771
+      },
+      {
+        "index": 10,
+        "promptChars": 25324,
+        "replyChars": 342,
+        "ms": 1102
+      },
+      {
+        "index": 11,
+        "promptChars": 25304,
+        "replyChars": 466,
+        "ms": 1462
+      },
+      {
+        "index": 12,
+        "promptChars": 25309,
+        "replyChars": 522,
+        "ms": 1668
+      },
+      {
+        "index": 13,
+        "promptChars": 25343,
+        "replyChars": 418,
+        "ms": 1348
+      },
+      {
+        "index": 14,
+        "promptChars": 25317,
+        "replyChars": 624,
+        "ms": 1822
+      },
+      {
+        "index": 15,
+        "promptChars": 25345,
+        "replyChars": 713,
+        "ms": 2010
+      },
+      {
+        "index": 16,
+        "promptChars": 25415,
+        "replyChars": 572,
+        "ms": 1822
+      },
+      {
+        "index": 17,
+        "promptChars": 25392,
+        "replyChars": 506,
+        "ms": 1554
+      },
+      {
+        "index": 18,
+        "promptChars": 25358,
+        "replyChars": 649,
+        "ms": 1836
+      },
+      {
+        "index": 19,
+        "promptChars": 25319,
+        "replyChars": 449,
+        "ms": 1502
+      },
+      {
+        "index": 21,
+        "promptChars": 25304,
+        "replyChars": 372,
+        "ms": 1239
+      },
+      {
+        "index": 23,
+        "promptChars": 25317,
+        "replyChars": 505,
+        "ms": 1530
+      },
+      {
+        "index": 24,
+        "promptChars": 25310,
+        "replyChars": 285,
+        "ms": 1049
+      },
+      {
+        "index": 26,
+        "promptChars": 25287,
+        "replyChars": 661,
+        "ms": 2063
+      },
+      {
+        "index": 27,
+        "promptChars": 25333,
+        "replyChars": 697,
+        "ms": 2042
+      },
+      {
+        "index": 29,
+        "promptChars": 25366,
+        "replyChars": 548,
+        "ms": 1797
+      },
+      {
+        "index": 30,
+        "promptChars": 25378,
+        "replyChars": 364,
+        "ms": 1138
+      },
+      {
+        "index": 31,
+        "promptChars": 25277,
+        "replyChars": 351,
+        "ms": 1215
+      },
+      {
+        "index": 32,
+        "promptChars": 25334,
+        "replyChars": 713,
+        "ms": 2282
+      },
+      {
+        "index": 33,
+        "promptChars": 25283,
+        "replyChars": 747,
+        "ms": 2371
+      },
+      {
+        "index": 36,
+        "promptChars": 25348,
+        "replyChars": 612,
+        "ms": 1820
+      },
+      {
+        "index": 37,
+        "promptChars": 25341,
+        "replyChars": 931,
+        "ms": 2570
+      },
+      {
+        "index": 38,
+        "promptChars": 25331,
+        "replyChars": 663,
+        "ms": 2074
+      },
+      {
+        "index": 40,
+        "promptChars": 25287,
+        "replyChars": 433,
+        "ms": 1495
+      },
+      {
+        "index": 44,
+        "promptChars": 25347,
+        "replyChars": 474,
+        "ms": 1588
+      },
+      {
+        "index": 45,
+        "promptChars": 25315,
+        "replyChars": 286,
+        "ms": 1039
+      },
+      {
+        "index": 48,
+        "promptChars": 25291,
+        "replyChars": 601,
+        "ms": 1788
+      },
+      {
+        "index": 51,
+        "promptChars": 25270,
+        "replyChars": 460,
+        "ms": 1348
+      },
+      {
+        "index": 54,
+        "promptChars": 25280,
+        "replyChars": 605,
+        "ms": 1993
+      },
+      {
+        "index": 59,
+        "promptChars": 25364,
+        "replyChars": 582,
+        "ms": 1767
+      },
+      {
+        "index": 61,
+        "promptChars": 25338,
+        "replyChars": 590,
+        "ms": 1882
+      },
+      {
+        "index": 62,
+        "promptChars": 25324,
+        "replyChars": 293,
+        "ms": 1062
+      },
+      {
+        "index": 67,
+        "promptChars": 25375,
+        "replyChars": 492,
+        "ms": 1601
+      },
+      {
+        "index": 71,
+        "promptChars": 25255,
+        "replyChars": 481,
+        "ms": 1493
+      },
+      {
+        "index": 72,
+        "promptChars": 25404,
+        "replyChars": 580,
+        "ms": 1934
+      },
+      {
+        "index": 74,
+        "promptChars": 25388,
+        "replyChars": 345,
+        "ms": 1019
+      },
+      {
+        "index": 83,
+        "promptChars": 25292,
+        "replyChars": 395,
+        "ms": 1351
+      },
+      {
+        "index": 105,
+        "promptChars": 25371,
+        "replyChars": 431,
+        "ms": 1244
+      }
+    ]
+  }
+]
