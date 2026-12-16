@@ -10,7 +10,7 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
-- [Plain few-shot matches a HarnessKG memory's 20-point lift on a 9B executor, and seven builder turns of evolution do not beat a seed build](2026-12-16-harnesskg-weaker-executor.html)
+- [Three general Pi memory extensions match a HarnessKG memory on a 9B executor, plain few-shot does too, and seven builder turns of evolution do not beat a seed build](2026-12-16-harnesskg-weaker-executor.html)
 
 - [Jeveration is fast on a 3090, but one of eight prompts fails the visual smoke test](2026-12-08-jeveration-smoke.html)
 

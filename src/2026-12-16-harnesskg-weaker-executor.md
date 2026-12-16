@@ -1,4 +1,4 @@
-# Plain few-shot matches a HarnessKG memory's 20-point lift on a 9B executor, and seven builder turns of evolution do not beat a seed build
+# Three general Pi memory extensions match a HarnessKG memory on a 9B executor, plain few-shot does too, and seven builder turns of evolution do not beat a seed build
 
 *Status: complete, three search seeds on one dataset. A builder-authored hypergraph memory is compared with no memory on three executors, and each search's winner with its own generation-0 build on 240 held-out items: the memory adds 20 to 22 points for every executor (p < 10⁻⁷), and the winners differ from the better seed build of their run by −1, +5 and −2 items (p ≥ 0.23). On the 9B executor the same 120 training items as plain few-shot or nearest-neighbour examples score 80.8% and 79.2%, and no winner is distinguishable from either (p ≥ 0.13). Three general Pi memory extensions given the same training items score 84.2% to 85.0% there, each above Pi with no tools (p < 10⁻¹²); the winners trail them by 2 to 12 items and the pre-set rule returns indeterminate for all three.*
 
