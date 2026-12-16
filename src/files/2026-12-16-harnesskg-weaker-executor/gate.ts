@@ -2,11 +2,13 @@
  * Throwaway executor-selection gate (not part of the package). Calls candidate executors through the
  * package's own createExecutor + kernel prompt/parser, so parseOk here means what it means in /hkg-evolve.
  *   /hkg-gate <gate.json>   {models, valPath, labelsPath, graphPath?, modes, concurrency, out}
- * Modes: "zeroshot" (label list only) and "frozen" (context rendered from an existing graph.json).
+ * Modes: "zeroshot" (label list only), "frozen" (context rendered from an existing graph.json), and
+ * "fewshot" / "knn" (training items with no graph; need trainPath, see baselines.ts).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { createBaselines } from "./baselines.ts";
 import { createExecutor } from "/home/user/Desktop/gavmor/pi-hypergraph-memory/extensions/pi-bridge.ts";
 import {
   callExecutorWithRetry,
@@ -24,6 +26,7 @@ interface GateConfig {
   models: string[];
   valPath: string;
   labelsPath: string;
+  trainPath?: string;
   graphPath?: string;
   /** Named graphs; a mode equal to a key here renders context from that graph. */
   graphs?: Record<string, string>;
@@ -56,6 +59,9 @@ export default function gate(pi: ExtensionAPI) {
       const val = await readJsonl(abs(cfg.valPath));
       const labels = await readLabels(abs(cfg.labelsPath));
       const zsContext = `**Valid diagnoses** (answer with exactly one, copied verbatim):\n${labels.map((l) => `- ${l}`).join("\n")}`;
+      const baselines = cfg.trainPath
+        ? createBaselines(await readJsonl(abs(cfg.trainPath)), zsContext)
+        : null;
       const results: unknown[] = [];
 
       await Promise.all(
@@ -71,9 +77,11 @@ export default function gate(pi: ExtensionAPI) {
             const t0 = Date.now();
             const rows = await pool(val, cfg.concurrency, async (item) => {
               const graphPath = cfg.graphs?.[mode] ?? (mode === "frozen" ? cfg.graphPath : undefined);
-              if (mode !== "zeroshot" && !graphPath) throw new Error(`no graph for mode "${mode}"`);
+              const baseline =
+                mode === "fewshot" ? baselines?.fewshot() : mode === "knn" ? baselines?.knn(item.text) : undefined;
+              if (mode !== "zeroshot" && !graphPath && !baseline) throw new Error(`no context for mode "${mode}"`);
               const rendered = graphPath ? await renderFrozen(abs(graphPath), item.text) : null;
-              const prompt = formatExecutorPrompt(rendered?.context ?? zsContext, item.text);
+              const prompt = formatExecutorPrompt(baseline ?? rendered?.context ?? zsContext, item.text);
               const started = Date.now();
               try {
                 // Same temperature/maxTokens defaults as the search; fewer retries so a broken model fails fast.

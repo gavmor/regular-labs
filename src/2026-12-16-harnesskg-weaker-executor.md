@@ -47,6 +47,11 @@ The train split is the one used by the Haiku search, byte for byte. V and test a
 - *Generation-0 builds*: the two seed graphs of each search run, six in all.
 - *Winners*: the graph each of the three search runs returns.
 - *Reverse transfer*: the winner with the highest selection score of the three, served unmodified to Haiku 4.5.
+- *Few-shot*: the list of 24 valid diagnoses, then all 120 training items as case-and-diagnosis blocks in file order, the same context for every query. It is 24,713 characters, against the 9,000-character budget of a memory context.
+- *Nearest-neighbour examples*: the list of valid diagnoses, then the training items nearest the query, closest first, for as long as the context stays inside the memory's 9,000-character budget. That admits 38 to 43 of the 120 on the validation items. The ranker is the package's default, the one the memory uses to pick its own example cases.
+- *Nearest neighbour's label*: the label of the single nearest training item under that ranker, with no executor call.
+
+The three baseline arms use the memory's own example format, section header and instruction-prefix stripping, and they run on the 9B executor only. They are added after the memory arms' test results are known; their definitions and decision rule are committed before they are run on the test items.
 
 The search runs three times, with seeds 0, 1 and 2, a budget of 9 × 125 = 1,125 executor calls and at most 9 builder turns each. The seed also sets the fold shuffle, so each run has its own F₀ and V_sel partition of the same 125 items.
 
@@ -56,6 +61,7 @@ The search runs three times, with seeds 0, 1 and 2, a budget of 9 × 125 = 1,125
 
 - *Transfer*, per executor: the Haiku-selected graph transfers if it beats zero-shot on the same items with p < 0.05 on an exact two-sided sign test over discordant pairs.
 - *Evolution against generation 0*, per run, on the 240 test items: the comparison is the winner against the better of the run's two seed builds by selection score, which is what the search returns if no generation is ever promoted. Evolution **beats** generation 0 if the winner is not a seed build and wins the paired sign test at p < 0.05. It **returns generation 0** if the winner is a seed build. Anything else is **indeterminate**.
+- *Memory against a baseline*, per baseline, on the 240 test items with the 9B executor: each of the three search winners is compared with the baseline by the same paired sign test. Memory **beats** the baseline if all three winners win at p < 0.05. The baseline **beats** memory if it wins against all three at p < 0.05. Anything else is **indeterminate**.
 - *The gate*: each promotion with a negative V_sel delta against its parent is a **stepping stone** if the run's winner is that candidate or descends from it, **recovered** if a promoted descendant reaches the V_sel of the candidate it replaced without winning, and a **dead end** otherwise. A non-negative-V_sel gate **prunes a stepping stone** if any winner descends from such a promotion. It **saves turns** if none does and at least one builder turn is spent under such a lineage. If no promotion lowers V_sel in three runs, the gate never fires and the question is **indeterminate**.
 
 ## Results
