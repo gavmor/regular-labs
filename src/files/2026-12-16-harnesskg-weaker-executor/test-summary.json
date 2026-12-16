@@ -1,0 +1,341 @@
+{
+ "arms": {
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|zeroshot": {
+   "n": 240,
+   "correct": 138,
+   "acc": 0.575,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|haiku-graph": {
+   "n": 240,
+   "correct": 187,
+   "acc": 0.7791666666666667,
+   "parsed": 239,
+   "errors": 1
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed1:49970dc0": {
+   "n": 240,
+   "correct": 188,
+   "acc": 0.7833333333333333,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed1:87fa92c9": {
+   "n": 240,
+   "correct": 190,
+   "acc": 0.7916666666666666,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed1:95c6c8a9": {
+   "n": 240,
+   "correct": 195,
+   "acc": 0.8125,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed0:87db765e": {
+   "n": 240,
+   "correct": 194,
+   "acc": 0.8083333333333333,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed0:5c0cec00": {
+   "n": 240,
+   "correct": 201,
+   "acc": 0.8375,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed0:bc23ff5e": {
+   "n": 240,
+   "correct": 200,
+   "acc": 0.8333333333333334,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed2:68620465": {
+   "n": 240,
+   "correct": 188,
+   "acc": 0.7833333333333333,
+   "parsed": 240,
+   "errors": 0
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed2:b6d2ed0b": {
+   "n": 240,
+   "correct": 194,
+   "acc": 0.8083333333333333,
+   "parsed": 239,
+   "errors": 1
+  },
+  "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0|seed2:4f947afa": {
+   "n": 240,
+   "correct": 192,
+   "acc": 0.8,
+   "parsed": 240,
+   "errors": 0
+  },
+  "anthropic/claude-haiku-4-5|zeroshot": {
+   "n": 240,
+   "correct": 146,
+   "acc": 0.6083333333333333,
+   "parsed": 240,
+   "errors": 0
+  },
+  "anthropic/claude-haiku-4-5|haiku-graph": {
+   "n": 240,
+   "correct": 199,
+   "acc": 0.8291666666666667,
+   "parsed": 240,
+   "errors": 0
+  },
+  "anthropic/claude-haiku-4-5|seed2:4f947afa": {
+   "n": 240,
+   "correct": 208,
+   "acc": 0.8666666666666667,
+   "parsed": 240,
+   "errors": 0
+  },
+  "groq/openai/gpt-oss-20b|zeroshot": {
+   "n": 240,
+   "correct": 141,
+   "acc": 0.5875,
+   "parsed": 240,
+   "errors": 0
+  },
+  "groq/openai/gpt-oss-20b|haiku-graph": {
+   "n": 240,
+   "correct": 194,
+   "acc": 0.8083333333333333,
+   "parsed": 239,
+   "errors": 0
+  }
+ },
+ "transfer": [
+  {
+   "model": "anthropic/claude-haiku-4-5",
+   "gained": 67,
+   "lost": 14,
+   "p": 1.8890284038209312e-09
+  },
+  {
+   "model": "groq/openai/gpt-oss-20b",
+   "gained": 63,
+   "lost": 10,
+   "p": 1.5535957242568204e-10
+  },
+  {
+   "model": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+   "gained": 66,
+   "lost": 17,
+   "p": 5.602931385052865e-08
+  }
+ ],
+ "runs": [
+  {
+   "run": 0,
+   "winner": "bc23ff5e",
+   "winner_op": "mutate",
+   "winner_gen": 1,
+   "better_seed": "5c0cec00",
+   "other_seed": "87db765e",
+   "vsel": {
+    "5c0cec00": 0.79,
+    "87db765e": 0.75,
+    "bc23ff5e": 0.81
+   },
+   "f0": {
+    "5c0cec00": 0.92,
+    "87db765e": 0.96,
+    "bc23ff5e": 0.96
+   },
+   "test": {
+    "5c0cec00": {
+     "n": 240,
+     "correct": 201,
+     "acc": 0.8375,
+     "parsed": 240,
+     "errors": 0
+    },
+    "87db765e": {
+     "n": 240,
+     "correct": 194,
+     "acc": 0.8083333333333333,
+     "parsed": 240,
+     "errors": 0
+    },
+    "bc23ff5e": {
+     "n": 240,
+     "correct": 200,
+     "acc": 0.8333333333333334,
+     "parsed": 240,
+     "errors": 0
+    }
+   },
+   "winner_vs_better_seed": {
+    "gained": 2,
+    "lost": 3,
+    "p": 1.0
+   },
+   "winner_vs_other_seed": {
+    "gained": 16,
+    "lost": 10,
+    "p": 0.32693958282470703
+   },
+   "seed_spread": {
+    "gained": 14,
+    "lost": 7,
+    "p": 0.18924713134765625
+   },
+   "winner_vs_zeroshot": {
+    "gained": 70,
+    "lost": 8,
+    "p": 1.7449045276511964e-13
+   }
+  },
+  {
+   "run": 1,
+   "winner": "95c6c8a9",
+   "winner_op": "mutate",
+   "winner_gen": 1,
+   "better_seed": "87fa92c9",
+   "other_seed": "49970dc0",
+   "vsel": {
+    "87fa92c9": 0.82,
+    "49970dc0": 0.77,
+    "95c6c8a9": 0.82
+   },
+   "f0": {
+    "87fa92c9": 0.8,
+    "49970dc0": 0.88,
+    "95c6c8a9": 0.88
+   },
+   "test": {
+    "87fa92c9": {
+     "n": 240,
+     "correct": 190,
+     "acc": 0.7916666666666666,
+     "parsed": 240,
+     "errors": 0
+    },
+    "49970dc0": {
+     "n": 240,
+     "correct": 188,
+     "acc": 0.7833333333333333,
+     "parsed": 240,
+     "errors": 0
+    },
+    "95c6c8a9": {
+     "n": 240,
+     "correct": 195,
+     "acc": 0.8125,
+     "parsed": 240,
+     "errors": 0
+    }
+   },
+   "winner_vs_better_seed": {
+    "gained": 8,
+    "lost": 3,
+    "p": 0.2265625
+   },
+   "winner_vs_other_seed": {
+    "gained": 15,
+    "lost": 8,
+    "p": 0.21003961563110352
+   },
+   "seed_spread": {
+    "gained": 11,
+    "lost": 9,
+    "p": 0.8238029479980469
+   },
+   "winner_vs_zeroshot": {
+    "gained": 64,
+    "lost": 7,
+    "p": 1.2596743309903347e-12
+   }
+  },
+  {
+   "run": 2,
+   "winner": "4f947afa",
+   "winner_op": "crossover",
+   "winner_gen": 5,
+   "better_seed": "b6d2ed0b",
+   "other_seed": "68620465",
+   "vsel": {
+    "b6d2ed0b": 0.8,
+    "68620465": 0.75,
+    "4f947afa": 0.83
+   },
+   "f0": {
+    "b6d2ed0b": 0.84,
+    "68620465": 0.88,
+    "4f947afa": 0.88
+   },
+   "test": {
+    "b6d2ed0b": {
+     "n": 240,
+     "correct": 194,
+     "acc": 0.8083333333333333,
+     "parsed": 239,
+     "errors": 1
+    },
+    "68620465": {
+     "n": 240,
+     "correct": 188,
+     "acc": 0.7833333333333333,
+     "parsed": 240,
+     "errors": 0
+    },
+    "4f947afa": {
+     "n": 240,
+     "correct": 192,
+     "acc": 0.8,
+     "parsed": 240,
+     "errors": 0
+    }
+   },
+   "winner_vs_better_seed": {
+    "gained": 6,
+    "lost": 8,
+    "p": 0.79052734375
+   },
+   "winner_vs_other_seed": {
+    "gained": 12,
+    "lost": 8,
+    "p": 0.5034446716308594
+   },
+   "seed_spread": {
+    "gained": 12,
+    "lost": 6,
+    "p": 0.237884521484375
+   },
+   "winner_vs_zeroshot": {
+    "gained": 65,
+    "lost": 11,
+    "p": 1.81197137160965e-10
+   }
+  }
+ ],
+ "reverse": {
+  "graph": "seed2:4f947afa",
+  "acc": {
+   "n": 240,
+   "correct": 208,
+   "acc": 0.8666666666666667,
+   "parsed": 240,
+   "errors": 0
+  },
+  "vs_zeroshot": {
+   "gained": 69,
+   "lost": 7,
+   "p": 6.417967005513454e-14
+  },
+  "vs_haiku_graph": {
+   "gained": 20,
+   "lost": 11,
+   "p": 0.14961278438568115
+  }
+ }
+}

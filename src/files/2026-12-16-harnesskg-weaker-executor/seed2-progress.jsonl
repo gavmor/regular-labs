@@ -1,0 +1,43 @@
+{"t":"2026-12-16T05:38:11.425Z","spent":0,"budget":1125,"generation":0,"message":"builder build started"}
+{"t":"2026-12-16T05:41:33.469Z","spent":0,"budget":1125,"generation":0,"message":"builder build returned 1 spec(s) in 202s"}
+{"t":"2026-12-16T05:58:56.098Z","spent":125,"budget":1125,"generation":0,"message":"seed build 1/2 evaluated"}
+{"t":"2026-12-16T05:58:56.099Z","spent":125,"budget":1125,"generation":0,"message":"builder build started"}
+{"t":"2026-12-16T06:02:43.003Z","spent":125,"budget":1125,"generation":0,"message":"builder build returned 1 spec(s) in 227s"}
+{"t":"2026-12-16T06:19:43.097Z","spent":250,"budget":1125,"generation":0,"message":"seed build 2/2 evaluated"}
+{"t":"2026-12-16T06:19:43.098Z","spent":250,"budget":1125,"generation":1,"message":"builder mutate started"}
+{"t":"2026-12-16T06:29:52.045Z","spent":250,"budget":1125,"generation":1,"message":"builder mutate returned 3 spec(s) in 609s"}
+{"t":"2026-12-16T06:31:14.011Z","spent":260,"budget":1125,"generation":1,"message":"screened mutate e20a9c4d: delta 0, rejected"}
+{"t":"2026-12-16T06:32:39.188Z","spent":270,"budget":1125,"generation":1,"message":"screened mutate 553f369e: delta 1, survives"}
+{"t":"2026-12-16T06:34:07.278Z","spent":280,"budget":1125,"generation":1,"message":"screened mutate 0253468d: delta 1, survives"}
+{"t":"2026-12-16T06:43:21.909Z","spent":345,"budget":1125,"generation":1,"message":"no promotion"}
+{"t":"2026-12-16T06:43:21.909Z","spent":345,"budget":1125,"generation":2,"message":"builder mutate started"}
+{"t":"2026-12-16T06:52:39.365Z","spent":345,"budget":1125,"generation":2,"message":"builder mutate returned 3 spec(s) in 557s"}
+{"t":"2026-12-16T06:52:39.399Z","spent":345,"budget":1125,"generation":2,"message":"builder build started"}
+{"t":"2026-12-16T06:57:42.535Z","spent":345,"budget":1125,"generation":2,"message":"builder build returned 1 spec(s) in 303s"}
+{"t":"2026-12-16T06:58:37.992Z","spent":355,"budget":1125,"generation":2,"message":"screened mutate c40c3dd6: delta 2, survives"}
+{"t":"2026-12-16T06:59:34.590Z","spent":365,"budget":1125,"generation":2,"message":"screened mutate 8964340c: delta 2, survives"}
+{"t":"2026-12-16T07:00:31.478Z","spent":375,"budget":1125,"generation":2,"message":"screened mutate c5b13cef: delta 1, survives"}
+{"t":"2026-12-16T07:01:28.342Z","spent":385,"budget":1125,"generation":2,"message":"screened build b2321256: delta 1, survives"}
+{"t":"2026-12-16T07:12:13.115Z","spent":500,"budget":1125,"generation":2,"message":"promoted mutate c40c3dd6"}
+{"t":"2026-12-16T07:12:13.115Z","spent":500,"budget":1125,"generation":3,"message":"builder mutate started"}
+{"t":"2026-12-16T07:21:57.038Z","spent":500,"budget":1125,"generation":3,"message":"builder mutate returned 3 spec(s) in 584s"}
+{"t":"2026-12-16T07:22:45.914Z","spent":510,"budget":1125,"generation":3,"message":"screened mutate 575ccd7b: delta 1, survives"}
+{"t":"2026-12-16T07:23:10.104Z","spent":520,"budget":1125,"generation":3,"message":"screened mutate a2bccc6c: delta 0, rejected"}
+{"t":"2026-12-16T07:23:36.493Z","spent":530,"budget":1125,"generation":3,"message":"screened mutate b786cd3b: delta 0, rejected"}
+{"t":"2026-12-16T07:31:17.314Z","spent":645,"budget":1125,"generation":3,"message":"promoted mutate 575ccd7b"}
+{"t":"2026-12-16T07:31:17.315Z","spent":645,"budget":1125,"generation":4,"message":"builder compress started"}
+{"t":"2026-12-16T07:44:24.973Z","spent":645,"budget":1125,"generation":4,"message":"builder compress returned 3 spec(s) in 788s"}
+{"t":"2026-12-16T07:45:16.668Z","spent":655,"budget":1125,"generation":4,"message":"screened compress 5c717eb3: delta 0, rejected"}
+{"t":"2026-12-16T07:46:27.509Z","spent":665,"budget":1125,"generation":4,"message":"screened compress fcaad55d: delta 0, rejected"}
+{"t":"2026-12-16T07:47:47.733Z","spent":675,"budget":1125,"generation":4,"message":"screened compress 3b978191: delta 0, survives"}
+{"t":"2026-12-16T07:49:58.568Z","spent":690,"budget":1125,"generation":4,"message":"no promotion"}
+{"t":"2026-12-16T07:49:58.569Z","spent":690,"budget":1125,"generation":5,"message":"builder mutate started"}
+{"t":"2026-12-16T07:59:51.239Z","spent":690,"budget":1125,"generation":5,"message":"builder mutate returned 3 spec(s) in 593s"}
+{"t":"2026-12-16T07:59:51.294Z","spent":690,"budget":1125,"generation":5,"message":"builder build started"}
+{"t":"2026-12-16T08:03:29.421Z","spent":690,"budget":1125,"generation":5,"message":"builder build returned 1 spec(s) in 218s"}
+{"t":"2026-12-16T08:04:47.687Z","spent":700,"budget":1125,"generation":5,"message":"screened mutate 83d13abd: delta 0, rejected"}
+{"t":"2026-12-16T08:06:07.142Z","spent":710,"budget":1125,"generation":5,"message":"screened mutate 0e6f4514: delta 1, survives"}
+{"t":"2026-12-16T08:07:27.555Z","spent":720,"budget":1125,"generation":5,"message":"screened mutate cdd2ed72: delta 1, survives"}
+{"t":"2026-12-16T08:08:46.690Z","spent":730,"budget":1125,"generation":5,"message":"screened crossover 4f947afa: delta 1, survives"}
+{"t":"2026-12-16T08:09:59.234Z","spent":740,"budget":1125,"generation":5,"message":"screened build 95432bf0: delta -1, rejected"}
+{"t":"2026-12-16T08:25:54.652Z","spent":855,"budget":1125,"generation":5,"message":"promoted crossover 4f947afa"}

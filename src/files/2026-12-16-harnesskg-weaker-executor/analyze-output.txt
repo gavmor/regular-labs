@@ -1,0 +1,95 @@
+
+=== out-seed0  (finished)
+winner bc23ff5e (mutate, gen 1)  selection 0.808  raw 0.840  calls 970/1125
+executor parsed 970/970 (repaired 7)  traversal 970/970  builder 9 calls, 20 specs, 0 dup; turns: b193s b200s m613s m531s c667s c1048s b183s m503s b200s
+hash     op        gen parent    F0%  Vsel% (n)  state
+87db765e build       0           96.0  75.0 (100)  seed
+5c0cec00 build       0           92.0  79.0 (100)  seed
+bc23ff5e mutate      1 5c0cec00  96.0  81.0 (100)  PROMOTED  <- WINNER
+c959342e mutate      1 5c0cec00  80.0   -   (  0)  screen only
+47a6ebc0 mutate      1 5c0cec00  90.0   -   (  0)  screen only
+8c7d05d8 mutate      2 bc23ff5e 100.0  81.0 (100)  PROMOTED
+385f9f73 mutate      2 bc23ff5e  90.0   -   (  0)  screen only
+5a2d5f21 mutate      2 bc23ff5e  90.0   -   (  0)  screen only
+9ff8188d compress    3 8c7d05d8 100.0  84.0 ( 25)  climb rejected
+e6e087a2 compress    3 8c7d05d8  90.0   -   (  0)  screen only
+25c60dc2 compress    3 8c7d05d8  90.0   -   (  0)  screen only
+98d15cb1 compress    4 8c7d05d8 100.0  84.0 ( 25)  climb rejected
+8ecd73ea compress    4 8c7d05d8  90.0   -   (  0)  screen only
+4a816078 compress    4 8c7d05d8  90.0   -   (  0)  screen only
+7c286e22 build       4 restart   70.0   -   (  0)  screen only
+bf769a5b mutate      5 87db765e 100.0  77.0 (100)  PROMOTED
+08a862f6 mutate      5 87db765e 100.0  76.0 (100)  end top-up (full)
+ed212846 mutate      5 87db765e 100.0   -   (  0)  screen only
+53f51812 crossover   5 x-over    80.0   -   (  0)  screen only
+bf3d5080 build       5 restart   90.0   -   (  0)  screen only
+promotions (delta vs parent, percentage points):
+  gen 1 bc23ff5e <- 5c0cec00: dF0  +4.0  dVsel  +2.0
+  gen 2 8c7d05d8 <- bc23ff5e: dF0  +4.0  dVsel  +0.0
+  gen 5 bf769a5b <- 87db765e: dF0  +4.0  dVsel  +2.0
+spend after generation 0: 7 builder turns, 720 executor calls (605 in generations, 115 in the end-of-search top-up)
+spend under negative-V_sel lineage: 0 builder turns (0s), 0 executor calls
+
+=== out-seed1  (finished)
+winner 95c6c8a9 (mutate, gen 1)  selection 0.819  raw 0.832  calls 840/1125
+executor parsed 840/840 (repaired 6)  traversal 840/840  builder 9 calls, 20 specs, 0 dup; turns: b208s b184s m535s m549s m534s b161s m521s b172s m537s
+hash     op        gen parent    F0%  Vsel% (n)  state
+49970dc0 build       0           88.0  77.0 (100)  seed
+87fa92c9 build       0           80.0  82.0 (100)  seed
+48d24c4b mutate      1 87fa92c9  60.0   -   (  0)  screen only
+db185c28 mutate      1 87fa92c9  88.0  80.0 (100)  PROMOTED
+95c6c8a9 mutate      1 87fa92c9  88.0  82.0 (100)  end top-up (full)  <- WINNER
+ac0eeb00 mutate      2 db185c28  70.0   -   (  0)  screen only
+12b8e27c mutate      2 db185c28  70.0   -   (  0)  screen only
+0fd1a2f8 mutate      2 db185c28  60.0   -   (  0)  screen only
+a5afef67 mutate      3 87fa92c9  60.0   -   (  0)  screen only
+f1004ee9 mutate      3 87fa92c9  60.0   -   (  0)  screen only
+ec581aa8 mutate      3 87fa92c9  50.0   -   (  0)  screen only
+2c543d60 crossover   3 x-over    50.0   -   (  0)  screen only
+91c1ecf9 build       3 restart   88.0  82.0 ( 50)  climb rejected
+15fed014 mutate      4 49970dc0  80.0   -   (  0)  screen only
+c7caeecd mutate      4 49970dc0  80.0   -   (  0)  screen only
+5a78a4e0 mutate      4 49970dc0  96.0  81.0 (100)  PROMOTED
+e06b383f build       4 restart   60.0   -   (  0)  screen only
+0555cf7f mutate      5 5a78a4e0  90.0   -   (  0)  screen only
+65b9d6d7 mutate      5 5a78a4e0  90.0   -   (  0)  screen only
+d2f7d8d8 mutate      5 5a78a4e0  90.0   -   (  0)  screen only
+promotions (delta vs parent, percentage points):
+  gen 1 db185c28 <- 87fa92c9: dF0  +8.0  dVsel  -2.0  <- NEGATIVE V_sel; promoted descendants: none; winner descends from it: False
+  gen 4 5a78a4e0 <- 49970dc0: dF0  +8.0  dVsel  +4.0
+spend after generation 0: 7 builder turns, 590 executor calls (475 in generations, 115 in the end-of-search top-up)
+spend under negative-V_sel lineage: 1 builder turns (550s), 30 executor calls
+  gen 2 off db185c28: mutate 550s, 30 calls -> no promotion
+
+=== out-seed2  (finished)
+winner 4f947afa (crossover, gen 5)  selection 0.827  raw 0.840  calls 970/1125
+executor parsed 970/970 (repaired 11)  traversal 970/970  builder 9 calls, 20 specs, 0 dup; turns: b202s b226s m608s m557s b303s m583s c787s m592s b218s
+hash     op        gen parent    F0%  Vsel% (n)  state
+68620465 build       0           88.0  75.0 (100)  seed
+b6d2ed0b build       0           84.0  80.0 (100)  seed
+e20a9c4d mutate      1 b6d2ed0b  60.0   -   (  0)  screen only
+553f369e mutate      1 b6d2ed0b  84.0  88.0 ( 50)  climb rejected
+0253468d mutate      1 b6d2ed0b  70.0   -   (  0)  screen only
+c40c3dd6 mutate      2 68620465  96.0  78.0 (100)  PROMOTED
+8964340c mutate      2 68620465  96.0  77.0 (100)  end top-up (full)
+c5b13cef mutate      2 68620465  80.0   -   (  0)  screen only
+b2321256 build       2 restart   70.0   -   (  0)  screen only
+575ccd7b mutate      3 c40c3dd6 100.0  80.0 (100)  PROMOTED
+a2bccc6c mutate      3 c40c3dd6  90.0   -   (  0)  screen only
+b786cd3b mutate      3 c40c3dd6  90.0   -   (  0)  screen only
+5c717eb3 compress    4 575ccd7b 100.0   -   (  0)  screen only
+fcaad55d compress    4 575ccd7b 100.0   -   (  0)  screen only
+3b978191 compress    4 575ccd7b  96.0   -   (  0)  screen only
+83d13abd mutate      5 b6d2ed0b  60.0   -   (  0)  screen only
+0e6f4514 mutate      5 b6d2ed0b  70.0   -   (  0)  screen only
+cdd2ed72 mutate      5 b6d2ed0b  70.0   -   (  0)  screen only
+4f947afa crossover   5 x-over    88.0  83.0 (100)  PROMOTED  <- WINNER
+95432bf0 build       5 restart   90.0   -   (  0)  screen only
+promotions (delta vs parent, percentage points):
+  gen 2 c40c3dd6 <- 68620465: dF0  +8.0  dVsel  +3.0
+  gen 3 575ccd7b <- c40c3dd6: dF0  +4.0  dVsel  +2.0
+  gen 5 4f947afa <- b6d2ed0b (stronger crossover parent): dF0  +4.0  dVsel  +3.0
+spend after generation 0: 7 builder turns, 720 executor calls (605 in generations, 115 in the end-of-search top-up)
+spend under negative-V_sel lineage: 0 builder turns (0s), 0 executor calls
+
+[{"out": "out-seed0", "promotions": 3, "negative": 0, "winner": "bc23ff5e", "winner_gen": 1, "winner_from_negative": false, "post_seed": {"builder_turns": 7, "executor_calls": 720, "in_generations": 605, "end_top_up": 115}, "under_negative": {"builder_turns": 0, "builder_s": 0, "executor_calls": 0}}, {"out": "out-seed1", "promotions": 2, "negative": 1, "winner": "95c6c8a9", "winner_gen": 1, "winner_from_negative": false, "post_seed": {"builder_turns": 7, "executor_calls": 590, "in_generations": 475, "end_top_up": 115}, "under_negative": {"builder_turns": 1, "builder_s": 550, "executor_calls": 30}}, {"out": "out-seed2", "promotions": 3, "negative": 0, "winner": "4f947afa", "winner_gen": 5, "winner_from_negative": false, "post_seed": {"builder_turns": 7, "executor_calls": 720, "in_generations": 605, "end_top_up": 115}, "under_negative": {"builder_turns": 0, "builder_s": 0, "executor_calls": 0}}]

@@ -1,0 +1,204 @@
+# A HarnessKG memory lifts three frozen executors by 20 points, and seven builder turns of evolution do not beat a seed build on held-out items
+
+*Status: complete, three search seeds on one dataset. A builder-authored hypergraph memory is compared with no memory on three executors, and each search's winner with its own generation-0 build on 240 held-out items: the memory adds 20 to 22 points for every executor (p < 10⁻⁷), and the winners differ from the better seed build of their run by −1, +5 and −2 items (p ≥ 0.23).*
+
+## The question
+
+[HarnessKG](https://arxiv.org/abs/2612.19018) (Vieira, Carvalho and Aguiar, 2026) builds a hypergraph memory for a frozen classifier: a builder model writes a specification of cues, confusable-label notes, exemplar pointers and rules; a deterministic compiler turns it into a hypergraph; and at query time a retriever renders at most 9,000 characters of it into the executor's prompt. An evolutionary search then mutates the specification, screening each variant on a small feedback fold and promoting it only if it holds up on a hidden selection fold. The paper reports that the selected memory improves accuracy over prompting the frozen model with no memory, and that it also improves a second frozen model when transferred unchanged.
+
+[`pi-hypergraph-memory`](https://github.com/gavmor/pi-hypergraph-memory) is an independent TypeScript implementation of the method, packaged for [Pi](https://pi.dev). Its first live search, with Claude Haiku 4.5 as executor on a 24-class slice of Symptom2Disease, promotes two mutations and then returns a generation-0 seed as the winner:
+
+| Candidate | Feedback fold F₀ (24 items) | Selection fold V_sel (24 items) |
+|---|---|---|
+| seed | 91.7% | 87.5% |
+| generation 1 | 95.8% | 87.5% |
+| generation 2 | 100.0% | 83.3% |
+
+The second promotion gains one item on the fold the builder can see and loses one on the fold it cannot. That looks like overfitting to the feedback fold, and it suggests an opt-in controller rule: refuse a promotion whose V_sel delta against its parent is negative. With 24 selection items one item is 4.2 points, and seeds that start at 87.5% leave little room above them, so that run cannot say whether such a rule helps. The question as it was put:
+
+> Run v0.1.1 on a regime where generation 0 lands well below ceiling […] so mutations and crossover have real headroom to beat the seeds and tell you whether gating on non-negative V_sel delta prevents wasted turns or prunes useful stepping stones.
+
+That gives three things to measure on a weaker executor with a selection fold four times larger:
+
+1. **Transfer.** Does the memory selected under Haiku 4.5 help a different executor, served unmodified?
+2. **Evolution against generation 0.** When seeds land below ceiling, does the search's winner beat its own generation-0 builds on items neither the builder nor the search has touched?
+3. **The gate.** Do promotions that lower V_sel lead to winners, and what do the generations spent under them cost?
+
+## Method
+
+**Data.** [Symptom2Disease](https://www.kaggle.com/datasets/niyarrbarman/symptom2disease) (Niyar R. Barman, 2023; read from the [`NeuronZero/Symptom2Disease`](https://huggingface.co/datasets/NeuronZero/Symptom2Disease) mirror) holds 1,200 patient descriptions across 24 diagnoses, 47 of them exact duplicates of another row. Kaggle lists it as CC0. Three disjoint splits are drawn from it, with duplicates removed before sampling:
+
+| Split | Items | Per class | Seen by |
+|---|---|---|---|
+| train | 120 | 5 | builder and compiler |
+| validation V | 125 | 5, and 6 for five classes | the search only |
+| test | 240 | 10 | nothing until the final pass |
+
+The train split is the one used by the Haiku search, byte for byte. V and test also exclude the 48 items that search validated on, so the Haiku-selected graph has seen none of them. Every text carries the same one-sentence instruction prefix.
+
+**System.** `pi-hypergraph-memory` v0.1.1, unmodified, under Pi 1.10.0. The builder is Claude Sonnet 4.6 at low thinking. The search partitions V with a seeded shuffle into a 25-item feedback fold F₀, whose failures the builder is shown, and four 25-item folds that make up V_sel, which the builder never sees. Each run starts from two independent seed builds. Each later generation asks the builder for three mutations of a parent (or three compressions, when the parent has no F₀ failures), screens each on a 10-item minibatch of F₀, and sends the best survivor up the folds one at a time, F₀ first. The parent is the previous generation's promotion, or a sample from the archive of fully evaluated candidates when there was none. After a generation with no promotion, the next one can also screen a mechanical crossover of two archive members (probability 0.6, no builder call) and a fresh restart build (one builder call). A candidate is promoted only if its cumulative paired delta against its parent is non-negative after every fold. A promotion can therefore lower V_sel, but only by as many items as it gains on F₀. When the builder calls run out, leftover budget completes the evaluation of the best screening survivor that was never sent up the folds. The winner is the fully evaluated candidate with the best shrunk mean on V_sel.
+
+**Executor.** [Ornith 1.5 9B](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF) at Q8, served by Ollama 0.40.21 on one RTX 3090 with thinking disabled, temperature 0, a 65,536-token context and one request slot. It is chosen by a gate applied before any builder turn is spent: at least 95% of replies must parse into the executor's JSON answer format, and zero-shot accuracy on V must fall between 30% and 55%. Two other candidates fail it. A 1.2B Llama answers two of three probes wrongly and runs the third to a 100 s timeout. `gpt-oss-20b` on Groq holds the format but scores as high as Haiku 4.5 with the frozen graph, so it is not a weaker executor; it stays in the experiment as a third transfer target.
+
+**Arms.** All arms use the package's own executor prompt and answer parser and are scored by exact label match.
+
+- *Zero-shot*: the prompt's context slot holds only the list of 24 valid diagnoses.
+- *Haiku-selected graph*: context rendered from the graph returned by the Haiku 4.5 search. That winner is a generation-0 seed, so this graph is a Sonnet-authored memory selected under Haiku, not a mutated one.
+- *Generation-0 builds*: the two seed graphs of each search run, six in all.
+- *Winners*: the graph each of the three search runs returns.
+- *Reverse transfer*: the winner with the highest selection score of the three, served unmodified to Haiku 4.5.
+
+The search runs three times, with seeds 0, 1 and 2, a budget of 9 × 125 = 1,125 executor calls and at most 9 builder turns each. The seed also sets the fold shuffle, so each run has its own F₀ and V_sel partition of the same 125 items.
+
+**Nulls.** For transfer, the null is the zero-shot arm: the same executor, prompt frame and items with no memory. For evolution against generation 0, the null is the spread between the two seed builds of the same run on the test split: what a different graph reads with no evolution at all. Binomial standard error at 80% on 240 items is 2.6 points.
+
+**Decision rules.**
+
+- *Transfer*, per executor: the Haiku-selected graph transfers if it beats zero-shot on the same items with p < 0.05 on an exact two-sided sign test over discordant pairs.
+- *Evolution against generation 0*, per run, on the 240 test items: the comparison is the winner against the better of the run's two seed builds by selection score, which is what the search returns if no generation is ever promoted. Evolution **beats** generation 0 if the winner is not a seed build and wins the paired sign test at p < 0.05. It **returns generation 0** if the winner is a seed build. Anything else is **indeterminate**.
+- *The gate*: each promotion with a negative V_sel delta against its parent is a **stepping stone** if the run's winner is that candidate or descends from it, **recovered** if a promoted descendant reaches the V_sel of the candidate it replaced without winning, and a **dead end** otherwise. A non-negative-V_sel gate **prunes a stepping stone** if any winner descends from such a promotion. It **saves turns** if none does and at least one builder turn is spent under such a lineage. If no promotion lowers V_sel in three runs, the gate never fires and the question is **indeterminate**.
+
+## Results
+
+### Transfer
+
+Accuracy with no memory against accuracy with the Haiku-selected graph, on the 125 validation items and the 240 test items. Neither set overlaps the data that graph was built or selected on.
+
+| Executor | Split | Zero-shot | Haiku-selected graph | Gained / lost | p |
+|---|---|---|---|---|---|
+| Claude Haiku 4.5 | V (125) | 51.2% | 83.2% | 43 / 3 | 5 × 10⁻¹⁰ |
+| `gpt-oss-20b` | V (125) | 56.0% | 84.8% | 39 / 3 | 6 × 10⁻⁹ |
+| Ornith 1.5 9B | V (125) | 53.6% | 78.4% | 42 / 11 | 2 × 10⁻⁵ |
+| Claude Haiku 4.5 | test (240) | 60.8% | 82.9% | 67 / 14 | 2 × 10⁻⁹ |
+| `gpt-oss-20b` | test (240) | 58.8% | 80.8% | 63 / 10 | 2 × 10⁻¹⁰ |
+| Ornith 1.5 9B | test (240) | 57.5% | 77.9% | 66 / 17 | 6 × 10⁻⁸ |
+
+The graph transfers to all three executors on both item sets.
+
+### Generation 0 on the 9B executor
+
+| Run | Seed build 1: F₀ / V_sel | Seed build 2: F₀ / V_sel |
+|---|---|---|
+| seed 0 | 96% / 75% | 92% / 79% |
+| seed 1 | 88% / 77% | 80% / 82% |
+| seed 2 | 88% / 75% | 84% / 80% |
+
+### Search
+
+Each run spends all 9 builder turns and returns 20 specifications. Every executor reply parses: 2,780 calls across the three runs, 24 of them after JSON repair.
+
+| Run | Executor calls | Better seed, V_sel | Winner | Winner's origin | Winner, V_sel |
+|---|---|---|---|---|---|
+| seed 0 | 970 / 1,125 | 79% | `bc23ff5e` | generation 1, mutation of the better seed | 81% |
+| seed 1 | 840 / 1,125 | 82% | `95c6c8a9` | generation 1, mutation of the better seed | 82% |
+| seed 2 | 970 / 1,125 | 80% | `4f947afa` | generation 5, crossover of the two seeds | 83% |
+
+No run returns a seed build. On the fold that selects them, the winners sit 2, 0 and 3 items above the better seed of their run.
+
+The eight promotions, each against the candidate it is climbed against (its parent, or for the crossover the stronger of its two parents), in items:
+
+| Run | Generation | Promoted | Against | Δ F₀ (of 25) | Δ V_sel (of 100) |
+|---|---|---|---|---|---|
+| seed 0 | 1 | `bc23ff5e` | seed `5c0cec00` | +1 | +2 |
+| seed 0 | 2 | `8c7d05d8` | `bc23ff5e` | +1 | 0 |
+| seed 0 | 5 | `bf769a5b` | seed `87db765e` | +1 | +2 |
+| seed 1 | 1 | `db185c28` | seed `87fa92c9` | +2 | **−2** |
+| seed 1 | 4 | `5a78a4e0` | seed `49970dc0` | +2 | +4 |
+| seed 2 | 2 | `c40c3dd6` | seed `68620465` | +2 | +3 |
+| seed 2 | 3 | `575ccd7b` | `c40c3dd6` | +1 | +2 |
+| seed 2 | 5 | `4f947afa` | seed `b6d2ed0b` | +1 | +3 |
+
+One promotion of eight lowers V_sel. The generation that follows it mutates `db185c28`, screens three variants and promotes none: one builder turn of 550 s and 30 executor calls, out of 21 builder turns and 2,030 executor calls spent after generation 0 across the three runs (1,685 inside generations and 345 in the three end-of-search top-ups). `db185c28` has no promoted descendant, and seed 1's winner is its sibling `95c6c8a9`, a variant from the same builder turn that ties it on the screening minibatch, loses the climb slot to it on the tie-break (shorter rendered context), and is fully evaluated only by the end-of-search top-up.
+
+Where the other builder turns go:
+
+| Kind of turn | Turns | Candidates | Promoted |
+|---|---|---|---|
+| mutate | 12 | 36 | 7 |
+| compress | 3 | 9 | 0 |
+| restart build | 6 | 6 | 0 |
+| crossover (no builder turn) | — | 3 | 1 |
+
+The three compress turns are the slowest in the experiment, at 667 s, 787 s and 1,048 s against 503–613 s for a mutate turn, and the two compress variants that are sent up the folds are both rejected after the first V_sel fold.
+
+### Held-out test
+
+The 9B executor on the 240 test items. Zero-shot is 138/240 (57.5%). The seed-to-seed column is the null: the better seed of a run against its other seed, two graphs that differ by nothing but an independent builder call.
+
+| Run | Other seed | Better seed (by V_sel) | Winner | Winner against better seed: gained / lost | p | Better seed against other seed: gained / lost | p |
+|---|---|---|---|---|---|---|---|
+| seed 0 | 194 (80.8%) | 201 (83.8%) | 200 (83.3%) | 2 / 3 | 1.00 | 14 / 7 | 0.19 |
+| seed 1 | 188 (78.3%) | 190 (79.2%) | 195 (81.3%) | 8 / 3 | 0.23 | 11 / 9 | 0.82 |
+| seed 2 | 188 (78.3%) | 194 (80.8%) | 192 (80.0%) | 6 / 8 | 0.79 | 12 / 6 | 0.24 |
+| all three | 570 / 720 (79.2%) | 585 / 720 (81.3%) | 587 / 720 (81.5%) | | | | |
+
+By the decision rule all three runs are **indeterminate**: every winner is an evolved candidate, and none wins its paired test. The winners net −1, +5 and −2 items against the better seed; two seed builds of the same run differ by 7, 2 and 6.
+
+Two of the 2,640 test calls on the 9B executor run past the 180 s limit, do so again on a repeat, and score as wrong: one in the Haiku-selected-graph arm and one in seed 2's better seed.
+
+Reverse transfer, on the same 240 items with Haiku 4.5 as executor. The 9B-selected graph is seed 2's winner, the one with the highest selection score (0.827):
+
+| Context | Correct | Against zero-shot: gained / lost | p | Against Haiku-selected graph: gained / lost | p |
+|---|---|---|---|---|---|
+| zero-shot | 146 (60.8%) | | | | |
+| Haiku-selected graph | 199 (82.9%) | 67 / 14 | 2 × 10⁻⁹ | | |
+| 9B-selected graph | 208 (86.7%) | 69 / 7 | 6 × 10⁻¹⁴ | 20 / 11 | 0.15 |
+
+<figure>
+  <img src="images/2026-12-16-harnesskg-weaker-executor/search-and-test.svg" alt="Two dot plots of accuracy for search runs seed 0, seed 1 and seed 2 with a 9B executor. Left, selection fold of 100 items: seed builds at 75 and 79, 77 and 82, 75 and 80 percent; evolved candidates between 76 and 83 percent; winners ringed at 81, 82 and 83 percent. Right, 240 held-out test items: seed builds at 80.8 and 83.8, 78.3 and 79.2, 78.3 and 80.8 percent; winners ringed at 83.3, 81.3 and 80.0 percent; a dashed zero-shot line at 57.5 percent and a dotted line for the Haiku-selected graph at 77.9 percent.">
+  <figcaption>Left: every fully evaluated candidate of each run on that run's selection fold. Right: the two seed builds and the winner of each run on the held-out test items, against the same executor with no memory and with the graph selected under Haiku 4.5. All ten graph arms sit within six points of one another and at least 20 points above zero-shot.</figcaption>
+</figure>
+
+## The first build carries the gain
+
+**Transfer holds, in both directions.** A memory written by Sonnet 4.6 and selected with Haiku 4.5 as executor adds 20 to 22 points on held-out items for Haiku 4.5, for `gpt-oss-20b` and for a local 9B model, with no change to the graph. A memory selected with the 9B model as executor does the same for Haiku 4.5, and is not distinguishable from the one selected under Haiku itself (+9 items, p = 0.15). The paper's portability claim reproduces in this implementation.
+
+**Evolution does not show a gain over generation 0.** The winners look better than their seeds on the fold that selects them, by 2, 0 and 3 items of 100. On items nothing has touched the difference is −1, +5 and −2 of 240, two items of 720 in total, and smaller than the difference between two independent seed builds in two of three runs. The selection fold picks the better of two seeds correctly in all three runs, so it is a usable ranking signal at a spread of several items; what it cannot do is confirm a 2-to-3-item edge found by taking the best of five or six candidates on those same 100 items.
+
+**There is headroom, and the search does not reach it.** Seed builds land at 75–82% on V_sel and 78–84% on test. That is above the 60–75% the design aimed for, but it still leaves at least 16 points below ceiling, and the lift from zero-shot to a seed build (50 to 63 items of 240) is at least ten times any winner's edge over its seed.
+
+**The V_sel gate is a small lever.** By the rule above it **saves turns**: the one promotion that lowers V_sel is a dead end, and one builder turn is spent under it. That is one turn of 21, from a single event in eight promotions, and no winner depends on it either way. Nine of the 21 turns go to compress turns and restart builds, which promote nothing in this experiment. The winner of seed 1 points at a different gap: it is a screening survivor that the climb passes over in favour of its sibling, the sibling loses two items on V_sel, and the passed-over variant is evaluated only because budget is left at the end.
+
+## What this does not settle
+
+- **One task, one weak executor, three seeds.** Symptom2Disease has 24 classes of templated patient descriptions, and only exact duplicates are removed, so train and test share phrasing. Nothing here says how the search behaves on a task where a seed build lands near 50%.
+- **Small differences.** With 240 test items, a paired difference of a few points between two graphs is not resolvable; the indeterminate verdicts do not show that evolution has no effect, only that any effect is smaller than the seed-to-seed spread.
+- **The gate itself is not run.** v0.1.1 has no such option. The verdict comes from reading one negative promotion in an ungated search, and rejecting that promotion would have changed which parents the later generations drew.
+- **No paired test on the selection fold.** The search saves per-candidate scores on V, not per-item results, so promotions are compared in net items only.
+- **V_sel is not comparable across runs.** Each seed shuffles its own partition of the same 125 items.
+- **The transfer result is about a builder-authored memory.** The Haiku-selected graph is a generation-0 build, and the reverse-transfer graph is a single crossover; neither tests whether a many-generation lineage transfers.
+- **One builder, one setting.** Sonnet 4.6 at low thinking with three variants per mutate turn. A stronger or more deliberate builder may mutate better.
+- **Thinking is off on the 9B executor.** With it on, calls take 10 to 100 s or more and the experiment does not fit in a day on one card.
+
+The obvious next experiment is the same design on a task with a partial-credit metric and a seed score near 50%, such as multi-label charge prediction scored by F1, with per-item validation results saved so that promotions can be tested rather than counted.
+
+## Cost
+
+- **Compute against output.** The three searches run side by side in 3 h 04 min: 27 builder turns totalling 11,629 s of Sonnet 4.6 time, and 2,780 executor calls on the 9B model. The part that carries the gain is one seed build, about 200 s of builder time, plus 125 validation calls. The other eight builder turns of a run, a second seed build and seven turns of evolution, cost about an hour of builder time and return a graph that the held-out items cannot tell from that seed.
+- **Executor rate.** About 3 s per call with the card to itself, and a median of 8.3 s when three jobs share the server's one request slot. The held-out pass is 2,640 calls in 3 h 01 min, the first 46 minutes of it shared with the searches.
+- **Peak memory.** 12,055 MiB of 24,576 MiB (49% of the 3090) with the model loaded at a 65,536-token context, sampled during the runs; the model accounts for 9.6 GiB of it.
+- **Calendar time.** 5 h 59 min from the ask (2026-12-16 04:58 UTC) to the last test arm (10:57 UTC): 40 minutes to gate executors and build splits, then the searches and the test pass overlapping.
+
+Failed and wasted runs:
+
+- OpenRouter, Google and Hugging Face inference return 402 for depleted credits and the OpenAI key returns 401, so no small hosted model is reachable apart from `gpt-oss-20b` on Groq.
+- The first gate of the 9B model runs with thinking enabled; every call reaches the 180 s limit and the gate is stopped. Sending `reasoning_effort: "none"` brings a call to 2–4 s.
+- Groq's tokens-per-minute limit drops 14 of 125 calls in the first `gpt-oss-20b` graph arm on V; that arm is re-run and the re-run is the one reported.
+- Repeating the two test calls that exceed 180 s holds the server's single slot for about three minutes each and stalls the arm running beside them.
+
+API spend is not metered.
+
+## Files
+
+Everything is in [`files/2026-12-16-harnesskg-weaker-executor/`](files/2026-12-16-harnesskg-weaker-executor/). The search is `/hkg-evolve` from `pi-hypergraph-memory` v0.1.1; the scripts below are the experiment's own and name local paths.
+
+- [`splits.json`](files/2026-12-16-harnesskg-weaker-executor/splits.json) — source row ids of the train, validation and test splits
+- [`search-seed0.json`](files/2026-12-16-harnesskg-weaker-executor/search-seed0.json), [`search-seed1.json`](files/2026-12-16-harnesskg-weaker-executor/search-seed1.json), [`search-seed2.json`](files/2026-12-16-harnesskg-weaker-executor/search-seed2.json) — the three search configurations
+- [`ollama-provider.ts`](files/2026-12-16-harnesskg-weaker-executor/ollama-provider.ts) — the Pi extension that registers the local model with thinking disabled
+- `seedN-search_result.json` and `seedN-progress.jsonl` for N = [0](files/2026-12-16-harnesskg-weaker-executor/seed0-search_result.json), [1](files/2026-12-16-harnesskg-weaker-executor/seed1-search_result.json), [2](files/2026-12-16-harnesskg-weaker-executor/seed2-search_result.json) — per-candidate F₀ and V_sel scores, builder turn timings and the event log of each run ([0](files/2026-12-16-harnesskg-weaker-executor/seed0-progress.jsonl), [1](files/2026-12-16-harnesskg-weaker-executor/seed1-progress.jsonl), [2](files/2026-12-16-harnesskg-weaker-executor/seed2-progress.jsonl))
+- `seedN-build1-kg_spec.json`, `seedN-build2-kg_spec.json`, `seedN-winner-kg_spec.json` and `seedN-winner-graph.json` — the two seed specifications, the winning specification and its compiled graph for each run, for example [`seed2-winner-kg_spec.json`](files/2026-12-16-harnesskg-weaker-executor/seed2-winner-kg_spec.json) and [`seed2-winner-graph.json`](files/2026-12-16-harnesskg-weaker-executor/seed2-winner-graph.json)
+- [`analyze.py`](files/2026-12-16-harnesskg-weaker-executor/analyze.py) and [`analyze-output.txt`](files/2026-12-16-harnesskg-weaker-executor/analyze-output.txt) — promotions, their deltas, and the spend under negative-V_sel lineages
+- [`gate.ts`](files/2026-12-16-harnesskg-weaker-executor/gate.ts) and [`compile-seeds.ts`](files/2026-12-16-harnesskg-weaker-executor/compile-seeds.ts) — the Pi command that scores a model on a split with or without a graph, and the script that compiles the seed specifications for the test pass
+- [`validation-items.json`](files/2026-12-16-harnesskg-weaker-executor/validation-items.json) and [`test-items.json`](files/2026-12-16-harnesskg-weaker-executor/test-items.json) — per-item gold label, prediction and score for every arm
+- [`test-stats.py`](files/2026-12-16-harnesskg-weaker-executor/test-stats.py) and [`test-summary.json`](files/2026-12-16-harnesskg-weaker-executor/test-summary.json) — the paired sign tests
+- `scripts/make_harnesskg_weaker_executor_figure.py` in the site repository — the figure script

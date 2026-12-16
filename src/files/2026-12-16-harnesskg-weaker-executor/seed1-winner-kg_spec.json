@@ -1,0 +1,612 @@
+{
+  "labels": {
+    "Acne": {
+      "cues": [
+        "pus-filled pimples and blackheads covering the skin",
+        "skin is very sensitive or scurring after breakout",
+        "rash bleeds when scratched; no fever, no systemic illness",
+        "confined to face, neck, or body surface; no joint pain, no yellow skin",
+        "no itchy discolored patches; breakout is follicular/comedonal"
+      ],
+      "distinguish": [
+        {
+          "against": "Fungal infection",
+          "rule": "Acne has blackheads and pus-filled pimples; Fungal infection has discolored (dichromic) patches and nodular eruptions, no comedones."
+        },
+        {
+          "against": "Impetigo",
+          "rule": "Acne pimples are diffuse comedonal; Impetigo has slow-healing sores concentrated near nose/face that weep fluid and are tender to touch."
+        },
+        {
+          "against": "Psoriasis",
+          "rule": "Acne has pus-filled pimples and blackheads; Psoriasis has silvery/scaly flaking plaques on knees/elbows/scalp and nail dents."
+        }
+      ]
+    },
+    "Arthritis": {
+      "cues": [
+        "stiff neck and weak muscles that worsen with movement",
+        "swollen joints make walking and running difficult",
+        "joint stiffness and pain throughout the body, not localised to spine",
+        "no skin rash, no fever pattern, no visible veins",
+        "muscle weakness accompanies joint swelling"
+      ],
+      "distinguish": [
+        {
+          "against": "Cervical spondylosis",
+          "rule": "Arthritis affects peripheral joints (swollen hands/knees) with muscle weakness; Cervical spondylosis localises to neck/spine with dizziness, lightheadedness, and arm numbness."
+        },
+        {
+          "against": "Varicose Veins",
+          "rule": "Arthritis has swollen joints and stiff muscles throughout the body; Varicose Veins has visible bulging leg veins, calf cramps, and inflamed leg skin without joint swelling."
+        }
+      ]
+    },
+    "Bronchial Asthma": {
+      "cues": [
+        "high fever with persistent cough and thick mucoid sputum",
+        "shortness of breath (difficulty breathing) is prominent complaint",
+        "extreme fatigue and weakness accompany respiratory symptoms",
+        "mucus production is heavy; sputum described as thick/mucoid, not brownish",
+        "no chest pain or racing heart; breathing difficulty is the core distress"
+      ],
+      "distinguish": [
+        {
+          "against": "Pneumonia",
+          "rule": "Bronchial Asthma has thick mucoid sputum and breathlessness without chest pain; Pneumonia has brownish/yellowish discoloured mucus, chest aches, racing heart, and drenching sweats."
+        },
+        {
+          "against": "Common Cold",
+          "rule": "Bronchial Asthma has very high fever and severe difficulty breathing with heavy mucus; Common Cold has sneezing, chills, sore throat, and mild upper-respiratory symptoms."
+        }
+      ]
+    },
+    "Cervical spondylosis": {
+      "cues": [
+        "back pain and neck pain occurring together",
+        "dizziness, lightheadedness, or feeling unsteady on feet",
+        "numbness or weakness spreading into arms and legs",
+        "dry cough may accompany musculoskeletal neck symptoms",
+        "no joint swelling in peripheral joints; no yellow skin; no skin rash"
+      ],
+      "distinguish": [
+        {
+          "against": "Arthritis",
+          "rule": "Cervical spondylosis localises to neck/spine with dizziness and arm numbness; Arthritis has swollen peripheral joints and weak muscles throughout the body."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Cervical spondylosis has neck pain + dizziness/balance issues + limb numbness; Migraine has visual distortion, indigestion, acid reflux, depression, excessive appetite alongside headache."
+        },
+        {
+          "against": "Hypertension",
+          "rule": "Cervical spondylosis has neck pain, back pain, arm numbness, and unsteadiness; Hypertension has chest pain, difficulty concentrating, and dizziness without neck/limb numbness."
+        }
+      ]
+    },
+    "Chicken pox": {
+      "cues": [
+        "high fever with red spots or rashes spreading over body, face, and arms",
+        "swollen lymph nodes alongside fever and rash",
+        "intense itching of the spots is a cardinal feature",
+        "spots may appear as small nodules or tiny red lesions",
+        "no bleeding sores; no brownish mucus; no joint stiffness"
+      ],
+      "distinguish": [
+        {
+          "against": "Dengue",
+          "rule": "Chicken pox has swollen lymph nodes and widespread itchy red spots; Dengue has pain behind the eyes, severe body/joint pain, and vomiting with red spots but no lymphadenopathy."
+        },
+        {
+          "against": "Impetigo",
+          "rule": "Chicken pox rash is widespread with lymph node swelling; Impetigo has localised slow-healing fluid-weeping sores concentrated near the nose and face."
+        },
+        {
+          "against": "Malaria",
+          "rule": "Chicken pox has itchy spots and lymph nodes; Malaria has cyclic chills, profuse sweating, and muscle ache with no characteristic skin lesions."
+        }
+      ]
+    },
+    "Common Cold": {
+      "cues": [
+        "frequent sneezing with body shaking/chills",
+        "sore throat combined with heavy fatigue",
+        "high fever with nasal/upper-respiratory symptoms",
+        "cough with phlegm; red or congested eyes; swollen lymph nodes in throat",
+        "no visible skin rash; no abdominal pain; no diarrhoea"
+      ],
+      "distinguish": [
+        {
+          "against": "allergy",
+          "rule": "Common Cold has fever, sore throat, body chills, and fatigue; allergy has facial/lip swelling, loss of taste and smell, nasal congestion at night, and no fever."
+        },
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Common Cold has sneezing, sore throat, chills, mild upper-respiratory cough; Bronchial Asthma has severe difficulty breathing with very high fever and thick mucoid sputum."
+        },
+        {
+          "against": "Pneumonia",
+          "rule": "Test: is the mucus brownish or dark-colored AND is the heart racing? YES → Pneumonia. NO (white or clear mucus, sinus congestion, no palpitations) → Common Cold even if there is chest phlegm, chest ache from muscle soreness, or loss of smell."
+        }
+      ]
+    },
+    "Dengue": {
+      "cues": [
+        "pain behind the eyes (retro-orbital pain) is hallmark",
+        "severe headache with vomiting, dizziness, and body pain",
+        "red spots covering the body with intense itching",
+        "eye pain and loss of appetite alongside fever",
+        "no chills/sweating cycle; no sore throat; no limb numbness"
+      ],
+      "distinguish": [
+        {
+          "against": "Malaria",
+          "rule": "Dengue has pain behind the eyes and widespread red spots; Malaria has cyclic chills, profuse sweating, and severe muscle ache without retro-orbital pain."
+        },
+        {
+          "against": "Chicken pox",
+          "rule": "Dengue has pain behind eyes, severe body/joint pain, and vomiting; Chicken pox has swollen lymph nodes and itchy red spots without retro-orbital pain."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "Dengue has eye pain, red spots, and vomiting with body pain; Typhoid has constipation or watery foul-smelling diarrhoea with abdominal pain and no eye symptoms."
+        }
+      ]
+    },
+    "Dimorphic Hemorrhoids": {
+      "cues": [
+        "anal pain and bleeding with every bowel movement",
+        "anus is intensely itchy and irritated",
+        "constipation with difficulty and pain passing stool",
+        "bloody stool; discomfort localised to anal/rectal region",
+        "no abdominal heartburn; no eye symptoms; no skin rash"
+      ],
+      "distinguish": [
+        {
+          "against": "peptic ulcer disease",
+          "rule": "Dimorphic Hemorrhoids has anal pain, anal itching, and rectal bleeding; Peptic ulcer disease has upper abdominal burning, heartburn, and stomach pain without anal symptoms."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "Dimorphic Hemorrhoids has anal pain and rectal bleeding; Typhoid has abdominal pain with constipation OR watery foul-smelling diarrhoea without anal-specific symptoms."
+        }
+      ]
+    },
+    "Fungal infection": {
+      "cues": [
+        "discolored (dichromic) patches of skin that differ in tone from surrounding skin",
+        "nodular eruptions or lumps on skin surface",
+        "itching rash that worsens over time",
+        "no pus-filled pimples or blackheads (not acne)",
+        "no silver scaling or nail pitting (not psoriasis)"
+      ],
+      "distinguish": [
+        {
+          "against": "Acne",
+          "rule": "Fungal infection has dichromic patches and nodular eruptions; Acne has comedones (blackheads) and pus-filled pimples without color-change patches."
+        },
+        {
+          "against": "Psoriasis",
+          "rule": "Fungal infection has discolored patches and nodular eruptions; Psoriasis has silvery/flaky plaques concentrated on knees, elbows, scalp, and nail dents."
+        },
+        {
+          "against": "allergy",
+          "rule": "Fungal infection has persistent discolored skin patches and nodules; allergy has lip/facial swelling, sneezing, nasal congestion, and loss of smell with no dichromic patches."
+        }
+      ]
+    },
+    "Hypertension": {
+      "cues": [
+        "headache, chest pain, and dizziness occurring together",
+        "loss of balance and difficulty concentrating or focusing",
+        "symptoms triggered or worsened by physical exertion",
+        "nausea and foggy thinking without fever or skin signs",
+        "no visual distortion; no neck stiffness; no limb numbness"
+      ],
+      "distinguish": [
+        {
+          "against": "Migraine",
+          "rule": "Hypertension has chest pain and difficulty concentrating without visual aura; Migraine has visual distortion/blurred vision, indigestion, acid reflux, depression, and excessive appetite."
+        },
+        {
+          "against": "Cervical spondylosis",
+          "rule": "Hypertension has chest pain, dizziness, and balance loss without neck/back localisation; Cervical spondylosis has neck pain, back pain, and arm/leg numbness."
+        },
+        {
+          "against": "diabetes",
+          "rule": "Hypertension has chest pain, dizziness, and balance difficulty; diabetes has frequent urination, blurred vision, dry mouth/throat, and increased hunger/thirst."
+        },
+        {
+          "against": "drug reaction",
+          "rule": "Hypertension has chest pain and dizziness without cognitive fog or skin changes; drug reaction has mental confusion, skin peeling/rash, weight gain, and tremors."
+        }
+      ]
+    },
+    "Impetigo": {
+      "cues": [
+        "sores concentrated near the nose and face that weep or discharge fluid",
+        "sores are slow to heal and prone to infection",
+        "sores are swollen, tender, and painful to touch",
+        "high fever may accompany facial sores",
+        "no widespread body rash; no comedones; no dichromic patches"
+      ],
+      "distinguish": [
+        {
+          "against": "Chicken pox",
+          "rule": "Impetigo has localised slow-healing fluid-weeping sores near nose/face; Chicken pox has widespread itchy red spots and swollen lymph nodes."
+        },
+        {
+          "against": "Acne",
+          "rule": "Impetigo has painful weeping sores near nose that heal slowly; Acne has comedonal pimples and blackheads distributed across the face/body."
+        },
+        {
+          "against": "Fungal infection",
+          "rule": "Impetigo has painful weeping sores near nose/face; Fungal infection has discolored patches and nodular eruptions with diffuse itching."
+        }
+      ]
+    },
+    "Jaundice": {
+      "cues": [
+        "yellow skin (jaundice) is the cardinal feature",
+        "dark or tea-colored urine alongside yellow skin",
+        "weight loss, fatigue, and abdominal pain accompanying yellowing",
+        "fever present but yellow skin is the distinguishing sign",
+        "no cyclic chills/sweating; no anal bleeding; no skin lesions"
+      ],
+      "distinguish": [
+        {
+          "against": "Malaria",
+          "rule": "Jaundice has yellow skin and dark urine as cardinal features; Malaria has cyclic chills, profuse sweating, severe itching, and muscle ache without skin yellowing."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "Jaundice has yellow skin and dark urine; Typhoid has constipation or foul-smelling diarrhoea with belly pain and no skin yellowing."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Jaundice has yellow skin, dark urine, and weight loss; Dengue has retro-orbital eye pain, red spots, and vomiting without skin yellowing."
+        }
+      ]
+    },
+    "Malaria": {
+      "cues": [
+        "cyclic chills followed by high fever then profuse sweating",
+        "severe itching combined with vomiting and muscle ache",
+        "headache and nausea within the fever-chill-sweat cycle",
+        "no yellow skin; no retro-orbital eye pain; no skin sores",
+        "muscle soreness and body weakness throughout fever episode"
+      ],
+      "distinguish": [
+        {
+          "against": "Dengue",
+          "rule": "Malaria has cyclic chills, sweating, and muscle ache; Dengue has retro-orbital pain behind the eyes and widespread red spots without chills cycle."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "Malaria has cyclic chills/sweating and severe itching; Typhoid has constipation or foul-smelling watery diarrhoea with belly pain but no chills cycle or itching."
+        },
+        {
+          "against": "Jaundice",
+          "rule": "Malaria has cyclic chills, sweating, and muscle ache; Jaundice has yellow skin and dark urine as the defining signs."
+        },
+        {
+          "against": "Chicken pox",
+          "rule": "Malaria has cyclic chills/sweating and muscle ache without characteristic skin lesions; Chicken pox has itchy widespread spots and lymph node swelling."
+        }
+      ]
+    },
+    "Migraine": {
+      "cues": [
+        "visual disturbance or distortion (blurred/distorted vision) is hallmark",
+        "headache with indigestion and acid reflux together",
+        "depression or irritability accompanying head pain",
+        "excessive appetite alongside headache and neck stiffness",
+        "no chest pain; no loss of balance; no cyclic fever or chills"
+      ],
+      "distinguish": [
+        {
+          "against": "Hypertension",
+          "rule": "Migraine has visual aura/distortion, acid reflux, indigestion, depression, and excessive appetite; Hypertension has chest pain, difficulty concentrating, and balance loss without visual aura."
+        },
+        {
+          "against": "Cervical spondylosis",
+          "rule": "Migraine has visual distortion, acid reflux, and depression; Cervical spondylosis has neck pain, back pain, dizziness, and arm numbness without visual aura or GI symptoms."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Migraine has visual disturbance, acid reflux, irritability; Dengue has retro-orbital pain, red spots, vomiting, and body aches with fever."
+        }
+      ]
+    },
+    "Pneumonia": {
+      "cues": [
+        "coughing up brownish, yellowish, or dark stringy mucus",
+        "chest aches and racing heart alongside breathlessness",
+        "drenching sweats or profuse sweating with high fever",
+        "severe shortness of breath with heavy mucus production",
+        "no sneezing; no sore throat; no comedones; no skin rash"
+      ],
+      "distinguish": [
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Pneumonia has brownish/dark mucus, chest pain, and racing heart; Bronchial Asthma has thick mucoid (not discoloured) sputum and breathlessness without chest pain or palpitations."
+        },
+        {
+          "against": "Common Cold",
+          "rule": "Pneumonia has chest pain, drenching sweats, brownish mucus, and racing heart; Common Cold has sneezing, sore throat, mild chills, and upper-respiratory symptoms."
+        }
+      ]
+    },
+    "Psoriasis": {
+      "cues": [
+        "dry, flaky, or peeling skin on knees, elbows, scalp, or palms",
+        "small dents (pitting) in nails is a distinctive sign",
+        "silver-like or dusty appearance on skin surface",
+        "joint pain accompanies the skin changes",
+        "rash bleeds when scratched or rubbed"
+      ],
+      "distinguish": [
+        {
+          "against": "Fungal infection",
+          "rule": "Psoriasis has silvery/flaky plaques on knees/elbows/scalp with nail pitting; Fungal infection has discolored patches and nodular eruptions without nail changes."
+        },
+        {
+          "against": "Acne",
+          "rule": "Psoriasis has peeling plaques, nail dents, and joint pain; Acne has pus-filled pimples and blackheads with no scaling or nail signs."
+        },
+        {
+          "against": "drug reaction",
+          "rule": "Psoriasis has silvery scaling, nail pitting, and joint pain; drug reaction has rash with peeling, cognitive fog, weight gain, and tremors."
+        }
+      ]
+    },
+    "Typhoid": {
+      "cues": [
+        "constipation and abdominal belly pain progressing over days",
+        "watery, foul-smelling diarrhoea with abdominal pain and headache",
+        "low-grade or high fever with chills in the evening/night",
+        "nausea and vomiting with abdominal pain but no retro-orbital eye pain",
+        "no yellow skin; no cyclic sweating; no anal pain or bleeding"
+      ],
+      "distinguish": [
+        {
+          "against": "Malaria",
+          "rule": "Typhoid has constipation or foul-smelling diarrhoea with belly pain; Malaria has cyclic chills, profuse sweating, severe itching, and muscle ache."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Typhoid has abdominal pain and constipation/diarrhoea; Dengue has retro-orbital eye pain, red spots on body, and severe body/joint pain."
+        },
+        {
+          "against": "Dimorphic Hemorrhoids",
+          "rule": "Typhoid has systemic fever and abdominal pain with altered bowel habit; Dimorphic Hemorrhoids has anal pain, anal itching, and rectal bleeding without systemic fever."
+        }
+      ]
+    },
+    "Varicose Veins": {
+      "cues": [
+        "visible bulging or engorged veins on the calf or legs",
+        "calf cramps that come on suddenly and last several minutes",
+        "inflamed, red, itchy skin around leg veins",
+        "fatigue in legs after walking or working",
+        "no fever; no systemic illness; no skin rash elsewhere"
+      ],
+      "distinguish": [
+        {
+          "against": "Arthritis",
+          "rule": "Varicose Veins has visible leg veins, calf cramps, and inflamed leg skin; Arthritis has swollen peripheral joints and stiff muscles without visible veins or leg-skin inflammation."
+        },
+        {
+          "against": "Dimorphic Hemorrhoids",
+          "rule": "Varicose Veins affects legs with visible veins and cramps; Dimorphic Hemorrhoids affects the anal/rectal region with bleeding and anal itching."
+        }
+      ]
+    },
+    "allergy": {
+      "cues": [
+        "swollen lips and swelling near the eyes (facial angioedema)",
+        "unstoppable bouts of sneezing without fever",
+        "nasal congestion and chest stiffness at night",
+        "loss of taste and smell accompanying congestion",
+        "runny or red eyes; no sore throat; no high fever"
+      ],
+      "distinguish": [
+        {
+          "against": "Common Cold",
+          "rule": "Allergy has facial/lip swelling, no fever, loss of taste and smell, and night-time chest stiffness; Common Cold has sore throat, body chills, high fever, and fatigue."
+        },
+        {
+          "against": "Fungal infection",
+          "rule": "Allergy has lip/facial swelling and sneezing without skin patches; Fungal infection has discolored skin patches, nodular eruptions, and no facial swelling."
+        },
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Test: is there very high fever AND thick sputum production? YES → Bronchial Asthma. NO (nasal-dominant, sneezing, mild or no fever, no thick sputum) → Allergy even if mild wheeze or breathing difficulty is reported."
+        }
+      ]
+    },
+    "diabetes": {
+      "cues": [
+        "frequent urination (polyuria) with strong sudden urges",
+        "blurred vision that worsens over time",
+        "dry mouth and throat; increased thirst (polydipsia)",
+        "increased hunger or excessive appetite",
+        "loss of taste and smell; trembling; palpitations in some cases"
+      ],
+      "distinguish": [
+        {
+          "against": "Hypertension",
+          "rule": "Diabetes has frequent urination, blurred vision, dry mouth, and increased hunger; Hypertension has chest pain, dizziness, and loss of balance without urinary or vision symptoms."
+        },
+        {
+          "against": "drug reaction",
+          "rule": "Diabetes has polyuria, polydipsia, and blurred vision; drug reaction has cognitive fog, skin peeling, weight gain, tremors, and palpitations without urinary or vision patterns."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Diabetes has polyuria, dry mouth, and blurred vision that worsens steadily; Migraine has visual distortion as aura alongside headache, acid reflux, and mood changes."
+        }
+      ]
+    },
+    "drug reaction": {
+      "cues": [
+        "mental fog, difficulty concentrating, and forgetfulness",
+        "skin peeling or rash accompanied by cognitive symptoms",
+        "weight gain or unusual cravings alongside other symptoms",
+        "tremors, shaking, or palpitations without cardiac origin",
+        "nausea and chest discomfort without classic fever/chills pattern"
+      ],
+      "distinguish": [
+        {
+          "against": "Hypertension",
+          "rule": "Drug reaction has cognitive fog, skin peeling, weight gain, and tremors; Hypertension has chest pain, dizziness, and balance difficulty without cognitive or skin changes."
+        },
+        {
+          "against": "Psoriasis",
+          "rule": "Drug reaction has rash with cognitive fog, weight gain, and tremors; Psoriasis has silvery scaling, nail pitting, and joint pain without cognitive or weight symptoms."
+        },
+        {
+          "against": "diabetes",
+          "rule": "Drug reaction has cognitive fog, skin changes, and weight gain; diabetes has polyuria, polydipsia, and blurred vision without cognitive fog or tremors as primary signs."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Drug reaction has cognitive fog and skin changes; Migraine has visual aura, indigestion, acid reflux, and mood changes without skin peeling or weight gain."
+        }
+      ]
+    },
+    "gastroesophageal reflux disease": {
+      "cues": [
+        "throat burning sensation especially after eating",
+        "sour or bitter aftertaste in mouth causing nausea",
+        "food gets stuck in throat (dysphagia)",
+        "frequent belching and hiccups; lump sensation in throat",
+        "chest pain that worsens when lying down or bending over"
+      ],
+      "distinguish": [
+        {
+          "against": "peptic ulcer disease",
+          "rule": "Test: does the burning pain occur at night or when the stomach is EMPTY? YES → Peptic ulcer disease. Does burning or regurgitation start right AFTER eating and rise toward the throat? YES → GERD. GERD does not produce empty-stomach or night-time ulcer pain."
+        },
+        {
+          "against": "Migraine",
+          "rule": "GERD has throat burning, sour aftertaste, and belching; Migraine has acid reflux as one of many symptoms alongside visual distortion, depression, and excessive appetite."
+        },
+        {
+          "against": "allergy",
+          "rule": "GERD has throat burning and belching after meals; allergy has sneezing, facial swelling, nasal congestion, and loss of smell with no GI acid symptoms."
+        }
+      ]
+    },
+    "peptic ulcer disease": {
+      "cues": [
+        "burning pain in upper abdomen, especially at night or when empty-stomached",
+        "heartburn and indigestion that worsen when stooping or reclining",
+        "bloody or dark stools with iron-deficiency anaemia",
+        "nausea and vomiting after meals; loss of appetite",
+        "sour taste in mouth even without food; alternating constipation and diarrhoea"
+      ],
+      "distinguish": [
+        {
+          "against": "gastroesophageal reflux disease",
+          "rule": "Peptic ulcer disease has upper abdominal burning at night, bloody stool, and anaemia; GERD has throat burning after eating, sour aftertaste, food sticking in throat, and belching."
+        },
+        {
+          "against": "Dimorphic Hemorrhoids",
+          "rule": "Peptic ulcer disease has stomach/upper abdominal pain and heartburn; Dimorphic Hemorrhoids has anal pain, anal itching, and rectal bleeding without upper GI symptoms."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "Peptic ulcer disease has heartburn, bloody stool, and upper abdominal burning; Typhoid has systemic fever, foul-smelling diarrhoea, and belly pain without heartburn."
+        }
+      ]
+    },
+    "urinary tract infection": {
+      "cues": [
+        "burning or pain during urination with only drops passing",
+        "sudden overwhelming urge to urinate (urgency)",
+        "bloody or dark-coloured foul-smelling urine",
+        "low-grade fever or fluctuating body temperature",
+        "lower abdominal or pelvic pain; nausea during urination"
+      ],
+      "distinguish": [
+        {
+          "against": "diabetes",
+          "rule": "UTI has burning on urination, foul-smelling/bloody urine, and low fever; diabetes has polyuria with large volumes, blurred vision, dry mouth, and increased hunger without burning."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "UTI symptoms are localised to urinary tract (burning, urgency, bloody urine); Typhoid has systemic fever, abdominal pain, and altered bowel habit without urinary burning."
+        },
+        {
+          "against": "Dimorphic Hemorrhoids",
+          "rule": "UTI has painful urination and foul-smelling/bloody urine; Dimorphic Hemorrhoids has anal pain and rectal bleeding with constipation, no urinary symptoms."
+        }
+      ]
+    }
+  },
+  "exemplars": [
+    2,
+    4,
+    5,
+    7,
+    11,
+    13,
+    14,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    36,
+    41,
+    42,
+    44,
+    46,
+    48,
+    54,
+    55,
+    56,
+    59,
+    60,
+    66,
+    68,
+    69,
+    70,
+    71,
+    72,
+    75,
+    76,
+    77,
+    80,
+    82,
+    85,
+    87,
+    105,
+    107,
+    115,
+    116
+  ],
+  "rules": [
+    "Fever + cyclic chills + sweating + muscle ache → Malaria. Fever + constipation or foul diarrhoea → Typhoid. Fever + eye pain + red spots → Dengue. Fever + yellow skin + dark urine → Jaundice.",
+    "Respiratory: brownish mucus + chest pain + racing heart → Pneumonia. Thick mucoid sputum + breathlessness without chest pain → Bronchial Asthma. Sneezing + sore throat + chills → Common Cold.",
+    "Skin with yellow-green discharge near nose, slow-healing → Impetigo. Widespread itchy spots + lymph nodes → Chicken pox. Dichromic patches + nodules → Fungal infection. Silvery scales + nail pits + joint pain → Psoriasis. Pus-filled pimples + blackheads → Acne.",
+    "Upper GI test: empty-stomach or night pain + bloody stool → Peptic ulcer disease. After-meal burning rising to throat + belching → GERD. Vomiting after eating with sour/acid taste but no night pain → GERD, not Peptic ulcer disease. Anal pain + itching + rectal bleeding → Dimorphic Hemorrhoids.",
+    "Headache + chest pain + dizziness + balance loss → Hypertension. Headache + visual distortion/aura + acid reflux + depression → Migraine. Headache without these → consider Dengue or Typhoid.",
+    "Neck pain + back pain + arm numbness + dizziness → Cervical spondylosis. Swollen joints + stiff muscles throughout body → Arthritis. Visible leg veins + calf cramps → Varicose Veins.",
+    "Frequent urination + blurred vision + dry mouth + hunger → diabetes. Burning urination + foul/bloody urine + urgency → UTI.",
+    "Sneezing without fever + lip/facial swelling + loss of smell → allergy. Allergy may include mild wheeze or nasal breathing difficulty; only assign Bronchial Asthma if very high fever AND thick sputum both present.",
+    "Yellow skin is the single strongest signal for Jaundice; no other label produces it.",
+    "Pain specifically behind the eyes (retro-orbital) is the single strongest signal for Dengue.",
+    "Nail pitting combined with silvery skin scaling is the single strongest signal for Psoriasis.",
+    "Common Cold mucus is white or clear; Pneumonia mucus is brownish/dark. Chest phlegm or ache alone does not make Pneumonia; racing heart or dark sputum must also be present."
+  ]
+}

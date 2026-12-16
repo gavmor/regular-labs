@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [A HarnessKG memory lifts three frozen executors by 20 points, and seven builder turns of evolution do not beat a seed build on held-out items](2026-12-16-harnesskg-weaker-executor.html)
+
 - [Jeveration is fast on a 3090, but one of eight prompts fails the visual smoke test](2026-12-08-jeveration-smoke.html)
 
 - [Sixteen GRPO steps move three held-out answers, because a 0.5B model already knows addition](2026-12-06-rlvr-addition-smoke.html)

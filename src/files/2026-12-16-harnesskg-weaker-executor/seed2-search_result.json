@@ -1,0 +1,775 @@
+{
+  "specHash": "4f947afa63d360d36a2032e2d8aef8f2b2ff9213e64ca7fe23bbc19177aeebcc",
+  "lineage": {
+    "operator": "crossover",
+    "parentHashes": [
+      "68620465e62ec48b4fd594a3d2b2d1a312682c3a92dba79d2f0733275a903d55",
+      "b6d2ed0b7fa99de64b652339b4191b2d328cd47f27221540ef82956f35d4f37c"
+    ],
+    "generation": 5
+  },
+  "selectionScore": 0.8274358974358974,
+  "rawValScore": 0.84,
+  "meanContextChars": 8764.648,
+  "candidatesEvaluated": 20,
+  "spentEvaluations": 970,
+  "budget": 1125,
+  "archive": [
+    {
+      "specHash": "b6d2ed0b7fa99de64b652339b4191b2d328cd47f27221540ef82956f35d4f37c",
+      "lineage": {
+        "operator": "build",
+        "parentHashes": [],
+        "generation": 0
+      }
+    },
+    {
+      "specHash": "575ccd7b751f91414cb0110ab885d90cb8b3fea3158fa005cf08a7f366e2d978",
+      "lineage": {
+        "operator": "mutate",
+        "parentHashes": [
+          "c40c3dd624d882684f3d21692d85ca8d6977b4a9b4187723ee51796c01c4a6b5"
+        ],
+        "generation": 3
+      }
+    },
+    {
+      "specHash": "4f947afa63d360d36a2032e2d8aef8f2b2ff9213e64ca7fe23bbc19177aeebcc",
+      "lineage": {
+        "operator": "crossover",
+        "parentHashes": [
+          "68620465e62ec48b4fd594a3d2b2d1a312682c3a92dba79d2f0733275a903d55",
+          "b6d2ed0b7fa99de64b652339b4191b2d328cd47f27221540ef82956f35d4f37c"
+        ],
+        "generation": 5
+      }
+    }
+  ],
+  "workRoot": "/tmp/hkg-work-JeAr0x",
+  "diagnostics": {
+    "builder": {
+      "calls": 9,
+      "proposed": 20,
+      "duplicates": 0,
+      "turns": [
+        {
+          "operator": "build",
+          "ms": 202043,
+          "returned": 1
+        },
+        {
+          "operator": "build",
+          "ms": 226898,
+          "returned": 1
+        },
+        {
+          "operator": "mutate",
+          "ms": 608947,
+          "returned": 3
+        },
+        {
+          "operator": "mutate",
+          "ms": 557450,
+          "returned": 3
+        },
+        {
+          "operator": "build",
+          "ms": 303135,
+          "returned": 1
+        },
+        {
+          "operator": "mutate",
+          "ms": 583917,
+          "returned": 3
+        },
+        {
+          "operator": "compress",
+          "ms": 787658,
+          "returned": 3
+        },
+        {
+          "operator": "mutate",
+          "ms": 592665,
+          "returned": 3
+        },
+        {
+          "operator": "build",
+          "ms": 218127,
+          "returned": 1
+        }
+      ]
+    },
+    "executor": {
+      "calls": 970,
+      "parsed": 970,
+      "repaired": 11,
+      "unparsedSamples": []
+    },
+    "traversal": {
+      "scored": 970,
+      "fired": 970
+    },
+    "candidates": [
+      {
+        "specHash": "68620465e62ec48b4fd594a3d2b2d1a312682c3a92dba79d2f0733275a903d55",
+        "operator": "build",
+        "generation": 0,
+        "raw": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "compiledExemplars": 30,
+        "confusionDensity": 3,
+        "executorCalls": 125,
+        "parsed": 125,
+        "repaired": 3,
+        "traversalFired": 125,
+        "f0": {
+          "score": 0.88,
+          "items": 25
+        },
+        "vSel": {
+          "score": 0.75,
+          "items": 100
+        }
+      },
+      {
+        "specHash": "b6d2ed0b7fa99de64b652339b4191b2d328cd47f27221540ef82956f35d4f37c",
+        "operator": "build",
+        "generation": 0,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 2.75,
+        "executorCalls": 125,
+        "parsed": 125,
+        "repaired": 0,
+        "traversalFired": 125,
+        "f0": {
+          "score": 0.84,
+          "items": 25
+        },
+        "vSel": {
+          "score": 0.8,
+          "items": 100
+        }
+      },
+      {
+        "specHash": "e20a9c4df54a8ce37003935ccbc09542d5af668109f91cd2a6bbbd78327f435b",
+        "operator": "mutate",
+        "generation": 1,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 68,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 68,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 2.8333333333333335,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.6,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "553f369eb26c62a1eea6dd02ad58a49f1b51e2082ea246da2c16a6ec3455c94e",
+        "operator": "mutate",
+        "generation": 1,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 2.75,
+        "executorCalls": 75,
+        "parsed": 75,
+        "repaired": 0,
+        "traversalFired": 75,
+        "f0": {
+          "score": 0.84,
+          "items": 25
+        },
+        "vSel": {
+          "score": 0.88,
+          "items": 50
+        }
+      },
+      {
+        "specHash": "0253468d35e3f078d7bf2e76aca1fa10dd760f26215e85106b2fc83a0a918b36",
+        "operator": "mutate",
+        "generation": 1,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 2.75,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.7,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "c40c3dd624d882684f3d21692d85ca8d6977b4a9b4187723ee51796c01c4a6b5",
+        "operator": "mutate",
+        "generation": 2,
+        "raw": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "compiledExemplars": 30,
+        "confusionDensity": 3,
+        "executorCalls": 125,
+        "parsed": 125,
+        "repaired": 3,
+        "traversalFired": 125,
+        "f0": {
+          "score": 0.96,
+          "items": 25
+        },
+        "vSel": {
+          "score": 0.78,
+          "items": 100
+        }
+      },
+      {
+        "specHash": "8964340cace6dc0d38395c50a9cec026586d701bf6e6fda3805853e7dcd5b7b2",
+        "operator": "mutate",
+        "generation": 2,
+        "raw": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 73,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 73,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "compiledExemplars": 30,
+        "confusionDensity": 3.0416666666666665,
+        "executorCalls": 125,
+        "parsed": 125,
+        "repaired": 1,
+        "traversalFired": 125,
+        "f0": {
+          "score": 0.96,
+          "items": 25
+        },
+        "vSel": {
+          "score": 0.77,
+          "items": 100
+        }
+      },
+      {
+        "specHash": "c5b13cef061221831bee5f926291da9decce1eb705c0af4041dc4c303429324d",
+        "operator": "mutate",
+        "generation": 2,
+        "raw": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "compiledExemplars": 30,
+        "confusionDensity": 3,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.8,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "b2321256f237e2012094dfe9d27ce62feaf4895ce1542913437c7a226fb8e3ed",
+        "operator": "build",
+        "generation": 2,
+        "raw": {
+          "labels": 24,
+          "cues": 117,
+          "distinguish": 65,
+          "exemplars": 48,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 117,
+          "distinguish": 65,
+          "exemplars": 48,
+          "rules": 12
+        },
+        "compiledExemplars": 48,
+        "confusionDensity": 2.7083333333333335,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.7,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "575ccd7b751f91414cb0110ab885d90cb8b3fea3158fa005cf08a7f366e2d978",
+        "operator": "mutate",
+        "generation": 3,
+        "raw": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 74,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 74,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "compiledExemplars": 30,
+        "confusionDensity": 3.0833333333333335,
+        "executorCalls": 125,
+        "parsed": 125,
+        "repaired": 3,
+        "traversalFired": 125,
+        "f0": {
+          "score": 1,
+          "items": 25
+        },
+        "vSel": {
+          "score": 0.8,
+          "items": 100
+        }
+      },
+      {
+        "specHash": "a2bccc6c4ace63a3bb4c4d44a66e7a2fd799426d6419d48483b0973e2d278431",
+        "operator": "mutate",
+        "generation": 3,
+        "raw": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "compiledExemplars": 30,
+        "confusionDensity": 3,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.9,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "b786cd3b250bdf10c695ea3d82934996a8f51148996603f6836620e02d383b26",
+        "operator": "mutate",
+        "generation": 3,
+        "raw": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 125,
+          "distinguish": 72,
+          "exemplars": 30,
+          "rules": 12
+        },
+        "compiledExemplars": 30,
+        "confusionDensity": 3,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.9,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "5c717eb384a9d75bc5f6286666683886f5e077e9e1c58d3efbb95c4051d8d2e3",
+        "operator": "compress",
+        "generation": 4,
+        "raw": {
+          "labels": 24,
+          "cues": 119,
+          "distinguish": 74,
+          "exemplars": 26,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 119,
+          "distinguish": 74,
+          "exemplars": 26,
+          "rules": 12
+        },
+        "compiledExemplars": 26,
+        "confusionDensity": 3.0833333333333335,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 1,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "fcaad55dd62a51c43e28fa483d27de81d1cf445d4b0b7481633bd39dcd3d5f4b",
+        "operator": "compress",
+        "generation": 4,
+        "raw": {
+          "labels": 24,
+          "cues": 117,
+          "distinguish": 74,
+          "exemplars": 25,
+          "rules": 10
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 117,
+          "distinguish": 74,
+          "exemplars": 25,
+          "rules": 10
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 3.0833333333333335,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 1,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "3b978191d987e07824ca78a0a2abcf2b8def00d7b3265cc93e0914983c4cf18c",
+        "operator": "compress",
+        "generation": 4,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 74,
+          "exemplars": 24,
+          "rules": 7
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 74,
+          "exemplars": 24,
+          "rules": 7
+        },
+        "compiledExemplars": 24,
+        "confusionDensity": 3.0833333333333335,
+        "executorCalls": 25,
+        "parsed": 25,
+        "repaired": 0,
+        "traversalFired": 25,
+        "f0": {
+          "score": 0.96,
+          "items": 25
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "83d13abd04c11e87960cce0928507e909cd4ca792dd04e41b50c0cde7e6579c4",
+        "operator": "mutate",
+        "generation": 5,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 68,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 68,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 2.8333333333333335,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.6,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "0e6f45147eedd79ce9c95a34359e95a8ad8c328532068221a7220ae8d1bce643",
+        "operator": "mutate",
+        "generation": 5,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 2.75,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.7,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "cdd2ed7286d4fef316484a32d7b2f30afa5adbdd8365de9b72e81f4e6d0b7260",
+        "operator": "mutate",
+        "generation": 5,
+        "raw": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 109,
+          "distinguish": 66,
+          "exemplars": 25,
+          "rules": 12
+        },
+        "compiledExemplars": 25,
+        "confusionDensity": 2.75,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.7,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      },
+      {
+        "specHash": "4f947afa63d360d36a2032e2d8aef8f2b2ff9213e64ca7fe23bbc19177aeebcc",
+        "operator": "crossover",
+        "generation": 5,
+        "raw": {
+          "labels": 24,
+          "cues": 110,
+          "distinguish": 138,
+          "exemplars": 40,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 110,
+          "distinguish": 138,
+          "exemplars": 40,
+          "rules": 12
+        },
+        "compiledExemplars": 40,
+        "confusionDensity": 5.75,
+        "executorCalls": 125,
+        "parsed": 125,
+        "repaired": 1,
+        "traversalFired": 125,
+        "f0": {
+          "score": 0.88,
+          "items": 25
+        },
+        "vSel": {
+          "score": 0.83,
+          "items": 100
+        }
+      },
+      {
+        "specHash": "95432bf0016aaf259d8dc4f14839e94f2ad8695859c63ed985cbfb3c2c8f19ca",
+        "operator": "build",
+        "generation": 5,
+        "raw": {
+          "labels": 24,
+          "cues": 119,
+          "distinguish": 84,
+          "exemplars": 24,
+          "rules": 12
+        },
+        "normalized": {
+          "labels": 24,
+          "cues": 119,
+          "distinguish": 84,
+          "exemplars": 24,
+          "rules": 12
+        },
+        "compiledExemplars": 24,
+        "confusionDensity": 3.5,
+        "executorCalls": 10,
+        "parsed": 10,
+        "repaired": 0,
+        "traversalFired": 10,
+        "f0": {
+          "score": 0.9,
+          "items": 10
+        },
+        "vSel": {
+          "score": null,
+          "items": 0
+        }
+      }
+    ]
+  }
+}

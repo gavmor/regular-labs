@@ -1,0 +1,17 @@
+{
+  "trainPath": "train.jsonl",
+  "valPath": "val.jsonl",
+  "testPath": "test.jsonl",
+  "labelsPath": "labels.txt",
+  "outDir": "out-seed2",
+  "dataset": "symptom2disease-22",
+  "executorModel": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+  "builderModel": "anthropic/claude-sonnet-4-6",
+  "builderThinking": "low",
+  "search": {
+    "seed": 2,
+    "config": { "budgetMultiplier": 9 },
+    "maxBuilderCalls": 9,
+    "executorConcurrency": 1
+  }
+}

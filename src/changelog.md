@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-16
+
+- [A HarnessKG memory lifts three frozen executors by 20 points, and seven builder turns of evolution do not beat a seed build on held-out items](2026-12-16-harnesskg-weaker-executor.html) — a builder-authored hypergraph memory takes Haiku 4.5, `gpt-oss-20b` and a local 9B model from 57.5–60.8% to 77.9–82.9% on 240 held-out Symptom2Disease items. Three evolutionary searches on the 9B model return winners that differ from their own seed build by −1, +5 and −2 items; one promotion in eight lowers the hidden selection fold, and it is a dead end.
+
 ## 2026-12-08
 
 - [Jeveration is fast on a 3090, but one of eight prompts fails the visual smoke test](2026-12-08-jeveration-smoke.html) — worst warm median 106.36 ms, one backbone traversal, seven of eight prompts graded 2.
