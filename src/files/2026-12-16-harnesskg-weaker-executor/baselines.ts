@@ -7,6 +7,9 @@
  *   knn       the label list, then the nearest training items, closest first, for as long as the
  *             context stays inside the memory's budget; rendered farthest-first as the memory does
  *   nnLabel   the label of the single nearest training item; no executor call
+ *
+ * `labelBlock` may be empty, and `train` may be empty (a stream before its first reveal): the
+ * context is then whatever is left, down to the empty string the memory itself renders when empty.
  */
 import {
   computeSharedAffixes,
@@ -28,21 +31,24 @@ export function createBaselines(train: readonly LabeledRecord[], labelBlock: str
   const ranker = createTextRanker(cases.map(({ id, text }) => ({ id, text })));
   const rank = (query: string) =>
     ranker.rankAll(stripAffixes(query, prefix, suffix)).map((r) => cases[Number(r.id)]!);
-  const fewshot = `${labelBlock}\n\n${HEADER}${cases.map((c) => c.block).join("\n\n")}`;
+  const head = labelBlock ? `${labelBlock}\n\n` : "";
+  const withCases = (blocks: readonly string[]) =>
+    blocks.length ? `${head}${HEADER}${blocks.join("\n\n")}` : labelBlock;
+  const fewshot = withCases(cases.map((c) => c.block));
 
   return {
     fewshot: (): string => fewshot,
     knn(query: string): string {
       const admitted: string[] = [];
-      let chars = labelBlock.length + 2 + HEADER.length;
+      let chars = head.length + HEADER.length;
       for (const c of rank(query)) {
         const add = c.block.length + (admitted.length ? 2 : 0);
         if (chars + add > DEFAULTS.contextBudgetChars) break;
         admitted.push(c.block);
         chars += add;
       }
-      return `${labelBlock}\n\n${HEADER}${admitted.reverse().join("\n\n")}`;
+      return withCases(admitted.reverse());
     },
-    nnLabel: (query: string): string => rank(query)[0]!.label,
+    nnLabel: (query: string): string => rank(query)[0]?.label ?? "",
   };
 }

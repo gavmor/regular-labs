@@ -1,0 +1,1831 @@
+{
+  "meanScore": 0.725,
+  "meanContextChars": 8472.3125,
+  "answered": 240,
+  "total": 240,
+  "cancelled": false,
+  "workRoot": "/tmp/hkg-work-UEUynW",
+  "revisions": [
+    {
+      "afterItems": 10,
+      "operator": "build",
+      "ms": 84297,
+      "returned": 1
+    },
+    {
+      "afterItems": 20,
+      "operator": "mutate",
+      "ms": 173313,
+      "returned": 1
+    },
+    {
+      "afterItems": 30,
+      "operator": "mutate",
+      "ms": 289885,
+      "returned": 1
+    },
+    {
+      "afterItems": 40,
+      "operator": "mutate",
+      "ms": 239529,
+      "returned": 1
+    },
+    {
+      "afterItems": 50,
+      "operator": "mutate",
+      "ms": 314395,
+      "returned": 1
+    },
+    {
+      "afterItems": 60,
+      "operator": "mutate",
+      "ms": 327564,
+      "returned": 1
+    },
+    {
+      "afterItems": 70,
+      "operator": "mutate",
+      "ms": 480748,
+      "returned": 1
+    },
+    {
+      "afterItems": 80,
+      "operator": "mutate",
+      "ms": 301246,
+      "returned": 1
+    },
+    {
+      "afterItems": 90,
+      "operator": "mutate",
+      "ms": 420072,
+      "returned": 1
+    },
+    {
+      "afterItems": 100,
+      "operator": "mutate",
+      "ms": 425229,
+      "returned": 1
+    },
+    {
+      "afterItems": 110,
+      "operator": "mutate",
+      "ms": 446402,
+      "returned": 1
+    },
+    {
+      "afterItems": 120,
+      "operator": "mutate",
+      "ms": 464584,
+      "returned": 1
+    },
+    {
+      "afterItems": 130,
+      "operator": "mutate",
+      "ms": 389559,
+      "returned": 1
+    },
+    {
+      "afterItems": 140,
+      "operator": "mutate",
+      "ms": 421488,
+      "returned": 1
+    },
+    {
+      "afterItems": 150,
+      "operator": "mutate",
+      "ms": 422068,
+      "returned": 1
+    },
+    {
+      "afterItems": 160,
+      "operator": "mutate",
+      "ms": 541560,
+      "returned": 1
+    },
+    {
+      "afterItems": 170,
+      "operator": "mutate",
+      "ms": 373568,
+      "returned": 1
+    },
+    {
+      "afterItems": 180,
+      "operator": "mutate",
+      "ms": 425477,
+      "returned": 1
+    },
+    {
+      "afterItems": 190,
+      "operator": "mutate",
+      "ms": 434881,
+      "returned": 1
+    },
+    {
+      "afterItems": 200,
+      "operator": "mutate",
+      "ms": 328606,
+      "returned": 1
+    },
+    {
+      "afterItems": 210,
+      "operator": "mutate",
+      "ms": 467791,
+      "returned": 1
+    },
+    {
+      "afterItems": 220,
+      "operator": "mutate",
+      "ms": 582751,
+      "returned": 1
+    },
+    {
+      "afterItems": 230,
+      "operator": "mutate",
+      "ms": 439730,
+      "returned": 1
+    }
+  ],
+  "predictions": [
+    {
+      "index": 75,
+      "predicted": "Acid Reflux (GERD)",
+      "score": 0,
+      "contextChars": 0,
+      "parseOk": true
+    },
+    {
+      "index": 201,
+      "predicted": "ankylosing spondylitis",
+      "score": 0,
+      "contextChars": 405,
+      "parseOk": true
+    },
+    {
+      "index": 116,
+      "predicted": "pneumonia",
+      "score": 0,
+      "contextChars": 785,
+      "parseOk": true
+    },
+    {
+      "index": 85,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 1185,
+      "parseOk": true
+    },
+    {
+      "index": 26,
+      "predicted": "Migraine",
+      "score": 0,
+      "contextChars": 1532,
+      "parseOk": true
+    },
+    {
+      "index": 224,
+      "predicted": "Cervical spondylosis",
+      "score": 0,
+      "contextChars": 1869,
+      "parseOk": true
+    },
+    {
+      "index": 67,
+      "predicted": "Bronchial Asthma",
+      "score": 0,
+      "contextChars": 2247,
+      "parseOk": true
+    },
+    {
+      "index": 193,
+      "predicted": "Dengue",
+      "score": 1,
+      "contextChars": 2675,
+      "parseOk": true
+    },
+    {
+      "index": 56,
+      "predicted": "peptic ulcer disease",
+      "score": 0,
+      "contextChars": 3056,
+      "parseOk": true
+    },
+    {
+      "index": 117,
+      "predicted": "Eczema",
+      "score": 0,
+      "contextChars": 3495,
+      "parseOk": true
+    },
+    {
+      "index": 30,
+      "predicted": "hemorrhoids",
+      "score": 0,
+      "contextChars": 7928,
+      "parseOk": true
+    },
+    {
+      "index": 218,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8108,
+      "parseOk": true
+    },
+    {
+      "index": 149,
+      "predicted": "Psoriasis",
+      "score": 0,
+      "contextChars": 8772,
+      "parseOk": true
+    },
+    {
+      "index": 43,
+      "predicted": "Arthritis",
+      "score": 0,
+      "contextChars": 8160,
+      "parseOk": true
+    },
+    {
+      "index": 2,
+      "predicted": "Bronchial Asthma",
+      "score": 0,
+      "contextChars": 8619,
+      "parseOk": true
+    },
+    {
+      "index": 166,
+      "predicted": "Psoriasis",
+      "score": 0,
+      "contextChars": 8241,
+      "parseOk": true
+    },
+    {
+      "index": 231,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8242,
+      "parseOk": true
+    },
+    {
+      "index": 98,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8771,
+      "parseOk": true
+    },
+    {
+      "index": 32,
+      "predicted": "Fatigue",
+      "score": 0,
+      "contextChars": 8843,
+      "parseOk": true
+    },
+    {
+      "index": 196,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8889,
+      "parseOk": true
+    },
+    {
+      "index": 0,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8894,
+      "parseOk": true
+    },
+    {
+      "index": 229,
+      "predicted": "diabetes",
+      "score": 1,
+      "contextChars": 8802,
+      "parseOk": true
+    },
+    {
+      "index": 197,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8738,
+      "parseOk": true
+    },
+    {
+      "index": 152,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8881,
+      "parseOk": true
+    },
+    {
+      "index": 187,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8988,
+      "parseOk": true
+    },
+    {
+      "index": 148,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8702,
+      "parseOk": true
+    },
+    {
+      "index": 5,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8861,
+      "parseOk": true
+    },
+    {
+      "index": 59,
+      "predicted": "Bronchial Asthma",
+      "score": 0,
+      "contextChars": 8817,
+      "parseOk": true
+    },
+    {
+      "index": 57,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 0,
+      "contextChars": 8479,
+      "parseOk": true
+    },
+    {
+      "index": 49,
+      "predicted": "Liver/Gallbladder Disease",
+      "score": 0,
+      "contextChars": 8931,
+      "parseOk": true
+    },
+    {
+      "index": 92,
+      "predicted": "Migraine",
+      "score": 0,
+      "contextChars": 8758,
+      "parseOk": true
+    },
+    {
+      "index": 68,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8725,
+      "parseOk": true
+    },
+    {
+      "index": 19,
+      "predicted": "peptic ulcer disease",
+      "score": 1,
+      "contextChars": 8845,
+      "parseOk": true
+    },
+    {
+      "index": 63,
+      "predicted": "Migraine",
+      "score": 0,
+      "contextChars": 8945,
+      "parseOk": true
+    },
+    {
+      "index": 135,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8293,
+      "parseOk": true
+    },
+    {
+      "index": 226,
+      "predicted": "Bronchial Asthma",
+      "score": 0,
+      "contextChars": 8883,
+      "parseOk": true
+    },
+    {
+      "index": 104,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8869,
+      "parseOk": true
+    },
+    {
+      "index": 35,
+      "predicted": "diabetes",
+      "score": 0,
+      "contextChars": 8661,
+      "parseOk": true
+    },
+    {
+      "index": 105,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8674,
+      "parseOk": true
+    },
+    {
+      "index": 215,
+      "predicted": "diabetes",
+      "score": 0,
+      "contextChars": 8818,
+      "parseOk": true
+    },
+    {
+      "index": 220,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8746,
+      "parseOk": true
+    },
+    {
+      "index": 133,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8313,
+      "parseOk": true
+    },
+    {
+      "index": 34,
+      "predicted": "diabetes",
+      "score": 1,
+      "contextChars": 8972,
+      "parseOk": true
+    },
+    {
+      "index": 208,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8909,
+      "parseOk": true
+    },
+    {
+      "index": 184,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8857,
+      "parseOk": true
+    },
+    {
+      "index": 78,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8932,
+      "parseOk": true
+    },
+    {
+      "index": 234,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8978,
+      "parseOk": true
+    },
+    {
+      "index": 190,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8796,
+      "parseOk": true
+    },
+    {
+      "index": 207,
+      "predicted": "Chicken pox",
+      "score": 1,
+      "contextChars": 8742,
+      "parseOk": true
+    },
+    {
+      "index": 107,
+      "predicted": "urinary tract infection",
+      "score": 1,
+      "contextChars": 8913,
+      "parseOk": true
+    },
+    {
+      "index": 213,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8793,
+      "parseOk": true
+    },
+    {
+      "index": 209,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8797,
+      "parseOk": true
+    },
+    {
+      "index": 156,
+      "predicted": "Chicken pox",
+      "score": 0,
+      "contextChars": 8862,
+      "parseOk": true
+    },
+    {
+      "index": 222,
+      "predicted": "Peptic Ulcer Disease",
+      "score": 1,
+      "contextChars": 8805,
+      "parseOk": true
+    },
+    {
+      "index": 216,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8787,
+      "parseOk": true
+    },
+    {
+      "index": 29,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8789,
+      "parseOk": true
+    },
+    {
+      "index": 211,
+      "predicted": "Angioedema",
+      "score": 0,
+      "contextChars": 8684,
+      "parseOk": true
+    },
+    {
+      "index": 177,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8870,
+      "parseOk": true
+    },
+    {
+      "index": 202,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8736,
+      "parseOk": true
+    },
+    {
+      "index": 111,
+      "predicted": "Typhoid",
+      "score": 1,
+      "contextChars": 8764,
+      "parseOk": true
+    },
+    {
+      "index": 90,
+      "predicted": "peptic ulcer disease",
+      "score": 0,
+      "contextChars": 8810,
+      "parseOk": true
+    },
+    {
+      "index": 204,
+      "predicted": "Typhoid",
+      "score": 1,
+      "contextChars": 8806,
+      "parseOk": true
+    },
+    {
+      "index": 106,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8744,
+      "parseOk": true
+    },
+    {
+      "index": 80,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8739,
+      "parseOk": true
+    },
+    {
+      "index": 160,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8859,
+      "parseOk": true
+    },
+    {
+      "index": 112,
+      "predicted": "none",
+      "score": 0,
+      "contextChars": 8695,
+      "parseOk": true
+    },
+    {
+      "index": 189,
+      "predicted": "Chicken pox",
+      "score": 0,
+      "contextChars": 8706,
+      "parseOk": true
+    },
+    {
+      "index": 140,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8804,
+      "parseOk": true
+    },
+    {
+      "index": 169,
+      "predicted": "Malaria",
+      "score": 0,
+      "contextChars": 8878,
+      "parseOk": true
+    },
+    {
+      "index": 4,
+      "predicted": "Typhoid",
+      "score": 0,
+      "contextChars": 8783,
+      "parseOk": true
+    },
+    {
+      "index": 182,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 9000,
+      "parseOk": true
+    },
+    {
+      "index": 52,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8642,
+      "parseOk": true
+    },
+    {
+      "index": 114,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8977,
+      "parseOk": true
+    },
+    {
+      "index": 74,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8743,
+      "parseOk": true
+    },
+    {
+      "index": 41,
+      "predicted": "Impetigo",
+      "score": 1,
+      "contextChars": 8705,
+      "parseOk": true
+    },
+    {
+      "index": 42,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8521,
+      "parseOk": true
+    },
+    {
+      "index": 212,
+      "predicted": "allergy",
+      "score": 0,
+      "contextChars": 8643,
+      "parseOk": true
+    },
+    {
+      "index": 18,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 1,
+      "contextChars": 8947,
+      "parseOk": true
+    },
+    {
+      "index": 54,
+      "predicted": "allergy",
+      "score": 1,
+      "contextChars": 8594,
+      "parseOk": true
+    },
+    {
+      "index": 158,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8995,
+      "parseOk": true
+    },
+    {
+      "index": 155,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8699,
+      "parseOk": true
+    },
+    {
+      "index": 157,
+      "predicted": "Psoriasis",
+      "score": 1,
+      "contextChars": 8793,
+      "parseOk": true
+    },
+    {
+      "index": 145,
+      "predicted": "Acne",
+      "score": 0,
+      "contextChars": 8669,
+      "parseOk": true
+    },
+    {
+      "index": 40,
+      "predicted": "Varicose Veins",
+      "score": 1,
+      "contextChars": 8755,
+      "parseOk": true
+    },
+    {
+      "index": 194,
+      "predicted": "Dengue",
+      "score": 1,
+      "contextChars": 8672,
+      "parseOk": true
+    },
+    {
+      "index": 180,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8272,
+      "parseOk": true
+    },
+    {
+      "index": 195,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8618,
+      "parseOk": true
+    },
+    {
+      "index": 178,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8749,
+      "parseOk": true
+    },
+    {
+      "index": 87,
+      "predicted": "Malaria",
+      "score": 0,
+      "contextChars": 8749,
+      "parseOk": true
+    },
+    {
+      "index": 147,
+      "predicted": "Impetigo",
+      "score": 1,
+      "contextChars": 8800,
+      "parseOk": true
+    },
+    {
+      "index": 176,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8748,
+      "parseOk": true
+    },
+    {
+      "index": 118,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8824,
+      "parseOk": true
+    },
+    {
+      "index": 175,
+      "predicted": "Typhoid",
+      "score": 1,
+      "contextChars": 8540,
+      "parseOk": true
+    },
+    {
+      "index": 139,
+      "predicted": "urinary tract infection",
+      "score": 1,
+      "contextChars": 8878,
+      "parseOk": true
+    },
+    {
+      "index": 83,
+      "predicted": "urinary tract infection",
+      "score": 1,
+      "contextChars": 8723,
+      "parseOk": true
+    },
+    {
+      "index": 70,
+      "predicted": "Typhoid",
+      "score": 1,
+      "contextChars": 8959,
+      "parseOk": true
+    },
+    {
+      "index": 33,
+      "predicted": "Cervical Spondylosis",
+      "score": 0,
+      "contextChars": 8627,
+      "parseOk": true
+    },
+    {
+      "index": 53,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8846,
+      "parseOk": true
+    },
+    {
+      "index": 228,
+      "predicted": "diabetes",
+      "score": 0,
+      "contextChars": 8819,
+      "parseOk": true
+    },
+    {
+      "index": 14,
+      "predicted": "drug reaction",
+      "score": 1,
+      "contextChars": 8368,
+      "parseOk": true
+    },
+    {
+      "index": 89,
+      "predicted": "Pneumonia",
+      "score": 0,
+      "contextChars": 8645,
+      "parseOk": true
+    },
+    {
+      "index": 108,
+      "predicted": "allergy",
+      "score": 1,
+      "contextChars": 8806,
+      "parseOk": true
+    },
+    {
+      "index": 119,
+      "predicted": "peptic ulcer disease",
+      "score": 1,
+      "contextChars": 8796,
+      "parseOk": true
+    },
+    {
+      "index": 132,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8799,
+      "parseOk": true
+    },
+    {
+      "index": 15,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8830,
+      "parseOk": true
+    },
+    {
+      "index": 23,
+      "predicted": "Varicose Veins",
+      "score": 1,
+      "contextChars": 8858,
+      "parseOk": true
+    },
+    {
+      "index": 122,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8262,
+      "parseOk": true
+    },
+    {
+      "index": 65,
+      "predicted": "Impetigo",
+      "score": 1,
+      "contextChars": 8627,
+      "parseOk": true
+    },
+    {
+      "index": 167,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 8977,
+      "parseOk": true
+    },
+    {
+      "index": 130,
+      "predicted": "peptic ulcer disease",
+      "score": 1,
+      "contextChars": 8801,
+      "parseOk": true
+    },
+    {
+      "index": 12,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8872,
+      "parseOk": true
+    },
+    {
+      "index": 38,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8598,
+      "parseOk": true
+    },
+    {
+      "index": 221,
+      "predicted": "Varicose veins",
+      "score": 1,
+      "contextChars": 8685,
+      "parseOk": true
+    },
+    {
+      "index": 58,
+      "predicted": "Typhoid",
+      "score": 1,
+      "contextChars": 8789,
+      "parseOk": true
+    },
+    {
+      "index": 22,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 1,
+      "contextChars": 8632,
+      "parseOk": true
+    },
+    {
+      "index": 79,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8971,
+      "parseOk": true
+    },
+    {
+      "index": 91,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8885,
+      "parseOk": true
+    },
+    {
+      "index": 86,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8573,
+      "parseOk": true
+    },
+    {
+      "index": 124,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8733,
+      "parseOk": true
+    },
+    {
+      "index": 36,
+      "predicted": "Urinary Tract Infection",
+      "score": 1,
+      "contextChars": 8804,
+      "parseOk": true
+    },
+    {
+      "index": 72,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8730,
+      "parseOk": true
+    },
+    {
+      "index": 39,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 0,
+      "contextChars": 8344,
+      "parseOk": true
+    },
+    {
+      "index": 37,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 8832,
+      "parseOk": true
+    },
+    {
+      "index": 165,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8739,
+      "parseOk": true
+    },
+    {
+      "index": 217,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8762,
+      "parseOk": true
+    },
+    {
+      "index": 164,
+      "predicted": "Varicose Veins",
+      "score": 1,
+      "contextChars": 8945,
+      "parseOk": true
+    },
+    {
+      "index": 192,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8707,
+      "parseOk": true
+    },
+    {
+      "index": 110,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8552,
+      "parseOk": true
+    },
+    {
+      "index": 171,
+      "predicted": "Hypertension",
+      "score": 0,
+      "contextChars": 8923,
+      "parseOk": true
+    },
+    {
+      "index": 31,
+      "predicted": "Impetigo",
+      "score": 1,
+      "contextChars": 8722,
+      "parseOk": true
+    },
+    {
+      "index": 77,
+      "predicted": "Common Cold",
+      "score": 0,
+      "contextChars": 8930,
+      "parseOk": true
+    },
+    {
+      "index": 219,
+      "predicted": "urinary tract infection",
+      "score": 1,
+      "contextChars": 8915,
+      "parseOk": true
+    },
+    {
+      "index": 81,
+      "predicted": "Impetigo",
+      "score": 1,
+      "contextChars": 8670,
+      "parseOk": true
+    },
+    {
+      "index": 44,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8636,
+      "parseOk": true
+    },
+    {
+      "index": 46,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8751,
+      "parseOk": true
+    },
+    {
+      "index": 101,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8855,
+      "parseOk": true
+    },
+    {
+      "index": 150,
+      "predicted": "Impetigo",
+      "score": 1,
+      "contextChars": 8716,
+      "parseOk": true
+    },
+    {
+      "index": 97,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8943,
+      "parseOk": true
+    },
+    {
+      "index": 214,
+      "predicted": "Malaria",
+      "score": 0,
+      "contextChars": 8833,
+      "parseOk": true
+    },
+    {
+      "index": 11,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 1,
+      "contextChars": 8802,
+      "parseOk": true
+    },
+    {
+      "index": 6,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8880,
+      "parseOk": true
+    },
+    {
+      "index": 232,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8870,
+      "parseOk": true
+    },
+    {
+      "index": 185,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8893,
+      "parseOk": true
+    },
+    {
+      "index": 7,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8591,
+      "parseOk": true
+    },
+    {
+      "index": 16,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8911,
+      "parseOk": true
+    },
+    {
+      "index": 50,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 1,
+      "contextChars": 8883,
+      "parseOk": true
+    },
+    {
+      "index": 113,
+      "predicted": "Hypertension",
+      "score": 0,
+      "contextChars": 8504,
+      "parseOk": true
+    },
+    {
+      "index": 154,
+      "predicted": "Urinary tract infection",
+      "score": 1,
+      "contextChars": 8936,
+      "parseOk": true
+    },
+    {
+      "index": 24,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8779,
+      "parseOk": true
+    },
+    {
+      "index": 225,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 1,
+      "contextChars": 8969,
+      "parseOk": true
+    },
+    {
+      "index": 71,
+      "predicted": "Chicken pox",
+      "score": 1,
+      "contextChars": 8635,
+      "parseOk": true
+    },
+    {
+      "index": 121,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8938,
+      "parseOk": true
+    },
+    {
+      "index": 227,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8709,
+      "parseOk": true
+    },
+    {
+      "index": 174,
+      "predicted": "Hypertension",
+      "score": 0,
+      "contextChars": 8698,
+      "parseOk": true
+    },
+    {
+      "index": 141,
+      "predicted": "Chicken pox",
+      "score": 1,
+      "contextChars": 8927,
+      "parseOk": true
+    },
+    {
+      "index": 55,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8863,
+      "parseOk": true
+    },
+    {
+      "index": 127,
+      "predicted": "Fatigue",
+      "score": 0,
+      "contextChars": 8747,
+      "parseOk": true
+    },
+    {
+      "index": 93,
+      "predicted": "allergy",
+      "score": 1,
+      "contextChars": 8699,
+      "parseOk": true
+    },
+    {
+      "index": 123,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8545,
+      "parseOk": true
+    },
+    {
+      "index": 161,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8741,
+      "parseOk": true
+    },
+    {
+      "index": 199,
+      "predicted": "urinary tract infection",
+      "score": 1,
+      "contextChars": 8977,
+      "parseOk": true
+    },
+    {
+      "index": 66,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8748,
+      "parseOk": true
+    },
+    {
+      "index": 134,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8808,
+      "parseOk": true
+    },
+    {
+      "index": 95,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8709,
+      "parseOk": true
+    },
+    {
+      "index": 172,
+      "predicted": "Impetigo",
+      "score": 1,
+      "contextChars": 8789,
+      "parseOk": true
+    },
+    {
+      "index": 51,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8991,
+      "parseOk": true
+    },
+    {
+      "index": 120,
+      "predicted": "Psoriasis",
+      "score": 1,
+      "contextChars": 8781,
+      "parseOk": true
+    },
+    {
+      "index": 9,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8789,
+      "parseOk": true
+    },
+    {
+      "index": 151,
+      "predicted": "fever",
+      "score": 0,
+      "contextChars": 8952,
+      "parseOk": true
+    },
+    {
+      "index": 159,
+      "predicted": "diabetes",
+      "score": 0,
+      "contextChars": 8737,
+      "parseOk": true
+    },
+    {
+      "index": 188,
+      "predicted": "Common Cold",
+      "score": 1,
+      "contextChars": 8701,
+      "parseOk": true
+    },
+    {
+      "index": 125,
+      "predicted": "Varicose Veins",
+      "score": 1,
+      "contextChars": 8702,
+      "parseOk": true
+    },
+    {
+      "index": 103,
+      "predicted": "diabetes",
+      "score": 1,
+      "contextChars": 8819,
+      "parseOk": true
+    },
+    {
+      "index": 109,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8743,
+      "parseOk": true
+    },
+    {
+      "index": 235,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 1,
+      "contextChars": 8679,
+      "parseOk": true
+    },
+    {
+      "index": 131,
+      "predicted": "",
+      "score": 0,
+      "contextChars": 8957,
+      "parseOk": false,
+      "error": "Operation timed out after 180000ms"
+    },
+    {
+      "index": 233,
+      "predicted": "drug reaction",
+      "score": 1,
+      "contextChars": 8920,
+      "parseOk": true
+    },
+    {
+      "index": 153,
+      "predicted": "urinary tract infection",
+      "score": 1,
+      "contextChars": 8775,
+      "parseOk": true
+    },
+    {
+      "index": 237,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8914,
+      "parseOk": true
+    },
+    {
+      "index": 143,
+      "predicted": "Hypertension",
+      "score": 0,
+      "contextChars": 8965,
+      "parseOk": true
+    },
+    {
+      "index": 238,
+      "predicted": "allergy",
+      "score": 1,
+      "contextChars": 8779,
+      "parseOk": true
+    },
+    {
+      "index": 168,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 0,
+      "contextChars": 8728,
+      "parseOk": true
+    },
+    {
+      "index": 181,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8784,
+      "parseOk": true
+    },
+    {
+      "index": 20,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8684,
+      "parseOk": true
+    },
+    {
+      "index": 223,
+      "predicted": "Common Cold",
+      "score": 0,
+      "contextChars": 8876,
+      "parseOk": true
+    },
+    {
+      "index": 3,
+      "predicted": "Hypertension",
+      "score": 0,
+      "contextChars": 8989,
+      "parseOk": true
+    },
+    {
+      "index": 102,
+      "predicted": "Fungal infection",
+      "score": 0,
+      "contextChars": 8792,
+      "parseOk": true
+    },
+    {
+      "index": 76,
+      "predicted": "Varicose veins",
+      "score": 1,
+      "contextChars": 8886,
+      "parseOk": true
+    },
+    {
+      "index": 173,
+      "predicted": "drug reaction",
+      "score": 0,
+      "contextChars": 8887,
+      "parseOk": true
+    },
+    {
+      "index": 239,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8871,
+      "parseOk": true
+    },
+    {
+      "index": 138,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8588,
+      "parseOk": true
+    },
+    {
+      "index": 136,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8633,
+      "parseOk": true
+    },
+    {
+      "index": 198,
+      "predicted": "None of the listed diagnoses apply",
+      "score": 0,
+      "contextChars": 8935,
+      "parseOk": true
+    },
+    {
+      "index": 163,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8747,
+      "parseOk": true
+    },
+    {
+      "index": 179,
+      "predicted": "Varicose Veins",
+      "score": 1,
+      "contextChars": 8759,
+      "parseOk": true
+    },
+    {
+      "index": 210,
+      "predicted": "peptic ulcer disease",
+      "score": 1,
+      "contextChars": 8548,
+      "parseOk": true
+    },
+    {
+      "index": 27,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 8959,
+      "parseOk": true
+    },
+    {
+      "index": 230,
+      "predicted": "constipation",
+      "score": 0,
+      "contextChars": 8884,
+      "parseOk": true
+    },
+    {
+      "index": 61,
+      "predicted": "Dengue",
+      "score": 1,
+      "contextChars": 8891,
+      "parseOk": true
+    },
+    {
+      "index": 142,
+      "predicted": "drug reaction",
+      "score": 0,
+      "contextChars": 8906,
+      "parseOk": true
+    },
+    {
+      "index": 25,
+      "predicted": "allergy",
+      "score": 0,
+      "contextChars": 8640,
+      "parseOk": true
+    },
+    {
+      "index": 162,
+      "predicted": "allergy",
+      "score": 1,
+      "contextChars": 8707,
+      "parseOk": true
+    },
+    {
+      "index": 170,
+      "predicted": "Arthritis",
+      "score": 1,
+      "contextChars": 8631,
+      "parseOk": true
+    },
+    {
+      "index": 146,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 8797,
+      "parseOk": true
+    },
+    {
+      "index": 88,
+      "predicted": "Cervical spondylosis",
+      "score": 1,
+      "contextChars": 8864,
+      "parseOk": true
+    },
+    {
+      "index": 47,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 8964,
+      "parseOk": true
+    },
+    {
+      "index": 48,
+      "predicted": "allergy",
+      "score": 1,
+      "contextChars": 8681,
+      "parseOk": true
+    },
+    {
+      "index": 62,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8753,
+      "parseOk": true
+    },
+    {
+      "index": 64,
+      "predicted": "Psoriasis",
+      "score": 1,
+      "contextChars": 8848,
+      "parseOk": true
+    },
+    {
+      "index": 1,
+      "predicted": "diabetes",
+      "score": 1,
+      "contextChars": 8801,
+      "parseOk": true
+    },
+    {
+      "index": 115,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 8881,
+      "parseOk": true
+    },
+    {
+      "index": 236,
+      "predicted": "allergy",
+      "score": 0,
+      "contextChars": 8754,
+      "parseOk": true
+    },
+    {
+      "index": 206,
+      "predicted": "urinary tract infection",
+      "score": 1,
+      "contextChars": 8802,
+      "parseOk": true
+    },
+    {
+      "index": 28,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8930,
+      "parseOk": true
+    },
+    {
+      "index": 186,
+      "predicted": "Malaria",
+      "score": 0,
+      "contextChars": 8711,
+      "parseOk": true
+    },
+    {
+      "index": 183,
+      "predicted": "Varicose Veins",
+      "score": 1,
+      "contextChars": 8822,
+      "parseOk": true
+    },
+    {
+      "index": 60,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8809,
+      "parseOk": true
+    },
+    {
+      "index": 203,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8720,
+      "parseOk": true
+    },
+    {
+      "index": 128,
+      "predicted": "Pneumonia",
+      "score": 1,
+      "contextChars": 8998,
+      "parseOk": true
+    },
+    {
+      "index": 69,
+      "predicted": "Fungal infection",
+      "score": 0,
+      "contextChars": 8826,
+      "parseOk": true
+    },
+    {
+      "index": 137,
+      "predicted": "Dengue",
+      "score": 0,
+      "contextChars": 8921,
+      "parseOk": true
+    },
+    {
+      "index": 129,
+      "predicted": "gastroesophageal reflux disease",
+      "score": 1,
+      "contextChars": 8647,
+      "parseOk": true
+    },
+    {
+      "index": 99,
+      "predicted": "Dengue",
+      "score": 1,
+      "contextChars": 8680,
+      "parseOk": true
+    },
+    {
+      "index": 126,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8872,
+      "parseOk": true
+    },
+    {
+      "index": 94,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 9000,
+      "parseOk": true
+    },
+    {
+      "index": 17,
+      "predicted": "Fungal infection",
+      "score": 1,
+      "contextChars": 8803,
+      "parseOk": true
+    },
+    {
+      "index": 200,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8646,
+      "parseOk": true
+    },
+    {
+      "index": 205,
+      "predicted": "Hypertension",
+      "score": 1,
+      "contextChars": 8786,
+      "parseOk": true
+    },
+    {
+      "index": 10,
+      "predicted": "Dimorphic Hemorrhoids",
+      "score": 1,
+      "contextChars": 8803,
+      "parseOk": true
+    },
+    {
+      "index": 82,
+      "predicted": "Acne",
+      "score": 1,
+      "contextChars": 8628,
+      "parseOk": true
+    },
+    {
+      "index": 8,
+      "predicted": "Malaria",
+      "score": 1,
+      "contextChars": 8970,
+      "parseOk": true
+    },
+    {
+      "index": 191,
+      "predicted": "diabetes",
+      "score": 1,
+      "contextChars": 8603,
+      "parseOk": true
+    },
+    {
+      "index": 45,
+      "predicted": "Psoriasis",
+      "score": 1,
+      "contextChars": 8752,
+      "parseOk": true
+    },
+    {
+      "index": 96,
+      "predicted": "Chicken pox",
+      "score": 1,
+      "contextChars": 8978,
+      "parseOk": true
+    },
+    {
+      "index": 73,
+      "predicted": "Migraine",
+      "score": 1,
+      "contextChars": 8791,
+      "parseOk": true
+    },
+    {
+      "index": 13,
+      "predicted": "Jaundice",
+      "score": 1,
+      "contextChars": 8616,
+      "parseOk": true
+    },
+    {
+      "index": 100,
+      "predicted": "Bronchial Asthma",
+      "score": 1,
+      "contextChars": 8702,
+      "parseOk": true
+    },
+    {
+      "index": 84,
+      "predicted": "peptic ulcer disease",
+      "score": 1,
+      "contextChars": 8711,
+      "parseOk": true
+    },
+    {
+      "index": 144,
+      "predicted": "Chicken pox",
+      "score": 1,
+      "contextChars": 8841,
+      "parseOk": true
+    },
+    {
+      "index": 21,
+      "predicted": "Psoriasis",
+      "score": 1,
+      "contextChars": 8986,
+      "parseOk": true
+    }
+  ]
+}

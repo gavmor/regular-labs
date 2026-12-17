@@ -57,7 +57,7 @@ def main():
             seen.add(label)
             last_new = i + 1
 
-    fig, (curve, bars) = plt.subplots(1, 2, figsize=(13, 5.6), gridspec_kw={"width_ratios": [1.55, 1]})
+    fig, (curve, bars) = plt.subplots(1, 2, figsize=(13, 6.4), gridspec_kw={"width_ratios": [1.55, 1]})
     for name, (label, colour, style, width) in ARMS.items():
         s = scores[name]
         xs = list(range(WINDOW, n + 1))
@@ -72,7 +72,7 @@ def main():
     curve.set_title("As the stream goes", fontsize=11, loc="left")
     curve.grid(alpha=0.25)
     curve.spines[["top", "right"]].set_visible(False)
-    curve.legend(fontsize=8.5, loc="lower right", frameon=True)
+    curve.legend(fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=3, frameon=False)
 
     ranked = sorted(ARMS, key=lambda a: sum(scores[a]))
     for y, name in enumerate(ranked):
@@ -94,7 +94,7 @@ def main():
 
     fig.tight_layout()
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, format="svg")
+    fig.savefig(out, format="svg", bbox_inches="tight")
     print(f"wrote {out}")
 
 

@@ -1,0 +1,9 @@
+{
+  "streamPath": "stream.jsonl",
+  "outDir": "out-online",
+  "dataset": "symptom2disease-stream",
+  "executorModel": "ollama/hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q8_0",
+  "builderModel": "anthropic/claude-sonnet-4-6",
+  "builderThinking": "low",
+  "search": { "config": { "executorTimeoutMs": 180000, "executorMaxRetries": 2, "executorMaxTokens": 2048 } }
+}

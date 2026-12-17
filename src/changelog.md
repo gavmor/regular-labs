@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-17
+
+- Added a streaming panel to [Three general Pi memory extensions match a HarnessKG memory on a 9B executor, plain few-shot does too, and seven builder turns of evolution do not beat a seed build](2026-12-16-harnesskg-weaker-executor.html): the 240 test items as one stream, labels revealed after each answer, every memory starting empty. HarnessKG's streaming variant scores 174 (72.5%), against 184 for few-shot (p = 0.17), 187 for nearest-neighbour examples (p = 0.047, in their favour), 173 and 178 for `pi-mem` and `pi-mem0` (p ≥ 0.67), and 128 for `pi-memory`, whose growing memory overflows the executor's context on 23 items (HarnessKG beats it, p = 2 × 10⁻⁸). The ingestion scope sentences are updated, and the incidents of the run are listed under failed runs: a stalled first attempt, and an API credit that ran out for 113 `pi-memory` writes before the arm was resumed on an OAuth token.
+
 ## 2026-12-16
 
 - Clarified scope in [Three general Pi memory extensions match a HarnessKG memory on a 9B executor, plain few-shot does too, and seven builder turns of evolution do not beat a seed build](2026-12-16-harnesskg-weaker-executor.html): ingestion is outside the experiment. Every arm starts from the same 120 curated, labelled cases, so the source data is held constant and acquisition is not tested; the Method now tabulates how each arm's cases get in, and the limitations name what that leaves open. Also added what the paper itself reports: a streaming variant, not run here, and retrieval baselines on Symptom2Disease within 1.4 to 2.9 points of its graph.

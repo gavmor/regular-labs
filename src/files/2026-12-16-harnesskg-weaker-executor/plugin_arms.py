@@ -8,6 +8,12 @@ with no tools: the null for this prompt frame.
 
     plugin_arms.py ingest [arm ...]
     plugin_arms.py read <items.jsonl> <out.json> [arm ...]     # resumes; arms default to all four
+    plugin_arms.py stream <items.jsonl> <out.json> <arm>       # resumes; one arm per process
+
+`stream` is the prequential variant. The memory starts empty and nothing but the stream is read. Each
+item is answered by the 9B executor over a copy of the memory as it stands; then its label is revealed
+and the fixed writer saves that one case, with the executor's answer, in a conversation of its own.
+Whatever the reader itself wrote is discarded, so only the writer's saves carry forward.
 
 Uses the Pi 1.6.0 runtime and the extensions installed in the pilot workspace, read-only.
 """
@@ -15,6 +21,7 @@ import asyncio
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 import time
@@ -55,6 +62,18 @@ READER_MEMORY = (
     "to the description before answering. "
 )
 READER_TAIL = "\n\nValid diagnoses (answer with exactly one, copied verbatim):\n{labels}"
+STREAM_WRITER_PROMPT = (
+    "You maintain the long-term memory of a classifier that assigns exactly one diagnosis to a patient description. "
+    "Each message you receive is one case the classifier has just answered, with its correct diagnosis and the "
+    "classifier's own answer. Save what could help classify a new patient description in a future conversation, using "
+    "your memory tools: the case with its diagnosis, and any pattern that tells one diagnosis from another. Do not reply "
+    "to the case itself."
+)
+STREAM_READER_MEMORY = (
+    "Your memory holds the cases you have answered before, each with its correct diagnosis, and notes about them; it "
+    "starts empty. Use your memory tools to look up cases similar to the description before answering. "
+)
+SCORE_ONE = WS / "score-one.ts"
 # The package's executor prompt ends with the reply format after the problem; the user message does the same here.
 ANSWER_FORMAT = '- Respond in JSON format.\n\n{"reasoning": "[your reasoning]", "final_answer": "[your answer]"}'
 
@@ -63,7 +82,7 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def configure(home: Path, phase: str) -> dict[str, str]:
+def configure(home: Path, phase: str, reader_max_tokens: int = 16384) -> dict[str, str]:
     """Write the per-phase Pi config inside an isolated HOME and return its environment."""
     agent = home / ".pi/agent"
     agent.mkdir(parents=True, exist_ok=True)
@@ -78,7 +97,7 @@ def configure(home: Path, phase: str) -> dict[str, str]:
             "baseUrl": "http://127.0.0.1:11434/v1", "apiKey": "ollama", "api": "openai-completions",
             "compat": {"maxTokensField": "max_tokens", "supportsDeveloperRole": False},
             # Thinking off and temperature 0, as in every other arm of the report.
-            "models": [{"id": READER, "contextWindow": 65536, "maxTokens": 16384, "reasoning": False,
+            "models": [{"id": READER, "contextWindow": 65536, "maxTokens": reader_max_tokens, "reasoning": False,
                         "samplingParams": {"reasoning_effort": "none", "temperature": 0}}],
         },
     }
@@ -145,8 +164,12 @@ class Rpc:
                 return events
 
 
-async def settle(arm: str, home: Path) -> None:
-    """Wait for each extension's background writes to finish before freezing."""
+async def settle(arm: str, home: Path, quiet_s: int = 30) -> None:
+    """Wait for each extension's background writes to finish before freezing.
+
+    quiet_s is how long the pi-mem store must have gone unwritten; a one-case conversation triggers no
+    background summary there, so the stream uses a short window.
+    """
     deadline = time.monotonic() + 900
     if arm == "pi-mem0":
         data, quiet = home / ".pi/agent/mem0", 0
@@ -162,7 +185,7 @@ async def settle(arm: str, home: Path) -> None:
         lance = home / ".pi-mem/lancedb"
         while True:
             newest = max((p.stat().st_mtime for p in lance.rglob("*") if p.is_file()), default=0)
-            if newest and time.time() - newest > 30:
+            if newest and time.time() - newest > quiet_s:
                 return
             if time.monotonic() > deadline:
                 raise RuntimeError("pi-mem store never went quiet")
@@ -225,21 +248,19 @@ async def ingest(arm: str) -> None:
     print(f"[ingest] {arm} frozen: {json.dumps(record)}", flush=True)
 
 
-def read_one(arm: str, item: dict, labels: list[str]) -> dict:
-    """One Pi print-mode conversation over a fresh copy of the frozen snapshot.
+def read_one(arm: str, item: dict, prompt: str, home: Path, source: Path, max_tokens: int = 16384) -> dict:
+    """One Pi print-mode conversation over a fresh copy of the memory at `source`.
 
-    The copy goes to the path the snapshot was written at: pi-mem0 and pi-mem key memories by the
-    project they derive from the working directory.
+    The copy goes to `home`, the path the memory was written at: pi-mem0 and pi-mem key memories by
+    the project they derive from the working directory.
     """
-    home = WS / "live" / arm / "home"
     home.mkdir(parents=True, exist_ok=True)
     if arm == "pi-none":
         plugin = ["--no-tools"]
     else:
-        subprocess.run(["rsync", "-a", "--delete", f"{WS / 'snapshots' / arm / 'home'}/", f"{home}/"], check=True)
+        subprocess.run(["rsync", "-a", "--delete", f"{source}/", f"{home}/"], check=True)
         plugin = ["-e", str(ARMS[arm]), "--no-builtin-tools"]
-    env = configure(home, "read")
-    prompt = READER_HEAD + ("" if arm == "pi-none" else READER_MEMORY) + READER_TAIL.format(labels="\n".join(f"- {l}" for l in labels))
+    env = configure(home, "read", max_tokens)
     lookup = "" if arm == "pi-none" else "- Look up similar cases with your memory tools first.\n"
     message = f"{item['text']}\n\n**Instructions:**\n{lookup}{ANSWER_FORMAT}"
     args = [str(PI), "--mode", "json", "--print", "--offline", "--no-session", "--no-skills", "--no-context-files",
@@ -280,7 +301,8 @@ def read(items_path: Path, out: Path, arms: list[str]) -> None:
         for n, item in enumerate(items):
             if item["index"] in rows:
                 continue
-            rows[item["index"]] = read_one(arm, item, labels)
+            prompt = READER_HEAD + ("" if arm == "pi-none" else READER_MEMORY) + READER_TAIL.format(labels="\n".join(f"- {l}" for l in labels))
+            rows[item["index"]] = read_one(arm, item, prompt, WS / "live" / arm / "home", WS / "snapshots" / arm / "home")
             results[arm] = list(rows.values())
             tmp = out.with_suffix(".tmp")
             tmp.write_text(json.dumps(results))
@@ -289,6 +311,119 @@ def read(items_path: Path, out: Path, arms: list[str]) -> None:
                 done = list(rows.values())
                 print(f"[read] {arm} {len(done)}/{len(items)}  errors {sum('error' in r for r in done)}  "
                       f"with memory call {sum(r['memory_calls'] > 0 for r in done)}  median {sorted(r['ms'] for r in done)[len(done) // 2]} ms", flush=True)
+
+
+class WriterUnavailable(BaseException):
+    """The writer cannot authenticate or has no credit. Not an Exception: a stream must stop here, not score a case as lost."""
+
+
+OMP_AUTH_DB = Path.home() / ".omp/agent/agent.db"
+
+
+def writer_env(env: dict[str, str]) -> dict[str, str]:
+    """Authenticate the writer with the Anthropic OAuth access token omp holds, in place of ANTHROPIC_API_KEY.
+
+    Read fresh from omp's credential store on each call, read-only, so omp's own refresh is what keeps it valid. Only the
+    access token is passed on: the refresh token stays with omp, since a second refresher would rotate it out from under omp.
+    """
+    with sqlite3.connect(f"file:{OMP_AUTH_DB}?mode=ro", uri=True) as db:
+        row = db.execute("select data from auth_credentials where provider = 'anthropic' and credential_type = 'oauth' "
+                         "and disabled_cause is null order by updated_at desc limit 1").fetchone()
+    if row is None:
+        raise WriterUnavailable("omp holds no enabled Anthropic OAuth credential")
+    credential = json.loads(row[0])
+    if credential["expires"] / 1000 < time.time() + 120:
+        raise WriterUnavailable("omp's Anthropic OAuth access token has expired or is about to; use omp so that it refreshes")
+    return {**{k: v for k, v in env.items() if k != "ANTHROPIC_API_KEY"}, "ANTHROPIC_OAUTH_TOKEN": credential["access"]}
+
+
+async def write_case(arm: str, root: Path, home: Path, message: str) -> dict:
+    """One writer conversation that saves a single revealed case, then waits for the store to settle."""
+    env = writer_env(configure(home, "ingest"))
+    log = (root / "writer.stderr").open("ab")
+    args = [str(PI), "--mode", "rpc", "--offline", "--no-extensions", "-e", str(ARMS[arm]), "--no-skills", "--no-context-files",
+            "--no-prompt-templates", "--no-builtin-tools", "--model", WRITER, "--thinking", "low",
+            "--session-dir", str(root / "sessions"), "--append-system-prompt", STREAM_WRITER_PROMPT]
+    proc = await asyncio.create_subprocess_exec(*args, cwd=home / "project", env=env, stdin=asyncio.subprocess.PIPE,
+                                                stdout=asyncio.subprocess.PIPE, stderr=log, limit=64 * 1024 * 1024)
+    rpc, start = Rpc(proc), time.monotonic()
+    try:
+        events = await rpc.command({"type": "prompt", "message": message}, until="agent_settled")
+        ended = [e["message"] for e in events if e.get("type") == "message_end" and (e.get("message") or {}).get("role") == "assistant"]
+        if not ended or ended[-1].get("stopReason") in ("error", "aborted"):
+            reason = str(ended[-1].get("errorMessage") if ended else "no reply")
+            if any(t in reason for t in ("credit balance", "authentication_error", "invalid x-api-key", "401", "403")):
+                raise WriterUnavailable(f"writer cannot authenticate or has no credit: {reason[:300]}")
+            raise RuntimeError(f"writer failed: {reason}")
+        calls = [e["toolName"] for e in events if e.get("type") == "tool_execution_start"]
+        await rpc.command({"type": "new_session"})  # finalize the session's capture and drain queues
+        # pi-mem's store does not exist until something is saved, and settle would wait for it.
+        if arm != "pi-mem" or any(c in MEMORY_TOOLS[arm] for c in calls):
+            await settle(arm, home, quiet_s=5)
+    finally:
+        proc.stdin.close()
+        try:
+            await asyncio.wait_for(proc.wait(), timeout=120)
+        except TimeoutError:
+            proc.kill()
+            await proc.wait()
+        log.close()
+    if arm == "pi-memory":
+        for step in (["qmd", "update"], ["qmd", "embed"]):
+            done = subprocess.run(step, cwd=home / "project", env=env, capture_output=True, text=True, timeout=1800)
+            if done.returncode:
+                raise RuntimeError(f"{' '.join(step)} failed: {done.stderr[-500:]}")
+    return {"memory_calls": sum(c in MEMORY_TOOLS[arm] for c in calls), "seconds": round(time.monotonic() - start, 1),
+            "output_tokens": sum(m.get("usage", {}).get("output", 0) for m in ended)}
+
+
+def score_one(raw: str, gold) -> dict:
+    """The package's own answer parser and exact-label scorer, so the writer is told what the report will score."""
+    done = subprocess.run(["bun", str(SCORE_ONE)], input=json.dumps({"raw": raw, "gold": gold}), capture_output=True, text=True, timeout=60)
+    if done.returncode:
+        raise RuntimeError(f"score-one failed: {done.stderr[-300:]}")
+    return json.loads(done.stdout)
+
+
+def stream(items_path: Path, out: Path, arm: str) -> None:
+    items = read_jsonl(items_path)
+    root = WS / "stream" / arm
+    state, home = root / "state", root / "home"
+    rows = json.loads(out.read_text()) if out.exists() else []
+    if not rows:
+        shutil.rmtree(root, ignore_errors=True)
+    state.mkdir(parents=True, exist_ok=True)
+    done = {r["index"] for r in rows}
+    prompt = READER_HEAD + ("" if arm == "pi-none" else STREAM_READER_MEMORY)
+    for position, item in enumerate(items):
+        if item["index"] in done:
+            continue
+        # 2,048 output tokens a turn, as in every stream arm: a runaway turn must not hold the server's one slot.
+        row = {"position": position, **read_one(arm, item, prompt, home, state, max_tokens=2048)}
+        scored = score_one(row["raw"], item["label"]) if row["raw"] else {"predicted": "", "score": 0, "parseOk": False}
+        row.update(scored)
+        if arm != "pi-none":
+            description = item["text"].split("\n\n", 1)[1].strip()  # drop the task instruction every text carries
+            message = (f'<case number="{position + 1}">\n{description}\nDiagnosis: {item["label"]}\n'
+                       f'Classifier\'s answer: {scored["predicted"] or "(no answer)"} ({"correct" if scored["score"] else "wrong"})\n</case>')
+            for attempt in (1, 2):
+                # Start from the stored memory each time: this drops the reader's own writes and any half-finished attempt.
+                subprocess.run(["rsync", "-a", "--delete", f"{state}/", f"{home}/"], check=True)
+                try:
+                    row["write"] = asyncio.run(write_case(arm, root, home, message))
+                    subprocess.run(["rsync", "-a", "--delete", f"{home}/", f"{state}/"], check=True)
+                    break
+                except Exception as error:  # a case that cannot be written is lost, like a failed builder turn
+                    row["write"] = {"memory_calls": 0, "error": str(error)[:300], "attempts": attempt}
+        rows.append(row)
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(json.dumps(rows))
+        tmp.rename(out)
+        if len(rows) % 10 == 0 or len(rows) == len(items):
+            writes = [r["write"] for r in rows if "write" in r]
+            print(f"[stream] {arm} {len(rows)}/{len(items)}  correct {sum(r['score'] for r in rows)}  errors {sum('error' in r for r in rows)}  "
+                  f"with memory call {sum(r['memory_calls'] > 0 for r in rows)}  writes stored {sum(w['memory_calls'] > 0 for w in writes)}  "
+                  f"write failures {sum('error' in w for w in writes)}", flush=True)
 
 
 async def ingest_all(arms: list[str]) -> None:
@@ -305,5 +440,7 @@ if __name__ == "__main__":
         asyncio.run(ingest_all(sys.argv[2:] or list(ARMS)))
     elif sys.argv[1] == "read":
         read(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4:] or ["pi-none", *ARMS])
+    elif sys.argv[1] == "stream":
+        stream(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4])
     else:
         raise SystemExit(__doc__)

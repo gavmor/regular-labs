@@ -1,0 +1,264 @@
+{
+ "n": 240,
+ "arms": {
+  "hkg-online": {
+   "correct": 174,
+   "acc": 0.725,
+   "quarters": [
+    35,
+    45,
+    47,
+    47
+   ],
+   "second_half": 94,
+   "parsed": 239,
+   "errors": 1
+  },
+  "nn-label": {
+   "correct": 165,
+   "acc": 0.6875,
+   "quarters": [
+    27,
+    38,
+    46,
+    54
+   ],
+   "second_half": 100,
+   "parsed": 240,
+   "errors": 0
+  },
+  "none": {
+   "correct": 47,
+   "acc": 0.19583333333333333,
+   "quarters": [
+    10,
+    12,
+    14,
+    11
+   ],
+   "second_half": 25,
+   "parsed": 239,
+   "errors": 1
+  },
+  "knn": {
+   "correct": 187,
+   "acc": 0.7791666666666667,
+   "quarters": [
+    36,
+    48,
+    50,
+    53
+   ],
+   "second_half": 103,
+   "parsed": 240,
+   "errors": 0
+  },
+  "fewshot": {
+   "correct": 184,
+   "acc": 0.7666666666666667,
+   "quarters": [
+    33,
+    49,
+    50,
+    52
+   ],
+   "second_half": 102,
+   "parsed": 240,
+   "errors": 0
+  },
+  "pi-none": {
+   "correct": 48,
+   "acc": 0.2,
+   "quarters": [
+    8,
+    14,
+    15,
+    11
+   ],
+   "second_half": 26,
+   "parsed": 238,
+   "errors": 2
+  },
+  "pi-memory": {
+   "correct": 128,
+   "acc": 0.5333333333333333,
+   "quarters": [
+    24,
+    39,
+    36,
+    29
+   ],
+   "second_half": 65,
+   "parsed": 202,
+   "errors": 31,
+   "writes_stored": 240,
+   "write_failures": 0,
+   "writer_seconds": 19517,
+   "writer_output_tokens": 199747
+  },
+  "pi-mem": {
+   "correct": 173,
+   "acc": 0.7208333333333333,
+   "quarters": [
+    30,
+    47,
+    46,
+    50
+   ],
+   "second_half": 96,
+   "parsed": 232,
+   "errors": 7,
+   "writes_stored": 240,
+   "write_failures": 0,
+   "writer_seconds": 3856,
+   "writer_output_tokens": 124808
+  },
+  "pi-mem0": {
+   "correct": 178,
+   "acc": 0.7416666666666667,
+   "quarters": [
+    32,
+    46,
+    48,
+    52
+   ],
+   "second_half": 100,
+   "parsed": 236,
+   "errors": 4,
+   "writes_stored": 240,
+   "write_failures": 0,
+   "writer_seconds": 2874,
+   "writer_output_tokens": 63994
+  }
+ },
+ "helps": [
+  {
+   "arm": "hkg-online",
+   "null": "none",
+   "gained": 133,
+   "lost": 6,
+   "p": 2.6968250303295987e-32,
+   "helps": true
+  },
+  {
+   "arm": "fewshot",
+   "null": "none",
+   "gained": 139,
+   "lost": 2,
+   "p": 7.183257715107875e-39,
+   "helps": true
+  },
+  {
+   "arm": "knn",
+   "null": "none",
+   "gained": 142,
+   "lost": 2,
+   "p": 9.363812650249866e-40,
+   "helps": true
+  },
+  {
+   "arm": "pi-memory",
+   "null": "pi-none",
+   "gained": 89,
+   "lost": 9,
+   "p": 1.10187438523874e-17,
+   "helps": true
+  },
+  {
+   "arm": "pi-mem",
+   "null": "pi-none",
+   "gained": 129,
+   "lost": 4,
+   "p": 2.3601103541359637e-33,
+   "helps": true
+  },
+  {
+   "arm": "pi-mem0",
+   "null": "pi-none",
+   "gained": 134,
+   "lost": 4,
+   "p": 8.552879677427434e-35,
+   "helps": true
+  }
+ ],
+ "hkg_against": [
+  {
+   "arm": "fewshot",
+   "gained": 17,
+   "lost": 27,
+   "p": 0.17417114727072658,
+   "verdict": "indeterminate",
+   "second_half": {
+    "gained": 7,
+    "lost": 15,
+    "p": 0.13380050659179688
+   }
+  },
+  {
+   "arm": "knn",
+   "gained": 12,
+   "lost": 25,
+   "p": 0.04703102743951604,
+   "verdict": "it beats HarnessKG",
+   "second_half": {
+    "gained": 7,
+    "lost": 16,
+    "p": 0.0931396484375
+   }
+  },
+  {
+   "arm": "nn-label",
+   "gained": 28,
+   "lost": 19,
+   "p": 0.24296021728332562,
+   "verdict": "indeterminate",
+   "second_half": {
+    "gained": 9,
+    "lost": 15,
+    "p": 0.30745625495910645
+   }
+  },
+  {
+   "arm": "pi-memory",
+   "gained": 58,
+   "lost": 12,
+   "p": 2.2489162308892232e-08,
+   "verdict": "HarnessKG beats it",
+   "second_half": {
+    "gained": 34,
+    "lost": 5,
+    "p": 2.4299079086631536e-06
+   }
+  },
+  {
+   "arm": "pi-mem",
+   "gained": 23,
+   "lost": 22,
+   "p": 1.0,
+   "verdict": "indeterminate",
+   "second_half": {
+    "gained": 12,
+    "lost": 14,
+    "p": 0.8450189828872681
+   }
+  },
+  {
+   "arm": "pi-mem0",
+   "gained": 22,
+   "lost": 26,
+   "p": 0.6654658120766186,
+   "verdict": "indeterminate",
+   "second_half": {
+    "gained": 10,
+    "lost": 16,
+    "p": 0.32693958282470703
+   }
+  }
+ ],
+ "hkg_revisions": {
+  "turns": 23,
+  "applied": 23,
+  "seconds": 8795,
+  "failed": 0
+ }
+}

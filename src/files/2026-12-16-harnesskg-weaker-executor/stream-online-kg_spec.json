@@ -1,0 +1,624 @@
+{
+  "labels": {
+    "Acne": {
+      "cues": [
+        "pus-filled pimples or pustules on skin — the defining skin feature",
+        "blackheads present on face or body",
+        "oily or scurrying skin texture",
+        "rash or breakout spreading across face, back, or body",
+        "no fever, no joint pain, no systemic symptoms"
+      ],
+      "distinguish": [
+        {
+          "against": "Psoriasis",
+          "rule": "OBSERVABLE TEST: blackheads OR pus-filled pimples present → Acne. Dry scaly itchy patches with NO pimples or blackheads → Psoriasis. Pimples/blackheads are absent in Psoriasis."
+        },
+        {
+          "against": "Impetigo",
+          "rule": "Acne: blackheads and pimples; breakout pattern; no spreading sores starting near nose. Impetigo: spreading rash/sores originating near nose/face, spreading outward."
+        },
+        {
+          "against": "Fungal infection",
+          "rule": "Acne: pus-filled pimples AND/OR blackheads; oily skin. Fungal infection: firm pimples WITHOUT blackheads or pus; skin discoloration patches of different hue. Blackheads or pus = Acne."
+        }
+      ]
+    },
+    "Arthritis": {
+      "cues": [
+        "JOINT ENLARGEMENT or SWELLING → Arthritis unconditionally; overrides neck tension, muscle weakness, or stiffness; joint swelling wins even when neck symptoms also co-occur",
+        "painful walking or movement caused by joint involvement",
+        "muscle weakness throughout the body",
+        "neck tension or muscle stiffness may co-occur alongside enlarged joints — joint enlargement is still decisive",
+        "joint-focused pain affecting limbs",
+        "no skin rash or scaling; no respiratory or GI symptoms"
+      ],
+      "distinguish": [
+        {
+          "against": "Cervical spondylosis",
+          "rule": "ANY joint enlarged or swollen = ARTHRITIS, even when neck is also tense or muscles are weak. Neck tension + joint enlargement → Arthritis NOT Cervical spondylosis. Only neck stiffness + dizziness + balance problems with ZERO joint enlargement → Cervical spondylosis."
+        },
+        {
+          "against": "Psoriasis",
+          "rule": "Arthritis: joint swelling and movement pain are dominant; no scaly/red skin. Psoriasis: dry scaly itchy skin patches are the defining feature; no joint swelling."
+        },
+        {
+          "against": "Varicose Veins",
+          "rule": "Arthritis: joints are swollen/enlarged; painful walking from joints; muscle weakness. Varicose Veins: prominent visible blood vessels in legs; leg cramps on exercise; no joint enlargement."
+        }
+      ]
+    },
+    "Bronchial Asthma": {
+      "cues": [
+        "persistent dry cough as central complaint",
+        "shortness of breath / difficulty catching breath",
+        "generalised weakness throughout the day",
+        "breathing problems dominate the picture",
+        "sputum colour is decisive: mucoid, white, colourless, or absent sputum → Asthma even with high fever, thick consistency, or large quantity; sputum DARK, rusty, or brown → Pneumonia not Asthma",
+        "high fever may occur: fever alone does NOT make it Pneumonia; only dark/rusty/brown sputum confirms Pneumonia",
+        "no joint, skin, or GI features; dry cough with palpitations or slow-healing infections → consider diabetes instead"
+      ],
+      "distinguish": [
+        {
+          "against": "Pneumonia",
+          "rule": "Sputum COLOUR decides. Mucoid, white, colourless, or absent sputum → Bronchial Asthma even with HIGH FEVER or thick consistency. Sputum DARK, rusty, or brown → Pneumonia. THICKNESS or QUANTITY alone do NOT indicate Pneumonia."
+        },
+        {
+          "against": "Common Cold",
+          "rule": "Asthma: no runny or congested nose; breathlessness is the core complaint; throat is not sore. Common Cold: runny/congested nose + sore throat + phlegm from nasal congestion."
+        },
+        {
+          "against": "Cervical spondylosis",
+          "rule": "Asthma: respiratory symptoms (cough, breathlessness) dominate with no neck/back pain, dizziness, or balance issues. Cervical spondylosis: musculoskeletal and balance symptoms dominate."
+        },
+        {
+          "against": "diabetes",
+          "rule": "Breathlessness and cough CENTRAL, respiratory function severely compromised → Bronchial Asthma. Cough present but infections do not heal, palpitations occur, or urinary urgency appears → Diabetes. Slow-healing infections + cough = Diabetes, not Asthma."
+        },
+        {
+          "against": "allergy",
+          "rule": "Wheezing/breathing difficulty accompanied by BOTH recurring fever AND recurring headache together → allergy. Breathlessness and cough WITHOUT recurring fever or headache as co-dominant complaints → Bronchial Asthma."
+        }
+      ]
+    },
+    "Cervical spondylosis": {
+      "cues": [
+        "neck pain or stiffness as a primary complaint",
+        "radiating stiffness or numbness into arms and/or legs",
+        "dizziness, vertigo, and balance/coordination difficulty — key systemic marker",
+        "back pain accompanying neck symptoms",
+        "dry cough may appear as incidental symptom alongside musculoskeletal complaints",
+        "no joint enlargement; stiffness and balance problems rather than swelling"
+      ],
+      "distinguish": [
+        {
+          "against": "Arthritis",
+          "rule": "Neck stiffness + dizziness + balance problems, joints NOT enlarged or swollen → Cervical spondylosis. Any joint enlarged or swollen → Arthritis, even when neck is also mentioned. Neck tension + joint enlargement = Arthritis, NOT Cervical spondylosis."
+        },
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Cervical spondylosis: dry cough is incidental alongside neck pain, back pain, and dizziness. Asthma: dry cough and breathing difficulty are the dominant complaints; no musculoskeletal or balance symptoms."
+        },
+        {
+          "against": "Hypertension",
+          "rule": "Dizziness + focus loss WITH neck pain, back pain, or arm/leg numbness → Cervical spondylosis. Dizziness + focus loss WITHOUT neck pain, WITH headache or chest pain → Hypertension. Absence of neck pain rules OUT Cervical spondylosis."
+        }
+      ]
+    },
+    "Chicken pox": {
+      "cues": [
+        "painful skin rash with small red spots, blisters, or red lesions on skin",
+        "itchy blisters or red spots may appear on face, neck, arms, or legs — Chicken pox spots are NOT restricted to one body region",
+        "severe fever accompanying the rash",
+        "headache or fatigue alongside rash and fever — either may be present but neither is required",
+        "fatigue alongside rash and fever",
+        "RASH+FEVER+HEADACHE ONLY (no chills, no nausea, no eye-socket ache) → Chicken pox. HEADACHE does NOT satisfy the Dengue requirement. All three Dengue markers absent → Chicken pox unconditionally."
+      ],
+      "distinguish": [
+        {
+          "against": "Dengue",
+          "rule": "OBSERVABLE 3-STEP: (1) chills/shivering present? → Dengue STOP. (2) nausea/vomiting present? → Dengue STOP. (3) ache INSIDE eye socket present? → Dengue STOP. ALL three absent → Chicken pox. HEADACHE alone does NOT trigger Dengue; headache+rash+fever = Chicken pox."
+        },
+        {
+          "against": "Psoriasis",
+          "rule": "Chicken pox: acute painful rash + fever; rapid onset. Psoriasis: chronic dry scaly itchy patches; no fever; lasting weeks."
+        },
+        {
+          "against": "Malaria",
+          "rule": "Discrete blisters or red spots visible on skin + fever, NO diffuse whole-body itch without spots → Chicken pox. Malaria: intense diffuse whole-body itching without discrete visible spots; severe muscle pain and chills dominate."
+        }
+      ]
+    },
+    "Common Cold": {
+      "cues": [
+        "runny or congested nose — key nasal symptom distinguishing from Asthma and Pneumonia",
+        "sneezing — a Common Cold marker; sneezing present rules out Pneumonia",
+        "sore or painful throat",
+        "cough with phlegm from nasal congestion",
+        "feeling of phlegm/mucus trapped in chest from congestion",
+        "even with HIGH FEVER: runny nose or sneezing present → Common Cold, not Pneumonia or Asthma"
+      ],
+      "distinguish": [
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Runny or congested nose present + sore throat → Common Cold. NO nasal congestion and NO sore throat; severe breathlessness is core → Bronchial Asthma. Nasal symptoms rule out Asthma."
+        },
+        {
+          "against": "Pneumonia",
+          "rule": "Runny nose or sneezing present → Common Cold even with HIGH FEVER. Pneumonia: dark rusty phlegm + chills + profuse sweating; NO nasal congestion. High fever alone does NOT make it Pneumonia if nasal symptoms are present."
+        }
+      ]
+    },
+    "Dengue": {
+      "cues": [
+        "RASH TRIAGE: spotted rash/dots + AT LEAST ONE of {chills/shivering, nausea/vomiting, retro-orbital eye pain} → Dengue. Rash + fever + headache ONLY, none of those three → Chicken pox NOT Dengue. HEADA",
+        "sharp physical pain or ache INSIDE or BEHIND the eye socket (retro-orbital) — most discriminative feature when present; this is a physical ache in the eye socket, NOT blurred vision",
+        "high fever with chills occurring cyclically (e.g. every night)",
+        "strong nausea and urge to vomit",
+        "appetite loss + nausea/vomiting alongside HIGH CYCLICAL fever or retro-orbital eye pain, with no rash → Dengue; nausea + weakness + MILD fever only, no eye pain, no rash → Typhoid not Dengue",
+        "no respiratory focus (no cough or breathlessness as chief complaint)",
+        "muscle pain, appetite loss, and nausea without whole-body diffuse itching → Dengue only when high cyclical fever or eye pain is also present; mild fever alone with these features → Typhoid"
+      ],
+      "distinguish": [
+        {
+          "against": "Chicken pox",
+          "rule": "CHILLS/SHIVERING alone with rash → Dengue STOP. NAUSEA alone with rash → Dengue STOP. EYE-SOCKET ACHE alone with rash → Dengue STOP. Rash + fever + headache ONLY, none of those three → Chicken pox. Headache does NOT make Dengue."
+        },
+        {
+          "against": "Malaria",
+          "rule": "STEP 1: any visible spots/rash on body → Dengue STOP, never Malaria, even with chills and itch. STEP 2: 'itch'/'scratch' explicitly in text, no spots → Malaria. STEP 3: no spots, no itch, muscle pain+nausea → Dengue if cyclical fever or eye pain present; else Typhoid."
+        },
+        {
+          "against": "Pneumonia",
+          "rule": "Dengue: fever + chills + eye pain + rash + nausea; no thick dark phlegm, no prominent cough. Pneumonia: dark/rusty sputum, sweating, respiratory distress; no rash or retro-orbital pain."
+        },
+        {
+          "against": "peptic ulcer disease",
+          "rule": "Dengue: nausea/vomiting occur with fever, chills, and rash. Peptic ulcer: nausea without fever or rash; upper-abdominal sour/acidic sensation and belching are core features."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Sharp physical ache INSIDE or BEHIND the eye socket + visible red dots/rash + nausea + fever → Dengue. Visual BLURRING (impaired sight quality) + recurrent headache + mood changes, NO fever, NO rash → Migraine. Eye-socket pain is not blurred vision."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "Nausea+vomiting+appetite loss WITH high cyclical fever or retro-orbital eye pain → Dengue. Nausea+appetite loss+weakness with MILD fever only, NO rash, NO eye pain, NO chills → Typhoid NOT Dengue."
+        }
+      ]
+    },
+    "Dimorphic Hemorrhoids": {
+      "cues": [
+        "bloody stool — blood visible in or on stool — the defining feature",
+        "inflamed, painful, itchy, or swollen anus",
+        "difficult, uncomfortable, or painful bowel movements",
+        "symptoms confined to lower GI / rectal area",
+        "no fever, no skin rash, no respiratory or joint symptoms"
+      ],
+      "distinguish": [
+        {
+          "against": "peptic ulcer disease",
+          "rule": "Dimorphic Hemorrhoids: bloody stool, rectal inflammation, painful defecation. Peptic ulcer: upper-abdominal sour sensation, belching, fullness — no rectal bleeding or anal symptoms."
+        }
+      ]
+    },
+    "Fungal infection": {
+      "cues": [
+        "itchy rash combined with patches of skin that are a different hue or color than surrounding skin — discoloration is the key distinguishing feature",
+        "firm pimples or breakouts on skin WITHOUT pus filling and WITHOUT blackheads",
+        "skin color changes (lighter or darker patches) alongside itching and rash",
+        "no fever, no joint symptoms, no respiratory complaints",
+        "no blackheads, no pus-filled pimples, no spreading from nose"
+      ],
+      "distinguish": [
+        {
+          "against": "Acne",
+          "rule": "Itchy rash + skin discoloration (different hue patches) + firm pimples WITHOUT blackheads or pus → Fungal infection. Pus-filled pimples OR blackheads present → Acne. Skin hue changes = Fungal; blackheads/pus = Acne."
+        },
+        {
+          "against": "Psoriasis",
+          "rule": "Fungal infection: itchy rash + skin discoloration + firm pimples/breakouts. Psoriasis: dry scaly patches, chronic, no firm pimples or breakouts, no hue-change discoloration."
+        }
+      ]
+    },
+    "Hypertension": {
+      "cues": [
+        "sudden headache arising during or after physical activity with no prior warning",
+        "chest pain + headache on exertion → Hypertension NOT Migraine; chest discomfort + nausea + nervousness WITHOUT headache → Drug reaction NOT Hypertension; chest pain alone does not equal Hypertension",
+        "dizziness or lightheadedness + difficulty concentrating WITHOUT neck pain or stiffness, WITHOUT fever, and WITHOUT racing heart → Hypertension; dizziness WITH fever and rapid heartbeat → drug reaction",
+        "unsteadiness or feeling off-balance alongside focus or concentration problems WITHOUT neck pain and WITHOUT fever — Hypertension feature",
+        "no rash, no joint swelling, no sputum, no GI acid symptoms, no neck pain or stiffness"
+      ],
+      "distinguish": [
+        {
+          "against": "Migraine",
+          "rule": "Headache + CHEST PAIN on exertion → Hypertension NOT Migraine. Recurrent headache + visual blurring + mood changes, NO chest pain → Migraine. Chest pain decisively rules out Migraine; visual disturbance decisively rules out Hypertension."
+        },
+        {
+          "against": "Cervical spondylosis",
+          "rule": "Lightheadedness or unsteadiness + focus/concentration loss WITHOUT neck pain or stiffness → Hypertension. Same dizziness + focus loss WITH neck pain, back pain, or arm/leg numbness → Cervical spondylosis. Absence of neck pain rules OUT Cervical spondylosis."
+        },
+        {
+          "against": "drug reaction",
+          "rule": "FEVER + rapid heartbeat present → Drug reaction NOT Hypertension (fever decisive). Metallic taste OR menstrual/vaginal change → Drug reaction NOT Hypertension. Dizziness + focus loss, NO fever, NO rapid heartbeat, NO neck pain → Hypertension. Exertion headache + chest pain, NO fever → Hypertension."
+        }
+      ]
+    },
+    "Impetigo": {
+      "cues": [
+        "rash or sores starting primarily near the nose or face — the defining localisation",
+        "rash spreading to other body parts from the nose/face site",
+        "acute onset; HIGH FEVER may accompany impetigo sores — fever alone does not indicate Dengue when sores start near nose without cyclical chills or eye-socket pain",
+        "no dry scaling, no pus-filled pimples or blackheads",
+        "no joint, respiratory, or GI symptoms"
+      ],
+      "distinguish": [
+        {
+          "against": "Psoriasis",
+          "rule": "Rash SPREADING FROM near nose/face, acute → Impetigo. Chronic dry scaly itchy patches NOT centred on nose → Psoriasis. Spreading origin near nose distinguishes Impetigo."
+        },
+        {
+          "against": "Acne",
+          "rule": "Impetigo: spreading rash/sores near nose; no blackheads or pimples. Acne: blackheads and pus-filled pimples; oily skin; no spreading sore pattern starting from nose."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Sores/lesions starting near nose/face then spreading → Impetigo even with HIGH FEVER; Dengue REQUIRES cyclical chills OR nausea/vomiting OR retro-orbital eye pain. High fever alone does NOT make it Dengue. No chills+no nausea+no eye-socket pain → Impetigo."
+        }
+      ]
+    },
+    "Jaundice": {
+      "cues": [
+        "yellowing of the skin — the single defining feature; always present",
+        "dark-coloured urine",
+        "itchy or scratchy skin",
+        "unexplained weight loss",
+        "fatigue and malaise with abdominal pain",
+        "mild fever may accompany but yellow skin and dark urine are primary"
+      ],
+      "distinguish": [
+        {
+          "against": "Typhoid",
+          "rule": "Yellow skin present → Jaundice (not Typhoid). Typhoid: mild fever + fatigue + abdominal pain only; NO yellow skin, NO dark urine. Yellow skin is absent in Typhoid."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Jaundice: yellow skin + dark urine + itching; no cyclical fever/chills or retro-orbital eye pain. Dengue: eye ache + spotted rash + cyclical fever/chills; no yellow skin or dark urine."
+        }
+      ]
+    },
+    "Malaria": {
+      "cues": [
+        "ITCH REQUIRED: intense diffuse body-wide itching MUST be present for Malaria — without itching explicitly mentioned, do NOT pick Malaria even if chills and muscle pain exist; classify Dengue or Typhoi",
+        "NO SPOTS EVER: any discrete visible spots or rash on skin → Dengue NOT Malaria, unconditionally even when chills, itch, and muscle pain are all also present. Visible spots always override Malaria.",
+        "severe muscle pain or myalgia throughout the body",
+        "cyclical high fever with chills and profuse sweating",
+        "nausea and vomiting alongside fever",
+        "headache accompanying fever episodes",
+        "no retro-orbital eye-socket pain; no respiratory focus"
+      ],
+      "distinguish": [
+        {
+          "against": "Dengue",
+          "rule": "STEP 1: visible spots/rash anywhere on body → Dengue STOP, never Malaria. STEP 2: no spots + explicit 'itch'/'scratch' in text + muscle pain + chills → Malaria. STEP 3: no spots + no itch + muscle pain + nausea → Dengue NOT Malaria (itch must be explicit for Malaria)."
+        },
+        {
+          "against": "Chicken pox",
+          "rule": "Intense diffuse whole-body itching without discrete spots + severe muscle pain + chills + vomiting → Malaria. Chicken pox: discrete blisters or spots visible on skin (face/neck/arms/legs) + fever + headache. Diffuse itch without spots = Malaria."
+        }
+      ]
+    },
+    "Migraine": {
+      "cues": [
+        "recurrent or persistent headache as the primary complaint",
+        "impaired or blurred VISION — blurring or reduced sharpness of sight, NOT total/major vision loss and NOT physical eye-socket pain",
+        "mood changes — melancholy, irritability, or impatience",
+        "increased appetite may accompany headache episodes",
+        "GI symptoms (heartburn, nausea, indigestion) are secondary, not the main complaint",
+        "sore or tense neck accompanying headache"
+      ],
+      "distinguish": [
+        {
+          "against": "gastroesophageal reflux disease",
+          "rule": "Headache + visual disturbance/blurring + mood changes present alongside heartburn/GI → Migraine (headache cluster dominates; GI is secondary). Heartburn + throat tingling as primary, NO headache, NO visual disturbance → GERD."
+        },
+        {
+          "against": "peptic ulcer disease",
+          "rule": "Migraine: headache + visual changes dominate; GI symptoms (indigestion) are secondary. Peptic ulcer: sour taste + belching + upper-abdominal fullness are primary; no headache or visual symptoms."
+        },
+        {
+          "against": "Hypertension",
+          "rule": "Migraine: recurrent headache with visual disturbance and mood changes; NO chest pain ever. Hypertension: headache + chest pain + dizziness, sudden onset on exertion; no visual disturbance. Any chest pain rules out Migraine."
+        },
+        {
+          "against": "diabetes",
+          "rule": "Urinary urgency + significant vision loss (even without headache) → Diabetes NOT Migraine. Blurred or distorted vision + recurrent headache + mood changes, NO urinary symptoms → Migraine. Urinary urgency rules out Migraine."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Headache + visual BLURRING + mood changes, NO fever, NO rash → Migraine. Physical ache INSIDE the eye socket (retro-orbital) + rash on back/arms + nausea + fever → Dengue. Eye-socket pain is not blurred vision."
+        }
+      ]
+    },
+    "Pneumonia": {
+      "cues": [
+        "dark, rusty, or brown-coloured phlegm on coughing — the single most discriminative feature; colour is decisive even if sputum is also thick or large in quantity",
+        "profuse sweating alongside high fever",
+        "chills with fever and fatigue",
+        "difficulty breathing / respiratory distress",
+        "chest pain or heaviness when coughing",
+        "generalised feeling of being very sick and weak",
+        "no skin rash, no joint swelling, no GI acid/heartburn; no nasal congestion or sneezing"
+      ],
+      "distinguish": [
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Sputum DARK, rusty, or brown → Pneumonia; profuse sweating and chills also confirm Pneumonia. Sputum mucoid, white, colourless, or absent, or not described as dark/rusty/brown → Bronchial Asthma even with HIGH FEVER. THICKNESS or QUANTITY alone do NOT indicate Pneumonia."
+        },
+        {
+          "against": "Common Cold",
+          "rule": "Pneumonia: dark rusty phlegm + chills + profuse sweating + high fever; NO nasal congestion. Common Cold: congested nose or sneezing + sore throat; no dark sputum, no profuse sweating. High fever + runny nose = Common Cold, not Pneumonia."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Pneumonia: dark productive sputum, sweating, respiratory distress; no rash, no retro-orbital eye pain. Dengue: eye pain, spotted rash, nausea/vomiting; cough is not a central feature."
+        }
+      ]
+    },
+    "Psoriasis": {
+      "cues": [
+        "red, itchy, dry, scaly skin patches — chronic skin condition; no pus or pimples",
+        "rash on arms, legs, torso; may also appear near mouth, nose, or eyes with NAIL INFLAMMATION — periungual redness is a Psoriasis marker",
+        "skin peeling, especially on elbows and knees, is a Psoriasis sign",
+        "skin is the sole system affected; no fever, no joint swelling",
+        "chronic or multi-week duration of skin changes",
+        "no acute onset, no spreading from nose, no blackheads, no facial/lip swelling"
+      ],
+      "distinguish": [
+        {
+          "against": "Acne",
+          "rule": "Dry scaly itchy patches with no pimples or blackheads → Psoriasis. Pus-filled pimples or blackheads present → Acne. Pimples and blackheads are ABSENT in Psoriasis."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Psoriasis: dry scaly itchy patches present for weeks; chronic; no fever, no eye pain, no nausea. Dengue: red spots/rash appear acutely alongside high fever, chills, and eye ache."
+        },
+        {
+          "against": "Arthritis",
+          "rule": "Psoriasis: skin patches are the only complaint; no joint swelling or movement pain. Arthritis: swollen joints and painful walking are primary; no skin scaling described."
+        },
+        {
+          "against": "Impetigo",
+          "rule": "Psoriasis: dry scaly patches, chronic, not centred on nose. Impetigo: spreading rash starting near face/nose; acute onset."
+        },
+        {
+          "against": "allergy",
+          "rule": "Nail inflammation + red itchy skin patches (possibly near mouth/nose/eyes), NO facial or lip swelling/puffing → Psoriasis. Facial or lip swelling/puffing + watery eyes + acute reaction → allergy. Nail inflammation = Psoriasis; facial/lip swelling = allergy."
+        }
+      ]
+    },
+    "Typhoid": {
+      "cues": [
+        "persistent fatigue and weakness as dominant complaints",
+        "mild or moderate fever without very high spikes",
+        "diffuse abdominal pain or discomfort without upper-GI acid symptoms",
+        "general malaise with no specific organ system focus",
+        "no yellow skin, no dark urine, no rash, no joint swelling, no prominent cough — absence of these rules OUT other diagnoses"
+      ],
+      "distinguish": [
+        {
+          "against": "Dengue",
+          "rule": "Nausea+appetite loss+weakness with MILD fever only, NO rash, NO cyclical chills, NO retro-orbital eye pain → Typhoid NOT Dengue. Dengue needs high cyclical fever OR retro-orbital eye pain when rash absent. Mild fever+nausea without eye pain or rash = Typhoid."
+        },
+        {
+          "against": "Jaundice",
+          "rule": "NO yellow skin, NO dark urine → Typhoid. Yellow skin present → Jaundice. Yellow skin is absent in Typhoid; it is the defining feature of Jaundice."
+        },
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Typhoid: fatigue, mild fever, abdominal pain; cough if present is minor. Asthma: persistent dry cough and breathlessness are the defining symptoms; no abdominal pain."
+        }
+      ]
+    },
+    "Varicose Veins": {
+      "cues": [
+        "visibly prominent or enlarged blood vessels in the legs — the defining feature",
+        "leg cramps, especially during or after exercise",
+        "leg discomfort or heaviness on exertion",
+        "symptoms confined to legs; no joint swelling or enlargement",
+        "no fever, no skin rash, no systemic symptoms; cramping is from vessels, not joints"
+      ],
+      "distinguish": [
+        {
+          "against": "Arthritis",
+          "rule": "Visible blood vessels in legs + cramps on exercise, NO joint enlargement → Varicose Veins. Swollen/enlarged joints + painful walking from joints + muscle weakness → Arthritis. Visible vessels and cramps are not joint swelling."
+        }
+      ]
+    },
+    "allergy": {
+      "cues": [
+        "wheezing or breathing difficulty co-occurring with BOTH recurring fever AND recurring headache — all three must be present together; breathing alone without both fever and headache → Asthma",
+        "multiple systems affected simultaneously: respiratory + fever + head pain",
+        "facial or lip swelling (angioedema) with itchy, red, flaking skin and watery eyes — hypersensitivity reaction without respiratory focus",
+        "itchy red skin that may flake; watery eyes; headache arising when facial swelling is severe",
+        "breathing symptoms resemble asthma but fever and headache recur ALONGSIDE as co-dominant complaints"
+      ],
+      "distinguish": [
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Breathing difficulty/wheezing + BOTH recurring fever AND recurring headache co-present → allergy NOT Asthma. Breathlessness and cough with NO recurring fever or headache → Bronchial Asthma. Co-occurring fever AND headache together are the deciding marker for allergy."
+        },
+        {
+          "against": "diabetes",
+          "rule": "Allergy: breathing issues + recurring fever + recurring headache dominate; no palpitations, no urinary urgency, no slow-healing infections. Diabetes: metabolic or urinary features accompany cough or sneezing."
+        },
+        {
+          "against": "Psoriasis",
+          "rule": "Allergy: itchy red skin + FACIAL/LIP SWELLING + watery eyes, acute hypersensitivity reaction. Psoriasis: chronic dry scaly patches on arms/legs/torso; no facial swelling or watery eyes; no acute trigger."
+        }
+      ]
+    },
+    "diabetes": {
+      "cues": [
+        "infections or wounds that do not heal or heal slowly — distinctive metabolic marker; this ALONE with cough overrides Asthma",
+        "palpitations or irregular heartbeat — decisive metabolic marker; palpitations + cough = Diabetes not Asthma",
+        "dulled or diminished sense of taste/smell (not metallic aftertaste) alongside palpitations or trembling → Diabetes; metallic or strange aftertaste specifically → drug reaction not Diabetes",
+        "recurring throat ache that tends to resolve on its own",
+        "urinary urgency or frequent urge to urinate",
+        "vision loss or significantly blurred vision — especially alongside urinary urgency or palpitations",
+        "muscle trembling or shaking alongside palpitations (irregular heartbeat) — metabolic neurological markers; palpitations+trembling without respiratory focus → Diabetes"
+      ],
+      "distinguish": [
+        {
+          "against": "Bronchial Asthma",
+          "rule": "Cough or sneezing present but infections DO NOT heal, palpitations occur, or urinary urgency appears → Diabetes. Breathlessness is central and respiratory function severely compromised with no infections/palpitations → Bronchial Asthma. Slow-healing infections + cough = Diabetes."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Diabetes: vision loss or urinary urgency alongside cough, palpitations, slow-healing infections, or metabolic signs. Migraine: visual disturbance accompanies recurrent headache and mood changes; no urinary symptoms, no infections, no palpitations."
+        },
+        {
+          "against": "urinary tract infection",
+          "rule": "Diabetes: urinary urgency appears alongside palpitations, slow-healing infections, or vision changes. Urinary tract infection: urinary urgency + strong urine odour + kidney/flank pain; no palpitations or slow-healing wounds."
+        },
+        {
+          "against": "drug reaction",
+          "rule": "Metallic taste OR taste/smell change → Drug reaction NOT Diabetes, unconditionally. Menstrual cycle change OR vaginal discharge → Drug reaction NOT Diabetes. Diabetes NEVER causes metallic taste or reproductive/menstrual changes."
+        }
+      ]
+    },
+    "drug reaction": {
+      "cues": [
+        "unexpected change in menstrual cycle or vaginal discharge — reproductive system involvement strongly and exclusively indicates Drug reaction; NO other diagnosis causes this",
+        "metallic taste or aftertaste + change in sense of taste and/or smell — chemical/medication effect on sensory perception; metallic taste is NOT a Diabetes or Migraine feature",
+        "dizziness + confusion + rapid heartbeat WITH fever but WITHOUT headache and WITHOUT exertion trigger → drug reaction NOT Hypertension",
+        "hormonal or reproductive system changes as the primary complaint",
+        "joint or muscle pain occurring alongside taste/smell changes or reproductive/menstrual changes — systemic drug effect without fever or infection",
+        "nausea + chest discomfort + nervousness/shivering WITHOUT accompanying headache and WITHOUT physical exertion trigger → drug reaction NOT Hypertension; Hypertension requires headache + exertion onset"
+      ],
+      "distinguish": [
+        {
+          "against": "Hypertension",
+          "rule": "STEPS: (1) fever + rapid heartbeat present → Drug reaction STOP. (2) metallic taste OR menstrual/vaginal change → Drug reaction STOP. (3) chest discomfort + nausea + nervousness, no exertion trigger, no headache as primary → Drug reaction. (4) exertion headache + chest pain, no fever → Hypertension."
+        },
+        {
+          "against": "diabetes",
+          "rule": "Metallic aftertaste OR taste+smell change → Drug reaction STOP, NOT Diabetes. Menstrual cycle change OR vaginal discharge → Drug reaction STOP, NOT Diabetes. Palpitations + slow-healing wounds → Diabetes. Drug reaction NEVER has palpitations or urinary urgency."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Drug reaction: menstrual/reproductive changes OR metallic taste + joint/muscle pain; no headache as primary complaint, no visual disturbance. Migraine: recurrent headache + visual disturbance + mood changes; no reproductive or metallic-taste features."
+        }
+      ]
+    },
+    "gastroesophageal reflux disease": {
+      "cues": [
+        "heartburn — burning sensation rising from stomach toward chest/throat",
+        "STOP: ANY tingling or burning in the THROAT → GERD NOT peptic ulcer disease, unconditionally, regardless of other GI symptoms",
+        "difficulty swallowing",
+        "persistent feeling of fullness even after small meals",
+        "nausea and vomiting after eating — post-meal nausea/vomiting + heartburn/acid + stomach discomfort = GERD not PUD",
+        "reduced appetite / not feeling like eating",
+        "vomiting or regurgitation after meals + acid/heartburn sensation — acid rises from stomach; NO sour taste filling the mouth as the primary symptom"
+      ],
+      "distinguish": [
+        {
+          "against": "peptic ulcer disease",
+          "rule": "STEPS: (1) tingling or burning in THROAT → GERD STOP, not PUD. (2) vomiting/regurgitation after meals + heartburn/acid + stomach discomfort → GERD STOP. (3) sour/acidic taste in MOUTH + belching + upper-abdomen fullness, no throat symptoms, no post-meal vomiting → PUD."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Heartburn/acid reflux present alongside headache + visual changes + mood changes → the headache cluster dominates → Migraine; heartburn is secondary. Heartburn + throat tingling as primary, NO headache, NO visual disturbance → GERD."
+        },
+        {
+          "against": "Dengue",
+          "rule": "GERD: nausea and reduced appetite with heartburn/throat tingling; no fever, chills, rash, or eye pain. Dengue: fever, chills, retro-orbital pain, spotted rash dominate."
+        }
+      ]
+    },
+    "peptic ulcer disease": {
+      "cues": [
+        "acidic or sour taste filling the MOUTH — key distinguisher from GERD; taste is in the mouth not throat",
+        "frequent burping and belching — prominent GI gas symptom",
+        "upper abdominal pressure, fullness, or bloating",
+        "NO throat burning or tingling ever — if throat tingling is mentioned, it is GERD not peptic ulcer; NO post-meal vomiting or regurgitation",
+        "constipation or diarrhoea may occur with fatigue and appetite loss WITHOUT fever; bowel changes + fatigue with NO fever → PUD, not Typhoid"
+      ],
+      "distinguish": [
+        {
+          "against": "gastroesophageal reflux disease",
+          "rule": "SOUR/ACIDIC taste in MOUTH + belching + upper-abdomen fullness, NO throat tingling, NO post-meal vomiting → Peptic ulcer. THROAT tingling or burning → GERD. Post-meal vomiting + heartburn + stomach discomfort → GERD not PUD. Mouth sour taste + belching = PUD."
+        },
+        {
+          "against": "Migraine",
+          "rule": "Peptic ulcer: sour taste + belching + upper-abdominal fullness are primary; no headache or visual symptoms. Migraine: headache + visual disturbance dominate; indigestion is secondary."
+        },
+        {
+          "against": "Dengue",
+          "rule": "Peptic ulcer: GI discomfort (acid, belching, fullness) with no fever, rash, or eye pain. Dengue: high fever, chills, retro-orbital ache, spotted rash."
+        },
+        {
+          "against": "Typhoid",
+          "rule": "Bowel changes + fatigue + appetite loss, NO fever → PUD not Typhoid. Mild fever + fatigue + abdominal pain → Typhoid. Sour taste or belching → PUD regardless of fever. Typhoid NEVER has sour taste or belching."
+        }
+      ]
+    },
+    "urinary tract infection": {
+      "cues": [
+        "strong or foul urine odour — the most distinctive marker",
+        "urinary urgency or inability to hold urine back",
+        "pain or discomfort in the kidney or flank area",
+        "low mood or emotional disturbance accompanying urinary symptoms",
+        "no palpitations, no slow-healing wounds, no respiratory complaint"
+      ],
+      "distinguish": [
+        {
+          "against": "diabetes",
+          "rule": "Strong urine odour + urinary urgency + kidney/flank pain → UTI. Urinary urgency with palpitations, slow-healing infections, or vision loss → Diabetes. Odour + kidney pain without palpitations or healing problems = UTI."
+        }
+      ]
+    }
+  },
+  "exemplars": [
+    26,
+    29,
+    30,
+    35,
+    49,
+    50,
+    57,
+    59,
+    61,
+    63,
+    67,
+    75,
+    79,
+    92,
+    104,
+    112,
+    117,
+    145,
+    149,
+    166,
+    171,
+    187,
+    193,
+    194,
+    201,
+    211,
+    224,
+    226
+  ],
+  "rules": [
+    "SPOTS TRIAGE: visible spots/rash + chills OR nausea OR eye pain → Dengue, even with headache or itch. Spots+fever, even with headache/fatigue, NO chills/nausea/eye pain → Chicken pox NOT Dengue. HEADACHE alone does NOT determine Dengue. Diffuse itch+NO spots+muscle pain+chills → Malaria.",
+    "Metallic taste OR taste/smell change OR menstrual/vaginal discharge → 'drug reaction' (not Hypertension, not Diabetes). FEVER + rapid heartbeat → drug reaction NOT Hypertension (fever decisive). No fever + exertion headache + chest pain → Hypertension. No fever + dizziness + focus loss, no neck pain",
+    "SPUTUM COLOUR decides Asthma vs Pneumonia: mucoid, white, colourless, absent, or not described as dark → Bronchial Asthma even with HIGH FEVER, large quantity, or thick consistency. Sputum DARK, rusty, or brown → Pneumonia. Quantity and thickness alone do NOT indicate Pneumonia.",
+    "THROAT tingling or burning → GERD STOP. Post-meal vomiting + heartburn + stomach discomfort → GERD NOT peptic ulcer. SOUR/ACIDIC taste filling the MOUTH + belching + upper-abdomen fullness, NO throat symptoms, NO post-meal vomiting → Peptic Ulcer Disease.",
+    "ANY joint described as ENLARGED or SWOLLEN → Arthritis unconditionally, even when neck is also tense or muscles are weak. Neck stiffness + dizziness + balance problems with ZERO joint enlargement → Cervical spondylosis.",
+    "RUNNY NOSE or SNEEZING present → Common Cold even with HIGH FEVER; nasal symptoms rule out Pneumonia and Asthma. Pneumonia has NO nasal congestion; it has dark sputum + profuse sweating + chills.",
+    "WHEEZING + breathing difficulty + BOTH recurring fever AND recurring headache together → allergy NOT Bronchial Asthma. Breathlessness and cough with NO recurring fever or headache → Bronchial Asthma.",
+    "Recurrent headaches + visual BLURRING + mood changes → Migraine; heartburn/GI are secondary in Migraine. Headache + CHEST PAIN on exertion → Hypertension NOT Migraine. Dizziness + focus loss WITHOUT neck pain and WITHOUT fever → Hypertension NOT Cervical Spondylosis.",
+    "YELLOW skin + dark urine → Jaundice. Fatigue + mild fever + abdominal pain with NO yellow skin, NO dark urine → Typhoid.",
+    "Bloody stool + rectal inflammation + painful defecation → 'Dimorphic Hemorrhoids' (exact name required, not hemorrhoids). Yellow skin + dark urine → 'Jaundice' (not Liver/Gallbladder Disease). Neck+balance+spine symptoms → 'Cervical spondylosis' (not ankylosing spondylitis).",
+    "Muscle trembling+palpitations → 'diabetes' (not 'none'). Red itchy dry scaly patches without pimples → 'Psoriasis' (not 'Eczema'). Facial/lip swelling+watery eyes → 'allergy' (not 'Angioedema'). Fatigue+mild fever+abdominal pain → 'Typhoid' (not 'Fatigue').",
+    "Rash spreading from nose/face → 'Impetigo' (not 'Psoriasis', not 'Dengue', even with high fever). Menstrual changes or metallic taste → 'drug reaction'. Nausea+weakness+mild fever, no rash, no eye pain → 'Typhoid' not 'Dengue'. Bowel changes+fatigue, no fever → 'peptic ulcer disease' not 'Typhoid'."
+  ]
+}
