@@ -34,6 +34,10 @@ And a fifth after that:
 
 5. **Memory against Pi's general memory extensions.** Given the same training items, do the three extensions of the lab's [LongMemEval pilot](2026-11-23-pi-memory-plugins-longmemeval-pilot.html) serve the executor as well?
 
+And a sixth, once the scope of the first five is spelled out:
+
+6. **Streaming.** When memory starts empty and cases arrive one at a time with their labels, does HarnessKG's streaming variant keep up with few-shot and with the extensions?
+
 ## Method
 
 **Data.** [Symptom2Disease](https://www.kaggle.com/datasets/niyarrbarman/symptom2disease) (Niyar R. Barman, 2023; read from the [`NeuronZero/Symptom2Disease`](https://huggingface.co/datasets/NeuronZero/Symptom2Disease) mirror) holds 1,200 patient descriptions across 24 diagnoses, 47 of them exact duplicates of another row. Kaggle lists it as CC0. Three disjoint splits are drawn from it, with duplicates removed before sampling:
@@ -71,6 +75,18 @@ The train split is the one used by the Haiku search, byte for byte. V and test a
 - *Pi memory extensions*: `pi-memory` 0.4.2, `pi-mem` 0.1.0 with prompt capture off, and `@lincolness/pi-mem0` 0.2.0, on Pi 1.6.0, under the LongMemEval pilot's protocol. A fixed writer, Claude Sonnet 4.6 at low thinking, the model that builds the graphs, receives the 120 training cases as twelve messages of ten, each in a fresh conversation. Its standing instruction is to save every case with its diagnosis, and any pattern that tells one diagnosis from another, with the extension's memory tools. The snapshot is then frozen. For each test item the 9B executor runs one Pi conversation that has only that extension's memory tools over a fresh copy of the snapshot, is told to look up similar cases first, and answers in the executor's JSON format, parsed and scored like every other arm. A conversation that runs past 180 s scores as wrong.
 - *Pi with no tools*: the same conversation with no memory tools and no instruction to look anything up. It is the null for the extension arms, whose prompt frame is Pi's own and not the package's executor prompt.
 
+**Stream arms.** Question 6 uses the paper's prequential protocol on the 9B executor. The stream is the 240 test items in one fixed shuffled order. Memory starts empty for every arm, and nothing but the stream is read: no training or validation split, and no list of valid diagnoses. Each item is answered and scored before its label is revealed, and a revealed case is available to the next item. A diagnosis can therefore be answered correctly only after the stream has revealed it, or when the executor happens on the dataset's exact name; the last of the 24 diagnoses first appears at position 83.
+
+- *HarnessKG online*: `/hkg-online` from `pi-hypergraph-memory` at commit `0f7550e`, which is v0.1.1 plus that command, running the package's implementation of the paper's streaming variant. Each revealed case enters the graph at once as an example. After every ten items the builder, Sonnet 4.6 at low thinking, revises the specification from the revealed cases and the executor's failures on them, one specification per turn and 23 turns in all. There is no population, archive or validation selection. The paper's builder also carries a methodology note from one revision to the next; the package does not implement it.
+- *Empty context*: the executor with no memory, the null for the arms that use the package's prompt.
+- *Few-shot, streaming*: every revealed case, in arrival order.
+- *Nearest-neighbour examples, streaming*: the nearest revealed cases inside the memory's 9,000-character budget.
+- *Nearest neighbour's label, streaming*: the label of the nearest revealed case, with no executor call.
+- *Pi memory extensions, streaming*: the same three extensions and versions. For each item the 9B executor answers in one Pi conversation over a copy of the memory as it stands, and anything the reader itself writes is discarded. Then the fixed writer, Sonnet 4.6 at low thinking, receives that one case with its correct diagnosis and the executor's answer, in a conversation of its own, and saves it with the extension's tools. A writer conversation that fails twice loses the case.
+- *Pi with no tools, streaming*: the same reader conversation with no memory tools, the null for the extension arms.
+
+Every stream arm runs once, at temperature 0, where the paper's panel uses temperature 1. A call that fails three times, or a reader conversation that runs past 180 s, scores as wrong. The arms and their rule are fixed with every offline result known and before any stream item is scored; the harness is smoke-tested on validation items only, 22 for HarnessKG online and 6 for each other arm.
+
 The three baseline arms use the memory's own example format, section header and instruction-prefix stripping, and they run on the 9B executor only. They are added after the memory arms' test results are known; their definitions and decision rule are committed before they are run on the test items. The extension arms are added later again, with the baseline results also known, under the same condition.
 
 The search runs three times, with seeds 0, 1 and 2, a budget of 9 × 125 = 1,125 executor calls and at most 9 builder turns each. The seed also sets the fold shuffle, so each run has its own F₀ and V_sel partition of the same 125 items.
@@ -84,6 +100,7 @@ The search runs three times, with seeds 0, 1 and 2, a budget of 9 × 125 = 1,125
 - *Transfer*, per executor: the Haiku-selected graph transfers if it beats zero-shot on the same items with p < 0.05 on an exact two-sided sign test over discordant pairs.
 - *Evolution against generation 0*, per run, on the 240 test items: the comparison is the winner against the better of the run's two seed builds by selection score, which is what the search returns if no generation is ever promoted. Evolution **beats** generation 0 if the winner is not a seed build and wins the paired sign test at p < 0.05. It **returns generation 0** if the winner is a seed build. Anything else is **indeterminate**.
 - *Memory against a baseline*, per baseline, on the 240 test items with the 9B executor: each of the three search winners is compared with the baseline by the same paired sign test. Memory **beats** the baseline if all three winners win at p < 0.05. The baseline **beats** memory if it wins against all three at p < 0.05. Anything else is **indeterminate**. The same rule applies to each Pi memory extension, and an extension **helps** if it beats Pi with no tools at p < 0.05.
+- *Streaming*, on the 240 stream items, by the same paired sign test: an arm **helps** if it beats its empty arm at p < 0.05. HarnessKG online **beats** another arm if it wins at p < 0.05, that arm **beats** it if it wins at p < 0.05, and anything else is **indeterminate**. Accuracy by quarter of the stream and over its second half is reported as description.
 - *The gate*: each promotion with a negative V_sel delta against its parent is a **stepping stone** if the run's winner is that candidate or descends from it, **recovered** if a promoted descendant reaches the V_sel of the candidate it replaced without winning, and a **dead end** otherwise. A non-negative-V_sel gate **prunes a stepping stone** if any winner descends from such a promotion. It **saves turns** if none does and at least one builder turn is spent under such a lineage. If no promotion lowers V_sel in three runs, the gate never fires and the question is **indeterminate**.
 
 ## Results
