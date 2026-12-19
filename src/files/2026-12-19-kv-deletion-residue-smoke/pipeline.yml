@@ -1,0 +1,327 @@
+# KV-deletion smoke pipeline -- CPU prep, one gpu-lock hold, real S3 egress.
+#
+# Prepared for task t_1241a451 (prerequisite for execution card t_d2c0e408).
+# Spec: experiments/kv-deletion/SPEC.md (frozen prompts/roster hashes pinned below).
+# Runner: experiments/kv-deletion/run_real.py (30 trials x arms A,B,B2,C; D opt-in).
+#
+# Set (paused; nothing triggers automatically):
+#   fly -t lab set-pipeline -p kvdel-smoke \
+#     -c concourse/kv-deletion-smoke-pipeline.yml \
+#     -l concourse/vars.default.yml -l concourse/.secrets/vars.yml --paused
+# Run ONLY after integrating the runner fixes (t_c7be56d3, branch wt/t_c7be56d3):
+#   fly -t lab trigger-job -j kvdel-smoke/kvdel-smoke
+#
+# ---------------------------------------------------------------------------
+# Ordering contract (checked by review and fly validate-pipeline)
+# ---------------------------------------------------------------------------
+# 1. Everything CPU-only and expensive runs BEFORE the lock on the untagged
+#    (GPU) worker, because Concourse volumes do not move between workers:
+#      prep    verify frozen prompt/roster hashes, 30-trial shape, fetch pinned
+#              tokenizer (SHA-256), copy the pinned runtime image manifest.
+#      stage   stream the pinned 17.67 GB GGUF from the read-only host blob
+#              server, verify size+SHA-256, refuse unless the worker volume has
+#              EXPECT_BYTES + MIN_FREE_AFTER_BYTES (80 GB) free afterwards.
+# 2. ONE gpu-lock acquisition, immediately before the GPU task. No GPU work
+#    happens before it.
+# 3. The GPU task carries a timeout and an ensure: block. Released FIRST,
+#    sequentially, in ensure: -- never in_parallel (a cancelled sibling can
+#    strand the cluster-wide lock).
+# 4. Everything after the release is best effort, but the raw output bundle is
+#    a REAL put: package-raw always makes a tar from whatever exists (inputs
+#    are optional), raw-artifacts is put with attempts: 3, then the implicit
+#    get is verified byte-for-byte by verify-raw-egress. CPU analysis then runs
+#    and its summary bundle is put and read-back verified the same way.
+#    A missing/partial raw.jsonl is recorded in the bundle status, never hidden.
+# 5. No secret values are in this file: git key, pool key, MinIO keys all come
+#    from concourse/.secrets/vars.yml via ((vars)); non-secret pins live in
+#    concourse/vars.default.yml.
+#
+# ---------------------------------------------------------------------------
+# What this pipeline does and does NOT establish: cache verification
+# ---------------------------------------------------------------------------
+# The runner uses SPEC.md Amendment 3: llama.cpp KV memory stores no token IDs
+# and exposes no per-cell enumeration, so the runner checks what the backend
+# reports -- llama_memory_seq_pos_min/max extrema against intended positions,
+# seq_rm's boolean return, can_shift, and pos_max after seq_add -- and fails
+# closed on mismatch before scoring. It never treats the Python ledger
+# (shadow_*) as readback. Interior holes, KV contents and token identity are
+# not observable and are not claimed. prep records the runner file hashes and
+# the detection result (runner_backend_verify_mode); every bundle carries the
+# limitation note.
+#
+# Untested at pipeline publish time (see experiments/kv-deletion/ci/PIPELINE.md):
+# GPU task execution / model load / generation, live S3 put+readback for the
+# raw and summary resources, and the runner's actual KV verification (pending).
+
+resources:
+  - name: repo
+    type: git
+    icon: source-repository
+    source:
+      uri: git@github.com:gavmor/genops-pipeline.git
+      branch: ((kvdel_branch))
+      private_key: ((workflow_repo_private_key))
+
+  # gpu-lock: cross-pipeline pool (gavmor/concourse-locks, pool `gpu`), same as
+  # every other GPU job on this box.
+  - name: gpu-lock
+    type: pool
+    icon: lock
+    source:
+      uri: git@github.com:gavmor/concourse-locks.git
+      branch: main
+      pool: gpu
+      private_key: ((gpu_lock_repo_private_key))
+
+  # Raw outputs + logs (real put in ensure, even on GPU failure). The regexp
+  # prefix becomes the fixed object key prefix; the capture group is the
+  # per-run stamp+commit in the filename.
+  - name: raw-artifacts
+    type: s3
+    icon: archive-outline
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((minio_bucket))
+      regexp: kvdel/raw/kvdel-raw-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+
+  # CPU analysis summaries (real put after release + analysis).
+  - name: summary-artifacts
+    type: s3
+    icon: archive-outline
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((minio_bucket))
+      regexp: kvdel/summary/kvdel-summary-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+
+jobs:
+  - name: kvdel-smoke
+    serial_groups: [gpu]
+    plan:
+      # NOT triggered by pushes: an experiment run is an act of intent and
+      # burns the single 3090. Trigger deliberately.
+      - get: repo
+        trigger: false
+
+      # ------------------------------------------------------------------
+      # 1. PREP -- CPU only, no GPU, no lock. Untagged => GPU worker, so its
+      #    outputs are local volumes for the GPU task later in this job.
+      # ------------------------------------------------------------------
+      - task: prep
+        timeout: 15m
+        params:
+          EXPECT_PROMPTS_SHA256: ((kvdel_prompts_sha256))
+          EXPECT_ROSTER_SHA256: ((kvdel_roster_sha256))
+          EXPECT_TOKENIZER_SHA256: ((kvdel_tokenizer_sha256))
+          TOKENIZER_URL: ((kvdel_tokenizer_url))
+          EXPECT_MODEL_SHA256: ((kvdel_model_sha256))
+          EXPECT_TRIALS: ((kvdel_trials))
+          ARMS: ((kvdel_arms))
+          KV_VERIFICATION_NOTE: ((kvdel_kv_verification_note))
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source:
+              repository: ((lab_registry))/kvdel-llama
+              insecure: true
+            version:
+              digest: ((kvdel_image_digest))
+          inputs:
+            - name: repo
+          outputs:
+            - name: kvdel-prep
+          run:
+            path: bash
+            args:
+              - repo/experiments/kv-deletion/ci/prep_inputs.sh
+
+      # ------------------------------------------------------------------
+      # 2. STAGE -- CPU only, no GPU, no lock. One copy on the GPU worker's
+      #    root volume; headroom guard aborts before writing if the volume
+      #    lacks EXPECT_BYTES + MIN_FREE_AFTER_BYTES. Shared task from
+      #    wt/t_12a25d0b (verified in task logs; see PIPELINE.md).
+      # ------------------------------------------------------------------
+      - task: stage-model
+        file: repo/concourse/tasks/stage-pinned-blob/stage.yml
+        timeout: 30m
+        params:
+          BLOB_URL: ((kvdel_model_url))
+          EXPECT_SHA256: ((kvdel_model_sha256))
+          EXPECT_BYTES: ((kvdel_model_bytes))
+          MIN_FREE_AFTER_BYTES: ((kvdel_stage_min_free_after_bytes))
+
+      # ------------------------------------------------------------------
+      # 3. ACQUIRE the single cross-pipeline gpu-lock. Everything above was
+      #    CPU-only; everything below until the matching release runs under
+      #    the lock.
+      # ------------------------------------------------------------------
+      - put: gpu-lock
+        params: { acquire: true }
+
+      # ------------------------------------------------------------------
+      # 4. GPU RUN + sequential ensure (release first). The ensure hangs off
+      #    THIS do block, not the job, so an earlier prep failure never tries
+      #    to release a lock this build never acquired.
+      # ------------------------------------------------------------------
+      - do:
+          - task: run-gpu
+            timeout: ((kvdel_gpu_timeout))
+            params:
+              NVIDIA_VISIBLE_DEVICES: all
+              NVIDIA_DRIVER_CAPABILITIES: all
+              ARMS: ((kvdel_arms))
+              MODEL_SHA256: ((kvdel_model_sha256))
+              MIN_FREE_VRAM_MIB: "20480"
+            config:
+              platform: linux
+              image_resource:
+                type: registry-image
+                source:
+                  repository: ((lab_registry))/kvdel-llama
+                  insecure: true
+                version:
+                  digest: ((kvdel_image_digest))
+              inputs:
+                - name: repo
+                - name: kvdel-prep
+                - name: blob
+              outputs:
+                - name: kvdel-out
+              run:
+                path: bash
+                args:
+                  - repo/experiments/kv-deletion/ci/run_gpu.sh
+            ensure:
+              do:
+                # Release FIRST and sequentially. Never in_parallel: a
+                # cancelled sibling (e.g. transient DNS during an image check)
+                # would strand the cluster-wide lock.
+                - put: gpu-lock
+                  params: { release: gpu-lock }
+
+                # Package whatever exists (complete, partial, or nothing) into
+                # a tar. Inputs are optional because a GPU task that failed
+                # before its script ran may never have produced its volume.
+                - task: package-raw
+                  timeout: 10m
+                  params:
+                    KV_VERIFICATION_NOTE: ((kvdel_kv_verification_note))
+                  config:
+                    platform: linux
+                    image_resource:
+                      type: registry-image
+                      source:
+                        repository: ((lab_registry))/kvdel-llama
+                        insecure: true
+                      version:
+                        digest: ((kvdel_image_digest))
+                    inputs:
+                      - name: repo
+                      - name: kvdel-out
+                        optional: true
+                      - name: kvdel-prep
+                        optional: true
+                    outputs:
+                      - name: results-bundle
+                      - name: bundle-meta
+                    run:
+                      path: bash
+                      args:
+                        - repo/experiments/kv-deletion/ci/package_results.sh
+
+                # REAL put, even when the GPU task failed. attempts: 3 survives
+                # a transient MinIO/DNS blip. No no_get => implicit get below.
+                - put: raw-artifacts
+                  attempts: 3
+                  params:
+                    file: results-bundle/kvdel-raw-*.tar.gz
+
+                # Read-back verification of the object the put fetched: name
+                # and sha256 must match what was packaged.
+                - task: verify-raw-egress
+                  timeout: 10m
+                  input_mapping:
+                    meta: bundle-meta
+                    resource: raw-artifacts
+                  config:
+                    platform: linux
+                    image_resource:
+                      type: registry-image
+                      source:
+                        repository: ((lab_registry))/kvdel-llama
+                        insecure: true
+                      version:
+                        digest: ((kvdel_image_digest))
+                    inputs:
+                      - name: repo
+                      - name: meta
+                      - name: resource
+                    run:
+                      path: bash
+                      args:
+                        - repo/experiments/kv-deletion/ci/verify_egress.sh
+
+                # CPU analysis after release; tolerated on partial raw (status
+                # records "no raw.jsonl" rather than omitting the bundle).
+                - task: analyze
+                  timeout: 30m
+                  params:
+                    KV_VERIFICATION_NOTE: ((kvdel_kv_verification_note))
+                  config:
+                    platform: linux
+                    image_resource:
+                      type: registry-image
+                      source:
+                        repository: ((lab_registry))/kvdel-llama
+                        insecure: true
+                      version:
+                        digest: ((kvdel_image_digest))
+                    inputs:
+                      - name: repo
+                      - name: kvdel-out
+                        optional: true
+                      - name: kvdel-prep
+                        optional: true
+                    outputs:
+                      - name: summary-bundle
+                      - name: summary-meta
+                    run:
+                      path: bash
+                      args:
+                        - repo/experiments/kv-deletion/ci/analyze.sh
+
+                - put: summary-artifacts
+                  attempts: 3
+                  params:
+                    file: summary-bundle/kvdel-summary-*.tar.gz
+
+                - task: verify-summary-egress
+                  timeout: 10m
+                  input_mapping:
+                    meta: summary-meta
+                    resource: summary-artifacts
+                  config:
+                    platform: linux
+                    image_resource:
+                      type: registry-image
+                      source:
+                        repository: ((lab_registry))/kvdel-llama
+                        insecure: true
+                      version:
+                        digest: ((kvdel_image_digest))
+                    inputs:
+                      - name: repo
+                      - name: meta
+                      - name: resource
+                    run:
+                      path: bash
+                      args:
+                        - repo/experiments/kv-deletion/ci/verify_egress.sh

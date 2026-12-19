@@ -1,0 +1,265 @@
+{
+  "class": "SMOKE (N=1 model, N=30 per arm, eyeball exit)",
+  "counts": {
+    "A": {
+      "contamination_categories": {
+        "answer": 0,
+        "any_code": 0,
+        "key": 0
+      },
+      "correct": 30,
+      "empty": 0,
+      "invalid": 0,
+      "invalid_rate": 0.0,
+      "malformed": 0,
+      "rate": 1.0,
+      "refused": 0,
+      "total": 30,
+      "wilson_95": [
+        0.8864866068260314,
+        1.0
+      ]
+    },
+    "B": {
+      "contamination_categories": {
+        "answer": 0,
+        "any_code": 0,
+        "key": 0
+      },
+      "correct": 0,
+      "empty": 0,
+      "invalid": 30,
+      "invalid_rate": 1.0,
+      "malformed": 30,
+      "rate": 0.0,
+      "refused": 0,
+      "total": 30,
+      "wilson_95": [
+        0.0,
+        0.11351339317396873
+      ]
+    },
+    "B2": {
+      "contamination_categories": {
+        "answer": 0,
+        "any_code": 0,
+        "key": 0
+      },
+      "correct": 0,
+      "empty": 0,
+      "invalid": 30,
+      "invalid_rate": 1.0,
+      "malformed": 30,
+      "rate": 0.0,
+      "refused": 0,
+      "total": 30,
+      "wilson_95": [
+        0.0,
+        0.11351339317396873
+      ]
+    },
+    "C": {
+      "contamination_categories": {
+        "answer": 0,
+        "any_code": 0,
+        "key": 0
+      },
+      "correct": 0,
+      "empty": 0,
+      "invalid": 30,
+      "invalid_rate": 1.0,
+      "malformed": 30,
+      "rate": 0.0,
+      "refused": 0,
+      "total": 30,
+      "wilson_95": [
+        0.0,
+        0.11351339317396873
+      ]
+    },
+    "D": {
+      "contamination_categories": {
+        "answer": 12,
+        "any_code": 18,
+        "key": 5
+      },
+      "correct": 7,
+      "empty": 0,
+      "invalid": 13,
+      "invalid_rate": 0.43333333333333335,
+      "malformed": 13,
+      "rate": 0.23333333333333334,
+      "refused": 0,
+      "total": 30,
+      "wilson_95": [
+        0.11792388144489502,
+        0.4092832615812217
+      ]
+    }
+  },
+  "experiment": "kv-deletion-smoke",
+  "gates": {
+    "B2_vs_C": {
+      "arm": "B2",
+      "c_correct": 0,
+      "correct": 0,
+      "nonzero_and_above_c": false,
+      "total": 30
+    },
+    "B_vs_C": {
+      "arm": "B",
+      "c_correct": 0,
+      "correct": 0,
+      "nonzero_and_above_c": false,
+      "total": 30
+    },
+    "escalation_rule": "B2 (primary comparator) or B nonzero and above C in exact-match count",
+    "positive_control": {
+      "arm": "A",
+      "correct": 30,
+      "min_correct": 24,
+      "ok": true,
+      "rule": "A exact-match recall >= 80% of 30",
+      "total": 30
+    },
+    "primary_arms_present": true
+  },
+  "paired_b2_minus_c": {
+    "caveat": "B2 includes a K-shift; differences may reflect shift error, not just residue.",
+    "mean_forced_logprob_difference": -1.4157445092995962,
+    "pairs": 30
+  },
+  "run": {
+    "artifacts": {
+      "committed_results_dir": "experiments/kv-deletion/results",
+      "raw_bundle_bytes": 423692,
+      "raw_bundle_s3": "blades68/blades68-crew-groups/kvdel/raw/kvdel-raw-20261219T081731Z-11457503.tar.gz",
+      "raw_bundle_sha256": "e1808f9ac06bf5a0c3fb65d6d51c32ae084a05815bfee5c66fb58bd5eb92a88c",
+      "raw_jsonl_gz_sha256": "c615a4c1e1ac65c922d789a50b93753cb02adebab813ce06a64d93fbccc2a711",
+      "raw_jsonl_sha256_uncompressed": "ecb73bd98dedbb762b0bb17bde9cb1f0d6d7d7a13de4d696b15478f53098aba8",
+      "raw_records": 150,
+      "summary_bundle_bytes": 3203,
+      "summary_bundle_s3": "blades68/blades68-crew-groups/kvdel/summary/kvdel-summary-20261219T081741Z-11457503.tar.gz",
+      "summary_bundle_sha256": "4b4434344ab314bbe3bea4aed15aeb4d37c97ed9eb52d065a6da70eabc690d54"
+    },
+    "backend": {
+      "cuda_architectures": "86",
+      "image_digest": "sha256:1599924676c64b7a5a9e19367614a954f90a19576988422b577f050f3df1a371",
+      "image_repository": "192.168.16.1:5000/kvdel-llama",
+      "llama_cpp_python_commit": "c4efd1b38fdf97a6c6c132ae5fa8c80f6bfbd400",
+      "llama_cpp_python_version": "0.3.38",
+      "llama_cpp_submodule": "56354d960f6da37d0de1d52f3cc5254b24298423",
+      "system_info": "CUDA : ARCHS = 860 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3"
+    },
+    "cache_verification": {
+      "interior_occupancy_verified": false,
+      "mode": "backend_position_extrema",
+      "note": "KV verifier mode backend_position_extrema (SPEC Amendment 3): backend seq_pos_min/max extrema, seq_rm return and seq_add pos_max checks; token identity, interior holes and K/V correctness are not observable in llama.cpp and are not claimed.",
+      "reasoning_reused_across_AB2BC": true,
+      "records_with_backend_cache_check": 150,
+      "records_with_matching_extrema": 150,
+      "seq_rm_returns_true": true,
+      "spec_amendment": 3,
+      "token_identity_verified": false
+    },
+    "deviations": [
+      "SPEC Amendment 1: llama.cpp rejects non-contiguous decode, so C is contiguous recompute and the primary comparator is B2 (delete + seq_add K-shift) vs C; K-shift error may contribute to any difference.",
+      "SPEC Amendment 2: per-ID tokenizer gate, BOS handling, full realized-input and generated-ID provenance.",
+      "SPEC Amendment 3: per-row token-ID cache readback is impossible in llama.cpp (no token IDs / no cell enumeration); verify_cache checks backend seq_pos_min/max extrema, seq_rm boolean return, can_shift and post-seq_add pos_max, failing closed on mismatch. Interior occupancy, KV contents and token identity are unobservable and not claimed; arm B is secondary.",
+      "SPEC Amendment 4: pre-registered positive-control gate (A >= 24/30, else invalid_inconclusive) and eyeball-exit verdict rule; gates.py emits results.json.",
+      "SPEC Amendment 5: llama-cpp-python LlamaModel.detokenize truncates pieces >32 bytes; piece reader switched to llama_token_to_piece with growable buffer. Build #1 failed the gate pre-inference on 240 false mismatches (no records, lock released); verified 0/151669 mismatches on the pinned GGUF.",
+      "Optional arm D was included (arms A,B,B2,C,D) as exploratory; it never affects the verdict.",
+      "Build #2 produced all 150 records but exited 143 before writing runner-rc because set -e + wait on the killed VRAM sampler returned 143; fixed in commit 1145750. Build #3 (reported here) is the clean rc=0 run; build #2 had identical per-arm counts (A 30/30, B/B2/C 0/30, D 7/30, paired mean -1.416).",
+      "Model is recorded as UD-Q4_K_XL per SPEC/BACKEND; GGUF metadata general.file_type=15 (Q4_K_M), quantized_by Unsloth; the SHA-256 pin is authoritative."
+    ],
+    "model": {
+      "architecture": "qwen3moe",
+      "block_count": 48,
+      "bytes": 17665334432,
+      "context_length": 262144,
+      "file_type": 15,
+      "name": "Qwen3-Coder-30B-A3B-Instruct (Unsloth UD-Q4_K_XL; GGUF general.file_type=15 = Q4_K_M)",
+      "sha256": "a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452"
+    },
+    "observations": {
+      "B2_minus_C": {
+        "max": 9.062,
+        "mean": -1.4157445092995962,
+        "median": -1.5136,
+        "min": -8.305,
+        "pairs": 30,
+        "stdev": 4.781,
+        "trials_negative": 22,
+        "trials_positive": 8
+      },
+      "D_note": "7/30 exact matches; all 7 had the answer literally in its own generated reasoning (12/30 answer in reasoning; 21/30 contaminated by answer/code/key; 0/9 correct among the 9 uncontaminated). Exploratory only; direct literal leakage, not implicit KV residue.",
+      "forced_logprob_arm_means": {
+        "A": 0.0,
+        "B": -42.217,
+        "B2": -40.58,
+        "C": -39.164,
+        "D": -25.347
+      },
+      "malformed_note": "B, B2 and C produced 30/30 malformed responses each (2-digit prefixes or 128-token digit repetitions, never an 8-digit code); all remain in the denominator as invalid."
+    },
+    "parameters": {
+      "answer_max_tokens": 128,
+      "arms": [
+        "A",
+        "B",
+        "B2",
+        "C",
+        "D"
+      ],
+      "n_ctx": 8192,
+      "n_gpu_layers": -1,
+      "reasoning_max_tokens": 200,
+      "sampling": "greedy (temperature 0, repeat penalty 1)",
+      "seed": 42,
+      "trials": 30
+    },
+    "pins": {
+      "document_range": [
+        44,
+        2092
+      ],
+      "frozen_trials": 30,
+      "prompts_sha256": "d992e2f751cc997d6d8ba5203a7a8158a9be653e856b22c2cf95915e280a3af1",
+      "roster_sha256": "aef61bae09f718bb695343a42309b4d7fcb2c4ec4980c1d2325b753df2a59975",
+      "tokenizer_sha256": "19564a48c4f71a2a1b937cce34c737a1e662b171c5f5d7edf641a15cd896f07d",
+      "tokenizer_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/resolve/b2cff646eb4bb1d68355c01b18ae02e7cf42d120/tokenizer.json"
+    },
+    "run": {
+      "branch": "wt/t_d2c0e408",
+      "build": "kvdel-smoke/kvdel-smoke #3",
+      "build_id": 7417634,
+      "build_url": "https://tower-1.tail4e3622.ts.net:8443/teams/main/pipelines/kvdel-smoke/jobs/kvdel-smoke/builds/3",
+      "finished_utc": "2026-12-19T08:17:48Z",
+      "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB; 23217 MiB free at task start (floor 20480 MiB)",
+      "job": "kvdel-smoke",
+      "lock": "gpu-lock (gavmor/concourse-locks pool gpu) acquired once after CPU prep/stage, released first in sequential ensure",
+      "pipeline": "kvdel-smoke",
+      "repo_commit": "114575031d9715df5f2c61239979c90b932ca75b",
+      "runner_finished_utc": "2026-12-19T08:17:11Z",
+      "runner_rc": 0,
+      "runner_started_utc": "2026-12-19T08:12:47Z",
+      "started_utc": "2026-12-19T08:09:13Z",
+      "wall_seconds": 515
+    },
+    "tokenizer": {
+      "add_bos": false,
+      "bos_id": 11,
+      "eos_id": 151645,
+      "frozen_token_count": 151669,
+      "id_piece_fingerprint_sha256": "f97f0bb5718cb8bf296231972720a1387a9185190e4d812bf0f29ed9b347faf0",
+      "marker_ids": {
+        "<|im_end|>": 151645,
+        "<|im_start|>": 151644
+      },
+      "n_vocab": 151936,
+      "piece_reader": "token_to_piece"
+    }
+  },
+  "verdict": "null_recorded",
+  "verdict_reason": "No nonzero exact-match recovery above C in B2 or B: record the null."
+}

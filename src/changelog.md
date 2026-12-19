@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-19
+
+- [Deleting a document's KV rows leaves no recoverable verification code in a 30B Qwen smoke test](2026-12-19-kv-deletion-residue-smoke.html) — in a smoke test with Qwen3-Coder-30B-A3B through llama.cpp, full context recovers 30/30 verification codes, while arms that delete the document's KV rows recover 0/30, the same as replay without the document; the exploratory arm's 7/30 all repeat a code written into its own reasoning. Paired forced log-probability of the true code is -1.416 nats (B2 minus C). Null recorded; no matched-model escalation.
+
 ## 2026-12-17
 
 - Corrected the headroom interpretation in [A HarnessKG memory does not beat plain few-shot on a 9B executor, offline or streaming, and seven builder turns of evolution do not beat a seed build](2026-12-16-harnesskg-weaker-executor.html): distance from 100% does not establish attainable improvement, and the paper's 88.7% result uses a different split and executor.
