@@ -1,0 +1,1680 @@
+{
+  "build_ids_from_task_env": [],
+  "case": "16k",
+  "errors": [],
+  "generated_utc": "2026-12-19T19:45:45+00:00",
+  "items": {
+    "dispersion_and_pair_completeness": {
+      "checks": [
+        {
+          "detail": "complete=3",
+          "name": "three_complete_B_C_pairs",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[13.119498, 14.024739, 12.92974] median=13.119498 sd=0.585163",
+          "name": "B_total_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[2.629924, 2.47707, 2.484037] median=2.484037 sd=0.086309",
+          "name": "C_total_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[10.489574, 11.547669, 10.445703] median=10.489574 sd=0.623942",
+          "name": "B_minus_C_total_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[4.9885, 5.6618, 5.2051] median=5.2051 sd=0.343711",
+          "name": "B_over_C_total_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[17.52137, 18.768, 17.213787] median=17.52137 sd=0.82303",
+          "name": "B_total_round_including_ingest_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[7.35875, 6.911815, 6.914995] median=6.914995 sd=0.257125",
+          "name": "C_total_round_including_ingest_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[10.16262, 11.856185, 10.298792] median=10.298792 sd=0.940937",
+          "name": "B_minus_C_including_ingest_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[4.391741, 4.654918, 4.27296]",
+          "name": "round1_B_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.909341, 0.848966, 0.851606]",
+          "name": "round1_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[3.4824, 3.805952, 3.421354]",
+          "name": "round1_B_minus_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[4.8296, 5.483, 5.0175]",
+          "name": "round1_B_over_C_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[4.36268, 4.621181, 4.309367]",
+          "name": "round2_B_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.859721, 0.815559, 0.819]",
+          "name": "round2_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[3.502959, 3.805622, 3.490367]",
+          "name": "round2_B_minus_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[5.0745, 5.6663, 5.2617]",
+          "name": "round2_B_over_C_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[4.365077, 4.74864, 4.347413]",
+          "name": "round3_B_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.860862, 0.812545, 0.813431]",
+          "name": "round3_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[3.504215, 3.936095, 3.533982]",
+          "name": "round3_B_minus_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[5.0706, 5.8442, 5.3445]",
+          "name": "round3_B_over_C_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "A dispersion computed separately, not matched to B/C",
+          "name": "a_growth_reference_separate_n3",
+          "ok": true
+        },
+        {
+          "detail": "no precision/significance claim recorded",
+          "name": "descriptive_n3_only_note",
+          "ok": true
+        }
+      ],
+      "note": "3 complete B/C pairs with raw values and sample SD (descriptive N=3 only, no significance claim); A reported separately as growth reference",
+      "pass": true
+    },
+    "forced_and_diagnostic_generations": {
+      "checks": [
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r1-a_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-a_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-a_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-a_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-a_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-a_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-a_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r1-b_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-b_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-b_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-b_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-b_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-b_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-b_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r1-c_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-c_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-c_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-c_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-c_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r1-c_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r1-c_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r2-b_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-b_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-b_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-b_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-b_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-b_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-b_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r2-c_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-c_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-c_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-c_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-c_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-c_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-c_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r2-a_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-a_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-a_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-a_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-a_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r2-a_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r2-a_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r3-c_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-c_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-c_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-c_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-c_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-c_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-c_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r3-a_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-a_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-a_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-a_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-a_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-a_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-a_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-16k-r3-b_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-b_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-b_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-b_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-b_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-16k-r3-b_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-16k-r3-b_r3_diagnostic_64",
+          "ok": true
+        }
+      ],
+      "note": "64 teacher-forced F tokens and separate isolated 64-token diagnostics per boundary; diagnostics are quality outputs, not an equivalence gate",
+      "pass": true
+    },
+    "headroom_and_stop_conditions": {
+      "checks": [
+        {
+          "detail": "baseline_free_mib=22664.312 floor=20480",
+          "name": "arm-16k-r1-a_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2524.562 required=2048",
+          "name": "arm-16k-r1-a_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2525.0625 required=2048",
+          "name": "arm-16k-r1-a_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r1-a_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22632.375 floor=20480",
+          "name": "arm-16k-r1-b_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2639.062 required=2048",
+          "name": "arm-16k-r1-b_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2668.8125 required=2048",
+          "name": "arm-16k-r1-b_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r1-b_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22702.312 floor=20480",
+          "name": "arm-16k-r1-c_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2683.062 required=2048",
+          "name": "arm-16k-r1-c_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2689.0 required=2048",
+          "name": "arm-16k-r1-c_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r1-c_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22776.688 floor=20480",
+          "name": "arm-16k-r2-b_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2697.25 required=2048",
+          "name": "arm-16k-r2-b_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2755.375 required=2048",
+          "name": "arm-16k-r2-b_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r2-b_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22767.562 floor=20480",
+          "name": "arm-16k-r2-c_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2754.25 required=2048",
+          "name": "arm-16k-r2-c_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2754.25 required=2048",
+          "name": "arm-16k-r2-c_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r2-c_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22732.812 floor=20480",
+          "name": "arm-16k-r2-a_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2569.438 required=2048",
+          "name": "arm-16k-r2-a_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2580.0 required=2048",
+          "name": "arm-16k-r2-a_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r2-a_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22745.562 floor=20480",
+          "name": "arm-16k-r3-c_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2732.25 required=2048",
+          "name": "arm-16k-r3-c_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2732.25 required=2048",
+          "name": "arm-16k-r3-c_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r3-c_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22767.562 floor=20480",
+          "name": "arm-16k-r3-a_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2628.25 required=2048",
+          "name": "arm-16k-r3-a_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2628.25 required=2048",
+          "name": "arm-16k-r3-a_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r3-a_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22767.562 floor=20480",
+          "name": "arm-16k-r3-b_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=2756.25 required=2048",
+          "name": "arm-16k-r3-b_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=2756.25 required=2048",
+          "name": "arm-16k-r3-b_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-16k-r3-b_no_failure_class",
+          "ok": true
+        }
+      ],
+      "note": "baseline free >= 20480 MiB, sampler-observed free >= 2048 MiB in every arm window, peak snapshot ok, no worker failure/OOM/device error",
+      "pass": true
+    },
+    "instrumentation_and_time_series": {
+      "checks": [
+        {
+          "detail": "sampler_ok=True rc=0 samples=767",
+          "name": "arm-16k-r1-a_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=759 intervals_n=759 median_ms=100.0 min_ms=99.762 max_ms=100.221",
+          "name": "arm-16k-r1-a_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=21 bad=[]",
+          "name": "arm-16k-r1-a_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r1-a_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r1-a_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r1-a_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r1-a_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=397",
+          "name": "arm-16k-r1-b_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=389 intervals_n=389 median_ms=100.0 min_ms=99.95 max_ms=100.049",
+          "name": "arm-16k-r1-b_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-16k-r1-b_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r1-b_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r1-b_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r1-b_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r1-b_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=420",
+          "name": "arm-16k-r1-c_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=413 intervals_n=413 median_ms=100.0 min_ms=99.496 max_ms=100.521",
+          "name": "arm-16k-r1-c_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-16k-r1-c_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r1-c_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r1-c_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r1-c_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r1-c_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=425",
+          "name": "arm-16k-r2-b_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=418 intervals_n=418 median_ms=100.0 min_ms=99.691 max_ms=100.22",
+          "name": "arm-16k-r2-b_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-16k-r2-b_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r2-b_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r2-b_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r2-b_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r2-b_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=401",
+          "name": "arm-16k-r2-c_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=394 intervals_n=394 median_ms=100.0 min_ms=99.904 max_ms=100.093",
+          "name": "arm-16k-r2-c_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-16k-r2-c_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r2-c_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r2-c_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r2-c_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r2-c_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=424",
+          "name": "arm-16k-r2-a_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=417 intervals_n=417 median_ms=100.0 min_ms=99.958 max_ms=100.045",
+          "name": "arm-16k-r2-a_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=21 bad=[]",
+          "name": "arm-16k-r2-a_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r2-a_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r2-a_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r2-a_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r2-a_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=397",
+          "name": "arm-16k-r3-c_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=389 intervals_n=389 median_ms=100.0 min_ms=99.956 max_ms=100.049",
+          "name": "arm-16k-r3-c_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-16k-r3-c_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r3-c_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r3-c_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r3-c_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r3-c_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=413",
+          "name": "arm-16k-r3-a_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=405 intervals_n=405 median_ms=100.0 min_ms=99.945 max_ms=100.047",
+          "name": "arm-16k-r3-a_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=21 bad=[]",
+          "name": "arm-16k-r3-a_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r3-a_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r3-a_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r3-a_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r3-a_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=393",
+          "name": "arm-16k-r3-b_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=386 intervals_n=386 median_ms=100.0 min_ms=99.929 max_ms=100.07",
+          "name": "arm-16k-r3-b_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-16k-r3-b_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r3-b_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-16k-r3-b_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-16k-r3-b_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-16k-r3-b_observability_markers",
+          "ok": true
+        }
+      ],
+      "note": "synchronized clock/phase markers, 100 ms NVML sampler per arm spanning load through unload, phase sync flags, plot-to-raw reconciliation, explicit unavailable markers",
+      "pass": true
+    },
+    "matched_settings_and_survivor_boundaries": {
+      "checks": [
+        {
+          "detail": "all compared fields equal",
+          "name": "settings_equal_across_all_9_arms",
+          "ok": true
+        },
+        {
+          "detail": "boundaries/C surgery/B recompute/diagnostics ok",
+          "name": "rep1_check_arm_set",
+          "ok": true
+        },
+        {
+          "detail": "boundaries/C surgery/B recompute/diagnostics ok",
+          "name": "rep2_check_arm_set",
+          "ok": true
+        },
+        {
+          "detail": "boundaries/C surgery/B recompute/diagnostics ok",
+          "name": "rep3_check_arm_set",
+          "ok": true
+        }
+      ],
+      "note": "effective settings equal across all arms; B/C survivor IDs/positions/hashes/extrema match at every boundary; C surgery checks pass; B recomputes",
+      "pass": true
+    },
+    "pilot_gate_plan_and_pins": {
+      "checks": [
+        {
+          "detail": "{'sha256': '2987900c1e5f9deed38e45b029394d44c18b750453fa54764443c7d2030a6a1e', 'pass': True, 'preflight16k_pass': True, 'summary': 'PASS: all mandatory pilot gate items satisfied'}",
+          "name": "pilot_gate_pass",
+          "ok": true
+        },
+        {
+          "detail": "True",
+          "name": "pilot_preflight16k_pass",
+          "ok": true
+        },
+        {
+          "detail": "2987900c1e5f9deed38e45b029394d44c18b750453fa54764443c7d2030a6a1e vs 2987900c1e5f9deed38e45b029394d44c18b750453fa54764443c7d2030a6a1e",
+          "name": "pilot_gate_sha_matches_plan",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "fixture_hash_matches_plan",
+          "ok": true
+        },
+        {
+          "detail": "5977f9255a6c3797efa0cc11bbf4152ecc68a8ed2a0df45bcf2a7b5324a1631e",
+          "name": "manifest_hash_matches_plan",
+          "ok": true
+        },
+        {
+          "detail": "ok=True add_bos=False",
+          "name": "tokenizer_gate_ok",
+          "ok": true
+        },
+        {
+          "detail": "fixture covered and model sha pinned",
+          "name": "tokenizer_gate_covers_fixture_and_model",
+          "ok": true
+        },
+        {
+          "detail": "[['A', 'B', 'C'], ['B', 'C', 'A'], ['C', 'A', 'B']]",
+          "name": "plan_3_balanced_orders",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r1-a_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r1-a_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'A', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 15115, 'order_pos': 0, 'order_this_rep': ['A', 'B', 'C'], 'rep': 1}",
+          "name": "arm-16k-r1-a_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r1-b_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r1-b_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'B', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 8971, 'order_pos': 1, 'order_this_rep': ['A', 'B', 'C'], 'rep': 1}",
+          "name": "arm-16k-r1-b_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r1-c_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r1-c_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'C', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 8971, 'order_pos': 2, 'order_this_rep': ['A', 'B', 'C'], 'rep': 1}",
+          "name": "arm-16k-r1-c_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r2-b_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r2-b_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'B', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 8971, 'order_pos': 0, 'order_this_rep': ['B', 'C', 'A'], 'rep': 2}",
+          "name": "arm-16k-r2-b_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r2-c_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r2-c_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'C', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 8971, 'order_pos': 1, 'order_this_rep': ['B', 'C', 'A'], 'rep': 2}",
+          "name": "arm-16k-r2-c_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r2-a_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r2-a_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'A', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 15115, 'order_pos': 2, 'order_this_rep': ['B', 'C', 'A'], 'rep': 2}",
+          "name": "arm-16k-r2-a_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r3-c_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r3-c_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'C', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 8971, 'order_pos': 0, 'order_this_rep': ['C', 'A', 'B'], 'rep': 3}",
+          "name": "arm-16k-r3-c_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r3-a_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r3-a_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'A', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 15115, 'order_pos': 1, 'order_this_rep': ['C', 'A', 'B'], 'rep': 3}",
+          "name": "arm-16k-r3-a_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-16k-r3-b_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+          "name": "arm-16k-r3-b_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'B', 'case': '16k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}, 'expected_total_logical_tokens': 8971, 'order_pos': 2, 'order_this_rep': ['C', 'A', 'B'], 'rep': 3}",
+          "name": "arm-16k-r3-b_plan_schedule",
+          "ok": true
+        }
+      ],
+      "note": "measurement runs only after the passing pilot gate and 16k candidate preflight; frozen fixtures and plan verified",
+      "pass": true
+    },
+    "repeated_arms_complete_and_balanced": {
+      "checks": [
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r1-a_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r1-a_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r1-A-20261219T193303Z-3ff0ca72.tar.gz sha=fe649505c4b33291da34415bc828d43dda5079f96d76d435fa901e7216de9a25",
+          "name": "arm-16k-r1-a_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r1-a_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r1-b_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r1-b_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r1-B-20261219T193432Z-3ff0ca72.tar.gz sha=bc52b2d779a59c05f08f028e1d375a87690177e786eafd49f42df9e68a4fcb47",
+          "name": "arm-16k-r1-b_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r1-b_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r1-c_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r1-c_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r1-C-20261219T193604Z-3ff0ca72.tar.gz sha=612113a193c8ab81bbfc6a8b47814228b24b24ab3b21f0ea0d0bf7b54d8005ef",
+          "name": "arm-16k-r1-c_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r1-c_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r2-b_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r2-b_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r2-B-20261219T193736Z-3ff0ca72.tar.gz sha=d2fcf48517075d5d7d2cebd6135ca8395296c1db11c73d038f429d1b4de30c9a",
+          "name": "arm-16k-r2-b_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r2-b_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r2-c_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r2-c_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r2-C-20261219T193909Z-3ff0ca72.tar.gz sha=45f89337a586bc125c706246af9e4733e5ad7562b32fb3aedf870eebbbf92b70",
+          "name": "arm-16k-r2-c_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r2-c_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r2-a_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r2-a_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r2-A-20261219T194042Z-3ff0ca72.tar.gz sha=cf005471ee878362b409bee31d3064ae89c3b5fcfd1b74e38e5a7804dee4bdac",
+          "name": "arm-16k-r2-a_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r2-a_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r3-c_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r3-c_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r3-C-20261219T194216Z-3ff0ca72.tar.gz sha=66867c1c6266cdf57addc672d48d77b4ff8bb12d412df531392933befc99611c",
+          "name": "arm-16k-r3-c_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r3-c_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r3-a_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r3-a_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r3-A-20261219T194350Z-3ff0ca72.tar.gz sha=cf99cd6e9a844f6a6d99e2221d7f7745691a039c3160dd154f9bfef449d9d314",
+          "name": "arm-16k-r3-a_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r3-a_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-16k-r3-b_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-16k-r3-b_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-16k-r3-B-20261219T194520Z-3ff0ca72.tar.gz sha=fe4b83ea4dd14a985644fa7714ab078f13b7791df0da0dcf43a3b06c6c298576",
+          "name": "arm-16k-r3-b_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-16k-r3-b_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "recorded=9/9",
+          "name": "task_env_recorded_for_all_arms",
+          "ok": true
+        }
+      ],
+      "note": "9 arms = 3 independent fresh-process repetitions, balanced order ABC/BCA/CAB, one arm per bounded GPU task/lock hold; every arm raw egress verified",
+      "pass": true
+    },
+    "workload_counts_and_context_fit": {
+      "checks": [
+        {
+          "detail": "{'A_growth_tokens': 15115, 'B_recompute_survivor_tokens': 8971, 'C_inplace_survivor_tokens': 8971, 'max_tokens': 15115, 'prefix_tokens': 8192, 'rounds': 3}",
+          "name": "fixture_3round_bound_fits_nctx",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=15627",
+          "name": "arm-16k-r1-a_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=15115 expected=15115",
+          "name": "arm-16k-r1-a_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r1-a_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=15114 n_ctx=16384",
+          "name": "arm-16k-r1-a_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=15115 expected=15115 ops_incl_warmup=15627 warmup=512",
+          "name": "arm-16k-r1-a_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=42054",
+          "name": "arm-16k-r1-b_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=8971 expected=8971",
+          "name": "arm-16k-r1-b_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r1-b_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=8970 n_ctx=16384",
+          "name": "arm-16k-r1-b_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=41542 expected=41542 ops_incl_warmup=42054 warmup=512",
+          "name": "arm-16k-r1-b_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8720 verified=True",
+          "name": "arm-16k-r1-b_r1_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8809 verified=True",
+          "name": "arm-16k-r1-b_r2_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8898 verified=True",
+          "name": "arm-16k-r1-b_r3_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=15627",
+          "name": "arm-16k-r1-c_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=8971 expected=8971",
+          "name": "arm-16k-r1-c_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r1-c_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=8970 n_ctx=16384",
+          "name": "arm-16k-r1-c_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=15115 expected=15115 ops_incl_warmup=15627 warmup=512",
+          "name": "arm-16k-r1-c_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8719] exp=[0, 8719]",
+          "name": "arm-16k-r1-c_r1_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8808] exp=[0, 8808]",
+          "name": "arm-16k-r1-c_r2_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8897] exp=[0, 8897]",
+          "name": "arm-16k-r1-c_r3_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=42054",
+          "name": "arm-16k-r2-b_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=8971 expected=8971",
+          "name": "arm-16k-r2-b_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r2-b_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=8970 n_ctx=16384",
+          "name": "arm-16k-r2-b_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=41542 expected=41542 ops_incl_warmup=42054 warmup=512",
+          "name": "arm-16k-r2-b_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8720 verified=True",
+          "name": "arm-16k-r2-b_r1_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8809 verified=True",
+          "name": "arm-16k-r2-b_r2_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8898 verified=True",
+          "name": "arm-16k-r2-b_r3_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=15627",
+          "name": "arm-16k-r2-c_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=8971 expected=8971",
+          "name": "arm-16k-r2-c_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r2-c_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=8970 n_ctx=16384",
+          "name": "arm-16k-r2-c_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=15115 expected=15115 ops_incl_warmup=15627 warmup=512",
+          "name": "arm-16k-r2-c_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8719] exp=[0, 8719]",
+          "name": "arm-16k-r2-c_r1_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8808] exp=[0, 8808]",
+          "name": "arm-16k-r2-c_r2_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8897] exp=[0, 8897]",
+          "name": "arm-16k-r2-c_r3_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=15627",
+          "name": "arm-16k-r2-a_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=15115 expected=15115",
+          "name": "arm-16k-r2-a_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r2-a_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=15114 n_ctx=16384",
+          "name": "arm-16k-r2-a_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=15115 expected=15115 ops_incl_warmup=15627 warmup=512",
+          "name": "arm-16k-r2-a_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=15627",
+          "name": "arm-16k-r3-c_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=8971 expected=8971",
+          "name": "arm-16k-r3-c_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r3-c_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=8970 n_ctx=16384",
+          "name": "arm-16k-r3-c_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=15115 expected=15115 ops_incl_warmup=15627 warmup=512",
+          "name": "arm-16k-r3-c_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8719] exp=[0, 8719]",
+          "name": "arm-16k-r3-c_r1_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8808] exp=[0, 8808]",
+          "name": "arm-16k-r3-c_r2_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 8897] exp=[0, 8897]",
+          "name": "arm-16k-r3-c_r3_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=15627",
+          "name": "arm-16k-r3-a_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=15115 expected=15115",
+          "name": "arm-16k-r3-a_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r3-a_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=15114 n_ctx=16384",
+          "name": "arm-16k-r3-a_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=15115 expected=15115 ops_incl_warmup=15627 warmup=512",
+          "name": "arm-16k-r3-a_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=42054",
+          "name": "arm-16k-r3-b_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=8971 expected=8971",
+          "name": "arm-16k-r3-b_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=16384 n_ctx_seq=16384 cells=16384",
+          "name": "arm-16k-r3-b_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=8970 n_ctx=16384",
+          "name": "arm-16k-r3-b_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=41542 expected=41542 ops_incl_warmup=42054 warmup=512",
+          "name": "arm-16k-r3-b_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8720 verified=True",
+          "name": "arm-16k-r3-b_r1_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8809 verified=True",
+          "name": "arm-16k-r3-b_r2_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=8898 verified=True",
+          "name": "arm-16k-r3-b_r3_B_recompute",
+          "ok": true
+        }
+      ],
+      "note": "exact fixture token counts, prefix equality, no zero-padded/truncated/out-of-context decode, C recomputes 0 tokens",
+      "pass": true
+    }
+  },
+  "n_ctx": 16384,
+  "pass": true,
+  "schema": "kv-reuse-measure-gate/v1",
+  "summary": "PASS: all measurement gate items satisfied"
+}

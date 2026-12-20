@@ -1,0 +1,1680 @@
+{
+  "build_ids_from_task_env": [],
+  "case": "8k",
+  "errors": [],
+  "generated_utc": "2026-12-19T19:26:50+00:00",
+  "items": {
+    "dispersion_and_pair_completeness": {
+      "checks": [
+        {
+          "detail": "complete=3",
+          "name": "three_complete_B_C_pairs",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[1.857448, 1.962594, 1.963607] median=1.962594 sd=0.061001",
+          "name": "B_total_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[1.630664, 1.673596, 1.690576] median=1.673596 sd=0.030879",
+          "name": "C_total_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.226784, 0.288998, 0.273031] median=0.273031 sd=0.032312",
+          "name": "B_minus_C_total_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[1.1391, 1.1727, 1.1615] median=1.1615 sd=0.017108",
+          "name": "B_over_C_total_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[3.616008, 3.819282, 3.816584] median=3.816584 sd=0.116589",
+          "name": "B_total_round_including_ingest_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[3.503113, 3.596097, 3.701458] median=3.596097 sd=0.099237",
+          "name": "C_total_round_including_ingest_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.112895, 0.223185, 0.115126] median=0.115126 sd=0.063042",
+          "name": "B_minus_C_including_ingest_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.61575, 0.666843, 0.64392]",
+          "name": "round1_B_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.568848, 0.584399, 0.595095]",
+          "name": "round1_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.046902, 0.082444, 0.048825]",
+          "name": "round1_B_minus_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[1.0825, 1.1411, 1.082]",
+          "name": "round1_B_over_C_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.607854, 0.6374, 0.63905]",
+          "name": "round2_B_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.532729, 0.535543, 0.561184]",
+          "name": "round2_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.075125, 0.101857, 0.077866]",
+          "name": "round2_B_minus_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[1.141, 1.1902, 1.1388]",
+          "name": "round2_B_over_C_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.633844, 0.658351, 0.680637]",
+          "name": "round3_B_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.529087, 0.553654, 0.534297]",
+          "name": "round3_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[0.104757, 0.104697, 0.14634]",
+          "name": "round3_B_minus_C_seconds_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "n=3 values=[1.198, 1.1891, 1.2739]",
+          "name": "round3_B_over_C_ratio_dispersion_n3",
+          "ok": true
+        },
+        {
+          "detail": "A dispersion computed separately, not matched to B/C",
+          "name": "a_growth_reference_separate_n3",
+          "ok": true
+        },
+        {
+          "detail": "no precision/significance claim recorded",
+          "name": "descriptive_n3_only_note",
+          "ok": true
+        }
+      ],
+      "note": "3 complete B/C pairs with raw values and sample SD (descriptive N=3 only, no significance claim); A reported separately as growth reference",
+      "pass": true
+    },
+    "forced_and_diagnostic_generations": {
+      "checks": [
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r1-a_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-a_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-a_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-a_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-a_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-a_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-a_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r1-b_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-b_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-b_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-b_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-b_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-b_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-b_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r1-c_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-c_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-c_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-c_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-c_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r1-c_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r1-c_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r2-b_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-b_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-b_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-b_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-b_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-b_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-b_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r2-c_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-c_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-c_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-c_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-c_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-c_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-c_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r2-a_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-a_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-a_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-a_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-a_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r2-a_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r2-a_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r3-c_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-c_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-c_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-c_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-c_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-c_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-c_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r3-a_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-a_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-a_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-a_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-a_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-a_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-a_r3_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "[1, 2, 3]",
+          "name": "arm-8k-r3-b_diag_rounds",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-b_r1_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-b_r1_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-b_r2_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-b_r2_diagnostic_64",
+          "ok": true
+        },
+        {
+          "detail": "n=64 hash_match=True",
+          "name": "arm-8k-r3-b_r3_forced_F_64_and_hash",
+          "ok": true
+        },
+        {
+          "detail": "n=64 reason=exactly_64_stop_masked_no_early_stop isolated=True stop_gen=[]",
+          "name": "arm-8k-r3-b_r3_diagnostic_64",
+          "ok": true
+        }
+      ],
+      "note": "64 teacher-forced F tokens and separate isolated 64-token diagnostics per boundary; diagnostics are quality outputs, not an equivalence gate",
+      "pass": true
+    },
+    "headroom_and_stop_conditions": {
+      "checks": [
+        {
+          "detail": "baseline_free_mib=22819.562 floor=20480",
+          "name": "arm-8k-r1-a_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4248.062 required=2048",
+          "name": "arm-8k-r1-a_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4258.1875 required=2048",
+          "name": "arm-8k-r1-a_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r1-a_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22835.5 floor=20480",
+          "name": "arm-8k-r1-b_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4376.188 required=2048",
+          "name": "arm-8k-r1-b_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4376.1875 required=2048",
+          "name": "arm-8k-r1-b_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r1-b_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22835.5 floor=20480",
+          "name": "arm-8k-r1-c_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4374.188 required=2048",
+          "name": "arm-8k-r1-c_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4374.1875 required=2048",
+          "name": "arm-8k-r1-c_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r1-c_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22889.375 floor=20480",
+          "name": "arm-8k-r2-b_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4370.438 required=2048",
+          "name": "arm-8k-r2-b_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4382.4375 required=2048",
+          "name": "arm-8k-r2-b_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r2-b_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22871.875 floor=20480",
+          "name": "arm-8k-r2-c_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4400.562 required=2048",
+          "name": "arm-8k-r2-c_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4408.5625 required=2048",
+          "name": "arm-8k-r2-c_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r2-c_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22894.25 floor=20480",
+          "name": "arm-8k-r2-a_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4241.25 required=2048",
+          "name": "arm-8k-r2-a_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4241.25 required=2048",
+          "name": "arm-8k-r2-a_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r2-a_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22838.938 floor=20480",
+          "name": "arm-8k-r3-c_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4407.562 required=2048",
+          "name": "arm-8k-r3-c_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4407.5625 required=2048",
+          "name": "arm-8k-r3-c_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r3-c_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22795.0 floor=20480",
+          "name": "arm-8k-r3-a_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4207.625 required=2048",
+          "name": "arm-8k-r3-a_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4207.6875 required=2048",
+          "name": "arm-8k-r3-a_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r3-a_no_failure_class",
+          "ok": true
+        },
+        {
+          "detail": "baseline_free_mib=22739.25 floor=20480",
+          "name": "arm-8k-r3-b_baseline_free_floor",
+          "ok": true
+        },
+        {
+          "detail": "min_free_mib=4279.938 required=2048",
+          "name": "arm-8k-r3-b_window_headroom",
+          "ok": true
+        },
+        {
+          "detail": "free_mib_at_snapshot=4287.9375 required=2048",
+          "name": "arm-8k-r3-b_peak_snapshot_ok",
+          "ok": true
+        },
+        {
+          "detail": "ok=True failure_class=None error=None",
+          "name": "arm-8k-r3-b_no_failure_class",
+          "ok": true
+        }
+      ],
+      "note": "baseline free >= 20480 MiB, sampler-observed free >= 2048 MiB in every arm window, peak snapshot ok, no worker failure/OOM/device error",
+      "pass": true
+    },
+    "instrumentation_and_time_series": {
+      "checks": [
+        {
+          "detail": "sampler_ok=True rc=0 samples=877",
+          "name": "arm-8k-r1-a_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=870 intervals_n=870 median_ms=100.0 min_ms=99.159 max_ms=100.85",
+          "name": "arm-8k-r1-a_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=21 bad=[]",
+          "name": "arm-8k-r1-a_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r1-a_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r1-a_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r1-a_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r1-a_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=118",
+          "name": "arm-8k-r1-b_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=111 intervals_n=111 median_ms=100.0 min_ms=99.966 max_ms=100.03",
+          "name": "arm-8k-r1-b_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-8k-r1-b_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r1-b_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r1-b_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r1-b_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r1-b_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=160",
+          "name": "arm-8k-r1-c_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=153 intervals_n=153 median_ms=100.0 min_ms=99.893 max_ms=100.103",
+          "name": "arm-8k-r1-c_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-8k-r1-c_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r1-c_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r1-c_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r1-c_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r1-c_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=116",
+          "name": "arm-8k-r2-b_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=109 intervals_n=109 median_ms=100.0 min_ms=99.75 max_ms=100.216",
+          "name": "arm-8k-r2-b_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-8k-r2-b_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r2-b_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r2-b_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r2-b_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r2-b_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=166",
+          "name": "arm-8k-r2-c_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=159 intervals_n=159 median_ms=100.0 min_ms=99.947 max_ms=100.056",
+          "name": "arm-8k-r2-c_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-8k-r2-c_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r2-c_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r2-c_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r2-c_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r2-c_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=183",
+          "name": "arm-8k-r2-a_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=175 intervals_n=175 median_ms=100.0 min_ms=99.963 max_ms=100.049",
+          "name": "arm-8k-r2-a_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=21 bad=[]",
+          "name": "arm-8k-r2-a_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r2-a_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r2-a_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r2-a_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r2-a_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=164",
+          "name": "arm-8k-r3-c_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=157 intervals_n=157 median_ms=100.0 min_ms=99.821 max_ms=100.178",
+          "name": "arm-8k-r3-c_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-8k-r3-c_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r3-c_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r3-c_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r3-c_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r3-c_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=178",
+          "name": "arm-8k-r3-a_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=171 intervals_n=171 median_ms=100.0 min_ms=99.956 max_ms=100.044",
+          "name": "arm-8k-r3-a_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=21 bad=[]",
+          "name": "arm-8k-r3-a_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r3-a_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r3-a_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r3-a_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r3-a_observability_markers",
+          "ok": true
+        },
+        {
+          "detail": "sampler_ok=True rc=0 samples=115",
+          "name": "arm-8k-r3-b_sampler_clean",
+          "ok": true
+        },
+        {
+          "detail": "mem_samples=108 intervals_n=108 median_ms=100.0 min_ms=99.896 max_ms=100.061",
+          "name": "arm-8k-r3-b_samples_in_worker_window",
+          "ok": true
+        },
+        {
+          "detail": "phases=24 bad=[]",
+          "name": "arm-8k-r3-b_phase_sync_all_ok",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r3-b_phase_coverage",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "arm-8k-r3-b_phase_coverage_all_rounds_synced",
+          "ok": true
+        },
+        {
+          "detail": "all plots reconciled",
+          "name": "arm-8k-r3-b_plot_reconciled",
+          "ok": true
+        },
+        {
+          "detail": "live/reusable cells unavailable, interior unobservable, physical reuse unverified recorded",
+          "name": "arm-8k-r3-b_observability_markers",
+          "ok": true
+        }
+      ],
+      "note": "synchronized clock/phase markers, 100 ms NVML sampler per arm spanning load through unload, phase sync flags, plot-to-raw reconciliation, explicit unavailable markers",
+      "pass": true
+    },
+    "matched_settings_and_survivor_boundaries": {
+      "checks": [
+        {
+          "detail": "all compared fields equal",
+          "name": "settings_equal_across_all_9_arms",
+          "ok": true
+        },
+        {
+          "detail": "boundaries/C surgery/B recompute/diagnostics ok",
+          "name": "rep1_check_arm_set",
+          "ok": true
+        },
+        {
+          "detail": "boundaries/C surgery/B recompute/diagnostics ok",
+          "name": "rep2_check_arm_set",
+          "ok": true
+        },
+        {
+          "detail": "boundaries/C surgery/B recompute/diagnostics ok",
+          "name": "rep3_check_arm_set",
+          "ok": true
+        }
+      ],
+      "note": "effective settings equal across all arms; B/C survivor IDs/positions/hashes/extrema match at every boundary; C surgery checks pass; B recomputes",
+      "pass": true
+    },
+    "pilot_gate_plan_and_pins": {
+      "checks": [
+        {
+          "detail": "{'sha256': '2987900c1e5f9deed38e45b029394d44c18b750453fa54764443c7d2030a6a1e', 'pass': True, 'preflight16k_pass': True, 'summary': 'PASS: all mandatory pilot gate items satisfied'}",
+          "name": "pilot_gate_pass",
+          "ok": true
+        },
+        {
+          "detail": "True",
+          "name": "pilot_preflight16k_pass",
+          "ok": true
+        },
+        {
+          "detail": "2987900c1e5f9deed38e45b029394d44c18b750453fa54764443c7d2030a6a1e vs 2987900c1e5f9deed38e45b029394d44c18b750453fa54764443c7d2030a6a1e",
+          "name": "pilot_gate_sha_matches_plan",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "fixture_hash_matches_plan",
+          "ok": true
+        },
+        {
+          "detail": "fbbb74ad32aeb2b5f490635d283bccabefb7e330a6a9d261cd0dbe4ee00b5df3",
+          "name": "manifest_hash_matches_plan",
+          "ok": true
+        },
+        {
+          "detail": "ok=True add_bos=False",
+          "name": "tokenizer_gate_ok",
+          "ok": true
+        },
+        {
+          "detail": "fixture covered and model sha pinned",
+          "name": "tokenizer_gate_covers_fixture_and_model",
+          "ok": true
+        },
+        {
+          "detail": "[['A', 'B', 'C'], ['B', 'C', 'A'], ['C', 'A', 'B']]",
+          "name": "plan_3_balanced_orders",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r1-a_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r1-a_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'A', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 6923, 'order_pos': 0, 'order_this_rep': ['A', 'B', 'C'], 'rep': 1}",
+          "name": "arm-8k-r1-a_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r1-b_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r1-b_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'B', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 779, 'order_pos': 1, 'order_this_rep': ['A', 'B', 'C'], 'rep': 1}",
+          "name": "arm-8k-r1-b_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r1-c_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r1-c_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'C', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 779, 'order_pos': 2, 'order_this_rep': ['A', 'B', 'C'], 'rep': 1}",
+          "name": "arm-8k-r1-c_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r2-b_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r2-b_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'B', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 779, 'order_pos': 0, 'order_this_rep': ['B', 'C', 'A'], 'rep': 2}",
+          "name": "arm-8k-r2-b_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r2-c_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r2-c_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'C', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 779, 'order_pos': 1, 'order_this_rep': ['B', 'C', 'A'], 'rep': 2}",
+          "name": "arm-8k-r2-c_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r2-a_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r2-a_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'A', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 6923, 'order_pos': 2, 'order_this_rep': ['B', 'C', 'A'], 'rep': 2}",
+          "name": "arm-8k-r2-a_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r3-c_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r3-c_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'C', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 779, 'order_pos': 0, 'order_this_rep': ['C', 'A', 'B'], 'rep': 3}",
+          "name": "arm-8k-r3-c_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r3-a_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r3-a_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'A', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 6923, 'order_pos': 1, 'order_this_rep': ['C', 'A', 'B'], 'rep': 3}",
+          "name": "arm-8k-r3-a_plan_schedule",
+          "ok": true
+        },
+        {
+          "detail": "sha=a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452 size=17665334432 mode=parent_full_sha256_verified_before_each_arm_load",
+          "name": "arm-8k-r3-b_model_sha256_verified",
+          "ok": true
+        },
+        {
+          "detail": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+          "name": "arm-8k-r3-b_fixture_sha256",
+          "ok": true
+        },
+        {
+          "detail": "{'arm': 'B', 'case': '8k', 'context_bounds_full_3_rounds': {'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}, 'expected_total_logical_tokens': 779, 'order_pos': 2, 'order_this_rep': ['C', 'A', 'B'], 'rep': 3}",
+          "name": "arm-8k-r3-b_plan_schedule",
+          "ok": true
+        }
+      ],
+      "note": "measurement runs only after the passing pilot gate and 16k candidate preflight; frozen fixtures and plan verified",
+      "pass": true
+    },
+    "repeated_arms_complete_and_balanced": {
+      "checks": [
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r1-a_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r1-a_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r1-A-20261219T191203Z-77d0514b.tar.gz sha=9969e396af4d6113a5d44a9ba8f41909b84a9b6c3583d0e081528a0e44d9760e",
+          "name": "arm-8k-r1-a_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r1-a_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r1-b_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r1-b_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r1-B-20261219T191302Z-77d0514b.tar.gz sha=af9abdaf5c7c3f34277d78046edf250eb0beff03a7c2882cac4f641efa62df26",
+          "name": "arm-8k-r1-b_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r1-b_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r1-c_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r1-c_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r1-C-20261219T191406Z-77d0514b.tar.gz sha=6be76e52721aa5b381c9d313aabf8f0fcc7c54873a1ea20c4aeef003fd77d6aa",
+          "name": "arm-8k-r1-c_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r1-c_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r2-b_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r2-b_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r2-B-20261219T191507Z-77d0514b.tar.gz sha=537c1d4601ce83d42cd068a9f9ec9471d0a7a254ee07ecc57ae4439b9582f5ac",
+          "name": "arm-8k-r2-b_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r2-b_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r2-c_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r2-c_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r2-C-20261219T191619Z-77d0514b.tar.gz sha=3bbb5762886a4f6b298101b2a2dc03c60c61f058751ea217bb6d89bff6333a28",
+          "name": "arm-8k-r2-c_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r2-c_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r2-a_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r2-a_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r2-A-20261219T191726Z-77d0514b.tar.gz sha=44d819ef405f72376ff531befd01f1920ec99bae683ecf49f1e1c0f90ef10972",
+          "name": "arm-8k-r2-a_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r2-a_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r3-c_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r3-c_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r3-C-20261219T191830Z-77d0514b.tar.gz sha=08f5bf34c63aa906d1919bad37e216b340164dfe74350090d54dd5032bb7c051",
+          "name": "arm-8k-r3-c_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r3-c_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r3-a_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r3-a_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r3-A-20261219T191937Z-77d0514b.tar.gz sha=dec12e120966244d12751936a65abaad32c1907319cbdf1d08177c5364137523",
+          "name": "arm-8k-r3-a_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r3-a_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "exists=True measure_ok=True worker_ok=True status=arm_complete error=None",
+          "name": "arm-8k-r3-b_present_and_ok",
+          "ok": true
+        },
+        {
+          "detail": "status=arm_complete",
+          "name": "arm-8k-r3-b_status_arm_complete",
+          "ok": true
+        },
+        {
+          "detail": "passed=True name=kvdel-reuse-measure-raw-8k-r3-B-20261219T192036Z-77d0514b.tar.gz sha=f741d642fb1328cb52f70c51a67a16b1629101e19fc62456b07ad1888d299d6c",
+          "name": "arm-8k-r3-b_raw_egress_readback_verified",
+          "ok": true
+        },
+        {
+          "detail": "rc=0 summary_ok=True",
+          "name": "arm-8k-r3-b_worker_rc0",
+          "ok": true
+        },
+        {
+          "detail": "recorded=9/9",
+          "name": "task_env_recorded_for_all_arms",
+          "ok": true
+        }
+      ],
+      "note": "9 arms = 3 independent fresh-process repetitions, balanced order ABC/BCA/CAB, one arm per bounded GPU task/lock hold; every arm raw egress verified",
+      "pass": true
+    },
+    "workload_counts_and_context_fit": {
+      "checks": [
+        {
+          "detail": "{'A_growth_tokens': 6923, 'B_recompute_survivor_tokens': 779, 'C_inplace_survivor_tokens': 779, 'max_tokens': 6923, 'prefix_tokens': 0, 'rounds': 3}",
+          "name": "fixture_3round_bound_fits_nctx",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=7435",
+          "name": "arm-8k-r1-a_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=6923 expected=6923",
+          "name": "arm-8k-r1-a_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r1-a_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=6922 n_ctx=8192",
+          "name": "arm-8k-r1-a_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=6923 expected=6923 ops_incl_warmup=7435 warmup=512",
+          "name": "arm-8k-r1-a_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=9286",
+          "name": "arm-8k-r1-b_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=779 expected=779",
+          "name": "arm-8k-r1-b_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r1-b_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=778 n_ctx=8192",
+          "name": "arm-8k-r1-b_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=8774 expected=8774 ops_incl_warmup=9286 warmup=512",
+          "name": "arm-8k-r1-b_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=528 verified=True",
+          "name": "arm-8k-r1-b_r1_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=617 verified=True",
+          "name": "arm-8k-r1-b_r2_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=706 verified=True",
+          "name": "arm-8k-r1-b_r3_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=7435",
+          "name": "arm-8k-r1-c_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=779 expected=779",
+          "name": "arm-8k-r1-c_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r1-c_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=778 n_ctx=8192",
+          "name": "arm-8k-r1-c_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=6923 expected=6923 ops_incl_warmup=7435 warmup=512",
+          "name": "arm-8k-r1-c_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 527] exp=[0, 527]",
+          "name": "arm-8k-r1-c_r1_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 616] exp=[0, 616]",
+          "name": "arm-8k-r1-c_r2_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 705] exp=[0, 705]",
+          "name": "arm-8k-r1-c_r3_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=9286",
+          "name": "arm-8k-r2-b_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=779 expected=779",
+          "name": "arm-8k-r2-b_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r2-b_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=778 n_ctx=8192",
+          "name": "arm-8k-r2-b_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=8774 expected=8774 ops_incl_warmup=9286 warmup=512",
+          "name": "arm-8k-r2-b_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=528 verified=True",
+          "name": "arm-8k-r2-b_r1_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=617 verified=True",
+          "name": "arm-8k-r2-b_r2_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=706 verified=True",
+          "name": "arm-8k-r2-b_r3_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=7435",
+          "name": "arm-8k-r2-c_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=779 expected=779",
+          "name": "arm-8k-r2-c_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r2-c_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=778 n_ctx=8192",
+          "name": "arm-8k-r2-c_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=6923 expected=6923 ops_incl_warmup=7435 warmup=512",
+          "name": "arm-8k-r2-c_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 527] exp=[0, 527]",
+          "name": "arm-8k-r2-c_r1_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 616] exp=[0, 616]",
+          "name": "arm-8k-r2-c_r2_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 705] exp=[0, 705]",
+          "name": "arm-8k-r2-c_r3_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=7435",
+          "name": "arm-8k-r2-a_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=6923 expected=6923",
+          "name": "arm-8k-r2-a_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r2-a_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=6922 n_ctx=8192",
+          "name": "arm-8k-r2-a_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=6923 expected=6923 ops_incl_warmup=7435 warmup=512",
+          "name": "arm-8k-r2-a_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=7435",
+          "name": "arm-8k-r3-c_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=779 expected=779",
+          "name": "arm-8k-r3-c_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r3-c_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=778 n_ctx=8192",
+          "name": "arm-8k-r3-c_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=6923 expected=6923 ops_incl_warmup=7435 warmup=512",
+          "name": "arm-8k-r3-c_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 527] exp=[0, 527]",
+          "name": "arm-8k-r3-c_r1_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 616] exp=[0, 616]",
+          "name": "arm-8k-r3-c_r2_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "seq_rm=True can_shift=True recomputed=0 ext=[0, 705] exp=[0, 705]",
+          "name": "arm-8k-r3-c_r3_C_surgery",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=7435",
+          "name": "arm-8k-r3-a_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=6923 expected=6923",
+          "name": "arm-8k-r3-a_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r3-a_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=6922 n_ctx=8192",
+          "name": "arm-8k-r3-a_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=6923 expected=6923 ops_incl_warmup=7435 warmup=512",
+          "name": "arm-8k-r3-a_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "rc_bad=[] oob=[] prefix_contig=True prefix_eq=True timed_tokens=9286",
+          "name": "arm-8k-r3-b_no_decode_errors_or_oob",
+          "ok": true
+        },
+        {
+          "detail": "got=779 expected=779",
+          "name": "arm-8k-r3-b_total_logical_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "n_ctx=8192 n_ctx_seq=8192 cells=8192",
+          "name": "arm-8k-r3-b_effective_nctx_and_cells",
+          "ok": true
+        },
+        {
+          "detail": "maxpos=778 n_ctx=8192",
+          "name": "arm-8k-r3-b_max_position_lt_nctx",
+          "ok": true
+        },
+        {
+          "detail": "steady_ops=8774 expected=8774 ops_incl_warmup=9286 warmup=512",
+          "name": "arm-8k-r3-b_timed_decode_tokens_expected",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=528 verified=True",
+          "name": "arm-8k-r3-b_r1_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=617 verified=True",
+          "name": "arm-8k-r3-b_r2_B_recompute",
+          "ok": true
+        },
+        {
+          "detail": "recomputed=706 verified=True",
+          "name": "arm-8k-r3-b_r3_B_recompute",
+          "ok": true
+        }
+      ],
+      "note": "exact fixture token counts, prefix equality, no zero-padded/truncated/out-of-context decode, C recomputes 0 tokens",
+      "pass": true
+    }
+  },
+  "n_ctx": 8192,
+  "pass": true,
+  "schema": "kv-reuse-measure-gate/v1",
+  "summary": "PASS: all measurement gate items satisfied"
+}

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="640" viewBox="0 0 1260 640">
+<rect width="100%" height="100%" fill="#0f1115"/>
+<text x="70.00" y="26.00" fill="#e6e6e6" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold">Context capacity vs logical occupancy — 8k case (n_ctx=8192, KV allocation 768 MiB reserved)</text>
+<text x="70.00" y="45.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5">Lines = logical positions +1 from backend seq_pos extrema (rep 2; all 3 reps identical logical extents, verified). Capacity = 8192 cells. Logical, NOT hardware cell occupancy.</text>
+<text x="70.00" y="62.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5">A retains all D_r (growth reference, unmatched). B clears+replays survivors each round; C removes D_r and shifts survivors −2048 positions with 0 survivor decode. Physical cell reuse unverified.</text>
+<rect x="70.00" y="90.00" width="368.00" height="398.00" fill="#141920" opacity="0.9"/>
+<text x="78.00" y="106.00" fill="#e6e6e6" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold">Arm A — growth reference (unmatched)</text>
+<line x1="122.00" y1="400.00" x2="428.00" y2="400.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="116.00" y="403.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="122.00" y1="328.00" x2="428.00" y2="328.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="116.00" y="331.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">2048</text>
+<line x1="122.00" y1="256.00" x2="428.00" y2="256.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="116.00" y="259.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">4096</text>
+<line x1="122.00" y1="184.00" x2="428.00" y2="184.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="116.00" y="187.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">6144</text>
+<line x1="122.00" y1="112.00" x2="428.00" y2="112.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="116.00" y="115.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">8192</text>
+<line x1="122.00" y1="112.00" x2="122.00" y2="400.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<line x1="122.00" y1="400.00" x2="428.00" y2="400.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="82.00" y="256.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" transform="rotate(-90 82.0 256.0)">logical tokens</text>
+<line x1="122.00" y1="112.00" x2="428.00" y2="112.00" stroke="#ef5350" stroke-width="1.4" opacity="1.0" stroke-dasharray="6,3"/>
+<text x="424.00" y="126.00" fill="#ef5350" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="end">capacity 8192 cells</text>
+<polyline points="204.79,400.00 206.73,382.00 206.73,382.00 216.94,310.00 216.94,310.00 217.39,309.44 217.39,309.44 218.15,309.12 218.18,309.12 227.90,306.87 227.91,306.87 242.60,234.87 242.61,234.87 243.01,234.31 243.01,234.31 243.35,233.99 243.41,233.99 253.92,231.74 253.92,231.74 271.91,159.74 271.91,159.74 272.34,159.18 272.34,159.18 272.70,158.86 272.77,158.86 284.42,156.61" stroke="#ffb74d" stroke-width="2.0" fill="none" opacity="1.0" stroke-linejoin="round"/>
+<circle cx="216.94" cy="310.00" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="217.39" cy="309.44" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="218.15" cy="309.12" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="227.90" cy="306.87" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="242.60" cy="234.87" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="243.01" cy="234.31" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="243.35" cy="233.99" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="253.92" cy="231.74" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="271.91" cy="159.74" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="272.34" cy="159.18" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="272.70" cy="158.86" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="284.42" cy="156.61" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<text x="128.00" y="146.00" fill="#ffb74d" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10">final 6923 (84.5% capacity) | peak 6923</text>
+<line x1="122.00" y1="400.00" x2="122.00" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="122.00" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">0.0</text>
+<line x1="209.79" y1="400.00" x2="209.79" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="209.79" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">5.0</text>
+<line x1="297.57" y1="400.00" x2="297.57" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="297.57" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">10.0</text>
+<line x1="385.36" y1="400.00" x2="385.36" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="385.36" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">15.0</text>
+<text x="275.00" y="430.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">seconds from worker spawn (rep 2)</text>
+<text x="78.00" y="460.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9">final 6923 tokens = all D_r retained; monotonic growth</text>
+<text x="78.00" y="475.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9">peak 6923 / capacity 8192 (84.5%)</text>
+<rect x="468.00" y="90.00" width="368.00" height="398.00" fill="#141920" opacity="0.9"/>
+<text x="476.00" y="106.00" fill="#e6e6e6" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold">Arm B — clear + full survivor replay</text>
+<line x1="520.00" y1="400.00" x2="826.00" y2="400.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="514.00" y="403.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="520.00" y1="328.00" x2="826.00" y2="328.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="514.00" y="331.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">2048</text>
+<line x1="520.00" y1="256.00" x2="826.00" y2="256.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="514.00" y="259.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">4096</text>
+<line x1="520.00" y1="184.00" x2="826.00" y2="184.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="514.00" y="187.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">6144</text>
+<line x1="520.00" y1="112.00" x2="826.00" y2="112.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="514.00" y="115.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">8192</text>
+<line x1="520.00" y1="112.00" x2="520.00" y2="400.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<line x1="520.00" y1="400.00" x2="826.00" y2="400.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="480.00" y="256.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" transform="rotate(-90 480.0 256.0)">logical tokens</text>
+<line x1="520.00" y1="112.00" x2="826.00" y2="112.00" stroke="#ef5350" stroke-width="1.4" opacity="1.0" stroke-dasharray="6,3"/>
+<text x="822.00" y="126.00" fill="#ef5350" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="end">capacity 8192 cells</text>
+<polyline points="651.48,400.00 654.56,382.00 654.56,382.00 671.26,310.00 671.27,310.00 672.01,309.44 672.02,309.44 675.74,381.44 675.76,381.44 676.97,381.12 677.00,381.12 690.90,378.87 690.91,378.87 708.52,306.87 708.53,306.87 709.13,306.31 709.14,306.31 713.61,378.31 713.63,378.31 714.10,377.99 714.12,377.99 727.19,375.74 727.19,375.74 743.44,303.74 743.44,303.74 744.01,303.18 744.01,303.18 748.60,375.18 748.62,375.18 749.10,374.86 749.12,374.86 762.66,372.61" stroke="#ffb74d" stroke-width="2.0" fill="none" opacity="1.0" stroke-linejoin="round"/>
+<circle cx="671.26" cy="310.00" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="672.01" cy="309.44" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="675.74" cy="381.44" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="676.97" cy="381.12" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="690.90" cy="378.87" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="708.52" cy="306.87" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="709.13" cy="306.31" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="713.61" cy="378.31" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="714.10" cy="377.99" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="727.19" cy="375.74" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="743.44" cy="303.74" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="744.01" cy="303.18" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="748.60" cy="375.18" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="749.10" cy="374.86" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="762.66" cy="372.61" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<text x="526.00" y="146.00" fill="#ffb74d" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10">final 779 (9.5% capacity) | peak 2754</text>
+<line x1="520.00" y1="400.00" x2="520.00" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="520.00" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">0.0</text>
+<line x1="661.31" y1="400.00" x2="661.31" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="661.31" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">5.0</text>
+<line x1="802.62" y1="400.00" x2="802.62" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="802.62" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">10.0</text>
+<text x="673.00" y="430.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">seconds from worker spawn (rep 2)</text>
+<text x="476.00" y="460.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9">recompute per round 528, 617, 706 = 1851 tokens; cleared + replayed</text>
+<text x="476.00" y="475.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9">final survivor positions match C exactly (gate)</text>
+<rect x="866.00" y="90.00" width="368.00" height="398.00" fill="#141920" opacity="0.9"/>
+<text x="874.00" y="106.00" fill="#e6e6e6" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold">Arm C — in-place seq_rm + shift, 0 replay</text>
+<line x1="918.00" y1="400.00" x2="1224.00" y2="400.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="912.00" y="403.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">0</text>
+<line x1="918.00" y1="328.00" x2="1224.00" y2="328.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="912.00" y="331.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">2048</text>
+<line x1="918.00" y1="256.00" x2="1224.00" y2="256.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="912.00" y="259.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">4096</text>
+<line x1="918.00" y1="184.00" x2="1224.00" y2="184.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="912.00" y="187.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">6144</text>
+<line x1="918.00" y1="112.00" x2="1224.00" y2="112.00" stroke="#252a33" stroke-width="0.9" opacity="1.0"/>
+<text x="912.00" y="115.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="end">8192</text>
+<line x1="918.00" y1="112.00" x2="918.00" y2="400.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<line x1="918.00" y1="400.00" x2="1224.00" y2="400.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="878.00" y="256.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="middle" transform="rotate(-90 878.0 256.0)">logical tokens</text>
+<line x1="918.00" y1="112.00" x2="1224.00" y2="112.00" stroke="#ef5350" stroke-width="1.4" opacity="1.0" stroke-dasharray="6,3"/>
+<text x="1220.00" y="126.00" fill="#ef5350" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" text-anchor="end">capacity 8192 cells</text>
+<polyline points="1008.58,400.00 1010.56,382.00 1010.56,382.00 1021.32,310.00 1021.32,310.00 1021.81,309.44 1021.82,309.44 1021.83,381.44 1021.84,381.44 1022.80,381.12 1022.82,381.12 1033.14,378.87 1033.14,378.87 1045.34,306.87 1045.34,306.87 1045.74,306.31 1045.75,306.31 1045.76,378.31 1045.77,378.31 1046.17,377.99 1046.18,377.99 1056.12,375.74 1056.12,375.74 1069.05,303.74 1069.05,303.74 1069.45,303.18 1069.45,303.18 1069.46,375.18 1069.47,375.18 1069.86,374.86 1069.87,374.86 1080.18,372.61" stroke="#ffb74d" stroke-width="2.0" fill="none" opacity="1.0" stroke-linejoin="round"/>
+<circle cx="1021.32" cy="310.00" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1021.81" cy="309.44" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1021.83" cy="381.44" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1022.80" cy="381.12" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1033.14" cy="378.87" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1045.34" cy="306.87" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1045.74" cy="306.31" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1045.76" cy="378.31" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1046.17" cy="377.99" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1056.12" cy="375.74" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1069.05" cy="303.74" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1069.45" cy="303.18" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1069.46" cy="375.18" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1069.86" cy="374.86" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<circle cx="1080.18" cy="372.61" r="2.00" fill="#ffb74d" opacity="1.0"/>
+<text x="924.00" y="146.00" fill="#ffb74d" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10">final 779 (9.5% capacity) | peak 2754</text>
+<line x1="918.00" y1="400.00" x2="918.00" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="918.00" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">0.0</text>
+<line x1="1014.67" y1="400.00" x2="1014.67" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="1014.67" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">5.0</text>
+<line x1="1111.34" y1="400.00" x2="1111.34" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="1111.34" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">10.0</text>
+<line x1="1208.01" y1="400.00" x2="1208.01" y2="404.00" stroke="#606a78" stroke-width="1.0" opacity="1.0"/>
+<text x="1208.01" y="415.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" text-anchor="middle">15.0</text>
+<text x="1071.00" y="430.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" text-anchor="middle">seconds from worker spawn (rep 2)</text>
+<text x="874.00" y="460.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9">removed 2048, 2048, 2048 = 6144 positions; recomputed 0 survivors</text>
+<text x="874.00" y="475.00" fill="#b0bec5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9">final survivor positions match B exactly (gate)</text>
+<text x="70.00" y="588.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.3">Backend-observable capacity: runtime startup log (cells, layers, F16, allocation). Unavailable: live/reusable cell counters, interior occupancy, token identity, K/V contents.</text>
+<text x="70.00" y="605.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.3">Physical cell reuse unverified: seq_rm returns bool, seq_add has no return; append into reclaimed logical positions is logical continuation only.</text>
+<text x="70.00" y="622.00" fill="#9aa4b2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.3">8k case: prefix is 512 P tokens (no P8K prefix); 16k is a separate case with a frozen prefix and is never combined with 8k — compare B/C within a case only.</text>
+</svg>

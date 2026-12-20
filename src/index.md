@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [Deleting KV-cache rows saves recomputation time, not VRAM, on a 24 GB 3090](2026-12-20-kv-deletion-recompute-not-vram.html)
+
 - [Deleting a document's KV rows leaves no recoverable verification code in a 30B Qwen smoke test](2026-12-19-kv-deletion-residue-smoke.html)
 
 - [A HarnessKG memory does not beat plain few-shot on a 9B executor, offline or streaming, and seven builder turns of evolution do not beat a seed build](2026-12-16-harnesskg-weaker-executor.html)

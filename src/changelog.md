@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-20
+
+- [Deleting KV-cache rows saves recomputation time, not VRAM, on a 24 GB 3090](2026-12-20-kv-deletion-recompute-not-vram.html) — at 16k context on Qwen3-Coder-30B-A3B through llama.cpp, deleting a 2,048-token document's KV rows in place makes post-ingestion work 13.12 s → 2.48 s versus clearing and replaying survivors (5.2×); at 8k the gain is 1.96 s → 1.67 s (1.16×). Reserved KV VRAM is unchanged (768 / 1,536 MiB).
+
 ## 2026-12-19
 
 - [Deleting a document's KV rows leaves no recoverable verification code in a 30B Qwen smoke test](2026-12-19-kv-deletion-residue-smoke.html) — in a smoke test with Qwen3-Coder-30B-A3B through llama.cpp, full context recovers 30/30 verification codes, while arms that delete the document's KV rows recover 0/30, the same as replay without the document; the exploratory arm's 7/30 all repeat a code written into its own reasoning. Paired forced log-probability of the true code is -1.416 nats (B2 minus C). Null recorded; no matched-model escalation.

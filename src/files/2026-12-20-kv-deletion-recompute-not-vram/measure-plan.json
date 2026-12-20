@@ -1,0 +1,386 @@
+{
+  "case_execution_order": [
+    "8k",
+    "16k"
+  ],
+  "case_gate_rule": "measure-16k is triggered only after the 8k measurement build succeeds and its gate/raw/summary artifacts verify",
+  "case_specific_notes": {
+    "16k": "separate frozen fixture adds an 8192-ID P8K prefix ahead of P for all arms; varies capacity and retained prefix together; compare B/C within each case only",
+    "8k": "3 rounds of ~2048-token tool-like D_r inserts and summary S_r; shared exact survivor sequence P+S_1+Q+F_1+..."
+  },
+  "cases": {
+    "16k": {
+      "arm_order_per_repetition": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      "arms": [
+        {
+          "arm": "A",
+          "case": "16k",
+          "key": "arm-16k-r1-a",
+          "n_ctx": 16384,
+          "order_pos": 0,
+          "prefix": "m_16k_r1_A",
+          "rep": 1,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "B",
+          "case": "16k",
+          "key": "arm-16k-r1-b",
+          "n_ctx": 16384,
+          "order_pos": 1,
+          "prefix": "m_16k_r1_B",
+          "rep": 1,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "C",
+          "case": "16k",
+          "key": "arm-16k-r1-c",
+          "n_ctx": 16384,
+          "order_pos": 2,
+          "prefix": "m_16k_r1_C",
+          "rep": 1,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "B",
+          "case": "16k",
+          "key": "arm-16k-r2-b",
+          "n_ctx": 16384,
+          "order_pos": 0,
+          "prefix": "m_16k_r2_B",
+          "rep": 2,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "C",
+          "case": "16k",
+          "key": "arm-16k-r2-c",
+          "n_ctx": 16384,
+          "order_pos": 1,
+          "prefix": "m_16k_r2_C",
+          "rep": 2,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "A",
+          "case": "16k",
+          "key": "arm-16k-r2-a",
+          "n_ctx": 16384,
+          "order_pos": 2,
+          "prefix": "m_16k_r2_A",
+          "rep": 2,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "C",
+          "case": "16k",
+          "key": "arm-16k-r3-c",
+          "n_ctx": 16384,
+          "order_pos": 0,
+          "prefix": "m_16k_r3_C",
+          "rep": 3,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "A",
+          "case": "16k",
+          "key": "arm-16k-r3-a",
+          "n_ctx": 16384,
+          "order_pos": 1,
+          "prefix": "m_16k_r3_A",
+          "rep": 3,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "B",
+          "case": "16k",
+          "key": "arm-16k-r3-b",
+          "n_ctx": 16384,
+          "order_pos": 2,
+          "prefix": "m_16k_r3_B",
+          "rep": 3,
+          "worker_rounds": 3
+        }
+      ],
+      "case": "16k",
+      "context_bounds_full_3_rounds": {
+        "A_growth_tokens": 15115,
+        "B_recompute_survivor_tokens": 8971,
+        "C_inplace_survivor_tokens": 8971,
+        "max_tokens": 15115,
+        "prefix_tokens": 8192,
+        "rounds": 3
+      },
+      "expected_total_logical_tokens": {
+        "A": 15115,
+        "B": 8971,
+        "C": 8971
+      },
+      "fixture_bytes": 254490,
+      "fixture_file": "fixture_16k.json",
+      "fixture_sha256": "50874a8bad7522832b28f050278183a5ff4d58348399649b248c64d0e591f3f5",
+      "generator_sha256": "8ce35e67c7b5337e608860f2a8dfd5b0707d025d65b87481d796858d26f00f05",
+      "manifest_file": "manifest_16k.json",
+      "manifest_sha256": "5977f9255a6c3797efa0cc11bbf4152ecc68a8ed2a0df45bcf2a7b5324a1631e",
+      "n_ctx": 16384,
+      "repetitions": 3,
+      "rounds": 3,
+      "segment_token_counts": {
+        "D_1": 2048,
+        "D_2": 2048,
+        "D_3": 2048,
+        "F_1": 64,
+        "F_2": 64,
+        "F_3": 64,
+        "P": 512,
+        "P8K": 8192,
+        "Q": 9,
+        "S_1": 16,
+        "S_2": 16,
+        "S_3": 16
+      }
+    },
+    "8k": {
+      "arm_order_per_repetition": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      "arms": [
+        {
+          "arm": "A",
+          "case": "8k",
+          "key": "arm-8k-r1-a",
+          "n_ctx": 8192,
+          "order_pos": 0,
+          "prefix": "m_8k_r1_A",
+          "rep": 1,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "B",
+          "case": "8k",
+          "key": "arm-8k-r1-b",
+          "n_ctx": 8192,
+          "order_pos": 1,
+          "prefix": "m_8k_r1_B",
+          "rep": 1,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "C",
+          "case": "8k",
+          "key": "arm-8k-r1-c",
+          "n_ctx": 8192,
+          "order_pos": 2,
+          "prefix": "m_8k_r1_C",
+          "rep": 1,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "B",
+          "case": "8k",
+          "key": "arm-8k-r2-b",
+          "n_ctx": 8192,
+          "order_pos": 0,
+          "prefix": "m_8k_r2_B",
+          "rep": 2,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "C",
+          "case": "8k",
+          "key": "arm-8k-r2-c",
+          "n_ctx": 8192,
+          "order_pos": 1,
+          "prefix": "m_8k_r2_C",
+          "rep": 2,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "A",
+          "case": "8k",
+          "key": "arm-8k-r2-a",
+          "n_ctx": 8192,
+          "order_pos": 2,
+          "prefix": "m_8k_r2_A",
+          "rep": 2,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "C",
+          "case": "8k",
+          "key": "arm-8k-r3-c",
+          "n_ctx": 8192,
+          "order_pos": 0,
+          "prefix": "m_8k_r3_C",
+          "rep": 3,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "A",
+          "case": "8k",
+          "key": "arm-8k-r3-a",
+          "n_ctx": 8192,
+          "order_pos": 1,
+          "prefix": "m_8k_r3_A",
+          "rep": 3,
+          "worker_rounds": 3
+        },
+        {
+          "arm": "B",
+          "case": "8k",
+          "key": "arm-8k-r3-b",
+          "n_ctx": 8192,
+          "order_pos": 2,
+          "prefix": "m_8k_r3_B",
+          "rep": 3,
+          "worker_rounds": 3
+        }
+      ],
+      "case": "8k",
+      "context_bounds_full_3_rounds": {
+        "A_growth_tokens": 6923,
+        "B_recompute_survivor_tokens": 779,
+        "C_inplace_survivor_tokens": 779,
+        "max_tokens": 6923,
+        "prefix_tokens": 0,
+        "rounds": 3
+      },
+      "expected_total_logical_tokens": {
+        "A": 6923,
+        "B": 779,
+        "C": 779
+      },
+      "fixture_bytes": 111243,
+      "fixture_file": "fixture_8k.json",
+      "fixture_sha256": "7fcc927e3bc35d6b8c29f49ab8089a484a488e0ae41afd11a9c9e2006d18b27d",
+      "generator_sha256": "8ce35e67c7b5337e608860f2a8dfd5b0707d025d65b87481d796858d26f00f05",
+      "manifest_file": "manifest_8k.json",
+      "manifest_sha256": "fbbb74ad32aeb2b5f490635d283bccabefb7e330a6a9d261cd0dbe4ee00b5df3",
+      "n_ctx": 8192,
+      "repetitions": 3,
+      "rounds": 3,
+      "segment_token_counts": {
+        "D_1": 2048,
+        "D_2": 2048,
+        "D_3": 2048,
+        "F_1": 64,
+        "F_2": 64,
+        "F_3": 64,
+        "P": 512,
+        "Q": 9,
+        "S_1": 16,
+        "S_2": 16,
+        "S_3": 16
+      }
+    }
+  },
+  "estimates_from_pilot_evidence": {
+    "16k_3round_arm_estimates": {
+      "A": [
+        11.52,
+        12.4
+      ],
+      "B": [
+        22.07,
+        22.34
+      ],
+      "C": [
+        11.4,
+        12.36
+      ]
+    },
+    "16k_three_balanced_repetitions_estimate_seconds_range": [
+      134.97,
+      141.3
+    ],
+    "8k_3round_arm_estimates": {
+      "A": [
+        8.85,
+        9.93
+      ],
+      "B": [
+        8.1,
+        8.31
+      ],
+      "C": [
+        7.81,
+        8.16
+      ]
+    },
+    "8k_three_balanced_repetitions_estimate_seconds_range": [
+      74.28,
+      79.2
+    ],
+    "source": "repo/experiments/kv-reuse/results/time_estimate.json"
+  },
+  "pilot_gate": {
+    "pass": true,
+    "path": "repo/experiments/kv-reuse/results/pilot_gate.json",
+    "pilot_summary": "PASS: all mandatory pilot gate items satisfied",
+    "preflight16k_pass": true,
+    "sha256": "2987900c1e5f9deed38e45b029394d44c18b750453fa54764443c7d2030a6a1e"
+  },
+  "pins": {
+    "image_digest": "sha256:1599924676c64b7a5a9e19367614a954f90a19576988422b577f050f3df1a371",
+    "model_bytes": 17665334432,
+    "model_sha256": "a1576fedd41618e838b197824cef6cdfe994f88833387f9f4bb10b73a9be9452",
+    "tokenizer_sha256": "19564a48c4f71a2a1b937cce34c737a1e662b171c5f5d7edf641a15cd896f07d"
+  },
+  "predeclared_stop_conditions": [
+    "nonzero worker/decode exit, OOM, CUDA/device error, or worker invariant failure",
+    "baseline free VRAM below 20480 MiB before load, or sampler-observed free VRAM below 2048 MiB in any arm window",
+    "fixture, manifest, model, tokenizer, image or pilot-gate pin/hash mismatch",
+    "effective settings mismatch (n_ctx, F16 K/V, full GPU offload, batch/ubatch 512, flash disabled, native RoPE) or settings differing across arms",
+    "unsupported surgery (seq_rm False or can_shift False), incorrect backend extrema/ledger, or B/C survivor boundary mismatch",
+    "context overflow, token outside n_ctx, or logical token count mismatch",
+    "missing or unvalidated timing synchronization (llama_synchronize phase boundaries)",
+    "NVML sampler death, nonzero stop status, missing memory samples, or headroom failure",
+    "bounded GPU task timeout, interrupted arm, or missing arm (pair invalid)",
+    "artifact put/read-back verification failure",
+    "any failed arm aborts all remaining arms in that case job; a failed 8k gate forbids triggering 16k"
+  ],
+  "protocol": "experiments/kv-reuse/PROTOCOL.md",
+  "resource_limits": {
+    "baseline_min_free_vram_mib": 20480,
+    "fresh_model_process_per_arm_task": true,
+    "gpu_task_timeout_seconds": 600,
+    "one_arm_per_gpu_lock_hold": true,
+    "peak_free_required_mib_in_arm_window": 2048,
+    "repetitions_per_case": 3,
+    "rounds_per_arm": 3,
+    "sampler_target_interval_ms": 100
+  },
+  "schema": "kv-reuse-measure-plan/v1",
+  "scope": "Matched repeated measurement after passing pilot: 3 independent fresh-process repetitions per arm (A/B/C) with balanced arm order ABC/BCA/CAB, 3 rounds per arm; one arm per bounded GPU task and gpu-lock hold; 8k and 16k are separate cases and are never combined."
+}
