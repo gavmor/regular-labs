@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-21
+
+- [chonk.cpp decodes a 95B MoE 1.6–2.0× faster than llama.cpp on one RTX 3090, but not at the claimed speeds](2026-12-21-chonk-95b-3090-decode-prefill.html) — on NemoChonk-Nano-95B-A7B with identical flags and MTP-2, chonk.cpp decodes at 57–67 tok/s against 32–35 for llama.cpp (1.6–2.0×) and prefills at ~1,000 against ~900 tok/s (1.1×) at 4K–31K tokens; the author's 79 tok/s decode and 1,625 tok/s prefill at 32K are not reproduced, and repeated-structure prompts do not favour chonk. Repeatability floor 6.6% decode, 0.8% prefill.
+
 ## 2026-12-20
 
 - [Deleting KV-cache rows saves recomputation time, not VRAM, on a 24 GB 3090](2026-12-20-kv-deletion-recompute-not-vram.html) — at 16k context on Qwen3-Coder-30B-A3B through llama.cpp, deleting a 2,048-token document's KV rows in place makes post-ingestion work 13.12 s → 2.48 s versus clearing and replaying survivors (5.2×); at 8k the gain is 1.96 s → 1.67 s (1.16×). Reserved KV VRAM is unchanged (768 / 1,536 MiB).

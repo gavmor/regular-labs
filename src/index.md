@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [chonk.cpp decodes a 95B MoE 1.6–2.0× faster than llama.cpp on one RTX 3090, but not at the claimed speeds](2026-12-21-chonk-95b-3090-decode-prefill.html)
+
 - [Deleting KV-cache rows saves recomputation time, not VRAM, on a 24 GB 3090](2026-12-20-kv-deletion-recompute-not-vram.html)
 
 - [Deleting a document's KV rows leaves no recoverable verification code in a 30B Qwen smoke test](2026-12-19-kv-deletion-residue-smoke.html)

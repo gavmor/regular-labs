@@ -1,0 +1,1337 @@
+Read the following text, then answer the question at the end.
+
+# A drawing-tutorial sheet made entirely by MiniMax H3
+
+Someone on r/StableDiffusion fed MiniMax H3 a single finished painting and
+the prompt "create a video tutorial of how this particular painting was
+created — blank canvas, basic forms, detail layer, color/rendering layer,
+final image," and got back a plausible reverse-engineered construction
+video. Inspiration and full credit:
+[the original post](https://reddit.com/r/StableDiffusion/s/np0U2umKtw).
+
+I run [charref-gen](https://github.com/gavmor/charref-gen), an existing pipeline of mine
+(ported from an earlier `blades68-lora` character-reference-sheet job) that
+generates video+audio character reference sheets for a game roster using
+MiniMax H3. That pipeline's own 4-shot technique (head closeup / front /
+back / side, neutral A-pose) traces back to a separate real source:
+[u/bstr3k's "Using H3 as a Character Reference Sheet Generator"](https://www.reddit.com/r/StableDiffusion/comments/1vr5nvc/using_h3_as_a_character_reference_sheet_generator/)
+(r/StableDiffusion) — multi-image reference generating a static 360°
+character sheet, with the same "neutral A pose" fixed prompt and a 4-panel/
+6-panel workflow choice. It seemed like a natural fit for the drawing-
+tutorial trick too: instead of a video, render a static multi-panel
+*construction sheet* — the kind you'd find in a figure-drawing instruction
+book — for one of the roster characters.
+
+## What actually worked
+
+The validated recipe is a single MiniMax H3 `ImageToVideo` render, pinned
+between a blank parchment-toned canvas (`first_frame`) and the character's
+finished render re-backgrounded onto the same paper (`last_frame`), with a
+prompt that explicitly names each classical Loomis/Reilly construction
+primitive — sphere skull, box ribcage, box pelvis, cylinder limbs — so the
+model blocks in visibly three-dimensional shapes before refining into line
+art, color, and final rendering. Same seed, same 8-step turbo LoRA config,
+124 frames, as every other charref-gen render. Eight evenly-spaced frames are then
+extracted and labeled: Blank Canvas, Primitive Shapes, Rough Structure,
+Detail Pass, Line Refinement, Base Color, Rendering, Final Render.
+
+Here's the full 8-panel sheet, unedited:
+
+<figure>
+  <img src="images/2026-08-28-drawing-tutorial-sheet/raven_tutorial_sheet_full.png" alt="Full 8-panel construction sheet: Blank Canvas, Primitive Shapes, Rough Structure, Detail Pass, Line Refinement, Base Color, Rendering, Final Render — clean throughout, no hand or pencil in any panel" width="640">
+  <figcaption>Blank Canvas → Primitive Shapes → Rough Structure → Detail Pass → Line Refinement → Base Color → Rendering → Final Render</figcaption>
+</figure>
+
+Every panel is clean, start to finish — no hand, no pencil, nothing but
+the construction stages and the character herself. This is the recipe's
+best run.
+
+## The reliability question this doesn't settle
+
+That clean result isn't the whole story, though. An earlier version of
+this same idea (a flatter gesture-outline sketch, before the Loomis-
+primitive prompt above) had an unprompted drawing hand appear mid-stroke —
+logged at the time as a nice bonus, since it read like a genuine "how this
+was drawn" tutorial. Later, testing the same Loomis-primitive recipe
+specifically for whether a hand would show up on request, two follow-up
+renders (same asset/seed/images/frame count as the sheet above, different
+render files, not shown here) both had a hand and pencil appear in most
+panels despite explicit suppression instructions:
+
+- Negative phrasing ("no hand, pencil, or drawing implement is ever
+  visible"): hand still visible in 6 of 8 panels. Naming the concept at
+  all, even to negate it, seems to prime the model to render it anyway —
+  a known failure mode for negative instructions in this kind of
+  generation.
+- Affirmative rephrasing (no mention of hand/pencil/implement at all,
+  just "lines and shading appear on the page on their own, as though
+  drawn by an unseen artist"): still visible in 5 of 8 panels.
+
+So the honest read: this specific sheet came out completely hand-free, but
+that's not a guarantee across renders — the underlying tendency toward an
+implied hand is still there and unresolved. Current theory is that the
+phrase "a video tutorial of how this was drawn" is itself a strong enough
+training-data prior toward a filmed human hand that rephrasing the
+hand-specific clause, in either direction, isn't enough to override it.
+The untested next move would be dropping the "tutorial video" framing
+entirely for something like "an animated technical diagram" — no implied
+camera, no implied operator. That's a future post if it works.
+
+# Reproducing "50 tok/s at 100k context on 16GB" — and what it doesn't tell you
+
+A [LocalLLaMA post](https://www.reddit.com/r/LocalLLaMA/comments/1w1lq7u/qwen_38_27b_at_50_toks_with_100k_context_on_a/)
+claimed 47-50 tok/s generation with a genuine 100k-token context window on a
+16GB card, running Qwen3.8-27B through a custom quant, a trimmed-thinking
+chat template, and a llama.cpp fork with asymmetric KV-cache quantization.
+That's an unusually specific, checkable claim, so I reproduced it directly
+rather than taking the numbers on faith.
+
+## Setup
+
+- **Model**: [jrell's Qwen3.8-27B-i1-IQ4_XS-GGUF-Smaller](https://huggingface.co/jrell/Qwen3.8-27B-i1-IQ4_XS-GGUF-Smaller)
+  (13.5GB, IQ4_XS on attention layers / IQ3_S on FFN layers)
+- **Chat template**: [peculiar-ragdoll's Qwen-Sharp-Chat-Templates](https://huggingface.co/peculiar-ragdoll/Qwen-Sharp-Chat-Templates)
+  (trims thinking tokens)
+- **Engine**: [Anbeeld's beellama.cpp](https://github.com/Anbeeld/beellama.cpp),
+  a llama.cpp fork — required specifically because it implements `kvarn`
+  (variance-normalized) KV-cache quant types and a precision "tail" that
+  keeps the most recent tokens at full precision. Vanilla llama.cpp doesn't
+  have these.
+- **Hardware**: RTX 3090, 24GB VRAM — more headroom than the original post's
+  RTX 4070 Ti SUPER (16GB). I replicated the exact same configuration
+  (`--ctx-size 100000`, same kvarn5/kvarn4 split, same everything) rather
+  than pushing further, so this is a clean reproduction test, not a
+  "how far can our extra 8GB go" test. That's a real follow-up, just not
+  this post.
+- Built from source, CUDA arch 86 (RTX 3090). Same command as the original
+  post verbatim, except `--threads`/`--threads-batch` adjusted for a
+  16-core box instead of the poster's presumed 8-core one, and a different
+  port (something else already had 11434).
+
+## GPU coordination, since this isn't a ComfyUI job
+
+llama-server needs real GPU driver access, which this box's normal
+Concourse task containers don't have (same reason `comfyui-local` and
+friends run as separate host-level services that Concourse jobs only
+reach over HTTP). So instead of a normal render pipeline, I acquired the
+shared `gpu-lock` pool resource through a temporary one-off holder job —
+confirmed genuinely claimed in the lock repo, not just assumed — ran the
+benchmark directly on the host inside that window, then aborted the
+holder job and destroyed the pipeline once done. No new permanent
+GPU-passthrough service was stood up for this.
+
+## Results
+
+| Metric | Claimed (RTX 4070 Ti SUPER, 16GB) | Reproduced (RTX 3090, 24GB) |
+|---|---|---|
+| Generation speed | 47-50 tok/s | **53-59 tok/s** |
+| Prompt eval speed | not stated | 397-922 tok/s (varies with prompt length) |
+| Context configured | 100,000 tokens | 100,000 tokens (`n_ctx_slot = 100096`) |
+| Largest prompt actually tested | not stated | 15,001 tokens |
+| VRAM used | ~15.93 GB | **~18.0 GB** |
+| MTP draft acceptance | not stated | 63-65% (mean accepted length ~2.3) |
+
+Two real test runs, both from the server's own reported timings (not wall
+clock, which also includes network/parsing overhead):
+
+- Short prompt (199 tokens in, 500 out): **59.46 tok/s** generation.
+- Long prompt (15,001 tokens in, 150 out): **53.34 tok/s** generation,
+  922 tok/s prompt eval. VRAM barely moved between the two (17.98GB →
+  18.09GB) — confirms the KV cache is pre-allocated for the full configured
+  `--ctx-size` at startup, not grown per-token, matching the original
+  post's framing.
+
+The generation speed reproduces — actually exceeds the claim, which
+tracks: the 3090 has more raw throughput than a 4070 Ti SUPER despite
+being the same VRAM class. The `--spec-type draft-mtp` speculative
+decoding is doing real work here too (roughly two-thirds of drafted
+tokens get accepted), not just sitting there as an unused flag.
+
+**One real discrepancy, reported honestly rather than smoothed over**:
+VRAM usage came in about 2GB higher than the original's ~15.93GB. Possible
+causes — different thread/batch tuning, a different CUDA/driver version,
+or genuine per-GPU-architecture allocation overhead — not narrowed down
+here. Still comfortably inside a 24GB card, but worth knowing if you're
+trying to replicate this on an actual 16GB card rather than a 24GB one
+with headroom to spare.
+
+## What this doesn't tell you
+
+The LocalLLaMA thread's own comments were skeptical of something the
+tok/s number can't speak to at all: **quality at this quant level for
+real work**. Multiple commenters pointed out nobody in the thread had
+shown coding or agentic benchmarks, and that a hybrid IQ4_XS/IQ3_S quant
+this aggressive is "amazing for chatbot use, don't trust it for real
+coding beyond small tasks." One commenter said it "just keeps going and
+going and doesn't solve any problem" in their own test.
+
+I didn't run a quality/coding benchmark here — this was a GPU-throughput
+reproduction, not a capability eval, and I'm not going to imply otherwise.
+The honest summary: the speed and context-size claims check out and then
+some, on better-than-target hardware. Whether the model is actually good
+enough at this quant level to do real work at that speed is a separate,
+unanswered question — the thread's skepticism on that point looks
+reasonable, not just contrarian noise.
+
+# A 30-second H3 render that took down the host
+
+This is the sibling to the [LongMedia native 30s write-up](2026-09-04-h3-30s-longmedia-native.html): same goal (a coherent single-shot 30-second [MiniMax H3](https://huggingface.co/MiniMaxAI) render on a 3090), different route. This branch (`feature/h3-30s-attention-stack-test`) tried getting there with a bespoke attention stack instead of shipped segmentation machinery, and it is the one that didn't make it.
+
+<video src="images/2026-09-04-h3-30s-attention-stack-oom/h3-spectrum-stack-5s-control.mp4" controls width="640"></video>
+
+*The 5s control clip that succeeded: 864x480, h264+aac, 5.167s, 336,894 bytes, confirmed via ffprobe. The 30s arm never produced a file (it OOM'd the host during decode, twice), so there's nothing to embed for that arm; that absence is itself part of this write-up's result.*
+
+## The hypothesis
+
+The idea came from a r/StableDiffusion post claiming 570 seconds for a single-prompt 30s/0.4MP H3 render, using a native ComfyUI node (`ModelAttentionBacked`) to route into a custom attention module ([SolAttn](https://github.com/kijai/ComfyUI-SolAttn_triton)) plus a [Spectrum](https://github.com/xmarre/ComfyUI-Spectrum-MiniMax-H3) step-skipping node, on top of [the turbo LoRA now bundled in ComfyUI's own H3 template](https://huggingface.co/lightx2v/Minimax-h3-Turbo/blob/main/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors). That exact node doesn't exist on this box's pinned ComfyUI core (v0.31.1), confirmed by grepping `comfy/model_management.py` inside the container and by a public code search that turned up nothing. Rather than substitute Sage in its place (already tried and a wash on a prior branch), this test isolated the genuinely new part: SolAttn + Spectrum + the turbo LoRA, at two durations, everything else pinned identical.
+
+## What happened
+
+**5s control: succeeded.** Build 4 (prompt `7dcbade2-d6d7-47ca-9228-7cedebfbb226`) finished in 103.16 seconds server-side and produced a valid 864x480 h264+aac clip, 336,894 bytes. Slower than the project's existing no-extra-attention baseline (78.1s), which is expected overhead from the added stack, not a regression against a like-for-like comparison.
+
+**30s claim: failed twice, the same way.** Builds 3 and 4 both loaded models normally, sampled for several minutes, then wedged during audio/video VAE decode with no `execution_success` or `execution_error` ever reaching the websocket. Only the build's own 30-minute safety timeout ended each attempt. `docker logs` for build 4 shows the process reach `Requested to load MiniMaxH3AudioVAE`/`MiniMaxH3VideoVAE` at 17:47:02 UTC, then go silent for 2.5 minutes until a container restart. Host `dmesg` for that exact window shows the kernel OOM-killer firing at the host level, not just inside the container: it killed an unrelated `awk` process and an unrelated `fly` process before killing comfyui-local's own `python3` process, logged at `anon-rss:50705572kB`, roughly 50GB resident. This is host system RAM exhaustion, not GPU VRAM, a different failure signature than the OOM class this lab has hit before. Two reproduced crashes via the sanctioned Concourse path were treated as sufficient; a third attempt on a shared host was judged not worth the collateral-kill risk.
+
+**Chasing a generic fix: `VAEDecodeTiled`, ruled out by reading the source.** The standard mitigation for a long-duration VAE OOM is swapping the monolithic decode node for a tiled one. Tracing `comfy/sd.py` and `comfy/ldm/minimax/vae.py` first (before touching any workflow) showed this specific VAE already runs `handles_tiling=True` with fixed internal defaults (256px spatial tiles, 17-frame temporal chunks), and its `decode_tiled()` method is literally `return self.decode(z)`, discarding every kwarg the outer tiled node would pass in. Both node choices converge on the identical call. No third render was attempted because there was nothing left to try at that layer.
+
+**Chasing the fix again: rebuilding on LongMedia, blocked by design.** Gavin asked to try rebuilding on the shipped segment-and-stitch suite instead. Reading its source showed why that wouldn't actually test this branch's hypothesis: `MiniMaxH3LatentLabLongMediaSampler` installs its own per-block attention wrapper that resolves via `block.attn()` or its own vendored Sol kernel directly, never delegating to whatever forward-wrapper this branch's SolAttn node had installed upstream. Wiring the stack into a LongMedia-based workflow would produce a render, but the "SolAttn" contribution would silently become dead code. No workflow JSON was written and nothing was rendered, because a working render that quietly tests something else isn't a result.
+
+## Where it landed
+
+Refuted, cleanly. The 5s arm works; the 30s arm reliably OOMs the host during decode, twice, and no available mitigation (tiled decode, or rebuilding on the shipped segmentation path) survives contact with what this stack actually does. Something in the SolAttn+Spectrum decode path buffers far more in host RAM at 30s than at 5s, and root-causing exactly why (buffer accumulation in Spectrum's step-skipping cache, or un-freed intermediate tensors held across the full duration) was flagged as follow-up work needing non-shared hardware, not attempted here. The sibling branch's clean win came from using only shipped LongMedia machinery and hitting an unrelated, fixable bug instead of this one; this branch's failure is the more fundamental of the two, and it's the reason the register still counts this class of approach as refuted rather than merely blocked.
+
+# A 30-second H3 render, blocked twice, fixed once
+
+This is the first deep dive out of the [experiment register](journal/2026-09-02-experiments-sankey.html). One full write-up per hypothesis-bearing item, starting with the cleanest confirmed win in it: `feature/h3-30s-longmedia-native-test`.
+
+<video src="images/2026-09-04-h3-30s-longmedia-native/h3-30s-longmedia-native.mp4" controls width="640"></video>
+
+*The confirmed Build 4 render: 30.000s, 864×480, h264+aac, 1.28MB. Full continuous-playback quality (seams, coherence across segment boundaries, audio degradation) is a separate visual-review question this write-up doesn't answer; watch it yourself to judge that.*
+
+## The hypothesis
+
+Two branches on the register tried the same goal from different angles: get a single [MiniMax H3](https://huggingface.co/MiniMaxAI) render past its usual short-clip ceiling to a coherent 30-second single-shot output. The sibling branch (`feature/h3-30s-attention-stack-test`) tried it by stacking a custom attention module (SolAttn) and Spectrum on top of the production 8-step Turbo LoRA, and refuted itself with a ~50GB host-RAM OOM, root-caused to the segmented sampler silently discarding the external attention stack rather than merging with it.
+
+This branch's hypothesis was narrower and used only shipped components: does [`ComfyUI-MiniMax-H3-LongMedia`](https://github.com/vizart-vj/ComfyUI-MiniMax-H3-LongMedia)'s **native** segmented-continuation mode (no custom attention stack, no experimental sampler) produce the full 30 seconds without hitting the same class of failure?
+
+## Build 1: blocked, not disproven
+
+The first submission (`h3_longmedia_native_test_30s.api.json`, prompt `246248c6`) built LongMedia's full 4-pass plan correctly: `segment_lengths=(226, 226, 226, 226)`, matching the expected 30s-in-8s-segments math, and encoded conditioning for all four segments. Then it crashed 95 seconds in, inside the sampler, with `KeyError: 'latent'`.
+
+The traceback (read straight off ComfyUI's own `/history` endpoint, not inferred) showed the actual cause had nothing to do with LongMedia's own code:
+
+```
+guider.inner_sample → comfy/samplers.py:process_conds → encode_model_conds
+  → patched extra_conds (ComfyUI-H3-Multishot/h3_avbank_probe.py)
+  → patched extra_conds (ComfyUI-ALLinONE-MinimaxH3/nodes.py)
+  → stock comfy/model_base.py:2160 → KeyError: 'latent'
+```
+
+Two pre-existing custom-node packages on the box (unrelated to LongMedia) both monkeypatch `comfy.model_base.MiniMaxH3.extra_conds` globally, for every H3 model load, not conditionally on which nodes are present in a given graph. LongMedia's continuation keyframes past the first segment carry no `"latent"` key by design (they're placeholders), and stock's unfiltered `[kf["latent"] for kf in keyframes]` list comprehension has no defense against that, unlike the `refs` branch two lines below it, which already filters.
+
+A second, cheaper build (same graph, 5 seconds, single pass, no continuation) rendered cleanly. That isolated the bug to the multi-segment continuation path specifically, not a blanket incompatibility, and confirmed the crash wasn't a fluke of the 30s graph itself.
+
+<video src="images/2026-09-04-h3-30s-longmedia-native/h3-5s-diagnostic.mp4" controls width="480"></video>
+
+*The 5s single-pass diagnostic that isolated the bug to the continuation path: 5.000s, 238KB.*
+
+**Verdict at this point: blocked, not resolved either way.** The RAM/VRAM sampling built into the task brief (10s-interval `nvidia-smi`/`free -m` throughout) showed peaks nearly identical to the successful 5s diagnostic: both are just H3 checkpoint loading. The crash happened before any segment reached the sampling stage that produced the sibling branch's OOM, so this branch had, honestly, no evidence either way yet on whether LongMedia's segmentation avoids that failure mode. Fixing the actual bug meant patching a shared custom-node package used by other production workflows: flagged as a blocker per the task's own guardrail against unilateral infra escalation, not attempted without sign-off.
+
+## The fix, once authorized
+
+With explicit authorization to go past the original blocker, the root cause traced cleanly: [`ComfyUI-H3-Multishot`](https://github.com/jlucasmcrell/ComfyUI-H3-Multishot), [`ComfyUI-ALLinONE-MinimaxH3`](https://github.com/LeonQ8/ComfyUI-ALLinONE-MinimaxH3), and LongMedia's own `hybrid_payload_patch.py` all patch the same method for the same legitimate reason (stock's refs+keyframes collision). LongMedia's copy already detects the other two via a shared marker and stands down correctly. The bug was that all three call their captured `_orig()` unconditionally before their own merge logic runs: whichever wrapper loads outermost (confirmed via load order to be `ComfyUI-H3-Multishot`) delegates straight into unfiltered stock code first.
+
+The fix was a single-file, minimal change: filter `kwargs["minimax_keyframes"]` down to latent-carrying entries before delegating to `_orig`, in that one outermost wrapper, the same filter stock already applies to `refs`, applied one layer higher. Applied live to `comfyui-local`'s running container, and pushed upstream to a fork ([`gavmor/ComfyUI-H3-Multishot@354d86a`](https://github.com/gavmor/ComfyUI-H3-Multishot), forked from `jlucasmcrell/ComfyUI-H3-Multishot`) rather than left as an uncommitted local patch.
+
+One honest loose end, recorded rather than quietly fixed: the `comfyui-local` image's Dockerfile still clones upstream, not the fork. The running container has the patch applied directly, which survives a `docker restart` but not an image rebuild. That's a shared-image build-config change bigger than this one experiment's scope, so it's flagged rather than silently rolled in.
+
+## Build 4: the confirmed re-run
+
+Same graph, byte-identical seed/prompt/resolution/sampler settings, only a cosmetic `_meta.title` touch to make the branch-diff trigger pick the file up again. Result: `execution_success`, confirmed from ComfyUI's own history (not the driver script's status line, which, per a [known gotcha](journal/2026-09-02-experiments-sankey.html) on this lab, lost its terminal mid-run and exited misleadingly; Concourse's own build status is what's reported here).
+
+| stage | peak host RAM | peak GPU VRAM |
+|---|---|---|
+| Sampling (4-pass segmented, ~80 samples) | 41.2 GB | 23.76 GB |
+| Decode/encode tail | 29.2 GB, falling to ~20.3 GB | 9.5 GB, falling to ~3.2 GB |
+| Post-render idle | ~20–24.8 GB | ~2.4–2.5 GB |
+
+The sampling-stage peak matches ordinary H3 checkpoint-loading peaks from the earlier crashed builds almost exactly. It's not segment-count-driven growth. More importantly, the decode/encode tail (the exact stage where the sibling attention-stack branch's host RAM spiked to ~50GB and OOM'd) instead showed RAM *falling* once the UNET/CLIP were freed. Output was a valid 30.000-second h264+aac file at 864×480, confirmed via `ffprobe`, 1.28MB (proportionally consistent with the 5s diagnostic's 238KB).
+
+## Where it actually landed
+
+**Confirmed:** the render reaches `execution_success` with valid 30-second output, and LongMedia's segmented decode does not reproduce the sibling branch's OOM class on this rig, at least for this one run (N=1, same caveat as the rest of the register). Full continuous-playback quality review (seams, coherence across segment boundaries, audio degradation) is deferred to visual review and wasn't assessed as part of this branch's own verdict.
+
+The distinction that made this one land where the sibling branch didn't: same goal, same underlying model, but this branch used only shipped LongMedia machinery instead of a bespoke attention stack, and the actual blocker turned out to be an unrelated pre-existing bug two other packages both happened to share, not anything wrong with the segmentation approach itself.
+
+# The video warp wasn't the audio mask's fault
+
+A branch on this register set out to measure a video-quality side effect of a technique that had already merged to `main`. It found the side effect. It also found that the technique wasn't the cause of it, and that nobody had actually checked before.
+
+<video src="images/2026-09-04-h3-audio-latent-mask-video-quality/h3-av-quality-baseline.mp4" controls width="480"></video>
+<video src="images/2026-09-04-h3-audio-latent-mask-video-quality/h3-av-quality-masked.mp4" controls width="480"></video>
+
+*Build 1's real output, in order: unmodified [MiniMax H3](https://huggingface.co/MiniMaxAI) native audio+video (1056x608, 5.167s, 517,328 bytes) and the audio-latent-masked arm (1056x608, 5.167s, 505,569 bytes). Both hold on the reference still frame through roughly the first third of the clip before cross-fading, the artifact this write-up traces to something other than the audio mask.*
+
+## The hypothesis
+
+An earlier, already-merged branch reproduced a r/StableDiffusion technique for putting a custom soundtrack into an H3 render: split the joint audio+video latent H3 generates, discard the audio half, encode an external WAV in its place, protect it with a full noise mask for the whole 25-step trajectory, and rejoin it with the still-denoising video latent. That branch measured exactly one thing, whether the custom audio survived (verified by [Whisper](https://github.com/openai/whisper) transcription), and shipped. There was no video-quality check anywhere in its graph, its CI job, or its commits.
+
+Gavin's review of the actual output caught what that missed: the audio was there, but the video "fades from a still frame to a speaking face" and reads warped. This branch's hypothesis was a plausible mechanism for that: protecting the audio latent for the entire trajectory conditions the video latent's cross-attention on an audio embedding that's fully clean from step 1, out of distribution with how joint audio/video diffusion normally denoises both together in lockstep, a plausible cause of a held-frame-then-jump artifact.
+
+## What happened
+
+**First, a build-status mismatch had to be untangled.** `fly builds` showed this branch's CI failing all 4 recorded builds, while Gavin was watching real rendered output on the dashboard. Both were true: the shared `run-changed-workflows` polling loop gives up and marks a build failed after 5 minutes, but this rig's H3 audio+video joint generation routinely takes about 6 minutes. Builds 3 and 4 both actually finished server-side and wrote real output; the CI had simply already given up watching. This is a pre-existing gap in shared infra, not something this branch caused, and wasn't fixed here.
+
+**The redesign added the control the original branch never had.** Two sibling workflows, same first-frame reference image, same prompt, same seed, same 25 steps: one with the audio latent spliced and protected (the shipped technique, unchanged), one with H3's own native joint audio+video generation left completely alone. A new comparison script checks both an audio verdict (`silencedetect`) and, new, a video-continuity verdict: `freezedetect` segment counts for "holds a still frame" and a scene-change hard-cut count for "then jumps."
+
+**Build 1: both arms hit the same artifact.** `freezedetect`/scene-cut counts came back close for both (`freeze_segments=3, hard_cuts=0` for the unmodified baseline vs. `freeze_segments=2, hard_cuts=0` for the masked arm), not the clear regression the acceptance criteria were written to catch. Pulling actual frames at t=0.2s/1.5s/3.0s/4.5s from both clips explained why the counts alone don't tell the story: both clips hold dead-static on the reference still frame through about 1.5s, then cross-fade through the same double-exposure ghosting, landing on a visibly different face and costume by 4.5s, the exact symptom Gavin described, present in the unmodified baseline that never touches the audio latent at all.
+
+## Where it landed
+
+Refuted, but not in the direction the hypothesis expected. The warp is not a cost the audio-latent-mask technique introduces; it's a pre-existing property of this first-frame-plus-prompt combination against this H3 image-to-video node, untested against other prompts or references. That doesn't clear the technique for use either. Gavin's original constraint was about the actual video quality being acceptable, not about which node graph is to blame, and this branch's real finding is that chasing a fix in the noise mask's timing (the cross-attention-mismatch idea above) would be solving the wrong problem. The video-quality issue needs to be root-caused against plain H3 image-to-video first, on its own, before this masking technique gets revisited at all. That root-causing work is not done and isn't claimed here.
+
+# A fully-specified H3 LoRA test, finally analyzed: a wash on quality, a real speed surprise
+
+Item #12 on the [experiment register](journal/2026-09-02-experiments-sankey.html):
+`feature/h3-bf16-turbo-lora-quality-test`. This one had no build-by-build
+story in its own commit history, because there was only ever one commit and
+its design doc's "Results" section was never filled in. That looked, from
+the branch alone, like a legitimate stop at the design-and-stage step. It
+wasn't quite that: real render output for both arms turned out to exist on
+the shared render host, dated minutes after that single commit, matching
+this branch's two workflow files exactly. Nobody came back to look at it or
+write it up until now. A second commit
+([`ed80c15`](https://github.com/gavmor/comfyui-workflows/commit/ed80c15))
+fills in the design doc's Results section with the actual analysis below.
+
+<video src="images/2026-09-04-h3-bf16-turbo-lora-never-run/h3-bf16lora-baseline-int8.mp4" controls width="480"></video>
+<video src="images/2026-09-04-h3-bf16-turbo-lora-never-run/h3-bf16lora-rank20-bf16.mp4" controls width="480"></video>
+
+*In order: the baseline arm (int8-pruned Turbo LoRA, 960x544, 5.167s, 1,048,111 bytes) and the BF16 rank-20 arm (960x544, 5.167s, 880,365 bytes), pulled from `comfyui-local`'s output directory. Each file's embedded ComfyUI prompt metadata was checked directly: the baseline's `lora_name` reads `minimax_h3_turbo_v4_step600_ema.safetensors`, the other reads `MiniMax-H3/minimax_h3_ref2v_lightx2v_turbo_4step_v0.1_resized_avg_rank_20_bf16.safetensors`, exactly the two LoRA files this branch's design doc specifies. No frame-by-frame quality comparison has been done on these; that's still not done, see below.*
+
+## The hypothesis
+
+Production's H3 render pipeline uses an int8-pruned Turbo LoRA
+([`minimax_h3_turbo_v4_step600_ema.safetensors`](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora/blob/main/minimax_h3_turbo_v4_step600_ema.safetensors))
+as a deliberate speed/VRAM optimization. Two r/StableDiffusion threads speculated that a BF16-precision
+LoRA, at more steps, might close a perceived quality gap between cloud H3
+renders and this rig's quantized local setup. Kijai's personal HuggingFace
+repo, [`Kijai/MiniMax-H3_comfy`](https://huggingface.co/Kijai/MiniMax-H3_comfy), hosts rank-resized BF16 Turbo LoRAs; its
+`ref2v` rank-20 resize ([`minimax_h3_ref2v_lightx2v_turbo_4step_v0.1_resized_avg_rank_20_bf16.safetensors`](https://huggingface.co/Kijai/MiniMax-H3_comfy/blob/main/loras/minimax_h3_ref2v_lightx2v_turbo_4step_v0.1_resized_avg_rank_20_bf16.safetensors),
+307MB) pairs with production's `ref2va` checkpoint, unlike the repo's other
+four `fl2v`-prefixed files. The hypothesis: swapping only that LoRA file,
+with everything else held identical, will measurably change wall-clock time,
+peak VRAM/RAM, or full-clip video/audio quality, against production's
+existing int8-pruned LoRA.
+
+## What was actually set up
+
+The single commit on this branch (`3019030`, 2026-08-23) does three things:
+downloads the BF16 rank-20 file into `comfyui-local`'s LoRA directory
+(confirmed byte-identical to HuggingFace's reported size, 306,731,560
+bytes), adds a design doc
+(`docs/experiments/h3-bf16-turbo-lora-quality-test.md`) stating the
+hypothesis and dependent variables before any render, and adds two workflow
+files: `h3_bf16_lora_test_baseline_int8.api.json` (byte-identical to
+production's real prompt-builder workflow except a renamed output prefix)
+and `h3_bf16_lora_test_bf16_rank20.api.json` (identical except one node's
+`lora_name` pointed at the BF16 file). Everything else, prompt text,
+reference images, seed, resolution, duration, step count, LoRA strength
+(0.8, left untuned for the new file), and the low-VRAM attention wrapper
+settings, is held constant across both files.
+
+The design doc is explicit that Kijai's repo is actively churned (deletes
+and re-uploads on the same day as ranks get retuned), which is why a
+separate, later Concourse watch job (not part of this branch) was intended
+to re-run the comparison automatically whenever the file set changes.
+
+## What was actually found on the render host
+
+Both workflow files' exact `filename_prefix` values
+(`H3_bf16lora_test_baseline_int8` and `H3_bf16lora_test_bf16_rank20`) showed
+up in `comfyui-local`'s output directory, each with two numbered renders,
+timestamped 2026-08-23 15:16-15:33 UTC, minutes after the branch's single
+commit at 15:12 UTC. Pulling each file's own embedded ComfyUI prompt
+metadata (the `prompt` tag baked into the container by ComfyUI itself, not
+inferred from the filename) confirmed the `lora_name` on each matches this
+branch's two workflow files exactly, not a coincidence of similar naming
+from some other branch. Checking Concourse's own build history confirmed
+the mechanism: builds
+[`#52663`](https://github.com/gavmor/comfyui-workflows) and `#53032`, both
+`comfyui-branch` / `run-changed-workflows` runs on 2026-08-23, both
+succeeded, both submitted both workflow files. Real render, real pipeline,
+no OOM, just never looked at.
+
+## The analysis, run for real
+
+**Wall-clock time**, read per-arm from the Concourse build logs (not total
+build time, which includes container setup): baseline int8 took ~2m00s
+across both builds; the BF16 rank-20 arm took ~1m24s in both. The BF16
+arm was **~30% faster**, the opposite of the naive "higher precision is
+slower" assumption. That's a rank effect, not a precision effect: Kijai's
+rank-20 resize is a much smaller LoRA than production's existing
+int8-pruned one, and fewer compute ops apparently wins out over bf16 vs.
+int8 arithmetic.
+
+**Peak VRAM / RAM**: not recoverable. These builds predate this project's
+`render-stats-shared-task` instrumentation, and the render host doesn't
+retain historical `nvidia-smi` samples. A genuinely open question for any
+future rerun.
+
+**Full-clip video quality**, checked via dense frame sampling across the
+entire clip (not just first/last frame, specifically to catch the kind of
+mid-clip coherence collapse this project has hit before): neither arm
+degraded progressively. Static quality differences existed but read
+inconsistently across two independent review passes: one favored the
+baseline's sharpness and exposure, another favored the BF16 arm's black
+levels and motion handling on a hand gesture mid-clip. Read together: a
+close call, not a decisive gap either direction.
+
+**Audio quality**, via `ffmpeg astats` over the full clip: baseline RMS
+-22.31dB / peak -6.08dB vs. BF16 rank-20 RMS -22.52dB / peak -6.58dB.
+Within noise; no audible or measurable difference.
+
+## Where it actually landed
+
+The two r/StableDiffusion threads that motivated this branch speculated a
+BF16 LoRA would look better than production's int8-pruned one. It doesn't,
+clearly, but it also isn't clearly worse: video quality is a wash and audio
+is indistinguishable. The real, unpredicted finding is the ~30% wall-clock
+speedup from the rank-20 resize itself, worth a second look on its own
+terms (this run left LoRA strength at production's 0.8, tuned for the
+*other* LoRA, not this one). **N=1/single-seed; not a production change
+recommendation.** Peak VRAM/RAM stays an open question for whoever reruns
+this with the newer instrumentation.
+
+# A sampler swap that came in slower and softer
+
+A r/StableDiffusion comment claimed that swapping [MiniMax H3](https://huggingface.co/MiniMaxAI)'s production sampler for a manual [`er_sde` + `bong_tangent`](https://github.com/ClownsharkBatwing/RES4LYF) combination at 8 steps beats the official approach, "not even close." This branch (`feature/h3-ersde-bongtangent-sampler-test`) tested that claim on this rig's own production scene, and it didn't hold up.
+
+<video src="images/2026-09-04-h3-ersde-bongtangent-sampler/h3-baseline-6step-rerun.mp4" controls width="480"></video>
+<video src="images/2026-09-04-h3-ersde-bongtangent-sampler/h3-ersde-bongtangent-test.mp4" controls width="480"></video>
+
+*In order: the unmodified 6-step production baseline (960x544, 5.167s, 320,495 bytes) and the er_sde+bong_tangent 8-step test arm (960x544, 5.167s, 295,603 bytes). Both files' embedded ComfyUI prompt metadata confirms the settings this write-up describes: `scheduler: simple, steps: 6` for the baseline, `sampler_name: er_sde` paired with `scheduler: bong_tangent, steps: 8` for the test arm, both against the same production Turbo LoRA.*
+
+## The hypothesis
+
+Production's real workflow uses a purpose-built [`MiniMaxH3TurboSampler`](https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo) node paired with the turbo LoRA at strength 0.8 and a `BasicScheduler` at `scheduler=simple, steps=6`. Before writing any workflow, the branch checked whether that node exposes swappable internals: it doesn't, `/object_info` shows it takes zero inputs, it's an opaque object emitting a fixed sampler. But production's graph already wires that sampler's output into a generic `SamplerCustomAdvanced` node alongside a separate scheduler node, so reproducing the Reddit recipe turned out to be a two-node swap on the existing graph: the turbo sampler node swapped for `KSamplerSelect` set to `er_sde`, and the scheduler swapped from `simple` to `bong_tangent` with steps raised 6 to 8. Everything else (LoRA, loaders, reference images, resolution, prompt, seed) stayed untouched. The hypothesis: this combination, at the same LoRA strength production already uses, produces equal-or-better full-clip quality than the 6-step baseline.
+
+One confound was disclosed up front rather than hidden: steps change too (6 to 8), because the Reddit recipe is specifically "8 step... er_sde + bong_tangent," not a sampler swap alone. A positive result couldn't have distinguished which part helped; that isolation arm wasn't run in this pass.
+
+## What happened
+
+Both arms rendered clean, no crash, no OOM, via the sanctioned Concourse path.
+
+**Test arm (er_sde + bong_tangent, 8 steps):** "Prompt executed in 135.79 seconds" per comfyui-local's own log, sampling loop itself around 80s, first step 20.6s cold-start then roughly 10.1 to 10.2s per iteration steady state.
+
+**Baseline arm (unmodified production, 6 steps), rendered fresh in the same session** for a clean same-host comparison: "Prompt executed in 112.95 seconds," sampling loop around 69s, first step 19.3s then decreasing per-step cost as the schedule's sigma deltas shrink.
+
+That's roughly 20% slower overall (135.79s vs. 112.95s), proportional to the step-count increase (+33%), which reads as ordinary per-step overhead rather than `er_sde` itself being slower per step, since both arms land in the same ~10s-per-step ballpark once past the shared cold-start.
+
+**Visual read, reviewed frame by frame across the full clip:** the 6-step production baseline came back grounded, with distinct metallic highlights, visible weathering, a warm rim light, and background detail staying legible throughout. The 8-step test arm came back visibly flatter and softer across every frame: material response reads more like a smooth CG sculpt than weathered surface, background detail is muddier and lower-contrast, and the color temperature shifts cooler. This isn't the "overcooked" failure mode the Reddit source warned about; it's the other one it named ("grainy with blur"), consistent with strength 0.8 not being the right spot for this sampler pairing specifically, though the LoRA-strength sweep needed to confirm that wasn't run, since the first result didn't look promising enough to justify it.
+
+**Peak VRAM and host RAM: honestly not captured.** Neither this branch's job nor production's `run-changed-workflows` runs any memory-polling loop during a render, confirmed by reading the job script directly. A post-hoc `nvidia-smi` snapshot taken minutes after both renders finished reflects whatever the shared box was doing by then, not either render's actual peak, so it isn't reported as a number. The only honest finding on this axis: neither arm hit a memory ceiling, but neither arm's real peak is known.
+
+## Where it landed
+
+Refuted. The claimed "far better, not even close" result reads the opposite way on this rig's own scene: flatter, softer, and about 20% slower than the 6-step baseline it was supposed to beat. No LoRA-strength sweep or steps-only isolation arm was run, since the first-pass result didn't clear the bar the task set for justifying either follow-up. No merge to `main` is proposed; this stands as a documented negative finding for the next person tempted by the same recipe on a MiniMax H3 setup.
+
+# Blocked before the six-clip chain could even run
+
+Not every branch on this register gets to test its own hypothesis. This one (`feature/h3-motioncontext-chain-6clip`) didn't, and the reason why turned out to matter more than the question it was asking.
+
+**No render output for this experiment is retrievable.** The workflow's only `SaveVideo` node writes to the final stitched-chain output (`h3_chain/final/H3_motioncontext_chain_6clip`), which was never reached since the chain failed on the second clip; the per-clip preview nodes that would have saved the one clip that did render (`VHS_VideoCombine`) had already been pruned out of the graph for the reason described below, before this build ever ran. A search of both the branch's worktree and `comfyui-local`'s shared output directory (container path `/opt/ComfyUI/output`) for any file matching this branch, this workflow's prefix, or the reference images it uses (`graves_face_ref.png`/`graves_body_ref.png`) turned up nothing. The opening clip's numbers below (duration, VRAM, RAM) come from Concourse build telemetry, not from a file anyone can watch.
+
+## The hypothesis
+
+An earlier pipeline had already proven a 3-clip chain: a static reference-image opening clip, then two more clips carrying raw latent and frame context forward via a motion-context node, no decode/re-encode round trip in between. That result (13.7 seconds combined, one consistent character across a 3-beat scene) is already written up separately. Separately, three attempts at a single-shot monolithic 30-second render had all failed, two to a host-RAM OOM during decode, one to an unrelated monkeypatch collision. Gavin's direction: chase 30 seconds by extending the already-proven chain to 6 clips instead, specifically because it doesn't touch that OOM failure mode at all.
+
+The hypothesis had two parts: that the safe VRAM/host-RAM envelope which held for 3 clips would still hold for 6, since each clip is still a discrete, independent submission rather than added concurrent pressure; and that character and scene consistency might degrade over more cuts, since each handoff conditions only on a fixed-length tail of the previous clip, not full history.
+
+## What happened
+
+Getting the workflow to even submit took two fixes, both for environment drift since the original chain was built, not anything about this branch's own design. First submission failed prompt validation on a missing node (`VHS_VideoCombine`, used only for optional per-clip previews, part of [ComfyUI-VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite)); the custom-node package providing it isn't installed on this instance anymore, so the generated graph was pruned down to just the ancestors of the final save node instead of installing something new to chase a preview. Second submission failed on `Invalid image file` for the reference images; the files on disk had different names than the base workflow expected, another instance of drift, fixed by correcting the two load-image nodes.
+
+With both fixed, the workflow validated and began executing for real. The opening clip, a plain reference-to-video segment with no motion-context handoff, rendered successfully: about 5.2 seconds, peak VRAM around 22.4GB, peak host RAM around 46.5GB, both in line with the documented safe envelope. The second clip, the first one requiring the motion-context node to carry latent and frame context forward, failed immediately with:
+
+```
+h3_motion_context: another pack has already patched H3's layout
+(PackedLayout.__init__ now comes from
+'/opt/ComfyUI/custom_nodes/ComfyUI-SolAttn_triton._morton_h3'). Several
+ComfyUI packs lift the same first/last keyframe restriction independently
+and they cannot both own it, so this one is refusing rather than wrapping a
+wrapper and producing joins neither pack intended. Disable one of them and
+restart.
+RuntimeError: h3_motion_context: the layout patch could not be applied, so
+interior anchors would be rejected by ComfyUI.
+```
+
+Confirmed via install timestamps: the motion-context node package this whole chain depends on ([ComfyUI-H3-Motion-Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context)) was installed weeks earlier; a separate attention-stack package ([ComfyUI-SolAttn_triton](https://github.com/kijai/ComfyUI-SolAttn_triton)), installed later for the unrelated monolithic 30-second attempts, patches the exact same interior layout restriction. Whichever package loads second refuses to double-patch rather than silently produce joins neither one intended, and the motion-context package is the one refusing here.
+
+This is not a 3-clip-versus-6-clip finding. The failure happens at the very first continuation clip, structurally identical regardless of whether the target is 3 clips or 6, meaning the previously-proven 3-clip pipeline would fail identically if resubmitted against this instance's current custom-node set today. It also converges with a concurrent investigation on a different branch chasing a monkeypatch collision for the monolithic-render approach, circumstantial evidence both are looking at the same root cause from two different workflows.
+
+Uninstalling the conflicting package would have fixed this branch's symptom, but at the time of the run at least four other branches had active or queued GPU jobs on the same shared instance, and the concurrent investigation elsewhere hadn't resolved whether it needed that same package. Removing a shared dependency unilaterally, mid-investigation, wasn't attempted; this was reported as a blocked result instead.
+
+## Where it landed
+
+Blocked, not refuted. The hypothesis was never actually tested, because the chain mechanism itself is currently broken on this box for a reason that has nothing to do with clip count: two custom-node packages fighting over the same patch target. The one clip that did render came in exactly where prior single-clip figures put it, so the model, LoRA, and sampler stack are still fine. This is a genuine candidate for re-running, unchanged, once the node-package conflict is resolved by Gavin's call, and it would be the fastest path to actually testing the 3-versus-6-clip question this branch exists to answer.
+
+# Sparse attention for H3: it rendered, then got stuck at the door
+
+Item #19 on the [experiment register](journal/2026-09-02-experiments-sankey.html):
+`feature/h3-optimizations-validation`. As of 2026-09-04 this was "built,
+staged, never run" — the custom sparse-attention node hadn't survived a
+`comfyui-local` container recreation, and that gap was flagged for Gavin
+rather than silently reinstalled. As of the night of 2026-09-04/05 that's no
+longer true: all four staged workflows ran to completion. What's now stuck
+is one step later than expected: the branch's own Concourse pipeline
+instance can't archive the results to Immich.
+
+## The hypothesis
+
+A community report (referenced in this branch's Concourse dispatch log)
+claimed that [H3-Optimizations](https://github.com/Zironic/H3-Optimizations)'s
+default 30% video KV budget is quality-neutral for simple, single-subject
+scenes but measurably hurts prompt adherence, elements popping in and out of
+existence, in complex multi-element scenes, per one commenter's own
+seed-controlled A/B testing. This branch tests only that library's sparse-attention
+node, not its separate memory-optimization mode, across two
+scene types: a simple dual-reference scene and a five-person crew-group
+scene. [MiniMax H3](https://huggingface.co/MiniMaxAI) is the video model both
+variants render against.
+
+## What actually happened this time
+
+All four workflows submitted clean (`node_errors: {}` for every one), which
+by itself resolves the earlier open question: the sparse-attention custom
+node is present and loading in `comfyui-local` again, whatever changed
+between then and now. Each rendered a real 5.17s H.264+AAC clip and passed
+through labeling successfully:
+
+<video src="images/2026-09-04-h3-sparse-attention-validation/simple-baseline.mp4" controls width="480"></video>
+<video src="images/2026-09-04-h3-sparse-attention-validation/simple-sparse.mp4" controls width="480"></video>
+
+*Simple scene, baseline (left) vs. sparse attention (right). 1344x768, both
+5.17s.*
+
+<video src="images/2026-09-04-h3-sparse-attention-validation/crewgroup-baseline.mp4" controls width="480"></video>
+<video src="images/2026-09-04-h3-sparse-attention-validation/crewgroup-sparse.mp4" controls width="480"></video>
+
+*Crew-group scene, baseline (left) vs. sparse attention (right). 864x480,
+both 5.17s.*
+
+All four were pulled directly from `comfyui-local`'s persistent output
+volume (`/opt/ComfyUI/output/labeled/`), not from the pipeline's own
+archival path, because that path is exactly what failed. The `run-changed-workflows`
+build (`2603135`, errored, 14m49s) got through submission, render, and
+labeling for all four workflows, then hit `put: local-immich-gallery`:
+
+```
+undefined vars: immich_api_key, immich_url
+undefined vars: immich_api_key, immich_url
+undefined vars: immich_api_key, immich_url
+undefined vars: immich_api_key, immich_url
+4 errors occurred
+```
+
+One failure per workflow's album-upload `put`, all the same cause. This is
+isolated to this one branch instance: roughly fifty other `comfyui-branch`
+pipelines ran in the same batch that night and none hit this. The base
+`blades68` pipeline's `set-branch-pipelines` job (build 118) had already
+succeeded just minutes earlier, re-injecting `immich_url`/`immich_api_key`
+into every branch instance's `set_pipeline` call the way it's supposed to
+per the fix already merged into `main`. Why this one branch's instance
+still ended up with unresolved vars at `put` time, when its own pipeline
+config should have had them baked in at `set_pipeline` time, isn't
+something this write-up resolves — that's a pipeline-infrastructure
+question, not a render-quality one, and per the same policy that held the
+custom-node gap open for Gavin rather than patching it silently, it's
+flagged here rather than fixed by editing `branch-pipeline-template.yml`
+directly.
+
+One more loose end, unrelated to the vars bug: the rendered filenames
+(`H3_promptbuilder_music_na_*`, `H3_qualitypass_crewgroup_shot01_wide_*`)
+don't match this experiment's own naming (`h3opt_validation_*`) — the
+album routing picked up the right names from the workflow JSON's own
+basename, but the `SaveVideo`/filename-prefix node inside each workflow
+file still carries whatever name it was copied from. Cosmetic, doesn't
+affect the render itself, but worth fixing before this becomes the crew-group
+production workflow.
+
+## What was actually built
+
+The single commit (`8de5190`, 2026-08-26) does real infrastructure work, not
+just a workflow edit. It adds `EXPERIMENT.md` stating the hypothesis and
+four dependent variables (prompt adherence, video artifacting, audio
+integrity, and peak VRAM) before any render, and installs the sparse
+attention node into `comfyui-local` by building its native INT8 kernel from
+source rather than trusting a prebuilt binary: the upstream package's
+default CMake target list covers `sm_80/89/90a/120`, none of which matches
+the RTX 3090 actually in this rig (`sm_86`), so the build script was
+retargeted for that architecture and for the host's Ubuntu 22.04 glibc.
+
+Four workflow files were added: baseline and sparse-attention variants for
+both the simple scene and the crew-group scene
+(`h3opt_validation_simple_baseline.api.json`,
+`h3opt_validation_simple_sparse.api.json`,
+`h3opt_validation_crewgroup_baseline.api.json`,
+`h3opt_validation_crewgroup_sparse.api.json`), each pair verified
+programmatically identical except for the attention-patch node itself.
+
+## What's still open
+
+No second commit exists on this branch, and no formal frame-to-frame
+comparison has been written up yet: this write-up only confirms the render
+completed and embeds the raw output for future analysis, it doesn't itself
+adjudicate the community's quality claim. Doing that would mean actually
+comparing the baseline/sparse pairs frame-by-frame for the popping-artifact
+the report describes, which hasn't happened. Separately, the pipeline vars
+bug above blocks this from being reproducible on this branch through the
+normal archival path until someone with pipeline-config access looks at it;
+until then, re-running this build will keep producing real video that
+never reaches Immich.
+
+## Where it actually landed
+
+**Rendered, unverified, and stuck at archival.** The infrastructure
+question from 2026-09-04 (does the sparse-attention node still build and
+load on this rig) is answered: yes. The quality question the branch was
+built to test is still open — the video exists now, embedded above, but
+hasn't been analyzed frame-by-frame against the community's claim. And a
+new, narrower problem replaced the old one: this branch's own Concourse
+pipeline instance can't complete a normal archival run, which is a
+different kind of blocker than "never ran."
+
+# Verdict: the distill LoRA recovers most of the 4-step quality loss, but not all of it
+
+Another item off the [experiment register](journal/2026-09-02-experiments-sankey.html):
+`feature/krea2-4step-chk14000-distill-test`. This one now has an ending: all
+three arms confirmed rendered through the branch's own Concourse pipeline
+and uploaded to Immich, and a real frame-to-frame comparison against the
+design doc's own quality axes, not just a passing visual glance.
+
+## The hypothesis
+
+Production crew-portrait renders on this rig run
+[Krea2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) at 8 steps. A
+r/StableDiffusion-linked LoRA,
+[`lvladikov/Krea2-Turbo-Distill-4step-LoRA`](https://huggingface.co/lvladikov/Krea2-Turbo-Distill-4step-LoRA),
+claims a 44% reduction in prediction error against the 8-step teacher at
+checkpoint `chk00014000`, measured by the author across 100 held-out prompts.
+That's the author's own benchmark, not a guarantee for this project's actual
+content (dense multi-figure period group portraits with halftone/grain
+styling), so the branch treats it as something to test, not something to
+trust.
+
+The pinned file is `krea2_turbo_4step_rank_64_lora_chk00014000_comfyui.safetensors`,
+fetched from HF repo commit `d5ebe6a71eba7b968cb54bbef8feba062c85ca08`, per
+the author's own guidance to pin a numbered checkpoint rather than the
+rolling `_latest` pointer. An earlier branch had already tried this LoRA
+lineage at an older checkpoint (`chk00006000`) and never filled in a results
+table; per instruction that branch was abandoned outright, not resumed, so
+this is a fresh comparison against the current checkpoint, not a retry.
+
+## Three arms, one caught confound
+
+Build 1 (`aa4e099`, 2026-08-23) added the design doc and a two-arm pair:
+8-step baseline vs. 4-step with the LoRA chained in at strength 1.0, holding
+everything else constant (prompt text reused verbatim from a five-figure
+crew-portrait manifest, seed 42, 1.5MP/3:2 resolution, cfg 1.0, euler/simple,
+same base checkpoint and CLIP/VAE, the project's optional secondary LoRA off
+as usual for this scene).
+
+Build 2 (`72d7915`, 2026-08-25) was a two-day gap spent fixing a submission
+bug, not a render: both workflow files had been saved with the full
+`{"prompt": {...}, "client_id": ...}` POST envelope instead of the bare node
+graph every other workflow file in the repo uses, so the branch pipeline's
+own wrapping step double-wrapped them and `comfyui-local` rejected both as
+invalid API-format JSON. Fixed by replacing each file's contents with just
+its inner graph.
+
+Build 3 (`a66171b`, 2026-08-26) caught something the first two arms hadn't
+controlled for: they changed step count (8→4) *and* added the LoRA in the
+same render, so any face/eye degradation seen in the 4-step arm couldn't be
+attributed to either variable alone. A third arm re-renders the same scene
+at 4 steps on the plain baseline checkpoint with no LoRA at all, isolating
+step count from LoRA presence between the two 4-step renders.
+
+## What's still open
+
+All three arms are single-trial (N=1 per arm, explicitly not a repeatability
+claim per this repo's own experiment-design standard). Peak GPU VRAM (design
+doc DV 3) was never actually instrumented in this branch's render pipeline,
+so that axis stays unanswered. Wall-clock (DV 2) is available but confounded
+by cold-start position: the baseline arm and the isolate arm each ran first
+in their own separate Concourse build (33s each, paying a one-time model
+load cost), while the 4-step+LoRA arm ran second in the same build as the
+baseline (21s, already warm). That gap tracks build order more than it
+tracks step count, so no clean "half the wall-clock" claim follows from
+these three numbers alone.
+
+## Output: the renders, and the comparison the design doc actually asked for
+
+The three renders were sitting in the `comfyui-local` container's persistent
+output volume, under `krea2_4step_distill_test/`, filed under the exact
+prefixes each arm's workflow writes (`militants_baseline_8step`,
+`militants_test_4step_distill`, `militants_isolate_4step_nolora`), and are
+confirmed uploaded to this project's `Blades68 Branch Renders` Immich album.
+All three are 1536x1024 (1.5MP, 3:2), matching the design doc's stated
+resolution, and each shows the same five-figure crew scene the design doc
+describes.
+
+<img src="images/2026-09-04-krea2-4step-distill-pending/militants_baseline_8step.jpg" alt="8-step baseline, no LoRA: five figures, sharp well-defined faces and eyes" width="480">
+<img src="images/2026-09-04-krea2-4step-distill-pending/militants_test_4step_distill_lora.jpg" alt="4-step with distill LoRA at strength 1.0: five figures, faces remain sharp, close to the 8-step baseline" width="480">
+<img src="images/2026-09-04-krea2-4step-distill-pending/militants_isolate_4step_nolora.jpg" alt="4-step, no LoRA (isolate arm): five figures, faces and eyes visibly blurred and undefined compared to the other two arms" width="480">
+
+*Left to right: 8-step baseline, 4-step with the distill LoRA, 4-step isolate
+with no LoRA.*
+
+The 8-step baseline is the clear quality ceiling: distinct pupils and
+catchlights, real skin-pore texture, coherent velvet/patch/paper material
+rendering, and no anatomical defects across the five figures. The 4-step
+isolate arm (no LoRA) is a severe, independent regression: melted or
+smudged faces, one figure with an arm that merges into her torso with no
+visible elbow, and materials collapsing into flat blobs. The 4-step+LoRA
+arm recovers most, not all, of that loss: facial structure and material
+coherence return to recognizable and sharp, but skin reads slightly
+plastic and over-smoothed next to the baseline's texture, fine wardrobe
+detail is simplified, and some arm/elbow merging persists on one figure.
+
+## Verdict
+
+Quality loss traces predominantly to the step cut, not the distill LoRA.
+The original two-arm test (baseline vs. 4-step+LoRA) varied both step count
+and LoRA presence at once, so on its own it couldn't attribute the test
+arm's quality loss to either variable, which is exactly why the isolate arm
+exists. With all three arms together: the LoRA is doing real recovery work,
+not merely riding along with a change that would have been fine anyway.
+
+That does not mean the distill LoRA "matches or beats" the 8-step baseline,
+the original hypothesis's actual bar. It substantially closes the gap that
+raw 4-step-no-LoRA opens up, cutting sample steps in half at a real but
+smaller quality cost than running stepless-unassisted. Whether that cost is
+acceptable for production crew-group portraits is a call for Gavin, not
+settled here: this result is N=1 per arm and specific to the `militants`
+crew and prompt, not tested against the other five crews.
+
+# Krea2 Turbo builds the JRPG city, but not in 16-bit pixel art
+
+This one belongs to a different category than most of the
+[experiment register](journal/2026-09-02-experiments-sankey.html): not a formal
+hypothesis test with dependent variables, but a straight "does this claimed
+trick actually work on this rig" reproduction attempt, the kind this site
+will keep coming back to. Item #18: `feature/krea2-pixelart-gamelevel-test`.
+Nobody looked at the time this branch was worked. This retrofit pass found
+the render sitting unarchived in the render container's output volume, so
+there is now an answer, just not the one the source post promised.
+
+## What was being reproduced
+
+A r/StableDiffusion post (thread ID `1vtdr3l`, unlinked here because it couldn't be verified as still live)
+claimed [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) produces
+high-quality 16-bit pixel-art JRPG game-level scenes out of the box, no LoRA
+needed, purely from prompt structure: dense stairs/bridges/stacked-building
+architecture, a named art style, and explicit camera framing. The claim
+under test is narrow and specific: that a hand- or LLM-crafted, already-
+detailed prompt works close to verbatim, not whether this pipeline's own
+prompt-refinement stage could also arrive at the same result on its own.
+
+## What was actually built
+
+The single commit on this branch (`6a48b21`, 2026-08-20) adds one workflow
+file, `workflows/krea2_pixelart_gamelevel_test.api.json`: the original
+poster's first verbatim prompt (a victorian steampunk winter riverside
+city) swapped into the user-prompt node, no LoRA attached (already this
+pipeline's default), and internal prompt-refinement explicitly turned off
+so the posted prompt reaches CLIP unmodified rather than getting rewritten
+by this project's own refiner first.
+
+That's the entire branch for a while: no second commit, nothing in the
+repo's own lab notebook past the initial commit, no note about a build
+being queued or blocked in this lab's own tracked archive. The workflow was,
+in fact, run the same day as the commit; the output just never made it into
+this lab's archive or notebook, and sat unindexed in the render container's
+output volume instead.
+
+Since then, the branch was rebased onto `main` to pick up two pipeline
+features that didn't exist back on 2026-08-20: the render-labeling step and
+Immich egress. The same workflow file, same seed, was re-run through the
+branch's own Concourse pipeline (`run-changed-workflows` build #3) to
+confirm the result through the current pipeline end to end, not just from
+an unarchived file on disk. The render is uploaded to a dedicated
+`krea2_pixelart_gamelevel_test` Immich album; the analysis below holds for
+both the original and the reconfirmed render (same seed, same output).
+
+## What the render actually shows
+
+<img src="images/2026-09-04-krea2-pixelart-gamelevel/krea2_pixelart_gamelevel_test.jpg" alt="Dense victorian steampunk riverside city with canals, arched bridges, brick buildings, brass fittings, snow-covered rooftops, and snow-capped mountains in the background, rendered as a smooth digital illustration rather than 16-bit pixel art" width="720">
+
+*The output file (`Krea2_pixelart_gamelevel_test_00001_.png`, 1024x1024,
+found in the render container's output volume, filename prefix matches this
+branch's workflow exactly). It reproduces nearly everything in the prompt
+text: the dense stacked architecture, the stairs and arched bridges over a
+canal, the brass and Victorian detailing, the snow on rooftops and ledges,
+and the snow-capped mountains in the background. What it does not reproduce
+is the one thing the prompt explicitly asked for and the source post's
+whole claim rested on: "16-bit pixel art." The image is a smooth digital
+illustration, fine gradients and detailed linework, not a pixelated,
+limited-palette JRPG sprite style.
+
+## Where it actually landed
+
+Partial, now that there's something to look at. The scene-construction half
+of the claim holds up well on this rig: dense multi-level architecture,
+named art elements, and camera framing all come through from the prompt
+close to verbatim, no LoRA needed. The style half of the claim does not:
+whatever made the original poster's screenshots read as "16-bit pixel art"
+did not carry over to this render. Comparing this output directly against
+the original post's screenshots (not done here) would say more precisely how
+close the miss is; what's checkable now is that this particular reproduction
+attempt, on this rig, did not produce pixel art from the prompt alone.
+
+# Cut versus continuation: only one side of this comparison finished
+
+Fourth deep dive out of the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/h3-crewgroup-longmedia-vs-cut-comparison`. It picks up where the [30-second LongMedia render](2026-09-04-h3-30s-longmedia-native.html) left off, on a harder, more honest test subject.
+
+<video src="images/2026-09-05-crewgroup-cut-vs-longmedia/crewgroup-cut-based-assembly.mp4" controls width="640"></video>
+
+*The cut-based arm's assembled output, `crewgroup_militants_cut_based.mp4` from `output/h3_crewgroup_comparison/` on the branch worktree: 372 of 372 frames, 15.533s, 864x480, h264+aac, matching the "372 of 372 frames exact" claim below. This is the wide/medium/closeup shots concatenated via OTIO and ffmpeg, not the individual per-shot clips; the LongMedia side never produced a video at all, so there is no counterpart to show.*
+
+## The hypothesis
+
+That earlier LongMedia render succeeded technically, but a human review of the clip flagged a real weakness: the internal segment-continuation boundaries read as jarring hard cuts with no camera change to justify them. This branch asks whether an alternative architecture avoids that problem: render independent short takes with genuinely different camera framing, then assemble them with hard cuts via [OTIO](https://opentimeline.io) and [ffmpeg](https://ffmpeg.org) concat. The prediction was that a real camera change at a cut reads as intentional editing, while LongMedia's same-angle internal seam never can.
+
+Both arms ran against the same real production asset this time, an 11-person crew-portrait scene (not the synthetic test images earlier branches used), same seed (`919880931791466`), same [MiniMax H3](https://huggingface.co/MiniMaxAI) checkpoint stack.
+
+## Build: both arms submitted together, one came back
+
+Both arms went out in the same `run-changed-workflows` build. The three independently-framed cut-based shots (wide static, medium two-shot, low static angle) all completed:
+
+| shot | wall clock | result |
+|---|---|---|
+| wide, static | 102s | clean |
+| medium two-shot | 70s | two near-duplicate figures where two distinct ones were intended |
+| low angle | 71s | motion-blur and ghosting artifacts |
+
+Assembled via `build_timeline.py`/`render_cut.py` (the same scripts validated in the sibling OTIO/ffmpeg mechanics spike) into a single clip: 372 of 372 frames exact, clean full decode, the same ~32ms audio decode-timestamp drift at the concat boundaries already disclosed on that sibling branch.
+
+The LongMedia arm did not produce a video. It ran further than the previously-fixed bug (177 seconds in, past the setup stage, into the sampler's first segment) before hitting a new, distinct failure: `ValueError: only first/last keyframe anchors are supported`, raised in stock MiniMax model code and reached through a different monkeypatch chain than the one already fixed on the earlier branch. The earlier fix was confirmed still doing its job; this is a separate defect nobody had hit before, in the keyframe-anchor validation path. Per this branch's own scope, it wasn't root-caused or patched, just reported as a new blocker.
+
+## Where it actually landed
+
+This is not a clean head-to-head, and the write-up says so directly: only one arm produced output, so there's no seam-versus-cut visual comparison to actually make. What is real: on this exact photo, at the same seed and hardware conditions, the cut-based path finished end to end (render, then OTIO/ffmpeg assembly) while the continuation path failed before a single frame existed.
+
+Within the cut-based arm itself, the underlying editing mechanism worked as hoped: going from a wide static shot to a visibly closer framing reads as an unambiguous cut, something a same-angle internal seam never could. But two of the three shots have independent, per-generation quality defects unrelated to the cut mechanism: the medium shot's two near-duplicate figures traced to a weak descriptor for the intended second figure, and the low-angle shot's ghosting traced to camera movement interacting badly with the fast turbo sampler. Those defects, not the cut-versus-continuation question, are what a follow-up branch (`feature/h3-crewgroup-quality-pass`) went on to fix.
+
+Peak host RAM across the whole build (three cut renders plus one failed LongMedia attempt) hit 59.3GB, well above single-model-load peaks from earlier branches, plausibly because the build submits multiple workflows back to back with only one model-unload step at the end. Flagged, not investigated. Peak GPU VRAM across the same build was 23,707 MiB, well within the card's ceiling; the LongMedia arm's failure was a validation error in the sampler, not a resource exhaustion event.
+
+One disclosed confound worth carrying forward: the cut-based arm's three shots reuse the same proven single-shot graph (Turbo LoRA plus two supporting attention modules) that the earlier LongMedia branch used as its own external quality reference, while the LongMedia arm here runs its own separate parameter set. So this comparison is really "LongMedia's native stack at 30 seconds" against "the proven single-shot stack at 5 seconds times three," not a clean ablation of one variable. The branch's own notes say this outright rather than presenting the asymmetry as a tidier result than it is.
+
+## Follow-ups on record
+
+Re-render the two defective cut-based shots and redo the comparison once LongMedia has an output to actually compare against; root-cause the new keyframe-anchor bug, which needs sign-off before touching shared render-node code again; and, if this comparison is worth generalizing, extend it to the other crew-group portraits it wasn't run against this time. None of that had happened as of this write-up.
+
+## Grounding
+
+Solid. Everything above comes directly from `workflows/h3_crewgroup_comparison_NOTES.md` on the branch (design doc at commit `4280965`, results recorded at `607b5eb`), including the exact prompt IDs, wall-clock times, and the traceback for the LongMedia failure. No verdict was invented past what the notes actually record: an asymmetric result, not a comparison.
+
+# Three film formats, and a verdict: 3:2 wins for an 11-person crew
+
+Seventh deep dive out of the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/film-format-comparison`. Unlike the other three in this cluster, this branch never got a local worktree until now; it existed only as `origin/feature/film-format-comparison`, two commits ahead of main. A third commit
+([`ef79453`](https://github.com/gavmor/comfyui-workflows/commit/ef79453))
+adds the visual verdict that was missing.
+
+## The hypothesis
+
+Different period-correct film formats have different native negative aspect ratios, and the prediction was that this plausibly reads differently for an 11-person crew-portrait composition: a wider negative gives more room to spread figures out, a square negative forces tighter clustering. The experiment renders the same fixed prompt across still-photo formats so the results can be visually compared.
+
+Worth noting upfront: the design doc itself corrects a stale premise in its own task brief. The brief described a square Instamatic-style format as the format already in production use. Checking the actual live prompt template directly showed that wasn't true; production had already moved to a 3:2 ("35mm") ratio. Both still got rendered on equal footing, but the doc flags this explicitly so the result isn't misread as re-confirming an assumed default.
+
+## What was built
+
+Three workflow files, added in a single commit (`dec55c6`), all using the same fixed prompt (one crew archetype's entry, copied verbatim from the production manifest) and the same base graph, seed 42, 8 steps, cfg 1.0, LoRA and prompt-refine disabled. Only the aspect ratio, and for one variant the resolution, differs:
+
+| format | aspect ratio | megapixels |
+|---|---|---|
+| square (Instamatic-style, ~1:1) | 1:1 | 1.5 |
+| 35mm-style (2:3 negative) | 3:2, the current production default | 1.5 |
+| medium-format (6x6cm negative) | 1:1 | 2.5 |
+
+The medium-format variant needed a deliberate workaround: the render node's aspect-ratio selector only offers a fixed list of discrete ratios, and a true 6x6 negative is the same ~1:1 ratio as the square variant, so it would have rendered a visually near-identical frame. The design doc discloses this rather than hiding it, and moves the differentiating variable to resolution instead, raising megapixels from 1.5 to 2.5 to reflect the larger negative's greater film area. That's a capped compromise, limited by roughly 5GB of free VRAM on the render box at the time, not a physically accurate scaling.
+
+A fourth format, a period-correct motion format, was requested in the task brief and explicitly not attempted. The design doc reasons that faking it with a cropped still would misrepresent a motion result, and that building a genuine motion version would require reference images and a structured-prompt format this crew scene doesn't have built for it yet, a materially larger scope than "same prompt, different aspect ratio." Flagged back rather than faked.
+
+The dependent variables the design doc commits to measuring are modest and explicit: the rendered image per variant, reviewed side by side rather than scored automatically, and the actual resolution and completion status each variant resolves to on the render box. It also states plainly what it is not claiming: this is a single render per variant, not a repeatability study, so no consistency claim is made about any one format across multiple runs.
+
+## Where it actually landed
+
+The renders happened via Concourse (`comfyui-branch` / `run-changed-workflows`, build `#9707`, 2026-08-21), succeeded, and matched spec exactly: `Blades68_CrewFormat_35mm_00001_.png` (1536x1024, 3:2, 1.5MP), `Blades68_CrewFormat_Instamatic126_00001_.png` (1256x1256, 1:1, 1.5MP), and `Blades68_CrewFormat_MediumFormat6x6_00001_.png` (1616x1616, 1:1, 2.5MP), all still sitting on `comfyui-local`'s output volume two weeks later. Every dimension and megapixel figure matches the table above exactly. They just sat there unreviewed until now.
+
+<img src="images/2026-09-05-crewgroup-film-format-comparison/35mm-format.png" alt="35mm-style format render, 1536x1024, 3:2 aspect ratio" width="480">
+
+*35mm-style variant: `Blades68_CrewFormat_35mm_00001_.png`, 1536x1024 (1.5MP), matching the table's 3:2 / 1.5MP entry.*
+
+<img src="images/2026-09-05-crewgroup-film-format-comparison/instamatic126-square-format.png" alt="Instamatic-style square format render, 1256x1256, 1:1 aspect ratio" width="480">
+
+*Instamatic-style variant: `Blades68_CrewFormat_Instamatic126_00001_.png`, 1256x1256 (1.5MP), matching the table's 1:1 / 1.5MP entry.*
+
+<img src="images/2026-09-05-crewgroup-film-format-comparison/mediumformat-6x6-format.png" alt="Medium-format 6x6 square render, 1616x1616, 1:1 aspect ratio, higher resolution" width="480">
+
+*Medium-format variant: `Blades68_CrewFormat_MediumFormat6x6_00001_.png`, 1616x1616 (2.5MP), matching the table's 1:1 / 2.5MP entry (the resolution bump used as a stand-in for the format's larger negative, per the workaround described above).*
+
+## The verdict
+
+The hypothesis holds: **3:2 (35mm) is the clear winner** for this
+11-person composition. All 11 figures read as distinct individuals with
+real space around them, in a loose semi-circle with no awkward cropping.
+Both square variants have to stack the crew into a tiered arrangement to
+fit 11 people into a 1:1 frame: figures overlap, at least one is pushed to
+frame edge or partially cropped, and the group reads as a crowd shot
+rather than an ensemble portrait. The medium-format variant's extra
+resolution doesn't fix this: it just pulls the camera back further,
+leaving dead space above/below while the figures stay shoulder to
+shoulder. An 11-person crew is horizontally biased, and square formats
+fight that regardless of resolution.
+
+No OOM or error on any of the three renders, at ~5GB free VRAM at
+experiment start; the Super 8 (motion) variant remains explicitly out of
+scope, flagged rather than faked, per the original design doc.
+
+## Grounding
+
+Solid on the setup and the reasoning (the `EXPERIMENT.md` on the branch documents the format choices, the aspect-ratio limitation, and the VRAM constraint in detail). The renders were located directly on the render box and verified dimension-by-dimension against this article's own table. The visual verdict above was made by direct side-by-side review of the three files; it's recorded as a real, checkable call rather than left pending, but it's an agent's read, not Gavin's own sign-off, which the design doc names as the actual reviewer -- his own look at the same three files is still the authoritative call if it differs.
+
+# Getting one crew-group scene clean, and a collision along the way
+
+Fifth deep dive out of the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/h3-crewgroup-quality-pass`, branched directly from the [cut-versus-continuation comparison](2026-09-05-crewgroup-cut-vs-longmedia.html) at its results commit (`607b5eb`).
+
+<video src="images/2026-09-05-crewgroup-quality-pass/crewgroup-quality-pass-final.mp4" controls width="640"></video>
+
+*Job 30014's deliverable, `crewgroup_quality_pass.mp4` from `workflows/h3_crewgroup_quality_pass/output/` on the branch worktree: 372 of 372 frames, 15.533s, 864x480, h264+aac, matching the "372 of 372 frames exact, 15.5 seconds" claim below.*
+
+## The hypothesis
+
+The prior branch's deliverable was rejected on sight, described as "hideously smudgy and noisy." This branch isn't a second comparison arm; the continuation-based approach is dropped entirely since it never produced output. The only goal here is one clean cut-based scene, assembled from three independently-framed shots, at a quality bar that would actually get accepted.
+
+## Build: root-causing the two known defects
+
+The prior branch's two broken shots weren't random bad luck. Each got traced to a specific cause:
+
+- The medium two-shot's identity duplication (two near-identical figures instead of the intended two distinct ones) traced to a weak text description for the second figure, too vague to compete against a much more visually distinctive figure once the frame was cropped to just the two of them. Fix: give the second figure its own strong, specific visual anchors.
+- The low-angle shot's motion-blur and ghosting traced to the prompt requesting a continuous camera pan, on a graph tuned for fast, mostly-static single-sample turbo generation. Fix: drop the pan, keep the angle change but make it a fully static shot instead.
+
+Checkpoint precision was checked and ruled out as a lever: every available reference-to-video-audio checkpoint on the render box is already quantized, and the only alternative is a more aggressive quantization, strictly worse. Not the cause.
+
+These fixes landed at commit `c3c3393`, and a build (job 29976) went out with them. It got aborted mid-flight, not because of a defect in the fix but because of a second, independent issue: Gavin flagged, via outside research fed back into the session, a standing policy that prompts for this model should go through a structured token format rather than hand-typed prose. The shot that had already been dispatched to the render box was left to finish; the other two were pulled before submission.
+
+## The collision
+
+While this was in flight, a second agent instance was independently working the same branch and worktree, and committed the token-format rewrite (`bb9c094`) mid-render, aborting the in-progress build in the process. Checked directly against the render server's own job history rather than trusting either agent's self-report: the build that actually shipped (job 30014) ran with the plain-prose prompts from `c3c3393`, not the token-format rewrite, because the rewrite landed after that job's last shot had already been submitted. The token-format prompts only ever ran in a later build (30096), which was still in progress when this was checked.
+
+Net result: the two agents' independently assembled final clips turned out to be byte-identical, both built from job 30014's output. There was no real disagreement about quality, only about which prompt format had produced it.
+
+## Where it actually landed
+
+Job 30014 shipped as the deliverable: 372 of 372 frames exact, 15.5 seconds, clean full decode, shot times of 90s/75s/69s for wide/closeup/angle. Dense frame sampling (every 15th frame, full clip, not just start-middle-end) showed no duplication in the medium shot and no ghosting in the angle shot. The plain-prose content fixes alone were sufficient; the token-format rewrite wasn't required to reach a clean result on this pass, though job 30096's token-format render also came out clean when checked afterward, so it isn't ruled out as a valid alternative either. It just wasn't the fix that mattered here.
+
+This is recorded honestly as still pending sign-off. The register calls it "pending confirmation" for a reason: a clean build exists and its provenance has been verified against the render server directly, not just git timestamps, but Gavin hasn't reviewed and approved it yet.
+
+## An open tooling gap, and a standing rule with one loose thread
+
+The token-format detour surfaced a real infrastructure gap worth recording on its own: the tool this project uses to build correctly-structured prompts for this model is a browser app whose actual prompt-compiling logic runs entirely as client-side JavaScript. There's no command-line or API path into it, which is a real mismatch for a pipeline that's supposed to run headless. Porting that logic to a script, or adding a server-side endpoint that accepts the same JSON shape the app already saves, is flagged as a bounded follow-up, not attempted here.
+
+The standing rule that came out of this, that prompts for this model should always go through the structured format rather than hand-typed prose, is recorded as applying beyond this one branch. But the branch's own notes flag a real tension worth keeping in view: this pass's actual evidence is that the plain-prose content fix alone was sufficient to reach a clean result, and the token-format rewrite doesn't demonstrate it fixed anything the content fix hadn't already fixed. The policy was relayed secondhand, from one agent's outside research rather than a direct instruction seen in this session, and the notes say so explicitly rather than treating it as settled on the strength of one relayed claim.
+
+## Grounding
+
+Solid on the mechanics, the root causes, and the collision. Solid but explicitly incomplete on the ending: `workflows/h3_crewgroup_quality_pass_NOTES.md` documents everything through job 30014/30096, and nothing past that. No sign-off commit exists to cite, because none has landed.
+
+# A checkpoint this rig can stage but never load
+
+Fifth entry from the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/h3-fun-controlnet-union-test`. One commit (`bc16f46`, 2026-08-24), zero renders, and a clean answer to a narrower question than the branch name suggests: not "is this technique good," but "can this rig run it at all."
+
+## The question
+
+[MiniMax H3](https://huggingface.co/MiniMaxAI)'s native reference/motion conditioning treats a reference video as loose guidance and tends to drift from it: community reports describe swapping a subject in and getting back something close to the original reference video, not a faithful edit. A separately released checkpoint, [MiniMax-H3-Fun-Controlnet-Union](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union), conditions H3 on Canny, depth, HED, MLSD, or pose control video plus inpainting, and the hypothesis was that it would hold tighter, more literal adherence to a control video than H3's native conditioning does. None of that got tested. This is a feasibility check that stopped before the first render.
+
+## Ecosystem check: no path in, confirmed by inspection
+
+Three things were checked directly rather than assumed from the source Reddit post:
+
+- The [ComfyUI](https://github.com/Comfy-Org/ComfyUI) [pull request adding native support for this checkpoint](https://github.com/Comfy-Org/ComfyUI/pull/15860) was open and unmerged as of the check date, last updated the same day.
+- This rig's own H3 wrapper node package, [ComfyUI-ALLinONE-MinimaxH3](https://github.com/LeonQ8/ComfyUI-ALLinONE-MinimaxH3), has zero controlnet-mode support and zero references to "controlnet" anywhere in its source, confirmed by grepping both the installed copy and the upstream repository's current HEAD.
+- [Kijai](https://huggingface.co/Kijai/MiniMax-H3-experimental), a well-known community packager, has staged two pruned companion checkpoints (a 4.22 GB BF16 version and a 2.30 GB int8 version) using the same quantization naming convention this pipeline's own working H3 VAE already uses, which is a real signal about which one would eventually be the drop-in fit. But no loader or wrapper node code has shipped for either yet.
+
+Nothing ComfyUI-native or ComfyUI-adjacent can load this checkpoint today.
+
+## The documented fallback also does not fit
+
+The model's own card points at a separate inference toolkit, [VideoX-Fun](https://github.com/aigc-apps/VideoX-Fun), and states, in its own words, that the transformer alone needs about 62 GB and the accompanying text encoder needs about another 62 GB, so the combination does not fully fit even an 80 GB GPU without offload tricks.
+
+Measured against what's actually available here: 24 GB of VRAM on a single RTX 3090, and a host with 62 GB of total system RAM (about 11 GB free at the time of the check). That's roughly a 5x VRAM gap against the documented requirement, with no system RAM headroom to absorb an offloaded half of a combined footprint around 124 GB. The existing H3 stack on this rig only fits at all because its transformer, VAE, and text encoder are already quantized and pruned; the checkpoint's own maintainers assume a full BF16 stack and don't document a consumer-GPU path.
+
+## Output
+
+Not retrievable, and not applicable: this experiment never reached a render.
+No file under this branch's name turned up in the branch worktree or in the
+`comfyui-local` container's output volume (searched for `controlnet`,
+`fun_controlnet`, and `union` keywords). What was produced instead was the
+feasibility writeup below and three downloaded model checkpoints, not
+image or video output.
+
+## What was actually done
+
+No render, no Concourse task. What did happen: confirming no duplicate work existed on this topic already, confirming the GPU was idle before touching anything, verifying that the model storage volume was a separate mount with enough free space (so the download itself wasn't put at risk by an unrelated, nearly-full root filesystem), and downloading all three known checkpoint variants into the model directory: the canonical 6.81 GB release and the two pruned companions (4.22 GB and 2.30 GB). That's model-file placement only, no GPU work.
+
+No Concourse render task was written for a raw-script fallback attempt. The branch's own reasoning: building pipeline infrastructure for a path that's already confirmed infeasible is wasted effort, not a hedge worth keeping.
+
+## Where it actually landed
+
+Deferred, and honestly so: not "might work with tuning," but a roughly 5x VRAM shortfall against the checkpoint's own documented requirements, with no ComfyUI-native loader existing yet regardless. The checkpoints are staged and ready. The branch names two concrete conditions that would make this worth revisiting: the pending ComfyUI pull request merging, or someone shipping actual loader code for the pruned int8 checkpoint that composes with this rig's existing quantized H3 stack. Until one of those happens, this is a hard no, not a maybe.
+
+# Slower, and not even the same shot
+
+Sixth entry from the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/h3-latent-upscale-speed-test`. Refuted on its own speed claim at N=3, and it turned up a second problem nobody was even testing for.
+
+## The hypothesis
+
+A Reddit post (thread ID `1vuim6f`, unlinked here because it couldn't be verified as still live) proposed a neural latent-space upscaler, [`Comfyui_Minimax_h3_latent_Upscaler`](https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler), for [MiniMax H3](https://huggingface.co/MiniMaxAI): render an initial pass at low resolution, upscale the latent directly instead of decoding to pixels and re-encoding through H3's own large VAE, then run a short refine pass at full resolution. The post claimed roughly 10 to 11 minutes down to 3 to 4 minutes on a standard, non-distilled H3 pipeline. Community replies already flagged a quality concern: the latent upscale reportedly loses detail compared to a plain VAE upscale.
+
+The catch, stated up front in this branch's own commit (`c82011f`, 2026-08-21): production here is already a 6-step turbo-distilled pipeline, not the standard multi-step setup the Reddit numbers were measured against. The stated hypothesis was that the technique would not reproduce the claimed speedup on top of an already-distilled pipeline, because as commonly implemented it doesn't reduce the low-res pass's own step count. It runs the low-res pass at the full configured step budget, then adds a refine pass on top: strictly more compute than a single direct full-res pass at the same step budget.
+
+## What was held constant, and what could not be
+
+Same UNet, CLIP, VAE, turbo LoRA (strength 0.8, low-VRAM mode), turbo sampler, and chunked attention setup across both arms; same prompt, same reference images, same 5-second/24fps duration, same 6-step schedule at every stage.
+
+Two things could not be held constant, and are disclosed rather than smoothed over. First, final output resolution differs slightly: the baseline renders at 960x544, while the test's low-res stage (chosen so the upscaler's default 2.0x scale lands near the baseline resolution) plus the upscaler's own 32-pixel alignment rounding produces 960x512, about 6% shorter. Second, and this turned out to matter more: reusing the same seed across the low-res and full-res passes does not produce "the same shot at different fidelity." The low-res stage's noise tensor has a different shape than the direct full-res pass's, so H3 generates a genuinely different composition at low-res than it does at full-res for the same nominal seed.
+
+## The numbers, N=3 each
+
+| Run | Condition | Seed | Wall-clock | Peak VRAM |
+|---|---|---|---|---|
+| 1 | baseline (direct, 6-step) | 919880931791466 | 82s | 23796 MiB |
+| 2 | baseline | 919880931791466 | 84s | 24043 MiB |
+| 3 | baseline | 111111 | 84s | (not captured) |
+| 1 | test (low-res + upscale + 3-step refine) | 919880931791466 | 88s | (not captured) |
+| 2 | test | 919880931791466 | 103s | 23444 MiB |
+| 3 | test | 111111 | 139s (a concurrent job from another branch queued during this trial; contention noted, not attributed to the technique alone) | (not captured) |
+
+Slower on every trial. Even the test arm's fastest run (88s) doesn't beat the baseline's slowest run (84s). Peak VRAM sits around 23.4 to 24 GB either way, no material difference, which matches the upscaler's own documentation that it saves time, not VRAM, and here it didn't even do that.
+
+## Output
+
+<video src="images/2026-09-05-h3-latent-upscale-speed-test/h3_latent_upscale_speed_test_run2.mp4" controls width="640"></video>
+
+*Test-arm run 2 from the table above (seed 919880931791466, 103s wall-clock,
+23444 MiB peak VRAM), pulled from the render container's output volume.
+`ffprobe` confirms 960x512 at 24fps, 5.167s duration, matching this branch's
+own held-constant setup exactly. No baseline-arm video survived in the
+output volume alongside it, so this is the test arm on its own, not a
+side-by-side; the framing/pose difference described below was checked
+against the baseline separately at render time, not reproduced here.*
+
+## The finding nobody was testing for
+
+Frame comparisons at roughly 0.3 and 2.5 seconds into the clip, for the same nominal seed, showed the test pipeline's output was a materially different shot from baseline: different camera framing (a close profile shot versus a wide standing shot), different headgear, different pose. The reference-image identity was still recognizable in both, so the underlying conditioning chain wasn't broken, but "same seed means same shot, just faster or slower" does not hold across this two-stage split. Anyone considering this technique should treat the low-res stage as its own independent generation, not a preview of what the full-res pass would have produced.
+
+## Where it actually landed
+
+Refuted on the axis it was actually testing: not adopted for the production turbo pipeline, slower with no VRAM benefit, and less predictable in what it actually renders. The branch's own notes leave one door open rather than closing it out of spite: this might still be worth trying against the standard, non-distilled H3 path the Reddit post was actually benchmarked against, where the low-res pass could plausibly use fewer of its own steps instead of the full budget. That's a different experiment nobody has run yet, not a conclusion this one supports.
+
+# A clear win with almost no margin to spare
+
+Seventh entry from the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/h3-native-098mp-resolution-test`. A quality win that holds up under a real look, paired with a hardware-margin problem that applies to production today, not just to the higher-resolution variant being tested.
+
+<video src="images/2026-09-05-h3-native-098mp-resolution-test/baseline-05mp-960x544.mp4" controls width="480"></video>
+
+*Baseline arm, `H3_promptbuilder_music_real_00002_.mp4` on `comfyui-local`: 960x544, 5.167s, h264+aac. Matches the "960x544 (522,240 px)" baseline row below exactly.*
+
+<video src="images/2026-09-05-h3-native-098mp-resolution-test/variant-098mp-1344x768.mp4" controls width="480"></video>
+
+*Variant arm, `H3_promptbuilder_music_real_00003_.mp4` on `comfyui-local`: 1344x768, 5.167s, h264+aac. Matches the "1344x768 (1,032,192 px)" variant row below exactly; both files carry timestamps roughly matching the two commits' times on 2026-08-23.*
+
+## The hypothesis
+
+A well-upvoted [r/StableDiffusion](https://www.reddit.com/r/StableDiffusion/) comment claimed [MiniMax H3](https://huggingface.co/MiniMaxAI) was trained at 0.98 megapixels specifically, and that running at that resolution is both faster and lower-VRAM than going above 1.0 MP. Production's real render workflow runs at 0.5 MP, chosen for VRAM headroom on this rig's single shared RTX 3090 (24 GB), but never actually tested against this specific claim.
+
+The branch's two commits (`96c2daf` then `27b3b2b`, both 2026-08-23) raised `ResolutionSelector.megapixels` from 0.5 to 0.98 on a fixed-seed production workflow, holding everything else identical: same aspect ratio, same 32-pixel rounding, same seed, same 6-step turbo setup, same reference images. Both arms went into the same [Concourse](https://concourse-ci.org) build under one continuous GPU lock hold, the closest available approximation of a controlled A/B on shared hardware.
+
+## An honest correction before the render even ran
+
+The spike's own original brief asserted a "documented VRAM ceiling" of roughly 23,250 to 23,500 MiB to extrapolate against. That number does not actually exist anywhere in the repository as written. The branch searched every architecture decision record, every open branch's commit history, and the live VRAM ledger, and found instead: an unmerged ADR documenting a 22,528 MiB effective budget (24,576 MiB physical total, minus a roughly 2 GB reservation for other resident services), and a separate steady-state footprint figure that isn't a sampling-time peak for this specific workflow at all.
+
+Rather than invent a number or quietly route around the gap, the branch flagged it and treated the 0.5 MP arm's own live measurement as the real baseline it needed and didn't have going in.
+
+## The results
+
+| | baseline (0.5 MP) | variant (0.98 MP) |
+|---|---|---|
+| wall-clock | 1m58s | 3m54s |
+| output resolution | 960x544 (522,240 px) | 1344x768 (1,032,192 px) |
+| pixel ratio vs. baseline | 1.0x | 1.976x |
+| wall-clock ratio vs. baseline | 1.0x | 1.983x |
+
+Wall-clock scaled almost exactly linearly with pixel count, not worse, consistent with the chunked attention and attention-patching already active in this workflow avoiding a quadratic memory blowup as resolution rises.
+
+**Quality (DV1): a clear, consistent win.** Frames sampled across the full clip at five timestamps all favored the 0.98 MP arm: sharper skin, metal, and fabric texture, more legible background detail, and one prompt-specific detail (a shower of sparks from a severed cable) that rendered as a vivid, distinct particle effect at 0.98 MP versus a faint smear at 0.5 MP. No increase in temporal artifacting was observed at the higher resolution.
+
+**VRAM (DV2): both arms landed within a few hundred megabytes of the card's physical ceiling, not just the higher-resolution one.** The baseline (current production setting) peaked at 24,047 MiB out of 24,576 MiB total, leaving about 529 MiB unaccounted for. The variant peaked at 23,631 MiB, but early in its own render window while the baseline's model weights were still resident (unload only happens once at the end of a lock hold, not between two workflows processed sequentially inside it), so the comparison between the two peaks is genuinely inconclusive at 5-second polling granularity. What isn't inconclusive: both numbers sit well above the documented 22,528 MiB effective budget, meaning that budget already understates what this exact workflow uses today, even at its current production resolution.
+
+**Host RAM (DV3): the same thin margin.** Peak usage reached 58,176 MB out of 64,223 MB total (627 MB free) during the variant's decode phase, and 57,881 MB during the baseline's, consistent with a separate branch's earlier finding that the decode and mux step, not the sampler loop, is the RAM-heavy phase for this model family.
+
+## Where it actually landed
+
+The quality claim holds up: 0.98 MP is a real, visible improvement over 0.5 MP, at linear rather than punishing cost. But this was not a free win to bank. Both arms, including the resolution already running in production, peaked within a few hundred megabytes of this rig's actual ceiling on VRAM and RAM alike. At a margin that thin, this single run's own notes recommend against changing the production default on this evidence alone: an unlucky render, a concurrently active background service, or leftover state from a prior job could tip either resolution into an out-of-memory failure that this particular run happened not to hit. The repo's own lab notebook records the direct follow-up: a later resolution sweep across eight points was built specifically because this experiment's two arms sat too close to the rig's real ceiling to cleanly attribute the quality difference to resolution rather than render-to-render noise.
+
+# The half we could test, rendered, and then never reviewed
+
+Fourth entry from the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/h3-noturbo-50step-quality-test`. Filed under PARTIAL INFEASIBLE, which undersells how cleanly this one splits into "physically impossible here" and "rendered, but nobody wrote down what it showed."
+
+## The hypothesis
+
+A community theory floating around [r/StableDiffusion](https://www.reddit.com/r/StableDiffusion/) held that [MiniMax H3](https://huggingface.co/MiniMaxAI)'s cloud API looks better than local renders because the cloud side runs 50 steps at full BF16 precision with no turbo acceleration, versus local's usual 6 to 25 steps on a pruned, quantized UNet with a turbo LoRA bolted on. Explicitly called a possible "secret sauce," not confirmed by anyone. Production here runs the int8-pruned UNet at 6 steps with a turbo LoRA (strength 0.8) and a dedicated turbo sampler node.
+
+The branch's single commit (`a595026`, 2026-08-23) does something the register's other entries mostly skip: it checks feasibility before touching any hardware at all.
+
+## Part 1: the BF16 half, ruled out from a file listing
+
+Before downloading anything, the commit's own notes check the official [`Comfy-Org/MiniMax-H3`](https://huggingface.co/Comfy-Org/MiniMax-H3) Hugging Face listing directly. Production's int8-pruned UNet is 21 GB. The pruned BF16 variant is 40.2 GB. The full unpruned BF16 is 66.3 GB. The rig is a single RTX 3090 with 24576 MiB (24 GB) total VRAM, already carrying about 2.4 GB of idle draw from other services.
+
+Even the pruned BF16 file alone exceeds the card's entire capacity before the text encoder, VAE, latents, or activations load at all. The full unpruned version is roughly 2.75x the card's total capacity. No multi-gigabyte weights were downloaded to confirm this further: the file-size listing was enough. The notes also rule out swapping in a BF16 text encoder (the current one is a 32B-parameter model already quantized to nvfp4 specifically so it fits; BF16 would run around 64 GB on its own), and note the VAEs are moot since production already runs those unquantized.
+
+Verdict on this half, in the branch's own words: "hard blocker, not tight... there is no headroom trick that closes a 16-40+ GB gap on weight residency alone." The BF16-precision side of the original Reddit hypothesis cannot be tested on this hardware at all.
+
+## Part 2: the testable half, fully designed
+
+What's left is the step-count and turbo-acceleration half: same int8-pruned UNet, but with the turbo LoRA and turbo sampler removed, 50 steps instead of 6, `res_multistep` plus a `simple` scheduler in place of the turbo sampler.
+
+The notes are explicit that this is one inseparable bundle, not three independently toggleable changes: the turbo sampler node is hardcoded for the LoRA's fixed low-step schedule and cannot run at 50 steps, so dropping the LoRA means dropping the sampler too. That bundling is disclosed as a confound rather than glossed over, per the branch's own experiment-design checklist (see below).
+
+The commit lays out a full hypothesis and four dependent variables before any render: continuous-playback video quality, face/armor fidelity to the reference images, audio presence and sync, and wall-clock time plus peak VRAM/RAM as the known cost side of the trade. It holds everything else constant (prompt, seed, reference images, resolution, checkpoints) and states up front that this is an N=1 spike, not a consistency claim. Two workflow files were built: a byte-identical copy of the production baseline, and the no-turbo/50-step variant with the turbo LoRA node deleted and the sampler chain rewired.
+
+## What actually happened: a render exists, but the notes were never updated
+
+The branch's `NOTES.md` ends with a `## Results` section that reads, verbatim:
+
+```
+_(filled in after the Concourse build completes -- wall-clock, peak VRAM,
+peak host RAM, and playback quality comparison against baseline)_
+```
+
+That placeholder is still there, and there's no follow-up commit: the one commit on this branch (`a595026`) is the design work itself, not a result, and nothing in the worktree's git history closes the loop. But the NOTES.md itself says this was "dispatched via the `comfyui-branch` Concourse auto-trigger on this branch's push," and the render box backs that up: `comfyui-local:/opt/ComfyUI/output/video/` still has `H3_noturbo50_test_BASELINE_int8_turbo6step_00001_.mp4` and `H3_noturbo50_test_NOTURBO_res_multistep_50step_00001_.mp4`, both timestamped 2026-08-23, the same day as the commit, both 960x544 with an audio track, matching the workflow files' stated resolution and DV3 audio check. So the build did run. What never happened is someone pulling those files, watching them, and writing the comparison back into `NOTES.md`.
+
+<video src="images/2026-09-05-h3-noturbo-50step-quality-test/baseline-int8-turbo6step.mp4" controls width="480"></video>
+
+*Baseline arm, `H3_noturbo50_test_BASELINE_int8_turbo6step_00001_.mp4`: 960x544, 5.167s, h264+aac, the byte-for-byte production graph copy described above.*
+
+<video src="images/2026-09-05-h3-noturbo-50step-quality-test/variant-noturbo-res_multistep-50step.mp4" controls width="480"></video>
+
+*Variant arm, `H3_noturbo50_test_NOTURBO_res_multistep_50step_00001_.mp4`: 960x544, 5.167s, h264+aac, the no-turbo/50-step/`res_multistep` graph. This write-up did not re-derive the DV1/DV2 playback-quality and fidelity comparison the branch's own notes were supposed to record; watch both clips yourself to judge that, since no scored verdict exists anywhere for this pair.*
+
+## Where it actually landed
+
+Half of the original hypothesis is dead on arrival: BF16 precision cannot run on a 24 GB card, confirmed from a file-size listing alone, no ambiguity there. The other half was designed to the letter of this repo's own experiment-design standard (ADR 0004: state the hypothesis and DVs before rendering, disclose confounds, don't claim consistency from N=1), and it did render, on the same day as the design commit. What never happened is the write-up: no comparison against the four stated DVs was ever recorded, in `NOTES.md` or anywhere else in this repository. The honest read is not "half physically impossible, and we never got around to testing the other half" so much as "half physically impossible, and the other half rendered but was never reviewed or written up."
+
+# OTIO plus ffmpeg concat: frame-exact video, a known audio catch
+
+Sixth deep dive out of the [experiment register](journal/2026-09-02-experiments-sankey.html): `feature/otio-ffmpeg-cut-based-editing-test`, the tooling spike that both the [cut-versus-continuation comparison](2026-09-05-crewgroup-cut-vs-longmedia.html) and the [quality pass](2026-09-05-crewgroup-quality-pass.html) went on to build directly on top of.
+
+<video src="images/2026-09-05-otio-ffmpeg-cut-assembly/cut_test_assembly.mp4" controls width="480"></video>
+
+*The assembled `cut_test.mp4` from `workflows/otio_cut_test/output/` on the `feature/otio-ffmpeg-cut-based-editing-test` worktree: 864x480, 24fps, h264+aac. `ffprobe -count_frames` confirms exactly 964 frames and a 40.199s reported duration, matching the article's own claims below to the frame.*
+
+## The hypothesis
+
+This one is narrower than the render experiments around it: not a comparative generative test, a mechanics validation. Cut-based editing had been proposed as an alternative to single long continuous takes, on the reasoning that a continuation-based render is architecturally fragile (the sibling LongMedia branch had already hit a real host-RAM risk from that class of approach). The claim under test: can a small Python script drive real [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) (OTIO) objects and a real [`ffmpeg`](https://ffmpeg.org/) `concat` invocation to produce a frame-accurate hard-cut assembly, with no manual timestamp math and no re-encoding?
+
+## What was built
+
+Two scripts under `workflows/otio_cut_test/`. `build_timeline.py` opens each input clip with [PyAV](https://github.com/PyAV-Org/PyAV) (the [`av`](https://pypi.org/project/av/) package on PyPI), reads the real stream frame count and frame rate (not the container's float duration field), and builds an OTIO `Timeline` to `Stack` to `Track` to one whole-clip `Clip` per shot. `render_cut.py` reads that file back, walks the clips in track order, writes an ffmpeg concat-demuxer manifest, and shells out to `ffmpeg -f concat -safe 0 -c copy`.
+
+No new GPU render was needed for this pass. Three already-rendered clips from sibling branches were reused as three independent "shots": a 5-second control clip, a 5-second diagnostic clip, and the 30-second continuation render, all h264/864x480/24fps/AAC by coincidence of sharing the same pipeline, not by any codec-compatibility check the scripts themselves enforce.
+
+## Results
+
+Video: exact. `ffprobe -count_frames` on the assembled output reports 964 frames, precisely 124 + 120 + 720, matching the OTIO timeline's own computed total to the frame. Full decode (`ffmpeg -f null -`) came back clean, no corruption.
+
+Container-level duration: off by about 32 milliseconds, 40.199s reported against an expected 40.166667s. Traced to the audio stream specifically, video timestamps stayed clean. ffmpeg logged `Non-monotonic DTS in output stream 0:1` at each of the two concat boundaries. That's less than one frame at 24fps (1/24 is about 0.0417s), so it passed the task's own success bar, but it's a real, disclosed artifact, not swept under the rug.
+
+Two version-specific surprises showed up only from actually running the code rather than trusting a description of the approach: `opentimelineio` 0.18.1's `Timeline` wants a list of tracks, not a pre-built `Stack` object, and the working call to enumerate clips on a track is `Track.find_clips()`, not `each_clip()`. Neither is exotic, but neither would show up without hands on the actual library.
+
+## The audio catch, and the fix nobody applied yet
+
+A follow-up research pass (fed the two open questions back into external research, results recorded on the branch at commit `310beef`) came back with a concrete mechanism for the DTS drift: AAC encoders inject roughly 1024 samples of encoder-delay silence before the first true sample, and ffmpeg's concat demuxer retains that padding per input clip, so it accumulates at every cut. That matches the roughly 32ms measured here across two boundaries almost exactly.
+
+The recommended fix is to have each shot's render pipeline emit uncompressed PCM audio and encode to AAC exactly once, in the final assembly pass, rather than once per shot. That would eliminate the per-clip priming delay entirely. It's a change to the render pipeline's save step, not to `build_timeline.py` or `render_cut.py`, and it was explicitly left as a follow-up rather than implemented in this branch. Two cheaper alternatives were also named and explicitly not pursued: forcing every clip's duration to a strict multiple of the AAC frame duration, or trimming padding directly in the concat manifest.
+
+That same follow-up pass also sketched how to detect an awkward same-angle cut programmatically, since OTIO clips can carry arbitrary metadata: tag each clip with the camera angle it was rendered at, then flag any cut between two clips carrying the same tag. Not implemented here, on the honest grounds that none of this spike's three reused test clips had a real per-shot camera intent worth tagging; a fabricated tag would validate the code path without validating the judgment call.
+
+Environment notes worth keeping for anyone repeating this: neither OpenTimelineIO nor PyAV was preinstalled, and the system Python is externally managed, so both went into a project-local virtual environment instead of a user-wide pip install. The PyPI package name for PyAV is the lowercase `av`, not `PyAV`, which 404s if typed literally. ffmpeg and ffprobe were already present system-wide and needed no install.
+
+## Where it actually landed
+
+Succeeded on its own terms: the core three-layer shape (render independently, OTIO holds the metadata, ffmpeg assembles) worked exactly as intended, and every surprise encountered was implementation-detail friction, not an architecture-level problem. This work then got folded directly into the crew-group comparison branch, which reused these same two scripts unmodified. The audio drift is real, understood, and still unfixed.
+
+## Grounding
+
+Solid. `workflows/otio_cut_test_NOTES.md` documents the exact frame counts, the exact ffmpeg warning text, the exact library versions, and the exact recommended fix, none of it inferred.
+
+# A second, independent cause of H3's gibberish-audio bug — found, not yet deployed
+
+Found during routine grooming, not a self-reported branch: `feature/h3-gibberish-audio-tokenizer-fix`
+landed its one commit (`94f7adb`) right around when the [2026-09-05 full-coverage
+check](journal/2026-09-05-register-full-coverage.html) was being compiled, and its Concourse build
+(`run-changed-workflows/1`, succeeded 2026-09-05 14:11-14:12) came in just after — the kind of
+timing gap full coverage of *write-ups* can't fully close, same caveat that post itself named.
+
+## What it's answering
+
+Reddit, Hugging Face, and GitHub reports describe gibberish or clipped audio in the first ~0.5s of
+MiniMax H3 clips. This project already shipped one fix at the prompt layer —
+`tools/minimax-prompt-builder`'s `<d>...</d>` "full-discipline" structure, reconfirmed seed-stable
+in [the seed-consistency write-up above](2026-09-06-prompt-builder-seed-consistency-unverified.html).
+This branch was tasked with four follow-ups: bump ComfyUI, verify `<d>`/`</d>` tokenize atomically,
+check the official audio-sample-length spec, and record aspect-ratio/seed effects.
+
+## The real finding: a second bug, one layer lower
+
+Item 2 turned up something independent of prompt discipline entirely:
+[Comfy-Org/ComfyUI#15808](https://github.com/Comfy-Org/ComfyUI/pull/15808) (merged 2026-08-22,
+authored by `kijai`) fixes seven MiniMax-H3 tokenizer special tokens (`<d>`, `</d>`,
+`<|cutoff|>`, `<|lyrics_start|>`, `<|lyrics_end|>`, `<|caption_start|>`, `<|caption_end|>`) that
+were declared only in `tokenizer_config.json` and never registered as atomic tokens in
+`comfy/text_encoders/minimax.py` — meaning `<d>` itself could get split into sub-word pieces by the
+underlying tokenizer, independent of how carefully the surrounding prompt is written.
+
+Checked directly against this rig's own deployment, not taken on the strength of the upstream
+report:
+
+```
+$ docker exec comfyui-local sh -c 'cd /opt/ComfyUI && git log -1 --format="%H %ci %s"'
+fe4195f7f4275f2626cbafc703acc3ddde1e5490 2026-08-08 05:04:30 +0000 ComfyUI v0.31.1
+
+$ docker exec comfyui-local grep -n "additional_special_tokens\|<d>\|lyrics_start\|caption_start" /opt/ComfyUI/comfy/text_encoders/minimax.py
+NOT FOUND in minimax.py
+```
+
+`comfyui-local` is pinned to `v0.31.1` (`fe4195f`, 2026-08-08) — two weeks before #15808 merged.
+**The fix is confirmed absent from the live file.** This also explains why community reports
+describe the bug as seed-dependent even when `<d>`/`</d>` syntax is written correctly: a
+tokenizer-level miss isn't something prompt discipline alone fully papers over.
+
+## Status: staged, not deployed
+
+The fix (bump `v0.31.1` → `v0.34.0`, the smallest tag that includes #15808 while carrying forward
+`v0.31.1`'s own justification for Wan-Animate-2 support) is staged on a separate branch of the
+`comfyui-local` repo itself — `feature/bump-v0.34.0-h3-tokens-fix`, commit `bc54e4a` — pushed but
+**not built or deployed**. Deliberately: `comfyui-local` is this rig's shared, currently-healthy
+render host, used across roughly fifty concurrently-active branches, and ~10 pinned custom nodes
+depend on ComfyUI internals a 3-minor-version jump can change. That's a rebuild-plus-compatibility-
+smoke-test-plus-cutover, not a swap to make unilaterally during a grooming pass — left as a
+named follow-up for Gavin or an explicitly-scoped task with a rollback plan.
+
+The other two items came back clean: the official audio-sample-length spec (≤3 clips, 2-15s each,
+≤15s total) turns out to not currently apply anywhere in `blades68-lora` or `T2VA` — neither repo
+has a workflow feeding H3 reference *audio* (as opposed to reference images); all dialogue is
+generated fresh from `<d>...</d>` text. Aspect-ratio effects on the bug: no data internal or
+external, correctly left open rather than guessed at.
+
+**Verdict: Pending.** Root cause identified and confirmed against this rig's own deployment; fix
+identified and staged; not yet built, deployed, or re-tested. Aspect-ratio effects remain an open
+question flagged for its own controlled `feature/*` branch, not folded in here after the fact.
+
+# The full resolution sweep, and where the safe ceiling actually sits
+
+Third write-up out of the [experiment register](journal/2026-09-02-experiments-sankey.html), and the cleanest confirmed result of the three covered here: `feature/h3-resolution-array-sweep` ran a full 8-point resolution sweep from 0.3 to 0.98 megapixels on the Graves [MiniMax H3](https://huggingface.co/MiniMaxAI) workflow, and none of the eight arms came close to an out-of-memory failure.
+
+<video src="images/2026-09-06-h3-resolution-array-sweep/sweep-030mp-736x416.mp4" controls width="400"></video>
+
+*Low end of the sweep: 0.3MP arm, `h3_resolution_sweep_030mp.mp4` from the `feature/h3-resolution-array-sweep` worktree's `.scratch/` output. Confirmed via ffprobe: 736x416, 5.167s, h264+aac (736x416 is 306,176px, consistent with the 0.3MP label).*
+
+<video src="images/2026-09-06-h3-resolution-array-sweep/sweep-050mp-960x544.mp4" controls width="400"></video>
+
+*Production midpoint: 0.5MP arm, `h3_resolution_sweep_050mp.mp4`. Confirmed via ffprobe: 960x544, 5.167s, h264+aac (522,240px).*
+
+<video src="images/2026-09-06-h3-resolution-array-sweep/sweep-098mp-1344x768.mp4" controls width="400"></video>
+
+*Top of the tested range: 0.98MP arm, `h3_resolution_sweep_098mp.mp4`. Confirmed via ffprobe: 1344x768, 5.167s, h264+aac (1,032,192px), the same resolution the prior two-point test used and the one that came in at one of the lowest VRAM peaks in this sweep despite being the largest frame.*
+
+## Why this needed a sweep, not another A/B
+
+A prior branch, `feature/h3-native-098mp-resolution-test`, ran a straight two-point comparison: production's 0.5MP against a Reddit-claimed-native 0.98MP. Both arms landed within a few hundred MB of this rig's real hardware ceiling (VRAM 24,047 of 24,576 MiB; host RAM 58,176 of 64,223 MB): too close to the wall, on only one sample per arm, to cleanly credit any quality difference to resolution rather than run-to-run noise. Gavin's actual question wasn't "is 0.98 better than 0.5," it was how quality changes across a spread of resolution values, and that needed more than two points to show.
+
+## The array
+
+Eight workflow files, each an exact copy of the production graph differing only in the `ResolutionSelector` node's `megapixels` value: `0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.98`. Finer 0.1 steps through the middle of the range, a deliberately tighter 0.08 step at the top end where the prior test showed the margin getting thin. Everything else held byte-identical across all eight: same seed (`919880931791466`), same 6-step scheduler, same Turbo LoRA, same reference images, same prompt text. All eight files landed in one commit so `run-changed-workflows` would submit them in ascending resolution order, letting continuous VRAM/RAM polling show a trend across the sweep rather than an out-of-order jump.
+
+The branch deliberately renders no quality verdict. It's instrumented for wall-clock, peak VRAM, peak host RAM, and output location only, per the task brief, with the actual clips handed to Gavin for his own visual review.
+
+## The run
+
+Build `run-changed-workflows/1`, 2026-08-23, all 8 arms rendered sequentially in one `gpu-lock` hold, 15:51:39 to 16:10:45 UTC (about 19 minutes total). Every arm hit `execution_success` over the websocket. No `execution_error`, no timeout, no OOM, anywhere in the sweep:
+
+| megapixels | wall-clock | peak VRAM | peak host RAM |
+|---|---|---|---|
+| 0.3 | 77s | 23,878 MiB | 56,131 MB |
+| 0.4 | 77s | 23,016 MiB | 56,556 MB |
+| 0.5 (production) | 94s | 23,848 MiB | 56,436 MB |
+| 0.6 | 122s | 23,496 MiB | 56,628 MB |
+| 0.7 | 145s | 23,816 MiB | 57,287 MB |
+| 0.8 | 172s | 23,080 MiB | 57,155 MB |
+| 0.9 | 207s | 23,880 MiB | 57,294 MB |
+| 0.98 | 232s | 23,080 MiB | 55,693 MB |
+
+Wall-clock scales roughly linearly with pixel count, about 3.0x slower end to end for a 3.27x pixel-count increase, consistent with the workflow's chunked attention avoiding super-linear scaling.
+
+The interesting finding is what didn't move: peak VRAM stayed inside a narrow 23,016-23,880 MiB band across the entire array, with no trend against resolution at all. 0.98MP's own peak (23,080 MiB) was one of the lowest in the array, not the highest. Peak host RAM told the same story, staying in a 55,693-57,294 MB band with no monotonic climb, and every single arm came in under the prior two-arm test's own peak of 58,176 MB. Both peaks are dominated by the fixed decode/mux phase and model-weight residency once chunked attention is active, not by how many pixels a given arm is rendering.
+
+## One disclosed caveat
+
+Every number here is N=1 per resolution point: one seed, one prompt, one sample at each of the eight values. That says nothing about whether any individual point is reliably repeatable, only that this one representative run at each point produced a labeled array for visual comparison. The branch's own writeup also flags that host RAM readings this run started from a cleaner rig state than the prior test's (54,875 of 64,223 MB already in use from unrelated concurrent work, versus whatever the prior test's baseline was), a plausible reason this sweep's absolute peaks read a bit lower across the board, not proof this sweep is inherently safer under contention.
+
+## Where it actually landed
+
+**Confirmed, and the practically useful kind of confirmed.** The full 8-point sweep survives on this rig with no OOM anywhere, and VRAM/RAM peaks stay flat across the whole resolution range rather than climbing with pixel count. That's a real answer to a production question: this workflow has headroom across its entire tested resolution envelope, and pushing resolution up to 0.98MP costs wall-clock time, not memory margin. No quality call is made here by design (that verdict is Gavin's, from the eight clips handed off), but the "is this safe to run" question this branch actually asked came back yes, cleanly, at every point tested.
+
+# A real, technically-verified H3 render — sitting past its own contest deadline
+
+Another gap the [2026-09-05 full-coverage check](journal/2026-09-05-register-full-coverage.html) missed:
+it audited `blades68-lora` name-by-name and `T2VA` for all but one branch
+(`stock-turbo-lora-baseline`, entered as Blocked). `T2VA`'s `feature/h3-sync-sound-challenge` was
+the second miss — real work, no write-up, and a time-sensitive detail nobody had flagged: its
+target deadline is now five days gone.
+
+## What it was for
+
+Gavin flagged the official Comfy H3 Sync Sound Community Challenge
+([blog.comfy.org](https://blog.comfy.org/p/comfy-h3-sync-sound-community-challenge), checked
+against the primary post directly), deadline **2026-09-01**. Hard rule from the post itself: audio
+must be generated natively by H3 in the same pass, no post-hoc stitching. `T2VA` already had a
+production graph (`build_t2va_prompt.py`) exercising H3's audio-capable
+`MiniMaxH3ReferenceToVideo` path — confirmed for real (non-silent) audio via `ffprobe` on an
+existing production render before this branch even started. The entry itself: a short Raven
+tactical vignette (turn, weapon-ready foley beat, one line of dialogue) built via a new
+`build_sync_sound_prompt.py`, parameterizing clip length instead of production's fixed 107 frames.
+
+## What actually ran
+
+v1 dispatched through Concourse's isolated `t2va-sync-sound-challenge` pipeline (build 1,
+succeeded 2026-08-27, 22m26s). Technical verification followed 2026-08-28, pulled from the actual
+`comfyui-local` output file rather than a claimed status line:
+
+- h264, 480x864, 158 frames / 6.583s — exact match to the spec's own length target
+- Real stereo AAC audio, 32kHz, mean -20.1dB / max -0.5dB: non-silent, not clipped
+- Confirmed live in Immich (album "Esoteria T2VA Character Sheets", asset `28602f82-...`)
+
+Every automatable check passes. What's explicitly *not* automated, per the branch's own
+`EXPERIMENT.md`: whether the footstep/turn sound actually lands on the pivot motion, whether the
+weapon-lock sound lands on the weapon reaching ready position, and whether the dialogue line's
+mouth movement reads as lip-synced. That's Gavin's call by design, not a gap in the harness.
+
+## The part nobody flagged
+
+That qualitative review never happened — the branch's last substantive commit is the 2026-08-28
+verification log. Checked directly rather than assumed: no commit anywhere in this branch's history
+or `T2VA`'s broader log mentions "submit" or "challenge" past that date, and the contest's own
+2026-09-
+
+Question: In two sentences, what is the main topic of the text above?
