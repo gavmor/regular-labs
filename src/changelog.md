@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-23
+
+- [chonk.cpp decodes Qwen3-Next-80B-A3B 1–3% faster than stock llama.cpp on one RTX 3090; Ollama's decode is unmeasured](2026-12-23-qwen3-next-chonk-vs-llamacpp.html) — on one 48.5 GB GGUF read from a single copy, chonk.cpp decodes 1.4–2.8% faster than stock with level prefill (about 1,500–1,780 tok/s), prefetch adds nothing, and Ollama prefills 4.4× slower but generates one token per request.
+
 ## 2026-12-21
 
 - [chonk.cpp decodes a 95B MoE 1.6–2.0× faster than llama.cpp on one RTX 3090, but not at the claimed speeds](2026-12-21-chonk-95b-3090-decode-prefill.html) — on NemoChonk-Nano-95B-A7B with identical flags and MTP-2, chonk.cpp decodes at 57–67 tok/s against 32–35 for llama.cpp (1.6–2.0×) and prefills at ~1,000 against ~900 tok/s (1.1×) at 4K–31K tokens; the author's 79 tok/s decode and 1,625 tok/s prefill at 32K are not reproduced, and repeated-structure prompts do not favour chonk. Repeatability floor 6.6% decode, 0.8% prefill.

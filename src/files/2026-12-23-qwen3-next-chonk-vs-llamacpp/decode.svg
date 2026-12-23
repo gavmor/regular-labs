@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" font-family="sans-serif" font-size="12">
+<rect width="980" height="420" fill="white"/>
+<text x="70" y="22" font-size="14" font-weight="bold">Decode tok/s at 32K context, Qwen3-Next-80B-A3B Q4_K_M, one RTX 3090 (both loads plotted)</text>
+<line x1="70" y1="360.0" x2="960" y2="360.0" stroke="#e5e7eb"/>
+<text x="62" y="364.0" text-anchor="end">0</text>
+<line x1="70" y1="310.8" x2="960" y2="310.8" stroke="#e5e7eb"/>
+<text x="62" y="314.8" text-anchor="end">20</text>
+<line x1="70" y1="261.5" x2="960" y2="261.5" stroke="#e5e7eb"/>
+<text x="62" y="265.5" text-anchor="end">40</text>
+<line x1="70" y1="212.3" x2="960" y2="212.3" stroke="#e5e7eb"/>
+<text x="62" y="216.3" text-anchor="end">60</text>
+<line x1="70" y1="163.1" x2="960" y2="163.1" stroke="#e5e7eb"/>
+<text x="62" y="167.1" text-anchor="end">80</text>
+<line x1="70" y1="113.8" x2="960" y2="113.8" stroke="#e5e7eb"/>
+<text x="62" y="117.8" text-anchor="end">100</text>
+<line x1="70" y1="64.6" x2="960" y2="64.6" stroke="#e5e7eb"/>
+<text x="62" y="68.6" text-anchor="end">120</text>
+<rect x="91.4" y="75.3" width="39.2" height="284.7" fill="#6b7280" opacity="0.85"/>
+<text x="110.9" y="69.3" text-anchor="middle">115.7</text>
+<circle cx="103.1" cy="76.2" r="3" fill="black"/>
+<circle cx="118.8" cy="74.3" r="3" fill="black"/>
+<rect x="136.5" y="68.1" width="39.2" height="291.9" fill="#2563eb" opacity="0.85"/>
+<text x="156.1" y="62.1" text-anchor="middle">118.6</text>
+<circle cx="148.3" cy="68.2" r="3" fill="black"/>
+<circle cx="163.9" cy="68.1" r="3" fill="black"/>
+<rect x="181.7" y="70.2" width="39.2" height="289.8" fill="#d97706" opacity="0.85"/>
+<text x="201.3" y="64.2" text-anchor="middle">117.8</text>
+<circle cx="193.4" cy="71.2" r="3" fill="black"/>
+<circle cx="209.1" cy="69.0" r="3" fill="black"/>
+<text x="150.1" y="378" text-anchor="middle">P1-diverse-4k</text>
+<rect x="269.4" y="97.2" width="39.2" height="262.8" fill="#6b7280" opacity="0.85"/>
+<text x="288.9" y="91.2" text-anchor="middle">106.8</text>
+<circle cx="281.1" cy="96.8" r="3" fill="black"/>
+<circle cx="296.8" cy="97.6" r="3" fill="black"/>
+<rect x="314.5" y="89.7" width="39.2" height="270.3" fill="#2563eb" opacity="0.85"/>
+<text x="334.1" y="83.7" text-anchor="middle">109.8</text>
+<circle cx="326.3" cy="89.0" r="3" fill="black"/>
+<circle cx="341.9" cy="90.4" r="3" fill="black"/>
+<rect x="359.7" y="92.6" width="39.2" height="267.4" fill="#d97706" opacity="0.85"/>
+<text x="379.3" y="86.6" text-anchor="middle">108.6</text>
+<circle cx="371.4" cy="94.6" r="3" fill="black"/>
+<circle cx="387.1" cy="90.6" r="3" fill="black"/>
+<text x="328.1" y="378" text-anchor="middle">P3-diverse-14k</text>
+<rect x="447.4" y="164.0" width="39.2" height="196.0" fill="#6b7280" opacity="0.85"/>
+<text x="466.9" y="158.0" text-anchor="middle">79.6</text>
+<circle cx="459.1" cy="164.4" r="3" fill="black"/>
+<circle cx="474.8" cy="163.5" r="3" fill="black"/>
+<rect x="492.5" y="160.4" width="39.2" height="199.6" fill="#2563eb" opacity="0.85"/>
+<text x="512.1" y="154.4" text-anchor="middle">81.1</text>
+<circle cx="504.3" cy="160.3" r="3" fill="black"/>
+<circle cx="519.9" cy="160.4" r="3" fill="black"/>
+<rect x="537.7" y="157.6" width="39.2" height="202.4" fill="#d97706" opacity="0.85"/>
+<text x="557.3" y="151.6" text-anchor="middle">82.2</text>
+<circle cx="549.4" cy="157.6" r="3" fill="black"/>
+<circle cx="565.1" cy="157.7" r="3" fill="black"/>
+<text x="506.1" y="378" text-anchor="middle">P2-repeated-14k</text>
+<rect x="625.4" y="149.9" width="39.2" height="210.1" fill="#6b7280" opacity="0.85"/>
+<text x="644.9" y="143.9" text-anchor="middle">85.3</text>
+<circle cx="637.1" cy="151.2" r="3" fill="black"/>
+<circle cx="652.8" cy="148.7" r="3" fill="black"/>
+<rect x="670.5" y="146.2" width="39.2" height="213.8" fill="#2563eb" opacity="0.85"/>
+<text x="690.1" y="140.2" text-anchor="middle">86.8</text>
+<circle cx="682.3" cy="145.7" r="3" fill="black"/>
+<circle cx="697.9" cy="146.7" r="3" fill="black"/>
+<rect x="715.7" y="143.4" width="39.2" height="216.6" fill="#d97706" opacity="0.85"/>
+<text x="735.3" y="137.4" text-anchor="middle">88.0</text>
+<circle cx="727.4" cy="142.2" r="3" fill="black"/>
+<circle cx="743.1" cy="144.5" r="3" fill="black"/>
+<text x="684.1" y="378" text-anchor="middle">P3L-diverse-31k</text>
+<rect x="803.4" y="175.0" width="39.2" height="185.0" fill="#6b7280" opacity="0.85"/>
+<text x="822.9" y="169.0" text-anchor="middle">75.1</text>
+<circle cx="815.1" cy="175.0" r="3" fill="black"/>
+<circle cx="830.8" cy="175.1" r="3" fill="black"/>
+<rect x="848.5" y="172.4" width="39.2" height="187.6" fill="#2563eb" opacity="0.85"/>
+<text x="868.1" y="166.4" text-anchor="middle">76.2</text>
+<circle cx="860.3" cy="172.3" r="3" fill="black"/>
+<circle cx="875.9" cy="172.5" r="3" fill="black"/>
+<rect x="893.7" y="170.1" width="39.2" height="189.9" fill="#d97706" opacity="0.85"/>
+<text x="913.3" y="164.1" text-anchor="middle">77.1</text>
+<circle cx="905.4" cy="170.6" r="3" fill="black"/>
+<circle cx="921.1" cy="169.6" r="3" fill="black"/>
+<text x="862.1" y="378" text-anchor="middle">P2L-repeated-31k</text>
+<rect x="70" y="396" width="12" height="12" fill="#6b7280"/>
+<text x="88" y="406">stock</text>
+<rect x="220" y="396" width="12" height="12" fill="#2563eb"/>
+<text x="238" y="406">chonk</text>
+<rect x="370" y="396" width="12" height="12" fill="#d97706"/>
+<text x="388" y="406">chonk-prefetch</text>
+</svg>
