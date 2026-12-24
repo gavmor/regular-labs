@@ -40,6 +40,10 @@ Prefill ratios to stock: chonk 0.984–1.037; Ollama 0.995 at 4K, 0.76–0.86 at
 
 ![Decode tok/s per prompt for stock, chonk and ollama; both loads of each arm are plotted as dots.](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/decode.svg)
 
+The same decode speeds beside the two earlier chonk runs, as a treemap. Within each model's box, tile area is proportional to decode tok/s, and the × on each tile is speed relative to stock llama.cpp on that model. Box sizes across models are only approximate, because each box carries a fixed-height header. The hatched tiles are the chonk author's own claim (108 against 28 tok/s on NemoChonk 95B), not a measurement from this rig. Ollama on Qwen3-Next is absent because it produced no valid decode rate.
+
+![Treemap of decode tok/s at 32K context for NemoChonk 95B (measured and claimed), Qwen3-Next 80B and Qwen4 35B, by engine. chonk is 1.74× stock on NemoChonk, 1.02–1.03× on Qwen3-Next and 1.04× on Qwen4; Ollama is 0.73× on Qwen4.](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/treemap_speed.png)
+
 ## What the numbers say
 
 chonk is faster than stock at decode in all five cells, by 2.5–4.5%, and level at prefill. The gap is more than a point above the floor in the three diverse-prompt cells and within a point of it in the two repeated-structure cells (2.9% against a 2.4% stock gap; 2.5% against a 1.6% chonk gap). It is far below the 1.10× that would justify a different engine on its own.
@@ -48,7 +52,17 @@ Against Ollama the effect is large. Stock decodes 1.28–1.46× faster and chonk
 
 For this model on this card, the pivot that matters is from Ollama to any llama.cpp build with expert caching. Choosing chonk over stock adds 2.5–4.5% decode and nothing at prefill. Stock llama.cpp with the launcher's flags already decodes at 108–115 tok/s.
 
+**Speed × intelligence.** To put the models on one axis, multiply decode speed by the Artificial Analysis Intelligence Index v5.0.2, which lists both in one table: NemoChonk 95B (listed as Mistral 5 Nano Preview, max effort) 35.7, Qwen4 35B-A3B (xhigh effort) 24.7. NemoChonk is 1.45× higher on the index, mostly on agentic and coding items; on GPQA Diamond the gap is about 92 against 87–88. Qwen4 decodes faster by more than that:
+
+- stock llama.cpp: NemoChonk 35.7 × 34.0 = 1,214; Qwen4 24.7 × 111.6 = 2,757 (Qwen4 2.3× ahead)
+- chonk: NemoChonk 35.7 × 59.2 = 2,113; Qwen4 24.7 × 116.0 = 2,865 (Qwen4 1.36× ahead)
+- Qwen4 on Ollama: 24.7 × 81.6 = 2,016, about level with NemoChonk on chonk
+
+chonk narrows the gap because it speeds NemoChonk up 1.74× and Qwen4 up 1.04×. The product ranks the pairings; it is not a unit with meaning.
+
 ## What this does not settle
+
+- **Intelligence per second.** The index scores are third-party figures quoted from a Hugging Face model card, measured at max or xhigh reasoning effort on full-precision weights, not in this harness on the quantized files run here. Tokens per second does not measure time to an answer, because long reasoning traces change how many tokens an answer takes. Answers per second needs tokens per answer, which was not measured.
 
 - **Quality.** Ollama's output at temperature 0 is not compared with the others. Equal text between chonk and stock says nothing about Ollama.
 - **Ollama configuration.** The daemon is version 0.40.21 with the lab's environment (flash attention, `q8_0` KV). A newer Ollama build or a different KV type could narrow the gap; neither was tried.
@@ -67,6 +81,7 @@ For this model on this card, the pivot that matters is from Ollama to any llama.
 
 - [summarize_ab.py](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/summarize_ab.py) and [make_ab_figure.py](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/make_ab_figure.py): table and figure from `bench.json`
 - [summary.json](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/summary.json), [decode.svg](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/decode.svg)
+- [treemap_speed.png](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/treemap_speed.png), drawn by [treemap_speed.py](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/treemap_speed.py) from [absolute.json](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/absolute.json), which [build_viz_data.py](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/build_viz_data.py) builds from this run, the Qwen3-Next run and the NemoChonk run (paths are the lab's checkout; the NemoChonk and Qwen3-Next inputs are in those reports' files); [relative.json](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/relative.json) holds the per-prompt ratios
 - [bench.json](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/data/bench.json), [samples.jsonl.gz](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/data/samples.jsonl.gz), [task-env.txt](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/data/task-env.txt)
 - [qwen3next-engine-ab-pipeline.yml](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/qwen3next-engine-ab-pipeline.yml) with [vars.yml](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/vars.yml) and [vars-qwen4.yml](files/2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama/vars-qwen4.yml): a Concourse pipeline that needs the lab's gpu-lock pool, S3 and the models mount. The file name is historical; it is model-generic.
 - Code and prompts: branch `exp/qwen3next-engine-ab` in `genops-pipelines`.

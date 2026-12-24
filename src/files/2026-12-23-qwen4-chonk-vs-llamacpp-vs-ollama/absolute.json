@@ -1,0 +1,50 @@
+[
+ {
+  "model": "NemoChonk 95B (53 GB)",
+  "engine": "stock",
+  "decode": 34.0,
+  "prefill": 927
+ },
+ {
+  "model": "NemoChonk 95B (53 GB)",
+  "engine": "chonk",
+  "decode": 59.2,
+  "prefill": 1028
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "stock",
+  "decode": 85.3,
+  "prefill": 1562
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk",
+  "decode": 86.9,
+  "prefill": 1566
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk-prefetch",
+  "decode": 88.0,
+  "prefill": 1572
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "stock",
+  "decode": 111.6,
+  "prefill": 3044
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "chonk",
+  "decode": 116.0,
+  "prefill": 3007
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "ollama",
+  "decode": 81.6,
+  "prefill": 2270
+ }
+]

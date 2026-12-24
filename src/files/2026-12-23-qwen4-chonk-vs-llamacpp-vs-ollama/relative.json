@@ -1,0 +1,184 @@
+[
+ {
+  "model": "NemoChonk 95B (53 GB)",
+  "engine": "chonk",
+  "prompt": "P1-diverse-4k",
+  "decode_vs_stock": 1.614,
+  "prefill_vs_stock": 1.111
+ },
+ {
+  "model": "NemoChonk 95B (53 GB)",
+  "engine": "chonk",
+  "prompt": "P2-repeated-14k",
+  "decode_vs_stock": 1.714,
+  "prefill_vs_stock": 1.114
+ },
+ {
+  "model": "NemoChonk 95B (53 GB)",
+  "engine": "chonk",
+  "prompt": "P2L-repeated-31k",
+  "decode_vs_stock": 1.689,
+  "prefill_vs_stock": 1.121
+ },
+ {
+  "model": "NemoChonk 95B (53 GB)",
+  "engine": "chonk",
+  "prompt": "P3-diverse-14k",
+  "decode_vs_stock": 1.912,
+  "prefill_vs_stock": 1.098
+ },
+ {
+  "model": "NemoChonk 95B (53 GB)",
+  "engine": "chonk",
+  "prompt": "P3L-diverse-31k",
+  "decode_vs_stock": 1.916,
+  "prefill_vs_stock": 1.109
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk",
+  "prompt": "P1-diverse-4k",
+  "decode_vs_stock": 1.025,
+  "prefill_vs_stock": 1.005
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk",
+  "prompt": "P3-diverse-14k",
+  "decode_vs_stock": 1.028,
+  "prefill_vs_stock": 1.009
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk",
+  "prompt": "P2-repeated-14k",
+  "decode_vs_stock": 1.019,
+  "prefill_vs_stock": 0.999
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk",
+  "prompt": "P3L-diverse-31k",
+  "decode_vs_stock": 1.019,
+  "prefill_vs_stock": 1.003
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk",
+  "prompt": "P2L-repeated-31k",
+  "decode_vs_stock": 1.015,
+  "prefill_vs_stock": 0.996
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk-prefetch",
+  "prompt": "P1-diverse-4k",
+  "decode_vs_stock": 1.018,
+  "prefill_vs_stock": 1.001
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk-prefetch",
+  "prompt": "P3-diverse-14k",
+  "decode_vs_stock": 1.017,
+  "prefill_vs_stock": 1.004
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk-prefetch",
+  "prompt": "P2-repeated-14k",
+  "decode_vs_stock": 1.033,
+  "prefill_vs_stock": 0.997
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk-prefetch",
+  "prompt": "P3L-diverse-31k",
+  "decode_vs_stock": 1.032,
+  "prefill_vs_stock": 1.006
+ },
+ {
+  "model": "Qwen3-Next 80B (49 GB)",
+  "engine": "chonk-prefetch",
+  "prompt": "P2L-repeated-31k",
+  "decode_vs_stock": 1.027,
+  "prefill_vs_stock": 0.996
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "chonk",
+  "prompt": "P1-diverse-4k",
+  "decode_vs_stock": 1.045,
+  "prefill_vs_stock": 1.037
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "chonk",
+  "prompt": "P3-diverse-14k",
+  "decode_vs_stock": 1.039,
+  "prefill_vs_stock": 1.003
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "chonk",
+  "prompt": "P2-repeated-14k",
+  "decode_vs_stock": 1.029,
+  "prefill_vs_stock": 0.993
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "chonk",
+  "prompt": "P3L-diverse-31k",
+  "decode_vs_stock": 1.044,
+  "prefill_vs_stock": 0.988
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "chonk",
+  "prompt": "P2L-repeated-31k",
+  "decode_vs_stock": 1.025,
+  "prefill_vs_stock": 0.984
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "ollama",
+  "prompt": "P1-diverse-4k",
+  "decode_vs_stock": 0.716,
+  "prefill_vs_stock": 0.995
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "ollama",
+  "prompt": "P3-diverse-14k",
+  "decode_vs_stock": 0.783,
+  "prefill_vs_stock": 0.858
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "ollama",
+  "prompt": "P2-repeated-14k",
+  "decode_vs_stock": 0.717,
+  "prefill_vs_stock": 0.762
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "ollama",
+  "prompt": "P3L-diverse-31k",
+  "decode_vs_stock": 0.684,
+  "prefill_vs_stock": 0.71
+ },
+ {
+  "model": "Qwen4 35B (36 GB)",
+  "engine": "ollama",
+  "prompt": "P2L-repeated-31k",
+  "decode_vs_stock": 0.691,
+  "prefill_vs_stock": 0.664
+ },
+ {
+  "model": "NemoChonk 95B (53 GB), author's claim",
+  "engine": "chonk (claimed)",
+  "prompt": "claim",
+  "decode_vs_stock": 3.854,
+  "prefill_vs_stock": null
+ }
+]
