@@ -1,0 +1,11 @@
+# Qwen4-35B-A3B: does per-layer-embedding offload and built-in MTP raise stock llama.cpp decode? See ../PREREGISTRATION-qwen4-mtp.md.
+# Load AFTER ci/vars.yml:
+#   fly -t lab set-pipeline -p qwen4-mtp-ab -c concourse/qwen3next-engine-ab-pipeline.yml \
+#     -l concourse/vars.default.yml -l concourse/.secrets/vars.yml \
+#     -l experiments/qwen3next-engine-ab/ci/vars.yml -l experiments/qwen3next-engine-ab/ci/vars-qwen4-mtp.yml \
+#     --non-interactive
+ab_prefix: qwen4-mtp-ab
+target_sha256: daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5
+target_bytes: "36078191648"
+ollama_model: "qwen4:latest"
+schedule: "stock:32768,stock-ple:32768,stock-ple-mtp:32768,stock-ple-mtp:32768,stock-ple:32768,stock:32768"

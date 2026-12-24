@@ -1,0 +1,219 @@
+{
+ "arms": [
+  "stock",
+  "stock-ple",
+  "stock-ple-mtp"
+ ],
+ "rows": [
+  {
+   "prompt": "P1-diverse-4k",
+   "arms": {
+    "stock": {
+     "decode_loads": [
+      115.2,
+      113.9
+     ],
+     "decode": 114.5,
+     "prefill": 2148,
+     "floor_pct": 1.2,
+     "predicted_n_max": 128,
+     "distinct_texts": 1
+    },
+    "stock-ple": {
+     "decode_loads": [
+      114.2,
+      114.2
+     ],
+     "decode": 114.2,
+     "prefill": 2126,
+     "floor_pct": 0.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 0.997,
+     "prefill_vs_stock": 0.99
+    },
+    "stock-ple-mtp": {
+     "decode_loads": [
+      108.0,
+      109.7
+     ],
+     "decode": 108.9,
+     "prefill": 1969,
+     "floor_pct": 1.6,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 0.951,
+     "prefill_vs_stock": 0.917
+    }
+   }
+  },
+  {
+   "prompt": "P3-diverse-14k",
+   "arms": {
+    "stock": {
+     "decode_loads": [
+      110.9,
+      112.2
+     ],
+     "decode": 111.5,
+     "prefill": 2641,
+     "floor_pct": 1.2,
+     "predicted_n_max": 128,
+     "distinct_texts": 1
+    },
+    "stock-ple": {
+     "decode_loads": [
+      111.9,
+      111.9
+     ],
+     "decode": 111.9,
+     "prefill": 2673,
+     "floor_pct": 0.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 1.004,
+     "prefill_vs_stock": 1.012
+    },
+    "stock-ple-mtp": {
+     "decode_loads": [
+      103.4,
+      110.1
+     ],
+     "decode": 106.8,
+     "prefill": 2420,
+     "floor_pct": 6.4,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 0.958,
+     "prefill_vs_stock": 0.916
+    }
+   }
+  },
+  {
+   "prompt": "P2-repeated-14k",
+   "arms": {
+    "stock": {
+     "decode_loads": [
+      114.1,
+      114.0
+     ],
+     "decode": 114.0,
+     "prefill": 3124,
+     "floor_pct": 0.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 1
+    },
+    "stock-ple": {
+     "decode_loads": [
+      114.4,
+      112.0
+     ],
+     "decode": 113.2,
+     "prefill": 3125,
+     "floor_pct": 2.1,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 0.993,
+     "prefill_vs_stock": 1.0
+    },
+    "stock-ple-mtp": {
+     "decode_loads": [
+      110.5,
+      110.2
+     ],
+     "decode": 110.3,
+     "prefill": 2821,
+     "floor_pct": 0.2,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 0.968,
+     "prefill_vs_stock": 0.903
+    }
+   }
+  },
+  {
+   "prompt": "P3L-diverse-31k",
+   "arms": {
+    "stock": {
+     "decode_loads": [
+      107.8,
+      109.3
+     ],
+     "decode": 108.6,
+     "prefill": 3066,
+     "floor_pct": 1.4,
+     "predicted_n_max": 128,
+     "distinct_texts": 1
+    },
+    "stock-ple": {
+     "decode_loads": [
+      110.0,
+      107.5
+     ],
+     "decode": 108.7,
+     "prefill": 3084,
+     "floor_pct": 2.2,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 1.001,
+     "prefill_vs_stock": 1.006
+    },
+    "stock-ple-mtp": {
+     "decode_loads": [
+      105.1,
+      105.0
+     ],
+     "decode": 105.0,
+     "prefill": 2770,
+     "floor_pct": 0.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 0.967,
+     "prefill_vs_stock": 0.903
+    }
+   }
+  },
+  {
+   "prompt": "P2L-repeated-31k",
+   "arms": {
+    "stock": {
+     "decode_loads": [
+      110.7,
+      109.4
+     ],
+     "decode": 110.1,
+     "prefill": 3394,
+     "floor_pct": 1.2,
+     "predicted_n_max": 128,
+     "distinct_texts": 1
+    },
+    "stock-ple": {
+     "decode_loads": [
+      111.4,
+      110.6
+     ],
+     "decode": 111.0,
+     "prefill": 3412,
+     "floor_pct": 0.7,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 1.008,
+     "prefill_vs_stock": 1.005
+    },
+    "stock-ple-mtp": {
+     "decode_loads": [
+      106.2,
+      108.2
+     ],
+     "decode": 107.2,
+     "prefill": 3053,
+     "floor_pct": 2.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 1,
+     "decode_vs_stock": 0.974,
+     "prefill_vs_stock": 0.9
+    }
+   }
+  }
+ ]
+}

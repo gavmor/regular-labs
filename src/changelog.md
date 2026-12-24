@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-24
+
+- [Offloading Qwen4's embeddings and enabling its built-in MTP does not speed up stock llama.cpp on one RTX 3090; MTP slows it by 3–5%](2026-12-24-qwen4-ple-mtp-stock-llamacpp.html) — `-ot per_layer_token_embd=CPU` changes decode by under 1%; the built-in MTP layer lowers decode 2.6–4.9% and prefill 8–10%; a commenter's 160 tok/s is not reproduced.
+
 ## 2026-12-23
 
 - [chonk.cpp decodes Qwen4-35B-A3B 2.5–4.5% faster than stock llama.cpp and 1.3–1.5× faster than Ollama on one RTX 3090](2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama.html) — on one 36 GB GGUF read from a single copy, chonk.cpp decodes 2.5–4.5% faster than stock with level prefill; Ollama decodes 0.68–0.78× stock and prefills level at 4K but 0.66–0.71× at 31K.
