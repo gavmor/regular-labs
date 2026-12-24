@@ -1,0 +1,14 @@
+# Vars for concourse/qwen3next-engine-ab-pipeline.yml.
+# Load alongside concourse/vars.default.yml and concourse/.secrets/vars.yml:
+#   fly -t lab set-pipeline -p qwen3next-engine-ab \
+#     -c concourse/qwen3next-engine-ab-pipeline.yml \
+#     -l concourse/vars.default.yml -l concourse/.secrets/vars.yml \
+#     -l experiments/qwen3next-engine-ab/ci/vars.yml --non-interactive
+qwen3next_branch: exp/qwen3next-engine-ab
+# Image carrying /opt/chonk (launcher + chonk build) and /opt/stock (llama.cpp 80ca635e).
+qwen3next_image_digest: "sha256:6548bb0c203fbb0720c80dd9dbb21225741c27a8a1495623ca607b07e929fa17"
+ab_prefix: qwen3next-ab
+target_sha256: f73551b55e3796526c37772c96227151fa11af328802b8f9865d635104e280fd
+target_bytes: "48506100512"
+ollama_model: "hf.co/unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF:Q4_K_M"
+schedule: "chonk:32768,chonk-prefetch:32768,stock:32768,ollama:32768,ollama:32768,stock:32768,chonk-prefetch:32768,chonk:32768"

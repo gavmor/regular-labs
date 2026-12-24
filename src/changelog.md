@@ -13,6 +13,8 @@ Updates to labs write-ups, in reverse chronological order.
 
 ## 2026-12-23
 
+- [chonk.cpp decodes Qwen4-35B-A3B 2.5–4.5% faster than stock llama.cpp and 1.3–1.5× faster than Ollama on one RTX 3090](2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama.html) — on one 36 GB GGUF read from a single copy, chonk.cpp decodes 2.5–4.5% faster than stock with level prefill; Ollama decodes 0.68–0.78× stock and prefills level at 4K but 0.66–0.71× at 31K.
+
 - [chonk.cpp decodes Qwen3-Next-80B-A3B 1–3% faster than stock llama.cpp on one RTX 3090; Ollama's decode is unmeasured](2026-12-23-qwen3-next-chonk-vs-llamacpp.html) — on one 48.5 GB GGUF read from a single copy, chonk.cpp decodes 1.4–2.8% faster than stock with level prefill (about 1,500–1,780 tok/s), prefetch adds nothing, and Ollama prefills 4.4× slower but generates one token per request.
 
 ## 2026-12-21

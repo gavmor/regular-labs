@@ -1,0 +1,151 @@
+# Engine A/B on one GGUF through the Concourse GPU lock: chonk.cpp, chonk.cpp + prefetch,
+# stock llama.cpp (--moe-cache-fit), and the shared Ollama daemon.
+#
+# No weight staging: the GGUF is Ollama's own blob, mounted read-only into GPU tasks at
+# /ollama (concourse/oci-hooks/). One job: acquire gpu-lock -> bench -> ensure: release the
+# lock FIRST, then package, put to S3, verify the read-back. ensure is strictly sequential.
+#
+# Deploy:
+#   fly -t lab set-pipeline -p qwen3next-engine-ab \
+#     -c concourse/qwen3next-engine-ab-pipeline.yml \
+#     -l concourse/vars.default.yml -l concourse/.secrets/vars.yml \
+#     -l experiments/qwen3next-engine-ab/ci/vars.yml --non-interactive
+#   fly -t lab unpause-pipeline -p qwen3next-engine-ab
+#   fly -t lab trigger-job -j qwen3next-engine-ab/engine-ab -w
+resources:
+  - name: repo
+    type: git
+    icon: source-repository
+    source:
+      uri: git@github.com:gavmor/genops-pipeline.git
+      branch: ((qwen3next_branch))
+      private_key: ((workflow_repo_private_key))
+
+  - name: gpu-lock
+    type: pool
+    icon: lock
+    source:
+      uri: git@github.com:gavmor/concourse-locks.git
+      branch: main
+      pool: gpu
+      private_key: ((gpu_lock_repo_private_key))
+
+  - name: ab-artifacts
+    type: s3
+    icon: archive-outline
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((minio_bucket))
+      regexp: ((ab_prefix))/((ab_prefix))-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+
+jobs:
+  - name: engine-ab
+    plan:
+      - get: repo
+        trigger: false
+
+      - put: gpu-lock
+        params: { acquire: true }
+
+      - do:
+          - task: bench
+            timeout: 150m
+            params:
+              NVIDIA_VISIBLE_DEVICES: all
+              NVIDIA_DRIVER_CAPABILITIES: all
+              CHONK_ENFORCE_RAM_CHECK: "1"
+              # unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF @ 6688872b, Q4_K_M; blob digest == file sha256
+              TARGET_SHA256: ((target_sha256))
+              TARGET_BYTES: ((target_bytes))
+              OLLAMA_MODEL: ((ollama_model))
+              OLLAMA_URL: "http://192.168.16.1:11434"
+              SCHEDULE: ((schedule))
+              REPS: "3"
+              N_PREDICT: "128"
+              SAMPLE_INTERVAL_S: "0.5"
+              MEM_AVAILABLE_FLOOR_BYTES: "6442450944"
+              SWAP_FREE_FLOOR_BYTES: "4294967296"
+              SWAP_RATE_LIMIT_BPS: "67108864"
+              SWAP_RATE_EXEMPT_LOAD: "1"
+              SWAP_RATE_WINDOW_S: "10"
+              SWAP_OUT_DELTA_LIMIT_BYTES: "4294967296"
+              SWAP_IN_DELTA_LIMIT_BYTES: "2147483648"
+              PSI_SOME_LIMIT: "70"
+              PSI_CONSECUTIVE: "3"
+              LOAD_TIMEOUT_S: "900"
+              REQUEST_TIMEOUT_S: "600"
+              COOLDOWN_TIMEOUT_S: "180"
+              MIN_FREE_VRAM_MIB: "20000"
+              OUT_NAME: smoke-out
+            config:
+              platform: linux
+              image_resource:
+                type: registry-image
+                source:
+                  repository: ((lab_registry))/chonk-95b
+                  insecure: true
+                version:
+                  digest: ((qwen3next_image_digest))
+              inputs:
+                - name: repo
+              outputs:
+                - name: smoke-out
+              run:
+                path: bash
+                args:
+                  - repo/experiments/qwen3next-engine-ab/ci/run_ab.sh
+        ensure:
+          # Sequential only. Lock release first; cleanup/egress after.
+          do:
+            - put: gpu-lock
+              params: { release: gpu-lock }
+
+            - task: package
+              timeout: 10m
+              params:
+                OUT_NAME_PREFIX: ((ab_prefix))
+              config:
+                platform: linux
+                image_resource:
+                  type: registry-image
+                  source:
+                    repository: ubuntu
+                    tag: "24.04"
+                inputs:
+                  - name: repo
+                  - name: smoke-out
+                outputs:
+                  - name: bundle
+                run:
+                  path: bash
+                  args:
+                    - repo/experiments/chonk-95b/ci/package_smoke.sh
+
+            - put: ab-artifacts
+              attempts: 3
+              params:
+                file: bundle/((ab_prefix))-*.tar.gz
+
+            - task: verify-egress
+              timeout: 10m
+              input_mapping:
+                resource: ab-artifacts
+              config:
+                platform: linux
+                image_resource:
+                  type: registry-image
+                  source:
+                    repository: ubuntu
+                    tag: "24.04"
+                inputs:
+                  - name: repo
+                  - name: bundle
+                  - name: resource
+                run:
+                  path: bash
+                  args:
+                    - repo/experiments/chonk-95b/ci/verify_egress.sh

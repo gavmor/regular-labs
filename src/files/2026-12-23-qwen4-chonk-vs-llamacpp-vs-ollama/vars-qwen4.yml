@@ -1,0 +1,12 @@
+# Qwen4-35B-A3B (arch qwen4exp, 41 blocks, 256 experts / 8 used, ~36 GB), already in the Ollama store
+# as qwen4:latest. Load AFTER ci/vars.yml so these override it:
+#   fly -t lab set-pipeline -p qwen4-engine-ab -c concourse/qwen3next-engine-ab-pipeline.yml \
+#     -l concourse/vars.default.yml -l concourse/.secrets/vars.yml \
+#     -l experiments/qwen3next-engine-ab/ci/vars.yml -l experiments/qwen3next-engine-ab/ci/vars-qwen4.yml \
+#     --non-interactive
+# Three arms, ABCCBA: no prefetch arm (the launcher leaves prefetch off for this family).
+ab_prefix: qwen4-ab
+target_sha256: daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5
+target_bytes: "36078191648"
+ollama_model: "qwen4:latest"
+schedule: "chonk:32768,stock:32768,ollama:32768,ollama:32768,stock:32768,chonk:32768"
