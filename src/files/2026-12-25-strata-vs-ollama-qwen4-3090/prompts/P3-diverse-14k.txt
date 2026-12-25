@@ -1,0 +1,902 @@
+Read the following text, then answer the question at the end.
+
+# ADR 0001: Transport for Concourse to trigger real GPU jobs on the host
+
+## Status
+
+**Accepted.** Option B (HTTP wrapper) is built, running, and wired into the real top-level `concourse/pipeline.yml` as of 2026-08-19 — see the updated Decision section below. Option A (SSH forced-command) is superseded; its spike files remain under `concourse/spike/` for reference only and should not be extended.
+
+## Context
+
+We're deploying Concourse CI (docker-compose: web+worker+postgres) on the same box that runs `comfyui-local` and `ai-toolkit`, so that Blades '68 generation work — prompts, styles, render jobs — becomes git-tracked and pipeline-managed instead of ad-hoc coding-agent dispatches coordinated by hand through `GPU_QUEUE.md`.
+
+Two different local services need to be triggered by a Concourse pipeline step, and they are *not* the same shape:
+
+- **`comfyui-local`** is already a long-running HTTP server (port 8188) with a REST + WebSocket API (`/prompt`, `/history`, `/view`, `/free`, etc.). A Concourse task can just call it directly over HTTP — no new problem to solve here.
+- **`ai-toolkit`** (drives Krea-2 stills) is a bare CLI script (`run.py <config.yaml>`), not a service. It has no listening port and no API. Something has to actually *execute a process on the host*, because:
+  - Concourse tasks run in ephemeral containers with no access to the host filesystem or process table by default.
+  - We deliberately do **not** want to give task containers direct GPU passthrough (already spiked and confirmed unnecessary — see the GPU-passthrough investigation earlier tonight: neither service needs in-container GPU access, since both are triggered remotely and do their actual work on the host/in `comfyui-local`).
+  - Rebuilding `ai-toolkit` fresh inside a throwaway task container per run (re-cloning, re-installing dependencies, re-fetching multi-GB local LoRAs) is impractical — this is a real, already-set-up local install, not a stateless public-checkpoint pipeline.
+
+So the real question this ADR answers: **how does a task container tell the host "run this specific ai-toolkit job now," without giving it the ability to run anything else?**
+
+## Options considered
+
+### A. SSH with a forced command (what was built)
+
+A dedicated SSH keypair, installed as one extra line in the host's existing `~/.ssh/authorized_keys`, restricted with OpenSSH's `command=` forced-command mechanism plus `no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty`. Whatever the client asks for (`$SSH_ORIGINAL_COMMAND`) is *ignored* except for extracting a job-name token, which a wrapper script (`concourse/spike/ssh-run-wrapper.sh`) validates against an allowlist (must exactly match the basename of an existing `generate_*.yaml` file already on disk) before running `ai-toolkit/venv/bin/python3 run.py <that file>`. No shell, no arbitrary command execution, no raw paths accepted.
+
+**Pros:** SSH already runs on the host (nothing new to expose); the forced-command pattern is a decades-old, well-understood way to give a remote party exactly one narrow capability (same mechanism used for restricted `git push` deploy keys and rsync backup users) — it's boring/proven, not exotic. Small, self-contained wrapper script, easy to read top-to-bottom.
+
+**Cons — this is the part that's fair to push back on:** it's a second, separate integration mechanism from the one we already use for `comfyui-local` (HTTP), so anyone reasoning about "how do things get triggered here" has to hold two different mental models. It also depends on host `sshd`, which — confirmed just now — listens on `0.0.0.0:22`, i.e. reachable from the whole network the host is on, not just the Docker bridge. The forced-command restriction means the *new* key can't do anything beyond running an allowlisted job, but it's still riding on the same daemon your normal login access uses, which is a bigger piece of infrastructure than this narrow use case strictly needs.
+
+### B. A tiny local HTTP wrapper service (not built, but arguably the better fit)
+
+Wrap `ai-toolkit/run.py` in a minimal local-only HTTP service (a few dozen lines — Flask/FastAPI, or even a stdlib `http.server`), exposing one endpoint like `POST /run-job {"job_name": "..."}`, doing the exact same allowlist validation the SSH wrapper does now, then shelling out to `run.py`. Bind it to the Docker bridge IP only (`192.168.16.1`) or to `127.0.0.1` plus a bridge-only firewall rule, so it's reachable from Concourse task containers but not the wider LAN.
+
+**Pros:** identical integration shape to `comfyui-local` — a Concourse task just does an HTTP call, same as it already does for the H3/video pipeline. One mental model for "how do I trigger a job here," not two. No dependency on `sshd`'s broader listening surface. Trivially observable (`curl` it, log requests) without touching SSH tooling at all.
+
+**Cons:** it's a new always-running process to keep alive (a systemd unit or a container), where the SSH approach reuses infrastructure that already exists. Slightly more code than the wrapper script (a real HTTP server plus routing, vs. a bash script).
+
+### C. Shared-volume + file-based trigger (not built)
+
+Concourse task writes a "please run job X" file to a directory the host polls (or a host-side `inotify` watcher reacts to), writes a result file back. No network boundary crossing at all.
+
+**Rejected for now:** adds a polling loop or a watcher process to babysit, and gives weaker/no immediate feedback (task would have to poll for a result file rather than getting a clean synchronous exit code), which matters for surfacing failures quickly in a Concourse job log.
+
+### D. GPU passthrough into task containers
+
+**Rejected** — already investigated earlier tonight. Neither `comfyui-local` nor `ai-toolkit` needs to run *inside* a Concourse task container; both are triggered remotely and do their actual GPU work on the host/in their own existing container. Passthrough would add real complexity (nested-container device access) for no capability we actually need.
+
+## Decision
+
+Originally spiked as Option A (SSH forced-command) on 2026-08-18, since it was the fastest path to prove the actual open question (*can a Concourse task container reach the host and trigger exactly one thing and nothing else?*) — confirmed end-to-end with `fly execute`.
+
+**Option B (the tiny HTTP wrapper) is what actually got built out and wired into production, on 2026-08-19.** It matches the mental model already used for `comfyui-local` (plain HTTP, no second integration mechanism to reason about) and doesn't lean on `sshd`'s wider (`0.0.0.0`) listening surface for a need this narrow. Concretely: `concourse/ai-toolkit-container/` (Dockerfile + docker-compose.yml + `run_shim.py`) runs as the persistent `blades68-ai-toolkit` container, bound to the `concourse_default` bridge gateway (`192.168.16.1:8688`), exposing `POST /run-job {"job_name": "..."}` with the same allowlist-only validation the SSH wrapper used (job_name must exactly match an existing `generate_*.yaml` basename). `concourse/pipeline.yml` wires this into a real `ai-toolkit-render` job alongside a `comfyui-render` job (calling `comfyui-local`'s existing REST API the same way), with `serial_groups: [gpu]` on both jobs enforcing mutual exclusion across the two job kinds on the one shared GPU.
+
+Proven end-to-end via `fly` on 2026-08-19: `ai-toolkit-render` ran `generate_lora_ablation_test.yaml` to completion through the shim (`returncode: 0`), `comfyui-render` completed a known-good comfyui-local test prompt, and triggering both back-to-back showed `comfyui-render` sit `pending` for the full duration of the concurrent `ai-toolkit-render` build before starting — real evidence of the exclusivity working, not just a claim.
+
+The SSH spike (`concourse/spike/`) is superseded and should not be extended; the allowlist-validation logic it pioneered was ported directly into `run_shim.py` rather than redone, per this ADR's original Consequences note that the validation logic is independent of transport.
+
+## Network topology
+
+Concourse's worker and web containers sit on their own Docker bridge network (`concourse_default`, subnet `192.168.16.0/20`). Every container on that network reaches the host machine via the bridge's gateway address, `192.168.16.1` — that's just Docker's standard container-to-host routing, nothing bespoke to this project. `comfyui-local` runs on a *different* bridge network (`comfyui-local_comfyui-net`) but is reachable the same way, plus it publishes its port to the host directly.
+
+```mermaid
+flowchart LR
+    subgraph host["Host machine (tower-1)"]
+        sshd["sshd :22\n(0.0.0.0 -- reachable\nfrom the whole network,\nnot just Docker)"]
+        aitoolkit["ai-toolkit/run.py\n(bare CLI script,\nno API)"]
+        comfyapi["comfyui-local :8188\n(REST + WebSocket API,\nalready a service)"]
+        sshd -->|"forced command,\nallowlist-checked"| aitoolkit
+    end
+
+    subgraph concoursenet["concourse_default bridge\n192.168.16.0/20"]
+        task["Concourse task\ncontainer (ephemeral)"]
+    end
+
+    task -->|"SSH to gateway IP\n192.168.16.1:22"| sshd
+    task -->|"plain HTTP\n(already worked\nbefore tonight)"| comfyapi
+```
+
+The SSH path (Option A, spiked) is the top route in the diagram — it's the *new* piece added tonight. The HTTP path to `comfyui-local` (bottom route) already existed and needed no new plumbing.
+
+## Consequences
+
+- If Option A ships as-is: the private key currently lives as a loose file under `/tmp` (explicitly flagged as not production-ready in the spike's own report) — needs to move to a real Concourse credential (`fly` pipeline var, or a proper secrets resource) before any pipeline depends on it. `sshd`'s `0.0.0.0` listening scope is pre-existing (not created by this work) but is now something this pipeline depends on staying correctly configured.
+- If we switch to Option B: no SSH-specific risk surface at all, but it introduces a new long-running process that needs its own health-checking/restart story (the same category of thing `comfyui-local` already needs, so no new *class* of problem, just one more instance of it).
+- Either way, the allowlist-only, no-raw-path validation logic (currently in `ssh-run-wrapper.sh`) is the actual safety mechanism, independent of which transport carries the request — that part doesn't need to be redone if we switch transports later.
+
+## Resolved (was: open question for Gavin)
+
+Answered in practice on 2026-08-19: switched to Option B (HTTP wrapper, one mental model, no `sshd` dependency) rather than keeping Option A. See Decision above.
+
+# ADR 0003: Branch-scoped instance pipelines for workflow experimentation
+
+## Status
+
+**Accepted and built**, 2026-08-20.
+
+## Context
+
+The SLA-sparse-attention node evaluation (see `feature/h3-sla-sparse-attention-test`) needed to run an experimental workflow change through real Concourse infrastructure ("via ConcourseCI", not an ad hoc `/prompt` call) without merging to `main`. The existing `run-changed-workflows` job's `workflow-repo` `git` resource is pinned to `branch: main` (confirmed via `fly resource-versions`, not assumed) -- a feature-branch commit is never a version that resource's check step discovers, so neither its auto-trigger nor `fly trigger-job` can exercise an unmerged workflow.
+
+Gavin's answer, relayed 2026-08-20: don't merge to main to test, and don't hand-roll a one-off pipeline resource for just this one experiment either -- "I want to be able to cut a branch for experimentation, yes. That's our pattern for all other software development." So this needed to become a standing, generic capability for the whole `comfyui-workflows` Concourse setup, not a special case for the SLA test.
+
+## Decision
+
+Implemented Concourse's own documented parent/child ("multi-branch") pattern -- <https://concourse-ci.org/docs/how-to/git-guides/multi-branch> (fetched and read directly, not recalled from memory) -- rather than inventing something bespoke:
+
+- `workflow-repo-branches`: a `git` resource on the same repo, `version_type: branches`, filtered to `feature/*`, `fix/*`, `refactor/*`, `docs/*` (this repo's own `wt`-enforced branch-naming convention -- see the root `AGENTS.md`).
+- `set-branch-pipelines`: a job in the main `blades68` pipeline that gets `workflow-repo-branches` (`trigger: true`), `load_var`s the branch list from its `branches.json`, then `across`es over that list, `set_pipeline`-ing one `comfyui-branch` instance pipeline per branch from `concourse/templates/branch-pipeline-template.yml`, with `instance_vars: {branch: ((.:branch))}`.
+- The template is a parameterized copy of `run-changed-workflows`: same `*.api.json`-diff-and-submit script, same `gpu-lock` acquire/release, just with `workflow-repo`'s `branch:` set to `((branch))` instead of the literal `main`.
+- Deletion is automatic and needs no teardown step: once a branch is deleted, `workflow-repo-branches` stops reporting it, `set-branch-pipelines` stops asserting that instance's parent link on its next run, and Concourse auto-archives (hides + pauses) the orphaned instance pipeline.
+
+The main pipeline's existing `main`-pinned jobs (`comfyui-render`, `krea2-playbook-*`, `run-changed-workflows`, `caption-reference-archive`) are unchanged -- this is additive infrastructure alongside the proven production path, not a replacement.
+
+## GPU exclusivity across instance pipelines
+
+Open question going in: does `gpu-lock` (a `pool` resource backed by `git@github.com:gavmor/concourse-locks.git`) actually serialize GPU access across multiple *instance* pipelines, not just within one pipeline's own jobs? Concourse's `serial_groups` mutex is scoped per-pipeline (per ADR-adjacent note in `pipeline.yml`'s `caption-reference-archive` comment), so this needed to be checked, not assumed.
+
+It holds structurally: the pool resource's claim is a single file (`gpu/claimed/gpu-lock`) committed to one shared git repo, referenced by identical `uri`/`branch`/`pool` in every instance's copy of the resource. Claiming is a `git mv` + push race at the git-remote level, independent of which Concourse pipeline (main or any instance) is asking -- there's no per-pipeline namespacing in the resource's own source config to make it *not* share.
+
+<!-- Confirm empirically once a second concurrent GPU job actually contends
+     for the lock (e.g. triggering an instance-pipeline render while a
+     main-pipeline krea2-playbook batch is mid-run) -- record the observed
+     "pending, waiting on gpu-lock" behavior here as first-hand evidence,
+     not just the structural argument above. -->
+
+## Consequences
+
+- New workflow experimentation loop: `wt switch --create feature/x`, edit/commit a `workflows/*.api.json`, push -- `set-branch-pipelines` (itself triggered by the branch's appearance, within its own check interval) creates or updates a `comfyui-branch` instance pipeline, which then renders on that push the same way `run-changed-workflows` already does on `main`.
+- One more pipeline (`set-branch-pipelines`) and N instance pipelines to reason about on the dashboard, grouped under the `comfyui-branch` instance-group UI. Acceptable per Gavin's explicit ask for this as standing infra.
+- `concourse/templates/branch-pipeline-template.yml` currently mirrors only `run-changed-workflows`, not the full production job set (`krea2-playbook-*`, `caption-reference-archive`) -- those are Blades '68-specific production batches, out of scope for the "cut a branch, commit a workflow, see it render" loop this exists for. Extend the template if branch-scoped testing ever needs more.
+
+# ADR 0004: Experiment design standard for feature/* branches
+
+## Status
+
+**Accepted**, 2026-08-21.
+
+## Context
+
+`feature/*` branches are this repo's standing mechanism for testing a
+workflow change through real Concourse infrastructure without touching
+`main` (see [ADR 0003](0003-branch-scoped-instance-pipelines.md)). That
+solved the *infrastructure* problem — how a branch gets rendered. It said
+nothing about whether the result rendered on that branch is actually good
+evidence for the claim the branch's name makes.
+
+On 2026-08-21, three separate `feature/*` experiments were reported as
+"done" and only caught as methodologically broken when Gavin reviewed the
+rendered output on the Concourse dashboard and asked "what's the
+hypothesis? what's the dependent variable?" — a question that should have
+been answered in the branch's own commit history before any run, not
+reverse-engineered from output afterward. All three shared the same root
+cause: the *infrastructure* to run an experiment existed, but nothing
+structurally required the experiment to be well-designed before it ran.
+
+See "Worked examples" below for the three specific failures. This ADR is
+the standing checklist that closes that gap — for Gavin, for a coding
+agent, or for anyone else who cuts a `feature/*` branch against this repo.
+
+## Decision
+
+Before merging a `feature/*` experiment branch, or reporting its results
+as evidence of anything, every item below must be satisfiable with a
+"yes" — and the answer must be checkable from the branch's own commit
+history, not just asserted in a summary written after the fact.
+
+1. **Hypothesis and dependent variable(s), stated in writing, before
+   implementing.** A commit (ideally the first one on the branch, or the
+   branch's own README/ADR note) must state what is being changed, what
+   is predicted to happen, and what will actually be measured to confirm
+   or refute it — written before the first render, not composed afterward
+   to explain whatever output happened to come out.
+2. **Every variable held constant except the one under test.** Any
+   comparison between two runs (baseline vs. change, before vs. after)
+   must use identical inputs — same seed, same step count, same reference
+   images, same prompt — on every axis except the one the experiment is
+   actually about. If a confound is genuinely unavoidable, it must be
+   disclosed explicitly alongside the result ("N.B.: this comparison also
+   varied X, so the result cannot be cleanly attributed to Y alone"), not
+   silently glossed over.
+3. **Repeatability/consistency claims require actual repeated trials.**
+   A minimum of **N = 3** runs of the identical input is the floor for any
+   claim about whether an output is "consistent," "stable," or
+   "reliable." A single run of a single input proves nothing about
+   consistency — it's one data point, not a distribution.
+4. **Every plausible quality axis a change could affect gets its own
+   explicit check.** If a change could plausibly move more than one
+   quality dimension — a technique aimed at audio could still degrade
+   video, a speed/memory optimization could degrade output quality — each
+   plausible axis needs its own named check with its own pass/fail
+   criterion. A win on the targeted axis does not excuse silence on the
+   others; "did the thing I was optimizing for work" is not the same
+   question as "did anything else break."
+
+Apply this checklist at two points: when writing the branch's first
+commit (state the hypothesis and DV before touching the workflow), and
+again before merging or reporting results (confirm the checks above were
+actually run, not just planned).
+
+## Worked examples (the failures this exists to prevent)
+
+- **No repeated trials — [`feature/h3-prompt-builder-consistency-test`](https://github.com/gavmor/comfyui-workflows/commit/1506cd69af17895301d0b01a8fe04939b2559d45)
+  (merged 1506cd6).** Tested 3 different prompts, once each, and reported
+  on "consistency." One run per input can't demonstrate consistency of
+  anything — there's no repetition to be consistent *across*. Redesigned
+  as [`feature/h3-prompt-builder-seed-consistency-test`](https://github.com/gavmor/comfyui-workflows/commit/acd9b2531712982e9007dde2b9c20d7c29b6972a)
+  (acd9b25): the same prompt, rerun across N=3 seeds, comparing verdicts
+  across the three renders — satisfies checklist item 3.
+
+- **Confounded comparison — [`feature/h3-sage-sol-attention-test`](https://github.com/gavmor/comfyui-workflows/commit/f7db90405dd12a14b5c6a229f7506646d2b40853)
+  (merged f7db904).** Compared the speed/VRAM of an attention-node change
+  against a baseline run, but the test run also had 2 reference images and
+  2 fewer steps than the baseline it was measured against. The "slower"
+  result could not be cleanly attributed to the attention-node change
+  itself — the comparison was confounded on two other axes at once.
+  Violates checklist item 2: this is exactly the "if a confound is
+  unavoidable, disclose it explicitly" case, and it wasn't disclosed at
+  all going in.
+
+- **Missing dependent variable — [`feature/h3-audio-latent-mask-test`](https://github.com/gavmor/comfyui-workflows/commit/f0acbf21e893f587539ff56e33c5bf2da4c5e17a)
+  (merged f0acbf2).** Only checked "did the custom audio survive" — there
+  was no video-quality dependent variable at all. A badly warped,
+  jump-cut video that happened to preserve the audio track could have been
+  waved through as a win, because nothing was measuring the axis it could
+  plausibly have broken. Redesigned as
+  [`feature/h3-audio-latent-mask-video-quality-test`](https://github.com/gavmor/comfyui-workflows/commit/51fcb5273c9cf28a4b508009ffcdaa976b7b7565)
+  (51fcb52): added an explicit no-mask baseline comparison with
+  freeze-frame/scene-cut detection alongside the audio check — satisfies
+  checklist item 4.
+
+## Consequences
+
+- Cutting a `feature/*` experiment branch now has a documented, checkable
+  bar beyond "does it run through Concourse" (ADR 0003's concern) — this
+  ADR is the companion piece for "is the run itself evidence of anything."
+- The bar is enforced by convention and review (this doc, referenced from
+  `README.md` and `concourse/pipeline.yml`), not by an automated gate —
+  Concourse has no way to statically verify a hypothesis was stated before
+  a render ran. If experiment branches keep shipping without a stated
+  hypothesis/DV despite this doc being linked at the point of branching,
+  that's a signal to build an actual enforcement step (e.g. a required
+  `EXPERIMENT.md` file in the branch diff that `run-changed-workflows`
+  checks for before submitting a render), not to keep re-explaining this
+  checklist by hand each time.
+- This doc makes no claim about `feature/h3-sla-sparse-attention-test`
+  (the still-open, different SLA-sparse-attention experiment referenced in
+  ADR 0003) or `feature/krea2-pixelart-gamelevel-test` — neither is a
+  worked example here; apply the checklist to them going forward like any
+  other open branch.
+
+# ADR 0007: H3 quick/quality resolution presets
+
+## Status
+
+**Accepted**, 2026-08-23.
+
+## Context
+
+Every hand-maintained production H3 render (`workflows/h3_promptbuilder_graves_*.api.json`)
+hardcoded `ResolutionSelector.megapixels` (node `595:380`) at `0.5` with no
+documented rationale for that specific value — it was just whatever the
+workflow happened to ship with.
+
+[`feature/h3-native-098mp-resolution-test`](https://github.com/gavmor/comfyui-workflows/commit/27b3b2beea92de5481090067578038ae5f05832b)
+first showed 0.98MP (the highest value the ComfyUI `ResolutionSelector`
+node's Reddit-sourced documentation claims MiniMax H3 was natively trained
+at) rendered a clear quality win over the 0.5MP baseline, but only as an
+N=1 two-point A/B with both arms within margin-of-error of this rig's real
+VRAM/host-RAM ceiling — not enough to trust in isolation.
+
+[`feature/h3-resolution-array-sweep`](https://github.com/gavmor/comfyui-workflows/commit/17cc73f38e3873505a63942a474d51c9c682194c)
+(see that commit's `docs/experiments/h3-resolution-array-sweep.md`, not yet
+merged to `main` as of this ADR) followed up with a full 8-point sweep
+(0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.98 MP) of the same Graves H3 scene,
+everything else (LoRA, steps, sampler, seed, reference images, prompt)
+held constant. Results:
+
+- **VRAM/host-RAM peaks stayed flat across the entire range**: 23,016-23,880
+  MiB VRAM and 55,693-57,294 MB host RAM, comfortably under this rig's
+  24,576 MiB / 64,223 MB ceiling at every point — no monotonic trend
+  against `megapixels`, so headroom is not the constraint here.
+- **Cost scales only in wall-clock**, roughly linearly with pixel count:
+  77s at 0.3MP up to 232s at 0.98MP.
+- Gavin reviewed all 8 rendered clips himself and confirmed quality holds
+  up across the array ("these all seem basically fine").
+- **0.3MP and 0.4MP both completed in the same 77s wall-clock**, despite
+  0.4MP carrying more pixels/detail (output file size 1,136,703 bytes vs.
+  639,599 bytes) for that identical cost — 0.4MP strictly dominates 0.3MP
+  as a "cheap" pick, since neither the DVs this sweep measured (wall-clock,
+  VRAM, host RAM) nor file-size/storage give any reason to prefer 0.3MP's
+  lower pixel count instead.
+
+Gavin's call from this data: "I think it's fair to have a quick-n-dirty
+workflow and a .98MP workflow" — i.e. stop treating resolution as one
+hardcoded production value and instead offer two named options.
+
+## Decision
+
+Every production H3 scene file gets split into two variants, replacing
+its old single ambiguous-0.5MP file:
+
+- **`<scene>_quick.api.json`** — `megapixels: 0.4`. The quick-n-dirty
+  option: same wall-clock cost as 0.3MP per the sweep, but strictly more
+  detail for that cost.
+- **`<scene>_quality.api.json`** — `megapixels: 0.98`. The new production
+  quality default, promoted from the old 0.5MP baseline on the strength
+  of the sweep above.
+
+Applied to all three committed Graves H3 scenes (this repo has no
+generator/template script for H3, unlike crew-group portraits'
+`build_crew_group_portraits.py` — each scene is a hand-maintained
+`workflows/*.api.json` file, and that file *is* the trigger point per
+`workflows/README.md`'s `run-changed-workflows` convention, so "wiring in"
+a preset means committing the named variant file itself):
+
+- `h3_promptbuilder_graves_music_na_quick.api.json` /
+  `..._quality.api.json`
+- `h3_promptbuilder_graves_music_real_quick.api.json` /
+  `..._quality.api.json`
+- `h3_promptbuilder_graves_silent_full_discipline_quick.api.json` /
+  `..._quality.api.json`
+
+Nothing else changes: each variant is byte-identical to its scene's old
+file except node `595:380`'s `megapixels` value. LoRA, steps, sampler,
+seed, reference-image wiring, and prompt text are all untouched — this
+change is scoped to resolution only.
+
+To render the quick or quality version of a scene, commit/push a change
+to that scene's `_quick.api.json` or `_quality.api.json` file (or both);
+`run-changed-workflows` (on `main`) or a branch's own `comfyui-branch`
+instance pipeline (on a `feature/*` branch, per
+[ADR 0003](0003-branch-scoped-instance-pipelines.md)) picks it up and
+renders it, same as any other `workflows/*.api.json` change.
+
+## Consequences
+
+- No more implicit single "production resolution" per scene — anyone
+  triggering an H3 render now explicitly picks quick or quality by which
+  file they touch.
+- Six files to keep in sync per scene-level prompt/reference-image edit
+  instead of one, since a future change to a scene's prompt or reference
+  images now has to be applied to both its `_quick` and `_quality`
+  variants. Accepted for now given H3 has no generator script to
+  eliminate that duplication the way crew-group portraits does; worth
+  revisiting if a third resolution preset or a fourth scene makes the
+  manual-sync burden real.
+
+# ADR 0008: `.gitignore` secrets pattern must match the worktree symlink, not just the real directory
+
+## Status
+
+**Accepted**, 2026-08-25.
+
+## Context
+
+`concourse/.secrets/` holds the deploy key and pipeline vars for the
+workflow-repo git resource -- genuinely sensitive, "never commit" per its
+own comment in `.gitignore`. It only physically exists in the main
+checkout (`~/code/blades68-lora/concourse/.secrets/`); every other
+worktree that needs it (e.g. `blades68-lora.tts-voice-clone-benchmark`)
+gets a symlink back to that real directory instead of its own copy.
+
+The `.gitignore` entry, until this change, was:
+
+```
+concourse/.secrets/
+```
+
+The trailing slash makes this a directory-only pattern -- gitignore
+semantics documented in `gitignore(5)`: a pattern ending in `/` matches
+only directories, and git evaluates a symlink as a file for this purpose
+regardless of what it points to, never as a directory.
+
+Confirmed directly, not assumed:
+
+- In the main checkout, where `concourse/.secrets` is a real directory:
+  `git check-ignore -v concourse/.secrets` reports
+  `.gitignore:29:concourse/.secrets/	concourse/.secrets` (matched, exit 0).
+- In `blades68-lora.tts-voice-clone-benchmark`, an existing worktree where
+  `concourse/.secrets` is a symlink to the main checkout's real directory:
+  `git status --porcelain` showed `?? concourse/.secrets` (untracked --
+  not ignored), and `git check-ignore -v concourse/.secrets` exited 1
+  (no match).
+
+This repo runs on `wt`-enforced worktree discipline -- work always happens
+in an isolated worktree, never the main checkout directly -- so
+`concourse/.secrets` being a symlink is the common case, not an edge case;
+roughly 26 feature/fix worktrees existed at the time of this fix. A stray
+`git add -A` or `git add .` in any of them would have staged that symlink.
+If ever committed and pushed, it wouldn't leak the secret file contents
+themselves (git stores only the symlink's target-path string as a blob),
+but it would leak this machine's local absolute path structure
+(`/home/user/code/blades68-lora/concourse/.secrets`), and it's the kind of
+hygiene gap that should be closed on principle rather than shrugged off
+because the worst case is "merely" a path leak.
+
+## Decision
+
+Drop the trailing slash:
+
+```
+concourse/.secrets
+```
+
+A trailing-slash-free gitignore pattern matches a path of that name
+regardless of type -- file, symlink, or directory -- so this one pattern
+now correctly covers both the real directory (main checkout) and the
+symlink (every other worktree) without needing a second entry or any
+worktree-specific carve-out.
+
+Verified directly after the edit, not just asserted: created the same
+symlink structure (`ln -s ~/code/blades68-lora/concourse/.secrets
+concourse/.secrets`) inside a fresh worktree carrying the fixed
+`.gitignore`, then re-ran the same two checks:
+
+- `git status --porcelain` showed only ` M .gitignore` -- no
+  `concourse/.secrets` entry.
+- `git check-ignore -v concourse/.secrets` reported
+  `.gitignore:34:concourse/.secrets	concourse/.secrets` (matched, exit 0).
+
+Also re-checked the main checkout's real directory against the *old*
+`.gitignore` still in place there (unaffected until this branch merges):
+`git check-ignore -v` still matches it via the pre-existing line 29 entry,
+confirming this change doesn't regress the main checkout's existing
+(already-correct) behavior -- it only extends correct-ignoring to the
+worktree-symlink case that was previously falling through.
+
+## Consequences
+
+- Worktree symlinks to `concourse/.secrets` are now correctly ignored
+  everywhere, closing the stray-`git add -A`/path-leak footgun described
+  above, across all current and future worktrees.
+- No functional change to the main checkout: its real
+  `concourse/.secrets/` directory was already ignored under the old
+  pattern and remains ignored under the new one.
+- No other pattern in this `.gitignore` was touched. Checked each of the
+  file's other directory-oriented entries (`gen/`, `gen_v2/`,
+  `gen_charref/`, `gen_matrix/`, `gen_playbooks/`, `gen_crew_groups/`,
+  `gen_scenes/`, `gen_style_mix/`, `gen_dynamic_scene_test/`, `output/`,
+  `dataset/`, `concourse/hack/`) against several live worktrees
+  (`blades68-lora.tts-voice-clone-benchmark`,
+  `blades68-lora.feature-h3-30s-attention-stack-test`,
+  `blades68-lora.fix-facial-hair-pal`): every one of them is a real,
+  worktree-local directory in every worktree that has it, never a
+  symlink, so their existing directory-only trailing-slash semantics are
+  correctly scoped and none of them share `concourse/.secrets`'s
+  cross-worktree-symlink situation. This precedent (drop the trailing
+  slash when a pattern needs to match a symlink) should not be applied to
+  those entries without first confirming one of them has grown the same
+  symlink-vs-real-directory split -- it hasn't, as of this ADR.
+
+# ADR 0011: Archival-put immich-vars intermittent resolution failure
+
+## Status
+
+**Accepted**, 2026-09-07.
+
+## Context
+
+### Failure mode (verbatim)
+
+`comfyui-branch` branch-instance builds of `run-changed-workflows` would,
+after rendering successfully (`node_errors: {}` on every staged workflow),
+fail at the per-workflow `local-immich-gallery` archival `put` step with:
+
+```
+undefined vars: immich_api_key, immich_url
+undefined vars: immich_api_key, immich_url
+undefined vars: immich_api_key, immich_url
+3 errors occurred:
+	* undefined vars: immich_api_key, immich_url
+	* undefined vars: immich_api_key, immich_url
+	* undefined vars: immich_api_key, immich_url
+errored
+```
+
+(one repetition per across-iteration -- three here because that build had
+three rendered workflows to archive; confirmed directly from build
+`3159304`'s log, `comfyui-branch/branch:"feature/h3-exp-005-spectrum-warmup"/run-changed-workflows/2`.)
+
+### Prior occurrences
+
+1. `feature/h3-optimizations-validation` build `2603135` (2026-09-04):
+   first observed instance. All four archival puts failed with this
+   error; render output survived in `comfyui-local`'s persistent
+   `/opt/ComfyUI/output/labeled/` volume and was recovered manually for
+   the 2026-09-05 Regular Labs write-up.
+2. `feature/h3-exp-005-spectrum-warmup` build 2 (2026-09-06, this ADR's
+   primary evidence): same branch's build 1, hours earlier, same
+   pipeline config, archived cleanly. Build 2 did not. This single fact
+   is why "stale per-branch template" was ruled out from the start --
+   see Investigation below for how far that ruling-out goes.
+3. `feature/h3-2026-09-05-postprocessing` build 4 (2026-09-06/07):
+   same error, same terminal state, different branch.
+4. A related-but-distinct bug on `feature/h3-exp-001-refmods-render`
+   build 1: rendered all 9 arms of a real RefMods-loader test cleanly,
+   but the Immich upload aborted mid-batch after `Warning: tag
+   assignment made 0/3 associations` -- the resource's tag-assignment
+   step not tolerating a partial failure and dying instead of logging
+   and continuing. Different failure mode, same symptom shape (real
+   render, lost delivery). **Not fixed here** -- out of scope for this
+   ADR, noted only because both were caught in the same grooming pass
+   and are easy to conflate.
+
+Each of these left a real, completed GPU render (the expensive, slow
+part) undelivered -- recoverable from `comfyui-local`'s output volume
+only if someone thinks to look there before it ages out, which a build
+showing bare `errored` doesn't prompt.
+
+## Investigation
+
+Reproducing this from historical build logs first, before touching
+anything:
+
+- `set-branch-pipelines` (the job that `set_pipeline`s every branch
+  instance) has not produced a new build since `#99` on 2026-08-27 --
+  confirmed via `fly builds -j blades68/set-branch-pipelines`, despite
+  `main` having many commits since (merge PRs #24-#26 and others). The
+  base `blades68` pipeline's own config (`fly get-pipeline -p blades68`)
+  currently shows `immich_api_key`/`immich_url` fully resolved to literal
+  values in `set-branch-pipelines`' own `set_pipeline` step, and has been
+  at that same last-updated timestamp (2026-08-27 21:56) the whole time.
+- The affected instance's *currently live* config (`fly get-pipeline -p
+  'comfyui-branch/branch:"feature/h3-exp-005-spectrum-warmup"'`) also
+  shows `local-immich-gallery`'s `source.host`/`source.api_key` fully
+  resolved to literal values, right now.
+- Between that branch's build 1 (succeeded, 18:57) and build 2 (errored,
+  19:06 -- nine minutes later), no `set-branch-pipelines` run touched
+  this branch at all (none have run since 08-27, well before either
+  build). The persisted instance config was provably identical for both
+  builds.
+
+That combination rules out every "config drift between builds" theory,
+including the already-partially-fixed 2026-08-28 staleness gap this
+file's own header comment documents (`get: workflow-repo, trigger: true`
+closing *a* propagation gap, just not this one). Whatever is
+intermittent is internal to how a single build resolves the archival
+`put`'s resource config, not which version of the pipeline was last set.
+
+**No credential manager is configured** on this Concourse instance
+(`docker inspect concourse-concourse-1` shows no `CONCOURSE_VAULT_*` /
+`CONCOURSE_CREDHUB_*` / any credential-manager env, and no `var_sources:`
+block exists anywhere in this repo's pipeline YAML) -- ruling out
+candidate (b) from this ADR's original brief (a credential-manager
+lookup hidden by team/pipeline scoping). There is nothing to look up at
+build time in the first place; whatever resolved the vars did so once,
+from the static vars this pipeline's own `set_pipeline` step already had.
+
+### Isolated repro attempts
+
+Built a standalone pipeline (`concourse/tests/regression-archival-vars/`,
+same files as the regression test -- see below) mirroring the exact
+structural shape: a nested `set_pipeline` step (matching
+`set-branch-pipelines`' instanced pattern) whose `vars:` supplies a
+secret-shaped value to an inner template, consumed by a resource `put`
+dynamically expanded via `across` fed from a build-time `load_var` (the
+archival put's exact shape).
+
+- **Built-in resource types (`registry-image`) never reproduced it.**
+  ~15 real triggers across three variants (raw `((var))` in `source.tag`,
+  empty vs. real glob, `get` vs. no-op) -- always resolved, zero
+  "undefined vars".
+- **The real custom `immich-api` resource type, in isolation, also never
+  reproduced it** across ~9 real triggers doing genuine network I/O
+  (deliberately pointed at an unreachable TEST-NET address so failures
+  would be clearly attributable -- every failure was a clean
+  `MissingSchema`/connection error, never "undefined vars", meaning the
+  vars themselves resolved correctly every single time in this isolated,
+  low-concurrency setting).
+
+This is a meaningful negative result, not a non-result: it says the bug
+requires something an freshly-created, quiet, single-pipeline test
+environment doesn't have. The most likely candidate, given everything
+else ruled out, is **production-scale Concourse scheduler concurrency**
+-- this instance runs ~90 pipelines including 50+ live `comfyui-branch`
+instances, with frequent concurrent triggers and worker contention my
+isolated test cannot fabricate safely. Given the added constraint that
+this only manifests with a *custom* (container-backed check/in/out)
+resource type, never a built-in one, the shape of the bug is consistent
+with a real Concourse-internal race in how it re-instantiates a custom
+resource's already-resolved `source:` config when a `put` referencing it
+is dynamically expanded (via `across`, fed by a build-time `load_var`,
+not a static list) inside an instanced pipeline set through a nested
+`set_pipeline` step -- refining candidate (a) from this ADR's original
+brief with the specific trigger conditions found above, rather than
+confirming it in the abstract form as originally stated.
+
+**This was not chased further into Concourse's own source/issue tracker**
+-- out of scope for a pipeline-config fix, and the isolated-repro time
+already spent (see commit history on this branch) had passed the point
+of diminishing return for root-causing an upstream engine behavior this
+repo can't patch.
+
+## Decision
+
+Fix `branch-pipeline-template.yml`'s archival `put` step two ways,
+touching only that one step:
+
+1. **`attempts: 3`** -- Concourse's own built-in retry idiom for exactly
+   this shape of problem (a step confirmed to intermittently fail for
+   reasons internal to the platform, not this repo's config). Each
+   retry re-resolves from scratch; given the failure is evidenced to be
+   a low-frequency race rather than a deterministic condition (isolated
+   testing never forced it even once against the real resource), a
+   retry has a good chance of landing outside whatever internal window
+   causes it.
+2. **`on_failure` loud notice** -- fires only if all 3 attempts are
+   exhausted. Prints an explicit, unambiguous message naming the
+   specific workflow, stating plainly that the render already succeeded
+   and only delivery failed, pointing at this ADR, and warning not to
+   re-trigger the whole branch from scratch. This directly targets the
+   actual harm from the prior silent-looking behavior: Concourse's own
+   build status already said "errored" (never literally silent), but a
+   bare "undefined vars" reads like the whole build broke, when the
+   expensive part (the GPU render) was already fine and the output is
+   still recoverable from `comfyui-local`'s output volume.
+
+### Why not further
+
+- **Reimplementing the upload via a plain `task`** (sidestepping the
+  `put`-against-a-resource pattern entirely) was considered and
+  rejected: `label-render`'s task-with-`params:` pattern (never observed
+  failing) makes this plausible, but it would mean re-implementing
+  album resolve-or-create, tag assignment, XMP/description-sidecar
+  binding, and the album-creation race mitigation the resource's README
+  already documents and handles -- substantial duplicated, error-prone
+  logic for a fix that's supposed to be the smallest change that
+  addresses the cause.
+- **Reverting to a single shared album** (removing `across` entirely)
+  would also dodge the bug, but silently regresses the per-workflow-
+  album feature added 2026-08-28 by Gavin's own request -- an
+  unrequested feature change, not a bug fix.
+- **Patching `gavmor/immich-concourse-resource` or Concourse itself** is
+  out of scope for this repo and this task (`genops-pipelines` and
+  `comfyui-local` only, no new repos).
+
+## Regression test
+
+`concourse/tests/regression-archival-vars/` (`outer.yml` + `inner.yml` +
+`run-regression-test.sh`) is a standalone pipeline
+(`genops-regression-archival-vars` / `regression-archival-instance`)
+mirroring the exact structural trigger against the **real**
+`local-immich-gallery` resource and real creds -- deliberately not a
+mock, since the isolated-mock attempts above never reproduced the race
+and a mock giving false confidence would be worse than no test. Uses a
+tiny generated fixture PNG (not real render output) across three
+across-iterations, matching the fixed archival step's `attempts:`/
+`on_failure:` verbatim. Cleans up its own test albums/assets via an
+`ensure:` hook (tag-based lookup, not just `album.assets`, since
+identical fixture bytes across iterations can dedup to one asset that
+never shows up under a fresh album's asset list) regardless of pass or
+fail, so repeated runs don't accumulate clutter in the real Immich
+library.
+
+`run-regression-test.sh` sets the pipeline and re-triggers 3 times in
+sequence -- **the point of 3 re-triggers, not config-diffing after a
+`set-branch-pipelines` re-run**, is that the original bug was
+intermittent build-to-build on an *unchanged* config; the task brief's
+suggested check (re-trigger `set-branch-pipelines`, assert per-branch
+config is resolved) targets a layer this investigation found was never
+actually broken -- the per-branch config has been correctly resolved
+every time it was inspected, including for instances that had already
+failed a build. The real regression surface is the build-time archival
+`put`, not the config.
+
+**Result as of this ADR: 4 real end-to-end runs (builds 1-4 of
+`regression-archival-instance/slot:"1"/regression-job`), all `succeeded`,
+zero occurrences of `undefined vars`, confirmed zero leftover test albums
+or tagged assets in Immich after the final run (verified directly via
+the Immich API, including a tag-based check that caught one asset the
+album-based check alone had missed on an earlier pass -- see the
+cleanup-logic commit on this branch for that fix).** This
+doesn't prove the race can never recur (see the isolated-repro
+limitation above -- it may need production concurrency this test alone
+doesn't generate), which is exactly why `attempts:` + the loud
+`on_failure` assertion are both still in the fix rather than relying on
+the test as sole protection.
+
+## End-to-end verification
+
+The real fix lands via this PR to `main`; `set-branch-pipelines` only
+picks up template changes on `main` (its `workflow-repo` git resource is
+pinned to `branch: main`), so the two previously-broken branches could
+not be verified through the normal propagation path without merging
+this PR first -- which this task explicitly asked not to do. Instead,
+the fixed template was applied **directly and temporarily** to just
+those two existing instance pipelines via `fly set-pipeline -i
+branch=<name> -c concourse/templates/branch-pipeline-template.yml -l
+concourse/vars.default.yml -l concourse/.secrets/vars.yml` (Concourse
+itself warns `"pipeline has been configured through the 'set_pipeline'
+step, your changes may be overwritten on the next 'set_pipeline' step
+execution"` -- confirming this is a scoped, temporary override that
+reverts to main's template the next time `set-branch-pipelines` runs,
+i.e. once this PR actually merges):
+
+- `feature/h3-exp-005-spectrum-warmup`: build triggered under the temporary override, in progress at PR open time -- result posted as a PR comment/update once it completes.
+- `feature/h3-exp-001-refmods-render`: build triggered under the temporary override, in progress at PR open time -- note this branch also carries the separate, unfixed tag-assignment bug from Context item 4 above, so a failure here needs to be read carefully against which of the two bugs actually fired before concluding this fix didn't work.
+
+## Doc-affordance note
+
+The immich-concourse-resource's own README documents its verified API
+shapes and known limitations (album-name races, tag-assignment
+short-under-load) well, but neither it nor this repo's pipeline
+comments say anything about how Concourse resolves `((var))`-templated
+`source:` fields for a resource referenced from inside a dynamically
+expanded (`across`-over-`load_var`) step -- because, per the
+Investigation above, this is genuinely subtle and required real
+production-scale conditions to ever manifest, not something a resource
+author or pipeline author would likely think to document defensively.
+Two concrete affordances worth raising with Gavin separately (not done
+here, out of scope for this fix):
+
+1. A short note in `branch-pipeline-template.yml`'s own header (near
+   the existing ADR-0003/0004 pointers) flagging that any `put`/`get`
+   against a resource whose `source:` depends on pipeline vars should
+   avoid being placed inside a build-time (`load_var`-fed) `across` loop
+   without `attempts:`, given this ADR's evidence.
+2. If `gavmor/immich-concourse-resource` ever grows a genuine batch/
+   manifest upload mode (multiple glob+album pairs in one `put`), that
+   would let the archival step drop `across` (and this whole class of
+   risk) entirely while keeping per-workflow albums -- worth a
+   standalone feature request on that repo, not bundled into this fix.
+
+## Consequences
+
+- The one archival `put` step in `branch-pipeline-template.yml` now
+  retries up to 3 times and, only on exhaustion, emits an unambiguous
+  diagnostic naming the affected workflow and this ADR. No other step,
+  job, or file changed.
+- `concourse/tests/regression-archival-vars/` is new, permanent,
+  standalone test infrastructure -- safe to re-run at any time
+  (`bash concourse/tests/regression-archival-vars/run-regression-test.sh
+  [N]`), self-cleaning, never wired into the real pipeline graph.
+- The related-but-distinct tag-assignment partial-failure bug on
+  `feature/h3-exp-001-refmods-render` (Context, item 4) remains open and
+  unfixed -- flagged here for visibility, not addressed, since it's a
+  different failure mode in the resource's own script, out of this
+  fix's scope.
+- Root cause is evidenced as precisely as isolated testing allows, but
+  not proven at the Concourse-engine level -- this ADR documents what
+  was ruled out and what remains the best-supported explanation, not a
+  confirmed upstream bug report.
+
+# ADR 0012: Experiment parameters as declared sources, not graph copies
+
+## Status
+
+**Proposed**, 2026-09-12. Needs sign-off before implementation — this changes
+how every experiment branch is authored and how `run-changed-workflows`
+decides what to render.
+
+## Context
+
+Experiment arms are currently expressed as **one fully-materialized ComfyUI
+API graph per arm**. `h3-exp-001-refmods` is representative: 9 arms, 19 nodes
+each, of which only 6 nodes vary. **68% of every file is boilerplate
+duplicated verbatim across all nine.**
+
+That duplication is not merely untidy; it is the mechanism by which the
+experiment's independent variables become invisible to the pipeline and to
+review:
+
+- The IVs (prompt text, reference image, conditioning mechanism) are *buried
+  inside* a 19-node graph rather than *declared* anywhere.
+- Nothing structurally distinguishes "this node differs because it is the
+  variable under test" from "this node differs because someone edited one
+  file and forgot the other two."
+
+Both failures happened, in one build:
+
+1. **Stale reference image.** All three `*_regular_ref` arms loaded
+   `crewgroup_dealers_ref.png` — an unrelated experiment's asset — because the
+   value lives in node 10 of three separate files that drifted. The three
+   fixtures hashed identically once `SaveVideo` was stripped
+   (`0da7cb4b1931`), so the control arm rendered the same video three times.
+   Immich content-hash deduped them to one asset; the control arm was void
+   and the experiment unanswerable. See
+   `docs/operations/refmods-album-collision-diagnosis.md`.
+
+2. **Unnoticed second variable.** The control prompt said `<Picture 1>, a
+   person` while both other arms named the subject. The control therefore
+   varied on two axes at once, violating [ADR 0004](0004-experiment-design-standard-for-feature-branches.md)
+   item 2. Nobody caught it because comparing arms means diffing three ~4KB
+   JSON graphs by eye.
+
+A third failure is structural rather than authorial. `run-changed-workflows`
+is **diff-driven**:
+
+```
+CHANGED=$(git diff --name-only --diff-filter=ACM "$PREV_REF" "$CURRENT_REF" -- 'workflows/*.api.json')
+```
+
+(`concourse/pipeline.yml:1282`, and identically at
+`concourse/templates/branch-pipeline-template.yml:119`.)
+
+Only paths matching `workflows/*.api.json` can trigger a render. Confirmed
+live: build 4 on `feature/h3-exp-005-spectrum-warmup` reported **`succeeded`**
+having rendered and uploaded **nothing**, logging `no added/changed
+workflows/*.api.json in this commit -- nothing to render`. The commit had
+changed the resolver script and docs. A green build meant only "the job ran."
+
+## The pattern already exists in this repo
+
+The `krea2-playbook-*` jobs solved this problem already. They pair
+
+- `concourse/manifests/krea2_playbook_darkroom.json` — 44 entries, each a flat
+  record: `index, target_filename, playbook_index, playbook_slug,
+  playbook_label, gender, tone, prompt`
+- `concourse/templates/krea2_playbook_prompt_template.json` — the graph, once
+
+and inject at run time:
+
+```sh
+jq --argjson entry "$ENTRY" --arg prefix "$PREFIX" \
+   '.prompt["30:19"].inputs.value = $entry.prompt
+  | .prompt["29"].inputs.filename_prefix = $prefix' "$TEMPLATE"
+```
+
+44 arms, one graph, zero duplication. Every IV is a named column in a file
+you can read top to bottom. Two consequences worth naming:
+
+- **A stale-reference bug of the kind above is not expressible.** There is one
+  graph; a reference image is a manifest column. You cannot update it in one
+  arm and miss two.
+- **Descriptions come from the data, not from graph archaeology.**
+  `pipeline.yml:601`: `echo "$ENTRY" | jq -r '.prompt' > "raw-assets/$TARGET.description.txt"`.
+  The entire failure mode that `resolve-prompt-description.py` exists to
+  handle — walk the graph, guess which node carries conditioning text, fall
+  through silently when a model uses a node type nobody allow-listed — simply
+  does not arise on this path.
+
+## Decision
+
+Adopt the manifest+template pattern for **experiment** branches, and make the
+trigger path aware of it. Three parts; part 3 is not optional.
+
+### 1. Declare arms as data
+
+Each experiment directory carries an `arms.json` (or `.yml`): one record per
+arm, one column per independent variable, plus a `held_constant` block stating
+what is deliberately fixed. For `h3-exp-001-refmods`:
+
+```json
+{
+  "held_constant": { "seed": 42, "steps": 6, "resolution_mp": 0.5,
+                     "unet": "minimax_h3_ref2va_pruned_int8_convrot.safetensors" },
+  "arms": [
+    { "arm_id": "adamdriver_refmod",      "subject": "Adam Driver",
+      "conditioning": "refmod",      "refmod": "adamdriver.safetensors" },
+    { "arm_id": "adamdriver_regular_ref", "subject": "Adam Driver",
+      "conditioning": "regular_ref", "ref_image": "adamdriver_ref.png" }
+  ]
+}
+```
+
+The confounds above become visible as a column scan: three arms sharing one
+`ref_image`, or a `subject` column empty in one condition, are obvious in a
+way a three-way graph diff is not.
+
+### 2. One template per conditioning mechanism
+
+`no_ref` / `regular_ref` / `refmod` differ in graph *topology*, not only in
+values, so this experiment needs three templates rather than one. That is
+still 3 files instead of 9, and the count scales with mechanisms rather than
+with `mechanisms × subjects`.
+
+### 3. Put the manifest in the trigger and diff path
+
+**Without this, part 1 makes things worse.** Today a prompt lives in
+`workflows/*.api.json` and at least triggers a render. Move it to
+`concourse/manifests/` — which appears in *no* diff or trigger path — and
+editing a prompt would trigger nothing at all, reporting green. That is
+exactly the silent no-op we just hit, made permanent.
+
+So the diff filter must widen to cover the declared sources, in both
+`pipeline.yml` and `branch-pipeline-template.yml`:
+
+```sh
+CHANGED=$(git diff --name-only --diff-filter=ACM "$PREV_REF" "$CURRENT_REF" \
+  -- 'workflows/*.api.json' 'experiments/*/arms.json' 'experiments/*/templates/*.json')
+```
+
+and an arms-file change must expand to the arms it affects. Ideally only
+arms whose record actually changed re-render; a first cut may re-render the
+whole experiment.
+
+## Consequences
+
+**Gained**
+
+- The stale-reference and duplicate-arm bug class stops being expressible.
+- Descriptions come from declared data, removing dependence on graph-walking
+  heuristics for new model families.
+- Arms become reviewable: a reviewer reads one table, not N graphs.
+- A pre-flight check ("no two arms identical after stripping `SaveVideo`",
+  "every IV column varies") becomes a cheap file read.
+- ADR 0004 item 2 becomes checkable by mach
+
+Question: In two sentences, what is the main topic of the text above?

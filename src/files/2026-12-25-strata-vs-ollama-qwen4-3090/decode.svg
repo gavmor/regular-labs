@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" font-family="sans-serif" font-size="12">
+<rect width="1040" height="460" fill="white"/>
+<text x="70" y="22" font-size="14" font-weight="bold">Qwen4-35B-A3B decode throughput on one RTX 3090 (32,768 context)</text>
+<line x1="70" y1="380.0" x2="1020" y2="380.0" stroke="#e5e7eb"/>
+<text x="62" y="384.0" text-anchor="end">0</text>
+<line x1="70" y1="355.7" x2="1020" y2="355.7" stroke="#e5e7eb"/>
+<text x="62" y="359.7" text-anchor="end">20</text>
+<line x1="70" y1="331.4" x2="1020" y2="331.4" stroke="#e5e7eb"/>
+<text x="62" y="335.4" text-anchor="end">40</text>
+<line x1="70" y1="307.1" x2="1020" y2="307.1" stroke="#e5e7eb"/>
+<text x="62" y="311.1" text-anchor="end">60</text>
+<line x1="70" y1="282.9" x2="1020" y2="282.9" stroke="#e5e7eb"/>
+<text x="62" y="286.9" text-anchor="end">80</text>
+<line x1="70" y1="258.6" x2="1020" y2="258.6" stroke="#e5e7eb"/>
+<text x="62" y="262.6" text-anchor="end">100</text>
+<line x1="70" y1="234.3" x2="1020" y2="234.3" stroke="#e5e7eb"/>
+<text x="62" y="238.3" text-anchor="end">120</text>
+<line x1="70" y1="210.0" x2="1020" y2="210.0" stroke="#e5e7eb"/>
+<text x="62" y="214.0" text-anchor="end">140</text>
+<line x1="70" y1="185.7" x2="1020" y2="185.7" stroke="#e5e7eb"/>
+<text x="62" y="189.7" text-anchor="end">160</text>
+<line x1="70" y1="161.4" x2="1020" y2="161.4" stroke="#e5e7eb"/>
+<text x="62" y="165.4" text-anchor="end">180</text>
+<line x1="70" y1="137.1" x2="1020" y2="137.1" stroke="#e5e7eb"/>
+<text x="62" y="141.1" text-anchor="end">200</text>
+<line x1="70" y1="112.9" x2="1020" y2="112.9" stroke="#e5e7eb"/>
+<text x="62" y="116.9" text-anchor="end">220</text>
+<line x1="70" y1="88.6" x2="1020" y2="88.6" stroke="#e5e7eb"/>
+<text x="62" y="92.6" text-anchor="end">240</text>
+<line x1="70" y1="64.3" x2="1020" y2="64.3" stroke="#e5e7eb"/>
+<text x="62" y="68.3" text-anchor="end">260</text>
+<line x1="70" y1="40.0" x2="1020" y2="40.0" stroke="#e5e7eb"/>
+<text x="62" y="44.0" text-anchor="end">280</text>
+<rect x="89.0" y="262.7" width="34.0" height="117.3" fill="#16a34a" opacity="0.85"/>
+<text x="106.0" y="252.1" text-anchor="middle">96.6</text>
+<circle cx="99.2" cy="262.1" r="3" fill="black"/>
+<circle cx="112.8" cy="263.2" r="3" fill="black"/>
+<rect x="127.0" y="203.1" width="34.0" height="176.9" fill="#2563eb" opacity="0.85"/>
+<text x="144.0" y="190.5" text-anchor="middle">145.7</text>
+<circle cx="137.2" cy="205.8" r="3" fill="black"/>
+<circle cx="150.8" cy="200.5" r="3" fill="black"/>
+<rect x="165.0" y="204.5" width="34.0" height="175.5" fill="#0891b2" opacity="0.85"/>
+<text x="182.0" y="194.5" text-anchor="middle">144.5</text>
+<circle cx="175.2" cy="204.5" r="3" fill="black"/>
+<circle cx="188.8" cy="204.5" r="3" fill="black"/>
+<rect x="203.0" y="89.3" width="34.0" height="290.7" fill="#dc2626" opacity="0.85"/>
+<text x="220.0" y="77.8" text-anchor="middle">239.4</text>
+<circle cx="213.2" cy="90.8" r="3" fill="black"/>
+<circle cx="226.8" cy="87.8" r="3" fill="black"/>
+<text x="165.0" y="398" text-anchor="middle">P1-diverse-4k</text>
+<rect x="279.0" y="268.8" width="34.0" height="111.2" fill="#16a34a" opacity="0.85"/>
+<text x="296.0" y="257.4" text-anchor="middle">91.6</text>
+<circle cx="289.2" cy="270.2" r="3" fill="black"/>
+<circle cx="302.8" cy="267.4" r="3" fill="black"/>
+<rect x="317.0" y="202.5" width="34.0" height="177.5" fill="#2563eb" opacity="0.85"/>
+<text x="334.0" y="191.6" text-anchor="middle">146.2</text>
+<circle cx="327.2" cy="203.2" r="3" fill="black"/>
+<circle cx="340.8" cy="201.6" r="3" fill="black"/>
+<rect x="355.0" y="203.2" width="34.0" height="176.8" fill="#0891b2" opacity="0.85"/>
+<text x="372.0" y="192.5" text-anchor="middle">145.6</text>
+<circle cx="365.2" cy="202.5" r="3" fill="black"/>
+<circle cx="378.8" cy="203.8" r="3" fill="black"/>
+<rect x="393.0" y="85.1" width="34.0" height="294.9" fill="#dc2626" opacity="0.85"/>
+<text x="410.0" y="52.7" text-anchor="middle">242.9</text>
+<circle cx="403.2" cy="107.5" r="3" fill="black"/>
+<circle cx="416.8" cy="62.7" r="3" fill="black"/>
+<text x="355.0" y="398" text-anchor="middle">P3-diverse-14k</text>
+<rect x="469.0" y="267.6" width="34.0" height="112.4" fill="#16a34a" opacity="0.85"/>
+<text x="486.0" y="257.2" text-anchor="middle">92.6</text>
+<circle cx="479.2" cy="267.8" r="3" fill="black"/>
+<circle cx="492.8" cy="267.2" r="3" fill="black"/>
+<rect x="507.0" y="207.2" width="34.0" height="172.8" fill="#2563eb" opacity="0.85"/>
+<text x="524.0" y="194.7" text-anchor="middle">142.3</text>
+<circle cx="517.2" cy="204.7" r="3" fill="black"/>
+<circle cx="530.8" cy="209.8" r="3" fill="black"/>
+<rect x="545.0" y="205.4" width="34.0" height="174.6" fill="#0891b2" opacity="0.85"/>
+<text x="562.0" y="195.0" text-anchor="middle">143.8</text>
+<circle cx="555.2" cy="205.0" r="3" fill="black"/>
+<circle cx="568.8" cy="205.9" r="3" fill="black"/>
+<rect x="583.0" y="123.1" width="34.0" height="256.9" fill="#dc2626" opacity="0.85"/>
+<text x="600.0" y="111.7" text-anchor="middle">211.6</text>
+<circle cx="593.2" cy="124.3" r="3" fill="black"/>
+<circle cx="606.8" cy="121.7" r="3" fill="black"/>
+<text x="545.0" y="398" text-anchor="middle">P2-repeated-14k</text>
+<rect x="659.0" y="277.8" width="34.0" height="102.2" fill="#16a34a" opacity="0.85"/>
+<text x="676.0" y="267.0" text-anchor="middle">84.2</text>
+<circle cx="669.2" cy="277.0" r="3" fill="black"/>
+<circle cx="682.8" cy="278.5" r="3" fill="black"/>
+<rect x="697.0" y="207.1" width="34.0" height="172.9" fill="#2563eb" opacity="0.85"/>
+<text x="714.0" y="192.3" text-anchor="middle">142.4</text>
+<circle cx="707.2" cy="202.3" r="3" fill="black"/>
+<circle cx="720.8" cy="211.8" r="3" fill="black"/>
+<rect x="735.0" y="209.6" width="34.0" height="170.4" fill="#0891b2" opacity="0.85"/>
+<text x="752.0" y="198.2" text-anchor="middle">140.3</text>
+<circle cx="745.2" cy="211.1" r="3" fill="black"/>
+<circle cx="758.8" cy="208.2" r="3" fill="black"/>
+<rect x="773.0" y="148.6" width="34.0" height="231.4" fill="#dc2626" opacity="0.85"/>
+<text x="790.0" y="131.9" text-anchor="middle">190.6</text>
+<circle cx="783.2" cy="141.9" r="3" fill="black"/>
+<circle cx="796.8" cy="155.2" r="3" fill="black"/>
+<text x="735.0" y="398" text-anchor="middle">P3L-diverse-31k</text>
+<rect x="849.0" y="277.4" width="34.0" height="102.6" fill="#16a34a" opacity="0.85"/>
+<text x="866.0" y="267.3" text-anchor="middle">84.5</text>
+<circle cx="859.2" cy="277.3" r="3" fill="black"/>
+<circle cx="872.8" cy="277.5" r="3" fill="black"/>
+<rect x="887.0" y="206.1" width="34.0" height="173.9" fill="#2563eb" opacity="0.85"/>
+<text x="904.0" y="194.9" text-anchor="middle">143.2</text>
+<circle cx="897.2" cy="204.9" r="3" fill="black"/>
+<circle cx="910.8" cy="207.3" r="3" fill="black"/>
+<rect x="925.0" y="206.0" width="34.0" height="174.0" fill="#0891b2" opacity="0.85"/>
+<text x="942.0" y="195.9" text-anchor="middle">143.3</text>
+<circle cx="935.2" cy="206.1" r="3" fill="black"/>
+<circle cx="948.8" cy="205.9" r="3" fill="black"/>
+<rect x="963.0" y="132.9" width="34.0" height="247.1" fill="#dc2626" opacity="0.85"/>
+<text x="980.0" y="116.5" text-anchor="middle">203.5</text>
+<circle cx="973.2" cy="126.5" r="3" fill="black"/>
+<circle cx="986.8" cy="139.3" r="3" fill="black"/>
+<text x="925.0" y="398" text-anchor="middle">P2L-repeated-31k</text>
+<rect x="70" y="416" width="12" height="12" fill="#16a34a"/>
+<text x="88" y="426">A Ollama</text>
+<rect x="300" y="416" width="12" height="12" fill="#2563eb"/>
+<text x="318" y="426">B1 Strata</text>
+<rect x="530" y="416" width="12" height="12" fill="#0891b2"/>
+<text x="548" y="426">B2 Strata --lookup-max-t 0</text>
+<rect x="760" y="416" width="12" height="12" fill="#dc2626"/>
+<text x="778" y="426">C Strata + DFlash2</text>
+<text x="70" y="450">median decode tok/s; black dots are the two load medians. 32,768 context, temperature 0, 128 tokens, 5 prompts.</text>
+</svg>

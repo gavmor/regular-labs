@@ -1,0 +1,255 @@
+{
+ "arms": [
+  "ollama",
+  "strata",
+  "strata-dflash2",
+  "strata-plain"
+ ],
+ "rows": [
+  {
+   "prompt": "P1-diverse-4k",
+   "arms": {
+    "ollama": {
+     "decode_loads": [
+      97.1,
+      96.2
+     ],
+     "decode": 96.6,
+     "prefill": 3402,
+     "floor_pct": 1.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata": {
+     "decode_loads": [
+      143.5,
+      147.8
+     ],
+     "decode": 145.7,
+     "prefill": 3890,
+     "floor_pct": 3.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-dflash2": {
+     "decode_loads": [
+      238.2,
+      240.6
+     ],
+     "decode": 239.4,
+     "prefill": 3840,
+     "floor_pct": 1.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-plain": {
+     "decode_loads": [
+      144.5,
+      144.5
+     ],
+     "decode": 144.5,
+     "prefill": 3922,
+     "floor_pct": 0.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    }
+   }
+  },
+  {
+   "prompt": "P3-diverse-14k",
+   "arms": {
+    "ollama": {
+     "decode_loads": [
+      90.4,
+      92.7
+     ],
+     "decode": 91.6,
+     "prefill": 3480,
+     "floor_pct": 2.5,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata": {
+     "decode_loads": [
+      145.6,
+      146.9
+     ],
+     "decode": 146.2,
+     "prefill": 4940,
+     "floor_pct": 0.9,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-dflash2": {
+     "decode_loads": [
+      224.4,
+      261.3
+     ],
+     "decode": 242.9,
+     "prefill": 4865,
+     "floor_pct": 16.4,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-plain": {
+     "decode_loads": [
+      146.2,
+      145.1
+     ],
+     "decode": 145.6,
+     "prefill": 4938,
+     "floor_pct": 0.8,
+     "predicted_n_max": 128,
+     "distinct_texts": 5
+    }
+   }
+  },
+  {
+   "prompt": "P2-repeated-14k",
+   "arms": {
+    "ollama": {
+     "decode_loads": [
+      92.4,
+      92.9
+     ],
+     "decode": 92.6,
+     "prefill": 3596,
+     "floor_pct": 0.6,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata": {
+     "decode_loads": [
+      144.4,
+      140.2
+     ],
+     "decode": 142.3,
+     "prefill": 5040,
+     "floor_pct": 3.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-dflash2": {
+     "decode_loads": [
+      210.6,
+      212.7
+     ],
+     "decode": 211.6,
+     "prefill": 4948,
+     "floor_pct": 1.0,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-plain": {
+     "decode_loads": [
+      144.1,
+      143.4
+     ],
+     "decode": 143.8,
+     "prefill": 5036,
+     "floor_pct": 0.5,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    }
+   }
+  },
+  {
+   "prompt": "P3L-diverse-31k",
+   "arms": {
+    "ollama": {
+     "decode_loads": [
+      84.8,
+      83.6
+     ],
+     "decode": 84.2,
+     "prefill": 3260,
+     "floor_pct": 1.4,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata": {
+     "decode_loads": [
+      146.3,
+      138.5
+     ],
+     "decode": 142.4,
+     "prefill": 5028,
+     "floor_pct": 5.6,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-dflash2": {
+     "decode_loads": [
+      196.1,
+      185.1
+     ],
+     "decode": 190.6,
+     "prefill": 4959,
+     "floor_pct": 5.9,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-plain": {
+     "decode_loads": [
+      139.1,
+      141.5
+     ],
+     "decode": 140.3,
+     "prefill": 5020,
+     "floor_pct": 1.7,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    }
+   }
+  },
+  {
+   "prompt": "P2L-repeated-31k",
+   "arms": {
+    "ollama": {
+     "decode_loads": [
+      84.6,
+      84.4
+     ],
+     "decode": 84.5,
+     "prefill": 3366,
+     "floor_pct": 0.2,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata": {
+     "decode_loads": [
+      144.2,
+      142.2
+     ],
+     "decode": 143.2,
+     "prefill": 5097,
+     "floor_pct": 1.4,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-dflash2": {
+     "decode_loads": [
+      208.8,
+      198.2
+     ],
+     "decode": 203.5,
+     "prefill": 5044,
+     "floor_pct": 5.3,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    },
+    "strata-plain": {
+     "decode_loads": [
+      143.2,
+      143.4
+     ],
+     "decode": 143.3,
+     "prefill": 5097,
+     "floor_pct": 0.1,
+     "predicted_n_max": 128,
+     "distinct_texts": 6
+    }
+   }
+  }
+ ]
+}

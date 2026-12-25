@@ -1,0 +1,161 @@
+Read the following text, then answer the question at the end.
+
+# ADR 0001: Transport for Concourse to trigger real GPU jobs on the host
+
+## Status
+
+**Accepted.** Option B (HTTP wrapper) is built, running, and wired into the real top-level `concourse/pipeline.yml` as of 2026-08-19 — see the updated Decision section below. Option A (SSH forced-command) is superseded; its spike files remain under `concourse/spike/` for reference only and should not be extended.
+
+## Context
+
+We're deploying Concourse CI (docker-compose: web+worker+postgres) on the same box that runs `comfyui-local` and `ai-toolkit`, so that Blades '68 generation work — prompts, styles, render jobs — becomes git-tracked and pipeline-managed instead of ad-hoc coding-agent dispatches coordinated by hand through `GPU_QUEUE.md`.
+
+Two different local services need to be triggered by a Concourse pipeline step, and they are *not* the same shape:
+
+- **`comfyui-local`** is already a long-running HTTP server (port 8188) with a REST + WebSocket API (`/prompt`, `/history`, `/view`, `/free`, etc.). A Concourse task can just call it directly over HTTP — no new problem to solve here.
+- **`ai-toolkit`** (drives Krea-2 stills) is a bare CLI script (`run.py <config.yaml>`), not a service. It has no listening port and no API. Something has to actually *execute a process on the host*, because:
+  - Concourse tasks run in ephemeral containers with no access to the host filesystem or process table by default.
+  - We deliberately do **not** want to give task containers direct GPU passthrough (already spiked and confirmed unnecessary — see the GPU-passthrough investigation earlier tonight: neither service needs in-container GPU access, since both are triggered remotely and do their actual work on the host/in `comfyui-local`).
+  - Rebuilding `ai-toolkit` fresh inside a throwaway task container per run (re-cloning, re-installing dependencies, re-fetching multi-GB local LoRAs) is impractical — this is a real, already-set-up local install, not a stateless public-checkpoint pipeline.
+
+So the real question this ADR answers: **how does a task container tell the host "run this specific ai-toolkit job now," without giving it the ability to run anything else?**
+
+## Options considered
+
+### A. SSH with a forced command (what was built)
+
+A dedicated SSH keypair, installed as one extra line in the host's existing `~/.ssh/authorized_keys`, restricted with OpenSSH's `command=` forced-command mechanism plus `no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty`. Whatever the client asks for (`$SSH_ORIGINAL_COMMAND`) is *ignored* except for extracting a job-name token, which a wrapper script (`concourse/spike/ssh-run-wrapper.sh`) validates against an allowlist (must exactly match the basename of an existing `generate_*.yaml` file already on disk) before running `ai-toolkit/venv/bin/python3 run.py <that file>`. No shell, no arbitrary command execution, no raw paths accepted.
+
+**Pros:** SSH already runs on the host (nothing new to expose); the forced-command pattern is a decades-old, well-understood way to give a remote party exactly one narrow capability (same mechanism used for restricted `git push` deploy keys and rsync backup users) — it's boring/proven, not exotic. Small, self-contained wrapper script, easy to read top-to-bottom.
+
+**Cons — this is the part that's fair to push back on:** it's a second, separate integration mechanism from the one we already use for `comfyui-local` (HTTP), so anyone reasoning about "how do things get triggered here" has to hold two different mental models. It also depends on host `sshd`, which — confirmed just now — listens on `0.0.0.0:22`, i.e. reachable from the whole network the host is on, not just the Docker bridge. The forced-command restriction means the *new* key can't do anything beyond running an allowlisted job, but it's still riding on the same daemon your normal login access uses, which is a bigger piece of infrastructure than this narrow use case strictly needs.
+
+### B. A tiny local HTTP wrapper service (not built, but arguably the better fit)
+
+Wrap `ai-toolkit/run.py` in a minimal local-only HTTP service (a few dozen lines — Flask/FastAPI, or even a stdlib `http.server`), exposing one endpoint like `POST /run-job {"job_name": "..."}`, doing the exact same allowlist validation the SSH wrapper does now, then shelling out to `run.py`. Bind it to the Docker bridge IP only (`192.168.16.1`) or to `127.0.0.1` plus a bridge-only firewall rule, so it's reachable from Concourse task containers but not the wider LAN.
+
+**Pros:** identical integration shape to `comfyui-local` — a Concourse task just does an HTTP call, same as it already does for the H3/video pipeline. One mental model for "how do I trigger a job here," not two. No dependency on `sshd`'s broader listening surface. Trivially observable (`curl` it, log requests) without touching SSH tooling at all.
+
+**Cons:** it's a new always-running process to keep alive (a systemd unit or a container), where the SSH approach reuses infrastructure that already exists. Slightly more code than the wrapper script (a real HTTP server plus routing, vs. a bash script).
+
+### C. Shared-volume + file-based trigger (not built)
+
+Concourse task writes a "please run job X" file to a directory the host polls (or a host-side `inotify` watcher reacts to), writes a result file back. No network boundary crossing at all.
+
+**Rejected for now:** adds a polling loop or a watcher process to babysit, and gives weaker/no immediate feedback (task would have to poll for a result file rather than getting a clean synchronous exit code), which matters for surfacing failures quickly in a Concourse job log.
+
+### D. GPU passthrough into task containers
+
+**Rejected** — already investigated earlier tonight. Neither `comfyui-local` nor `ai-toolkit` needs to run *inside* a Concourse task container; both are triggered remotely and do their actual GPU work on the host/in their own existing container. Passthrough would add real complexity (nested-container device access) for no capability we actually need.
+
+## Decision
+
+Originally spiked as Option A (SSH forced-command) on 2026-08-18, since it was the fastest path to prove the actual open question (*can a Concourse task container reach the host and trigger exactly one thing and nothing else?*) — confirmed end-to-end with `fly execute`.
+
+**Option B (the tiny HTTP wrapper) is what actually got built out and wired into production, on 2026-08-19.** It matches the mental model already used for `comfyui-local` (plain HTTP, no second integration mechanism to reason about) and doesn't lean on `sshd`'s wider (`0.0.0.0`) listening surface for a need this narrow. Concretely: `concourse/ai-toolkit-container/` (Dockerfile + docker-compose.yml + `run_shim.py`) runs as the persistent `blades68-ai-toolkit` container, bound to the `concourse_default` bridge gateway (`192.168.16.1:8688`), exposing `POST /run-job {"job_name": "..."}` with the same allowlist-only validation the SSH wrapper used (job_name must exactly match an existing `generate_*.yaml` basename). `concourse/pipeline.yml` wires this into a real `ai-toolkit-render` job alongside a `comfyui-render` job (calling `comfyui-local`'s existing REST API the same way), with `serial_groups: [gpu]` on both jobs enforcing mutual exclusion across the two job kinds on the one shared GPU.
+
+Proven end-to-end via `fly` on 2026-08-19: `ai-toolkit-render` ran `generate_lora_ablation_test.yaml` to completion through the shim (`returncode: 0`), `comfyui-render` completed a known-good comfyui-local test prompt, and triggering both back-to-back showed `comfyui-render` sit `pending` for the full duration of the concurrent `ai-toolkit-render` build before starting — real evidence of the exclusivity working, not just a claim.
+
+The SSH spike (`concourse/spike/`) is superseded and should not be extended; the allowlist-validation logic it pioneered was ported directly into `run_shim.py` rather than redone, per this ADR's original Consequences note that the validation logic is independent of transport.
+
+## Network topology
+
+Concourse's worker and web containers sit on their own Docker bridge network (`concourse_default`, subnet `192.168.16.0/20`). Every container on that network reaches the host machine via the bridge's gateway address, `192.168.16.1` — that's just Docker's standard container-to-host routing, nothing bespoke to this project. `comfyui-local` runs on a *different* bridge network (`comfyui-local_comfyui-net`) but is reachable the same way, plus it publishes its port to the host directly.
+
+```mermaid
+flowchart LR
+    subgraph host["Host machine (tower-1)"]
+        sshd["sshd :22\n(0.0.0.0 -- reachable\nfrom the whole network,\nnot just Docker)"]
+        aitoolkit["ai-toolkit/run.py\n(bare CLI script,\nno API)"]
+        comfyapi["comfyui-local :8188\n(REST + WebSocket API,\nalready a service)"]
+        sshd -->|"forced command,\nallowlist-checked"| aitoolkit
+    end
+
+    subgraph concoursenet["concourse_default bridge\n192.168.16.0/20"]
+        task["Concourse task\ncontainer (ephemeral)"]
+    end
+
+    task -->|"SSH to gateway IP\n192.168.16.1:22"| sshd
+    task -->|"plain HTTP\n(already worked\nbefore tonight)"| comfyapi
+```
+
+The SSH path (Option A, spiked) is the top route in the diagram — it's the *new* piece added tonight. The HTTP path to `comfyui-local` (bottom route) already existed and needed no new plumbing.
+
+## Consequences
+
+- If Option A ships as-is: the private key currently lives as a loose file under `/tmp` (explicitly flagged as not production-ready in the spike's own report) — needs to move to a real Concourse credential (`fly` pipeline var, or a proper secrets resource) before any pipeline depends on it. `sshd`'s `0.0.0.0` listening scope is pre-existing (not created by this work) but is now something this pipeline depends on staying correctly configured.
+- If we switch to Option B: no SSH-specific risk surface at all, but it introduces a new long-running process that needs its own health-checking/restart story (the same category of thing `comfyui-local` already needs, so no new *class* of problem, just one more instance of it).
+- Either way, the allowlist-only, no-raw-path validation logic (currently in `ssh-run-wrapper.sh`) is the actual safety mechanism, independent of which transport carries the request — that part doesn't need to be redone if we switch transports later.
+
+## Resolved (was: open question for Gavin)
+
+Answered in practice on 2026-08-19: switched to Option B (HTTP wrapper, one mental model, no `sshd` dependency) rather than keeping Option A. See Decision above.
+
+# ADR 0003: Branch-scoped instance pipelines for workflow experimentation
+
+## Status
+
+**Accepted and built**, 2026-08-20.
+
+## Context
+
+The SLA-sparse-attention node evaluation (see `feature/h3-sla-sparse-attention-test`) needed to run an experimental workflow change through real Concourse infrastructure ("via ConcourseCI", not an ad hoc `/prompt` call) without merging to `main`. The existing `run-changed-workflows` job's `workflow-repo` `git` resource is pinned to `branch: main` (confirmed via `fly resource-versions`, not assumed) -- a feature-branch commit is never a version that resource's check step discovers, so neither its auto-trigger nor `fly trigger-job` can exercise an unmerged workflow.
+
+Gavin's answer, relayed 2026-08-20: don't merge to main to test, and don't hand-roll a one-off pipeline resource for just this one experiment either -- "I want to be able to cut a branch for experimentation, yes. That's our pattern for all other software development." So this needed to become a standing, generic capability for the whole `comfyui-workflows` Concourse setup, not a special case for the SLA test.
+
+## Decision
+
+Implemented Concourse's own documented parent/child ("multi-branch") pattern -- <https://concourse-ci.org/docs/how-to/git-guides/multi-branch> (fetched and read directly, not recalled from memory) -- rather than inventing something bespoke:
+
+- `workflow-repo-branches`: a `git` resource on the same repo, `version_type: branches`, filtered to `feature/*`, `fix/*`, `refactor/*`, `docs/*` (this repo's own `wt`-enforced branch-naming convention -- see the root `AGENTS.md`).
+- `set-branch-pipelines`: a job in the main `blades68` pipeline that gets `workflow-repo-branches` (`trigger: true`), `load_var`s the branch list from its `branches.json`, then `across`es over that list, `set_pipeline`-ing one `comfyui-branch` instance pipeline per branch from `concourse/templates/branch-pipeline-template.yml`, with `instance_vars: {branch: ((.:branch))}`.
+- The template is a parameterized copy of `run-changed-workflows`: same `*.api.json`-diff-and-submit script, same `gpu-lock` acquire/release, just with `workflow-repo`'s `branch:` set to `((branch))` instead of the literal `main`.
+- Deletion is automatic and needs no teardown step: once a branch is deleted, `workflow-repo-branches` stops reporting it, `set-branch-pipelines` stops asserting that instance's parent link on its next run, and Concourse auto-archives (hides + pauses) the orphaned instance pipeline.
+
+The main pipeline's existing `main`-pinned jobs (`comfyui-render`, `krea2-playbook-*`, `run-changed-workflows`, `caption-reference-archive`) are unchanged -- this is additive infrastructure alongside the proven production path, not a replacement.
+
+## GPU exclusivity across instance pipelines
+
+Open question going in: does `gpu-lock` (a `pool` resource backed by `git@github.com:gavmor/concourse-locks.git`) actually serialize GPU access across multiple *instance* pipelines, not just within one pipeline's own jobs? Concourse's `serial_groups` mutex is scoped per-pipeline (per ADR-adjacent note in `pipeline.yml`'s `caption-reference-archive` comment), so this needed to be checked, not assumed.
+
+It holds structurally: the pool resource's claim is a single file (`gpu/claimed/gpu-lock`) committed to one shared git repo, referenced by identical `uri`/`branch`/`pool` in every instance's copy of the resource. Claiming is a `git mv` + push race at the git-remote level, independent of which Concourse pipeline (main or any instance) is asking -- there's no per-pipeline namespacing in the resource's own source config to make it *not* share.
+
+<!-- Confirm empirically once a second concurrent GPU job actually contends
+     for the lock (e.g. triggering an instance-pipeline render while a
+     main-pipeline krea2-playbook batch is mid-run) -- record the observed
+     "pending, waiting on gpu-lock" behavior here as first-hand evidence,
+     not just the structural argument above. -->
+
+## Consequences
+
+- New workflow experimentation loop: `wt switch --create feature/x`, edit/commit a `workflows/*.api.json`, push -- `set-branch-pipelines` (itself triggered by the branch's appearance, within its own check interval) creates or updates a `comfyui-branch` instance pipeline, which then renders on that push the same way `run-changed-workflows` already does on `main`.
+- One more pipeline (`set-branch-pipelines`) and N instance pipelines to reason about on the dashboard, grouped under the `comfyui-branch` instance-group UI. Acceptable per Gavin's explicit ask for this as standing infra.
+- `concourse/templates/branch-pipeline-template.yml` currently mirrors only `run-changed-workflows`, not the full production job set (`krea2-playbook-*`, `caption-reference-archive`) -- those are Blades '68-specific production batches, out of scope for the "cut a branch, commit a workflow, see it render" loop this exists for. Extend the template if branch-scoped testing ever needs more.
+
+# ADR 0004: Experiment design standard for feature/* branches
+
+## Status
+
+**Accepted**, 2026-08-21.
+
+## Context
+
+`feature/*` branches are this repo's standing mechanism for testing a
+workflow change through real Concourse infrastructure without touching
+`main` (see [ADR 0003](0003-branch-scoped-instance-pipelines.md)). That
+solved the *infrastructure* problem — how a branch gets rendered. It said
+nothing about whether the result rendered on that branch is actually good
+evidence for the claim the branch's name makes.
+
+On 2026-08-21, three separate `feature/*` experiments were reported as
+"done" and only caught as methodologically broken when Gavin reviewed the
+rendered output on the Concourse dashboard and asked "what's the
+hypothesis? what's the dependent variable?" — a question that should have
+been answered in the branch's own commit history before any run, not
+reverse-engineered from output afterward. All three shared the same root
+cause: the *infrastructure* to run an experiment existed, but nothing
+structurally required the experiment to be well-designed before it ran.
+
+See "
+
+Question: In two sentences, what is the main topic of the text above?

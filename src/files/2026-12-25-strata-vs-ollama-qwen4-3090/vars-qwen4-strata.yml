@@ -1,0 +1,27 @@
+# Qwen4 Strata arms. Load after vars.yml and vars-qwen4.yml (this file overrides):
+#   fly -t lab set-pipeline -p qwen4-strata-engine-ab \
+#     -c concourse/qwen3next-engine-ab-pipeline.yml \
+#     -l concourse/vars.default.yml -l concourse/.secrets/vars.yml \
+#     -l experiments/qwen3next-engine-ab/ci/vars.yml \
+#     -l experiments/qwen3next-engine-ab/ci/vars-qwen4.yml \
+#     -l experiments/qwen3next-engine-ab/ci/vars-qwen4-strata.yml --non-interactive
+qwen3next_branch: wt/t_8e23639a
+ab_prefix: qwen4-strata-ab
+
+# hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M -> Ollama blob sha256 80a11c8d...
+target_sha256: 80a11c8d4dbf47e431c1e99f27c9b4eb806897a2c66e73c153f4001140bd3ee2
+target_bytes: "35184602624"
+ollama_model: "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M"
+
+# A B1 B2 C C B2 B1 A: two loads per arm, Ollama first and last.
+schedule: "ollama:32768,strata:32768,strata-plain:32768,strata-dflash2:32768,strata-dflash2:32768,strata-plain:32768,strata:32768,ollama:32768"
+
+# Same pins the deployed strata-prebuilt-serve pipeline fetches and verifies.
+strata_release_base_url: https://github.com/Niko1221/Strata/releases/download
+strata_release_tag: v0.2.42
+strata_engine_tarball: strata-q4-lite-0.1.94-linux-x86_64-cuda-cuda13.tar.gz
+strata_engine_sha256: 80857f3009a51ae515d605a5e7c7d200246c5d2b5669547b8d017c656a12c324
+strata_control_tarball: strata-control-0.1.94-linux-x86_64.tar.gz
+strata_control_sha256: 15c8e34e5c6078b1f1db532d37328ce89852f4584d8630531012bf18a4c37f06
+# RadixArk/Qwen4-35B-A3B-Dflash2 @ e2d57346, packed --q4_0 --q4_0-selector (222,655,488 bytes)
+strata_dflash2_sha256: af02d7e35c0f6f48124096cd695a823e15ae10e3c3770e63493dc8475ab946c3

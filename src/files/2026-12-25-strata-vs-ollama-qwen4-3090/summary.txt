@@ -1,0 +1,25 @@
+P1-diverse-4k
+  ollama          decode   96.6 [97.1, 96.2] floor 1.0%  prefill  3402  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata          decode  145.7 [143.5, 147.8] floor 3.0%  prefill  3890  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-dflash2  decode  239.4 [238.2, 240.6] floor 1.0%  prefill  3840  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-plain    decode  144.5 [144.5, 144.5] floor 0.0%  prefill  3922  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+P3-diverse-14k
+  ollama          decode   91.6 [90.4, 92.7] floor 2.5%  prefill  3480  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata          decode  146.2 [145.6, 146.9] floor 0.9%  prefill  4940  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-dflash2  decode  242.9 [224.4, 261.3] floor 16.4%  prefill  4865  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-plain    decode  145.6 [146.2, 145.1] floor 0.8%  prefill  4938  pred_n<=128  texts=5  dec/stock=None pre/stock=None
+P2-repeated-14k
+  ollama          decode   92.6 [92.4, 92.9] floor 0.6%  prefill  3596  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata          decode  142.3 [144.4, 140.2] floor 3.0%  prefill  5040  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-dflash2  decode  211.6 [210.6, 212.7] floor 1.0%  prefill  4948  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-plain    decode  143.8 [144.1, 143.4] floor 0.5%  prefill  5036  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+P3L-diverse-31k
+  ollama          decode   84.2 [84.8, 83.6] floor 1.4%  prefill  3260  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata          decode  142.4 [146.3, 138.5] floor 5.6%  prefill  5028  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-dflash2  decode  190.6 [196.1, 185.1] floor 5.9%  prefill  4959  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-plain    decode  140.3 [139.1, 141.5] floor 1.7%  prefill  5020  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+P2L-repeated-31k
+  ollama          decode   84.5 [84.6, 84.4] floor 0.2%  prefill  3366  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata          decode  143.2 [144.2, 142.2] floor 1.4%  prefill  5097  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-dflash2  decode  203.5 [208.8, 198.2] floor 5.3%  prefill  5044  pred_n<=128  texts=6  dec/stock=None pre/stock=None
+  strata-plain    decode  143.3 [143.2, 143.4] floor 0.1%  prefill  5097  pred_n<=128  texts=6  dec/stock=None pre/stock=None

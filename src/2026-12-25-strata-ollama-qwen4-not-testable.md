@@ -2,6 +2,8 @@
 
 *Status: not testable. Target preparation fails before the comparison; there is no measured speed ratio.*
 
+**Corrected.** The packing failure below comes from this lab's merged copy of the file: `llama-gguf-split --merge` rewrote every tensor to rank 4, and Strata's packer correctly rejects that padding. Packing from Unsloth's original shards succeeds; [the measured comparison is here](2026-12-25-strata-vs-ollama-qwen4-3090.html).
+
 ## The question
 
 Does upstream Strata decode the same Qwen4-35B-A3B model faster than Ollama on the lab's RTX 3090 without worsening tool calls? The question follows a [JetBrains Junie Local post](https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/). Its figures are vendor-run on a Strata fork against the vendor's earlier llama.cpp build, not Ollama; they are not comparable with this planned test.

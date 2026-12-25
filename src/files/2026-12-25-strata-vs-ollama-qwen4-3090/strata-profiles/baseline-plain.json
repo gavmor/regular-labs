@@ -1,0 +1,23 @@
+{
+  "description": "Strata B2: the B1 profile plus --lookup-max-t 0 (prompt lookup off); v0.2.42 accepts the flag and documents 0 = off.",
+  "exe": "/strata-dist/engine/strata",
+  "args": [
+    "--pack", "/models/strata-work/pack-trunk40",
+    "--native", "/models/strata-work/trunk40.gguf",
+    "--native-dense-gguf", "/models/strata-work/trunk40.gguf",
+    "--ple-gguf", "/models/strata-work/shard2/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+    "--expert-profile", "/models/strata-work/expert-profile.bin",
+    "--expert-cache", "auto",
+    "--prefill", "4096",
+    "--max-context", "131072",
+    "--kv", "int8",
+    "--kv-resident", "73728",
+    "--vram-reserve-mib", "768",
+    "--spec", "2",
+    "--lookup-max-t", "0"
+  ],
+  "gpu": [0],
+  "tokenizer": "/models/strata-work/pack-trunk40/tokenizer",
+  "env": {"CUDA_DEVICE_ORDER": "PCI_BUS_ID", "STRATA_NO_ARENA_THP": "1"},
+  "drafting": "off"
+}

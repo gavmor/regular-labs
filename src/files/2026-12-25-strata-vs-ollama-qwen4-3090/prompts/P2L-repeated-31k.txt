@@ -1,0 +1,2054 @@
+Below are numbered review records for a reconciliation service.
+
+Record 1.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_1(invoice, settlement):
+    """Return the review flag for record 1."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 1, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 1, "flag": "ok", "delta": 0.0}
+
+Record 2.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_2(invoice, settlement):
+    """Return the review flag for record 2."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 2, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 2, "flag": "ok", "delta": 0.0}
+
+Record 3.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_3(invoice, settlement):
+    """Return the review flag for record 3."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 3, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 3, "flag": "ok", "delta": 0.0}
+
+Record 4.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_4(invoice, settlement):
+    """Return the review flag for record 4."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 4, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 4, "flag": "ok", "delta": 0.0}
+
+Record 5.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_5(invoice, settlement):
+    """Return the review flag for record 5."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 5, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 5, "flag": "ok", "delta": 0.0}
+
+Record 6.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_6(invoice, settlement):
+    """Return the review flag for record 6."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 6, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 6, "flag": "ok", "delta": 0.0}
+
+Record 7.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_7(invoice, settlement):
+    """Return the review flag for record 7."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 7, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 7, "flag": "ok", "delta": 0.0}
+
+Record 8.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_8(invoice, settlement):
+    """Return the review flag for record 8."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 8, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 8, "flag": "ok", "delta": 0.0}
+
+Record 9.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_9(invoice, settlement):
+    """Return the review flag for record 9."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 9, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 9, "flag": "ok", "delta": 0.0}
+
+Record 10.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_10(invoice, settlement):
+    """Return the review flag for record 10."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 10, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 10, "flag": "ok", "delta": 0.0}
+
+Record 11.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_11(invoice, settlement):
+    """Return the review flag for record 11."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 11, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 11, "flag": "ok", "delta": 0.0}
+
+Record 12.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_12(invoice, settlement):
+    """Return the review flag for record 12."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 12, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 12, "flag": "ok", "delta": 0.0}
+
+Record 13.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_13(invoice, settlement):
+    """Return the review flag for record 13."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 13, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 13, "flag": "ok", "delta": 0.0}
+
+Record 14.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_14(invoice, settlement):
+    """Return the review flag for record 14."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 14, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 14, "flag": "ok", "delta": 0.0}
+
+Record 15.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_15(invoice, settlement):
+    """Return the review flag for record 15."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 15, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 15, "flag": "ok", "delta": 0.0}
+
+Record 16.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_16(invoice, settlement):
+    """Return the review flag for record 16."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 16, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 16, "flag": "ok", "delta": 0.0}
+
+Record 17.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_17(invoice, settlement):
+    """Return the review flag for record 17."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 17, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 17, "flag": "ok", "delta": 0.0}
+
+Record 18.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_18(invoice, settlement):
+    """Return the review flag for record 18."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 18, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 18, "flag": "ok", "delta": 0.0}
+
+Record 19.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_19(invoice, settlement):
+    """Return the review flag for record 19."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 19, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 19, "flag": "ok", "delta": 0.0}
+
+Record 20.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_20(invoice, settlement):
+    """Return the review flag for record 20."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 20, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 20, "flag": "ok", "delta": 0.0}
+
+Record 21.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_21(invoice, settlement):
+    """Return the review flag for record 21."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 21, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 21, "flag": "ok", "delta": 0.0}
+
+Record 22.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_22(invoice, settlement):
+    """Return the review flag for record 22."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 22, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 22, "flag": "ok", "delta": 0.0}
+
+Record 23.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_23(invoice, settlement):
+    """Return the review flag for record 23."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 23, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 23, "flag": "ok", "delta": 0.0}
+
+Record 24.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_24(invoice, settlement):
+    """Return the review flag for record 24."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 24, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 24, "flag": "ok", "delta": 0.0}
+
+Record 25.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_25(invoice, settlement):
+    """Return the review flag for record 25."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 25, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 25, "flag": "ok", "delta": 0.0}
+
+Record 26.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_26(invoice, settlement):
+    """Return the review flag for record 26."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 26, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 26, "flag": "ok", "delta": 0.0}
+
+Record 27.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_27(invoice, settlement):
+    """Return the review flag for record 27."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 27, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 27, "flag": "ok", "delta": 0.0}
+
+Record 28.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_28(invoice, settlement):
+    """Return the review flag for record 28."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 28, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 28, "flag": "ok", "delta": 0.0}
+
+Record 29.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_29(invoice, settlement):
+    """Return the review flag for record 29."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 29, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 29, "flag": "ok", "delta": 0.0}
+
+Record 30.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_30(invoice, settlement):
+    """Return the review flag for record 30."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 30, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 30, "flag": "ok", "delta": 0.0}
+
+Record 31.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_31(invoice, settlement):
+    """Return the review flag for record 31."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 31, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 31, "flag": "ok", "delta": 0.0}
+
+Record 32.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_32(invoice, settlement):
+    """Return the review flag for record 32."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 32, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 32, "flag": "ok", "delta": 0.0}
+
+Record 33.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_33(invoice, settlement):
+    """Return the review flag for record 33."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 33, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 33, "flag": "ok", "delta": 0.0}
+
+Record 34.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_34(invoice, settlement):
+    """Return the review flag for record 34."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 34, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 34, "flag": "ok", "delta": 0.0}
+
+Record 35.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_35(invoice, settlement):
+    """Return the review flag for record 35."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 35, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 35, "flag": "ok", "delta": 0.0}
+
+Record 36.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_36(invoice, settlement):
+    """Return the review flag for record 36."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 36, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 36, "flag": "ok", "delta": 0.0}
+
+Record 37.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_37(invoice, settlement):
+    """Return the review flag for record 37."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 37, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 37, "flag": "ok", "delta": 0.0}
+
+Record 38.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_38(invoice, settlement):
+    """Return the review flag for record 38."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 38, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 38, "flag": "ok", "delta": 0.0}
+
+Record 39.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_39(invoice, settlement):
+    """Return the review flag for record 39."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 39, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 39, "flag": "ok", "delta": 0.0}
+
+Record 40.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_40(invoice, settlement):
+    """Return the review flag for record 40."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 40, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 40, "flag": "ok", "delta": 0.0}
+
+Record 41.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_41(invoice, settlement):
+    """Return the review flag for record 41."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 41, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 41, "flag": "ok", "delta": 0.0}
+
+Record 42.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_42(invoice, settlement):
+    """Return the review flag for record 42."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 42, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 42, "flag": "ok", "delta": 0.0}
+
+Record 43.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_43(invoice, settlement):
+    """Return the review flag for record 43."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 43, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 43, "flag": "ok", "delta": 0.0}
+
+Record 44.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_44(invoice, settlement):
+    """Return the review flag for record 44."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 44, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 44, "flag": "ok", "delta": 0.0}
+
+Record 45.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_45(invoice, settlement):
+    """Return the review flag for record 45."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 45, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 45, "flag": "ok", "delta": 0.0}
+
+Record 46.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_46(invoice, settlement):
+    """Return the review flag for record 46."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 46, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 46, "flag": "ok", "delta": 0.0}
+
+Record 47.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_47(invoice, settlement):
+    """Return the review flag for record 47."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 47, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 47, "flag": "ok", "delta": 0.0}
+
+Record 48.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_48(invoice, settlement):
+    """Return the review flag for record 48."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 48, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 48, "flag": "ok", "delta": 0.0}
+
+Record 49.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_49(invoice, settlement):
+    """Return the review flag for record 49."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 49, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 49, "flag": "ok", "delta": 0.0}
+
+Record 50.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_50(invoice, settlement):
+    """Return the review flag for record 50."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 50, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 50, "flag": "ok", "delta": 0.0}
+
+Record 51.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_51(invoice, settlement):
+    """Return the review flag for record 51."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 51, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 51, "flag": "ok", "delta": 0.0}
+
+Record 52.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_52(invoice, settlement):
+    """Return the review flag for record 52."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 52, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 52, "flag": "ok", "delta": 0.0}
+
+Record 53.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_53(invoice, settlement):
+    """Return the review flag for record 53."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 53, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 53, "flag": "ok", "delta": 0.0}
+
+Record 54.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_54(invoice, settlement):
+    """Return the review flag for record 54."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 54, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 54, "flag": "ok", "delta": 0.0}
+
+Record 55.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_55(invoice, settlement):
+    """Return the review flag for record 55."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 55, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 55, "flag": "ok", "delta": 0.0}
+
+Record 56.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_56(invoice, settlement):
+    """Return the review flag for record 56."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 56, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 56, "flag": "ok", "delta": 0.0}
+
+Record 57.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_57(invoice, settlement):
+    """Return the review flag for record 57."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 57, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 57, "flag": "ok", "delta": 0.0}
+
+Record 58.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_58(invoice, settlement):
+    """Return the review flag for record 58."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 58, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 58, "flag": "ok", "delta": 0.0}
+
+Record 59.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_59(invoice, settlement):
+    """Return the review flag for record 59."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 59, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 59, "flag": "ok", "delta": 0.0}
+
+Record 60.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_60(invoice, settlement):
+    """Return the review flag for record 60."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 60, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 60, "flag": "ok", "delta": 0.0}
+
+Record 61.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_61(invoice, settlement):
+    """Return the review flag for record 61."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 61, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 61, "flag": "ok", "delta": 0.0}
+
+Record 62.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_62(invoice, settlement):
+    """Return the review flag for record 62."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 62, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 62, "flag": "ok", "delta": 0.0}
+
+Record 63.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_63(invoice, settlement):
+    """Return the review flag for record 63."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 63, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 63, "flag": "ok", "delta": 0.0}
+
+Record 64.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_64(invoice, settlement):
+    """Return the review flag for record 64."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 64, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 64, "flag": "ok", "delta": 0.0}
+
+Record 65.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_65(invoice, settlement):
+    """Return the review flag for record 65."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 65, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 65, "flag": "ok", "delta": 0.0}
+
+Record 66.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_66(invoice, settlement):
+    """Return the review flag for record 66."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 66, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 66, "flag": "ok", "delta": 0.0}
+
+Record 67.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_67(invoice, settlement):
+    """Return the review flag for record 67."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 67, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 67, "flag": "ok", "delta": 0.0}
+
+Record 68.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_68(invoice, settlement):
+    """Return the review flag for record 68."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 68, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 68, "flag": "ok", "delta": 0.0}
+
+Record 69.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_69(invoice, settlement):
+    """Return the review flag for record 69."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 69, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 69, "flag": "ok", "delta": 0.0}
+
+Record 70.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_70(invoice, settlement):
+    """Return the review flag for record 70."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 70, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 70, "flag": "ok", "delta": 0.0}
+
+Record 71.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_71(invoice, settlement):
+    """Return the review flag for record 71."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 71, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 71, "flag": "ok", "delta": 0.0}
+
+Record 72.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_72(invoice, settlement):
+    """Return the review flag for record 72."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 72, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 72, "flag": "ok", "delta": 0.0}
+
+Record 73.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_73(invoice, settlement):
+    """Return the review flag for record 73."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 73, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 73, "flag": "ok", "delta": 0.0}
+
+Record 74.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_74(invoice, settlement):
+    """Return the review flag for record 74."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 74, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 74, "flag": "ok", "delta": 0.0}
+
+Record 75.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_75(invoice, settlement):
+    """Return the review flag for record 75."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 75, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 75, "flag": "ok", "delta": 0.0}
+
+Record 76.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_76(invoice, settlement):
+    """Return the review flag for record 76."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 76, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 76, "flag": "ok", "delta": 0.0}
+
+Record 77.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_77(invoice, settlement):
+    """Return the review flag for record 77."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 77, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 77, "flag": "ok", "delta": 0.0}
+
+Record 78.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_78(invoice, settlement):
+    """Return the review flag for record 78."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 78, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 78, "flag": "ok", "delta": 0.0}
+
+Record 79.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_79(invoice, settlement):
+    """Return the review flag for record 79."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 79, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 79, "flag": "ok", "delta": 0.0}
+
+Record 80.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_80(invoice, settlement):
+    """Return the review flag for record 80."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 80, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 80, "flag": "ok", "delta": 0.0}
+
+Record 81.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_81(invoice, settlement):
+    """Return the review flag for record 81."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 81, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 81, "flag": "ok", "delta": 0.0}
+
+Record 82.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_82(invoice, settlement):
+    """Return the review flag for record 82."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 82, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 82, "flag": "ok", "delta": 0.0}
+
+Record 83.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_83(invoice, settlement):
+    """Return the review flag for record 83."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 83, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 83, "flag": "ok", "delta": 0.0}
+
+Record 84.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_84(invoice, settlement):
+    """Return the review flag for record 84."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 84, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 84, "flag": "ok", "delta": 0.0}
+
+Record 85.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_85(invoice, settlement):
+    """Return the review flag for record 85."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 85, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 85, "flag": "ok", "delta": 0.0}
+
+Record 86.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_86(invoice, settlement):
+    """Return the review flag for record 86."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 86, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 86, "flag": "ok", "delta": 0.0}
+
+Record 87.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_87(invoice, settlement):
+    """Return the review flag for record 87."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 87, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 87, "flag": "ok", "delta": 0.0}
+
+Record 88.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_88(invoice, settlement):
+    """Return the review flag for record 88."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 88, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 88, "flag": "ok", "delta": 0.0}
+
+Record 89.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_89(invoice, settlement):
+    """Return the review flag for record 89."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 89, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 89, "flag": "ok", "delta": 0.0}
+
+Record 90.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_90(invoice, settlement):
+    """Return the review flag for record 90."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 90, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 90, "flag": "ok", "delta": 0.0}
+
+Record 91.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_91(invoice, settlement):
+    """Return the review flag for record 91."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 91, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 91, "flag": "ok", "delta": 0.0}
+
+Record 92.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_92(invoice, settlement):
+    """Return the review flag for record 92."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 92, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 92, "flag": "ok", "delta": 0.0}
+
+Record 93.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_93(invoice, settlement):
+    """Return the review flag for record 93."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 93, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 93, "flag": "ok", "delta": 0.0}
+
+Record 94.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_94(invoice, settlement):
+    """Return the review flag for record 94."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 94, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 94, "flag": "ok", "delta": 0.0}
+
+Record 95.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_95(invoice, settlement):
+    """Return the review flag for record 95."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 95, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 95, "flag": "ok", "delta": 0.0}
+
+Record 96.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_96(invoice, settlement):
+    """Return the review flag for record 96."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 96, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 96, "flag": "ok", "delta": 0.0}
+
+Record 97.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_97(invoice, settlement):
+    """Return the review flag for record 97."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 97, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 97, "flag": "ok", "delta": 0.0}
+
+Record 98.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_98(invoice, settlement):
+    """Return the review flag for record 98."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 98, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 98, "flag": "ok", "delta": 0.0}
+
+Record 99.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_99(invoice, settlement):
+    """Return the review flag for record 99."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 99, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 99, "flag": "ok", "delta": 0.0}
+
+Record 100.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_100(invoice, settlement):
+    """Return the review flag for record 100."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 100, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 100, "flag": "ok", "delta": 0.0}
+
+Record 101.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_101(invoice, settlement):
+    """Return the review flag for record 101."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 101, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 101, "flag": "ok", "delta": 0.0}
+
+Record 102.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_102(invoice, settlement):
+    """Return the review flag for record 102."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 102, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 102, "flag": "ok", "delta": 0.0}
+
+Record 103.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_103(invoice, settlement):
+    """Return the review flag for record 103."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 103, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 103, "flag": "ok", "delta": 0.0}
+
+Record 104.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_104(invoice, settlement):
+    """Return the review flag for record 104."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 104, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 104, "flag": "ok", "delta": 0.0}
+
+Record 105.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_105(invoice, settlement):
+    """Return the review flag for record 105."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 105, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 105, "flag": "ok", "delta": 0.0}
+
+Record 106.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_106(invoice, settlement):
+    """Return the review flag for record 106."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 106, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 106, "flag": "ok", "delta": 0.0}
+
+Record 107.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_107(invoice, settlement):
+    """Return the review flag for record 107."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 107, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 107, "flag": "ok", "delta": 0.0}
+
+Record 108.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_108(invoice, settlement):
+    """Return the review flag for record 108."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 108, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 108, "flag": "ok", "delta": 0.0}
+
+Record 109.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_109(invoice, settlement):
+    """Return the review flag for record 109."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 109, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 109, "flag": "ok", "delta": 0.0}
+
+Record 110.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_110(invoice, settlement):
+    """Return the review flag for record 110."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 110, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 110, "flag": "ok", "delta": 0.0}
+
+Record 111.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_111(invoice, settlement):
+    """Return the review flag for record 111."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 111, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 111, "flag": "ok", "delta": 0.0}
+
+Record 112.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_112(invoice, settlement):
+    """Return the review flag for record 112."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 112, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 112, "flag": "ok", "delta": 0.0}
+
+Record 113.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_113(invoice, settlement):
+    """Return the review flag for record 113."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 113, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 113, "flag": "ok", "delta": 0.0}
+
+Record 114.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_114(invoice, settlement):
+    """Return the review flag for record 114."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 114, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 114, "flag": "ok", "delta": 0.0}
+
+Record 115.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_115(invoice, settlement):
+    """Return the review flag for record 115."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 115, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 115, "flag": "ok", "delta": 0.0}
+
+Record 116.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_116(invoice, settlement):
+    """Return the review flag for record 116."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 116, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 116, "flag": "ok", "delta": 0.0}
+
+Record 117.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_117(invoice, settlement):
+    """Return the review flag for record 117."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 117, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 117, "flag": "ok", "delta": 0.0}
+
+Record 118.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_118(invoice, settlement):
+    """Return the review flag for record 118."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 118, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 118, "flag": "ok", "delta": 0.0}
+
+Record 119.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_119(invoice, settlement):
+    """Return the review flag for record 119."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 119, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 119, "flag": "ok", "delta": 0.0}
+
+Record 120.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_120(invoice, settlement):
+    """Return the review flag for record 120."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 120, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 120, "flag": "ok", "delta": 0.0}
+
+Record 121.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_121(invoice, settlement):
+    """Return the review flag for record 121."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 121, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 121, "flag": "ok", "delta": 0.0}
+
+Record 122.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_122(invoice, settlement):
+    """Return the review flag for record 122."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 122, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 122, "flag": "ok", "delta": 0.0}
+
+Record 123.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_123(invoice, settlement):
+    """Return the review flag for record 123."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 123, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 123, "flag": "ok", "delta": 0.0}
+
+Record 124.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_124(invoice, settlement):
+    """Return the review flag for record 124."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 124, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 124, "flag": "ok", "delta": 0.0}
+
+Record 125.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_125(invoice, settlement):
+    """Return the review flag for record 125."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 125, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 125, "flag": "ok", "delta": 0.0}
+
+Record 126.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_126(invoice, settlement):
+    """Return the review flag for record 126."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 126, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 126, "flag": "ok", "delta": 0.0}
+
+Record 127.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_127(invoice, settlement):
+    """Return the review flag for record 127."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 127, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 127, "flag": "ok", "delta": 0.0}
+
+Record 128.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_128(invoice, settlement):
+    """Return the review flag for record 128."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 128, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 128, "flag": "ok", "delta": 0.0}
+
+Record 129.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_129(invoice, settlement):
+    """Return the review flag for record 129."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 129, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 129, "flag": "ok", "delta": 0.0}
+
+Record 130.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_130(invoice, settlement):
+    """Return the review flag for record 130."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 130, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 130, "flag": "ok", "delta": 0.0}
+
+Record 131.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_131(invoice, settlement):
+    """Return the review flag for record 131."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 131, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 131, "flag": "ok", "delta": 0.0}
+
+Record 132.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_132(invoice, settlement):
+    """Return the review flag for record 132."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 132, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 132, "flag": "ok", "delta": 0.0}
+
+Record 133.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_133(invoice, settlement):
+    """Return the review flag for record 133."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 133, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 133, "flag": "ok", "delta": 0.0}
+
+Record 134.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_134(invoice, settlement):
+    """Return the review flag for record 134."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 134, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 134, "flag": "ok", "delta": 0.0}
+
+Record 135.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_135(invoice, settlement):
+    """Return the review flag for record 135."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 135, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 135, "flag": "ok", "delta": 0.0}
+
+Record 136.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_136(invoice, settlement):
+    """Return the review flag for record 136."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 136, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 136, "flag": "ok", "delta": 0.0}
+
+Record 137.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_137(invoice, settlement):
+    """Return the review flag for record 137."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 137, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 137, "flag": "ok", "delta": 0.0}
+
+Record 138.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_138(invoice, settlement):
+    """Return the review flag for record 138."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 138, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 138, "flag": "ok", "delta": 0.0}
+
+Record 139.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_139(invoice, settlement):
+    """Return the review flag for record 139."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 139, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 139, "flag": "ok", "delta": 0.0}
+
+Record 140.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_140(invoice, settlement):
+    """Return the review flag for record 140."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 140, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 140, "flag": "ok", "delta": 0.0}
+
+Record 141.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_141(invoice, settlement):
+    """Return the review flag for record 141."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 141, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 141, "flag": "ok", "delta": 0.0}
+
+Record 142.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_142(invoice, settlement):
+    """Return the review flag for record 142."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 142, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 142, "flag": "ok", "delta": 0.0}
+
+Record 143.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_143(invoice, settlement):
+    """Return the review flag for record 143."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 143, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 143, "flag": "ok", "delta": 0.0}
+
+Record 144.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_144(invoice, settlement):
+    """Return the review flag for record 144."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 144, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 144, "flag": "ok", "delta": 0.0}
+
+Record 145.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_145(invoice, settlement):
+    """Return the review flag for record 145."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 145, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 145, "flag": "ok", "delta": 0.0}
+
+Record 146.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_146(invoice, settlement):
+    """Return the review flag for record 146."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 146, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 146, "flag": "ok", "delta": 0.0}
+
+Record 147.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_147(invoice, settlement):
+    """Return the review flag for record 147."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 147, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 147, "flag": "ok", "delta": 0.0}
+
+Record 148.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_148(invoice, settlement):
+    """Return the review flag for record 148."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 148, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 148, "flag": "ok", "delta": 0.0}
+
+Record 149.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_149(invoice, settlement):
+    """Return the review flag for record 149."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 149, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 149, "flag": "ok", "delta": 0.0}
+
+Record 150.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_150(invoice, settlement):
+    """Return the review flag for record 150."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 150, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 150, "flag": "ok", "delta": 0.0}
+
+Record 151.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_151(invoice, settlement):
+    """Return the review flag for record 151."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 151, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 151, "flag": "ok", "delta": 0.0}
+
+Record 152.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_152(invoice, settlement):
+    """Return the review flag for record 152."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 152, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 152, "flag": "ok", "delta": 0.0}
+
+Record 153.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_153(invoice, settlement):
+    """Return the review flag for record 153."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 153, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 153, "flag": "ok", "delta": 0.0}
+
+Record 154.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_154(invoice, settlement):
+    """Return the review flag for record 154."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 154, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 154, "flag": "ok", "delta": 0.0}
+
+Record 155.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_155(invoice, settlement):
+    """Return the review flag for record 155."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 155, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 155, "flag": "ok", "delta": 0.0}
+
+Record 156.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_156(invoice, settlement):
+    """Return the review flag for record 156."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 156, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 156, "flag": "ok", "delta": 0.0}
+
+Record 157.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_157(invoice, settlement):
+    """Return the review flag for record 157."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 157, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 157, "flag": "ok", "delta": 0.0}
+
+Record 158.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_158(invoice, settlement):
+    """Return the review flag for record 158."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 158, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 158, "flag": "ok", "delta": 0.0}
+
+Record 159.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_159(invoice, settlement):
+    """Return the review flag for record 159."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 159, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 159, "flag": "ok", "delta": 0.0}
+
+Record 160.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_160(invoice, settlement):
+    """Return the review flag for record 160."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 160, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 160, "flag": "ok", "delta": 0.0}
+
+Record 161.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_161(invoice, settlement):
+    """Return the review flag for record 161."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 161, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 161, "flag": "ok", "delta": 0.0}
+
+Record 162.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_162(invoice, settlement):
+    """Return the review flag for record 162."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 162, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 162, "flag": "ok", "delta": 0.0}
+
+Record 163.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_163(invoice, settlement):
+    """Return the review flag for record 163."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 163, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 163, "flag": "ok", "delta": 0.0}
+
+Record 164.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_164(invoice, settlement):
+    """Return the review flag for record 164."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 164, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 164, "flag": "ok", "delta": 0.0}
+
+Record 165.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_165(invoice, settlement):
+    """Return the review flag for record 165."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 165, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 165, "flag": "ok", "delta": 0.0}
+
+Record 166.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_166(invoice, settlement):
+    """Return the review flag for record 166."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 166, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 166, "flag": "ok", "delta": 0.0}
+
+Record 167.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_167(invoice, settlement):
+    """Return the review flag for record 167."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 167, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 167, "flag": "ok", "delta": 0.0}
+
+Record 168.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_168(invoice, settlement):
+    """Return the review flag for record 168."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 168, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 168, "flag": "ok", "delta": 0.0}
+
+Record 169.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_169(invoice, settlement):
+    """Return the review flag for record 169."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 169, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 169, "flag": "ok", "delta": 0.0}
+
+Record 170.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_170(invoice, settlement):
+    """Return the review flag for record 170."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 170, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 170, "flag": "ok", "delta": 0.0}
+
+Record 171.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_171(invoice, settlement):
+    """Return the review flag for record 171."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 171, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 171, "flag": "ok", "delta": 0.0}
+
+Record 172.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_172(invoice, settlement):
+    """Return the review flag for record 172."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 172, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 172, "flag": "ok", "delta": 0.0}
+
+Record 173.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_173(invoice, settlement):
+    """Return the review flag for record 173."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 173, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 173, "flag": "ok", "delta": 0.0}
+
+Record 174.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_174(invoice, settlement):
+    """Return the review flag for record 174."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 174, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 174, "flag": "ok", "delta": 0.0}
+
+Record 175.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_175(invoice, settlement):
+    """Return the review flag for record 175."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 175, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 175, "flag": "ok", "delta": 0.0}
+
+Record 176.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_176(invoice, settlement):
+    """Return the review flag for record 176."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 176, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 176, "flag": "ok", "delta": 0.0}
+
+Record 177.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_177(invoice, settlement):
+    """Return the review flag for record 177."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 177, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 177, "flag": "ok", "delta": 0.0}
+
+Record 178.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_178(invoice, settlement):
+    """Return the review flag for record 178."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 178, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 178, "flag": "ok", "delta": 0.0}
+
+Record 179.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_179(invoice, settlement):
+    """Return the review flag for record 179."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 179, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 179, "flag": "ok", "delta": 0.0}
+
+Record 180.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_180(invoice, settlement):
+    """Return the review flag for record 180."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 180, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 180, "flag": "ok", "delta": 0.0}
+
+Record 181.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_181(invoice, settlement):
+    """Return the review flag for record 181."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 181, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 181, "flag": "ok", "delta": 0.0}
+
+Record 182.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_182(invoice, settlement):
+    """Return the review flag for record 182."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 182, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 182, "flag": "ok", "delta": 0.0}
+
+Record 183.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_183(invoice, settlement):
+    """Return the review flag for record 183."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 183, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 183, "flag": "ok", "delta": 0.0}
+
+Record 184.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_184(invoice, settlement):
+    """Return the review flag for record 184."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 184, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 184, "flag": "ok", "delta": 0.0}
+
+Record 185.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_185(invoice, settlement):
+    """Return the review flag for record 185."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 185, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 185, "flag": "ok", "delta": 0.0}
+
+Record 186.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_186(invoice, settlement):
+    """Return the review flag for record 186."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 186, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 186, "flag": "ok", "delta": 0.0}
+
+Record 187.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_187(invoice, settlement):
+    """Return the review flag for record 187."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 187, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 187, "flag": "ok", "delta": 0.0}
+
+Record 188.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_188(invoice, settlement):
+    """Return the review flag for record 188."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 188, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 188, "flag": "ok", "delta": 0.0}
+
+Record 189.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_189(invoice, settlement):
+    """Return the review flag for record 189."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 189, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 189, "flag": "ok", "delta": 0.0}
+
+Record 190.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_190(invoice, settlement):
+    """Return the review flag for record 190."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 190, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 190, "flag": "ok", "delta": 0.0}
+
+Record 191.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_191(invoice, settlement):
+    """Return the review flag for record 191."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 191, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 191, "flag": "ok", "delta": 0.0}
+
+Record 192.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_192(invoice, settlement):
+    """Return the review flag for record 192."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 192, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 192, "flag": "ok", "delta": 0.0}
+
+Record 193.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_193(invoice, settlement):
+    """Return the review flag for record 193."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 193, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 193, "flag": "ok", "delta": 0.0}
+
+Record 194.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_194(invoice, settlement):
+    """Return the review flag for record 194."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 194, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 194, "flag": "ok", "delta": 0.0}
+
+Record 195.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_195(invoice, settlement):
+    """Return the review flag for record 195."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 195, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 195, "flag": "ok", "delta": 0.0}
+
+Record 196.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_196(invoice, settlement):
+    """Return the review flag for record 196."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 196, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 196, "flag": "ok", "delta": 0.0}
+
+Record 197.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_197(invoice, settlement):
+    """Return the review flag for record 197."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 197, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 197, "flag": "ok", "delta": 0.0}
+
+Record 198.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_198(invoice, settlement):
+    """Return the review flag for record 198."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 198, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 198, "flag": "ok", "delta": 0.0}
+
+Record 199.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_199(invoice, settlement):
+    """Return the review flag for record 199."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 199, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 199, "flag": "ok", "delta": 0.0}
+
+Record 200.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_200(invoice, settlement):
+    """Return the review flag for record 200."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 200, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 200, "flag": "ok", "delta": 0.0}
+
+Record 201.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_201(invoice, settlement):
+    """Return the review flag for record 201."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 201, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 201, "flag": "ok", "delta": 0.0}
+
+Record 202.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_202(invoice, settlement):
+    """Return the review flag for record 202."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 202, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 202, "flag": "ok", "delta": 0.0}
+
+Record 203.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_203(invoice, settlement):
+    """Return the review flag for record 203."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 203, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 203, "flag": "ok", "delta": 0.0}
+
+Record 204.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_204(invoice, settlement):
+    """Return the review flag for record 204."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 204, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 204, "flag": "ok", "delta": 0.0}
+
+Record 205.
+The ledger service reconciles incoming settlement files against open invoices every night. Any record whose amount differs from the invoice by more than one cent is flagged for manual review, and the reviewer notes are attached to the original record so that auditors can trace every decision.
+
+def reconcile_record_205(invoice, settlement):
+    """Return the review flag for record 205."""
+    delta = abs(invoice.amount - settlement.amount)
+    if delta > 0.01:
+        return {"record": 205, "flag": "review", "delta": round(delta, 4)}
+    return {"record": 205, "flag": "ok", "delta": 0.0}
+
+
+Question: Which record numbers are flagged for review, and why?
