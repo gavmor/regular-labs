@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [Strata versus Ollama on Qwen4: the target cannot be tested with the pinned prebuilt](2026-12-25-strata-ollama-qwen4-not-testable.html)
+
 - [Offloading Qwen4's embeddings and enabling its built-in MTP does not speed up stock llama.cpp on one RTX 3090; MTP slows it by 3–5%](2026-12-24-qwen4-ple-mtp-stock-llamacpp.html)
 - [chonk.cpp decodes Qwen4-35B-A3B 2.5–4.5% faster than stock llama.cpp and 1.3–1.5× faster than Ollama on one RTX 3090](2026-12-23-qwen4-chonk-vs-llamacpp-vs-ollama.html)
 

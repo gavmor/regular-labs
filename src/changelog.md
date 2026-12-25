@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-25
+
+- [Strata versus Ollama on Qwen4: the target cannot be tested with the pinned prebuilt](2026-12-25-strata-ollama-qwen4-not-testable.html) — expert packing fails before serving; the comparison is not run and no speed ratio is available. A different-quant smoke loads the drafter but does not establish target compatibility.
+
 ## 2026-12-24
 
 - [Offloading Qwen4's embeddings and enabling its built-in MTP does not speed up stock llama.cpp on one RTX 3090; MTP slows it by 3–5%](2026-12-24-qwen4-ple-mtp-stock-llamacpp.html) — `-ot per_layer_token_embd=CPU` changes decode by under 1%; the built-in MTP layer lowers decode 2.6–4.9% and prefill 8–10%; a commenter's 160 tok/s is not reproduced.
