@@ -1,0 +1,994 @@
+{
+  "ollama_url": "http://192.168.16.1:11434",
+  "ollama_model": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "gateways": {
+    "respan": {
+      "gateway": "respan",
+      "pass": true,
+      "tests": {
+        "tool_call_bash": {
+          "pass": true,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_s": 3.471,
+          "marker_text": "STAGE4_BASH_OK_42",
+          "bash_executed": true,
+          "proxy_request_count": 2,
+          "tool_starts": [
+            {
+              "toolName": "bash",
+              "args": {
+                "command": "printf 'STAGE4_BASH_OK_%s\\n' \"$(echo 42)\" > stage4_marker.txt && cat stage4_marker.txt"
+              }
+            }
+          ],
+          "tool_ends": [
+            {
+              "toolName": "bash",
+              "isError": false,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "STAGE4_BASH_OK_42\n"
+                  }
+                ],
+                "details": {
+                  "wallTimeNoticeEmitted": false,
+                  "timeoutSeconds": 300,
+                  "wallTimeMs": 160.4143680000002,
+                  "access": "write",
+                  "trace": {
+                    "v": 1,
+                    "seq": 16,
+                    "status": 0,
+                    "rootVpid": 1073741824,
+                    "t_ns": 890598,
+                    "script": "printf 'STAGE4_BASH_OK_%s\\n' \"$(echo 42)\" > stage4_marker.txt && cat stage4_marker.txt",
+                    "units": [
+                      {
+                        "at": 0,
+                        "line": 1,
+                        "bytes": 86,
+                        "nodes": [
+                          {
+                            "k": "and_or",
+                            "lo": 0,
+                            "hi": 86,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "pipeline",
+                            "lo": 0,
+                            "hi": 61,
+                            "p": 0,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "simple",
+                            "lo": 0,
+                            "hi": 61,
+                            "p": 1,
+                            "state": "ok",
+                            "runs": 1,
+                            "st": 0,
+                            "ns": 154956,
+                            "at": 31487,
+                            "res": "intrinsic",
+                            "end_ns": 186443,
+                            "end_seq": 10
+                          },
+                          {
+                            "k": "word",
+                            "lo": 0,
+                            "hi": 6,
+                            "p": 2,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 7,
+                            "hi": 28,
+                            "p": 2,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 29,
+                            "hi": 41,
+                            "p": 2,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "and_or",
+                            "lo": 32,
+                            "hi": 39,
+                            "p": 5,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "pipeline",
+                            "lo": 32,
+                            "hi": 39,
+                            "p": 6,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "simple",
+                            "lo": 32,
+                            "hi": 39,
+                            "p": 7,
+                            "state": "ok",
+                            "runs": 1,
+                            "st": 0,
+                            "ns": 10859,
+                            "at": 54645,
+                            "res": "intrinsic",
+                            "end_ns": 65504,
+                            "end_seq": 8
+                          },
+                          {
+                            "k": "word",
+                            "lo": 32,
+                            "hi": 36,
+                            "p": 8,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 37,
+                            "hi": 39,
+                            "p": 8,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 44,
+                            "hi": 61,
+                            "p": 2,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "pipeline",
+                            "lo": 65,
+                            "hi": 86,
+                            "p": 0,
+                            "state": "ok",
+                            "taken": true
+                          },
+                          {
+                            "k": "simple",
+                            "lo": 65,
+                            "hi": 86,
+                            "p": 12,
+                            "state": "ok",
+                            "runs": 1,
+                            "st": 0,
+                            "ns": 697995,
+                            "at": 186443,
+                            "res": "native",
+                            "end_ns": 884438,
+                            "end_seq": 15
+                          },
+                          {
+                            "k": "word",
+                            "lo": 65,
+                            "hi": 68,
+                            "p": 13,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 69,
+                            "hi": 86,
+                            "p": 13,
+                            "state": "skipped"
+                          }
+                        ],
+                        "syntax": "AwAAAAAAACFLcHJpbnRmU1RBR0U0X0JBU0hfT0tfJXNcbmVjaG80MmVjaG8gNDJzdGFnZTRfbWFya2VyLnR4dGNhdHN0YWdlNF9tYXJrZXIudHh0IhkAAAYAWQAGEwIAGAMABgEEGAQHFQEEGQAZBAAZAB0CABgJIAQBBBgKJQIBBAUAAAACBAIECCAHAQIDByAHAQICBiAHAQJBAAAAAwECAAAAAAECHAAfBwBZAAAABwIEAlkAAAADAQIYBR0MAQIZACYRABgLLBEBAtYAKhMB/////w8BAgUAAAADJiQIBAIAPQICBAMBAD0BAhkANwMAGQA6EQAYDkEDAQQYD0URAQQFAAAAAgQCBA1BFQECQwxBFQEBAgIAAFYCEAJBAAAAAgECAAAAAAEC"
+                      }
+                    ],
+                    "history": [
+                      {
+                        "seq": 1,
+                        "t_ns": 0,
+                        "event_seq": 0,
+                        "vpid": 1073741824,
+                        "kind": "RunStart"
+                      },
+                      {
+                        "seq": 3,
+                        "t_ns": 31487,
+                        "event_seq": 2,
+                        "u": 0,
+                        "n": 2,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 66
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdStart"
+                      },
+                      {
+                        "seq": 6,
+                        "t_ns": 54645,
+                        "event_seq": 5,
+                        "u": 0,
+                        "n": 8,
+                        "command": {
+                          "run": 0,
+                          "vpid": 1073741825,
+                          "seq": 67
+                        },
+                        "vpid": 1073741825,
+                        "kind": "CmdStart"
+                      },
+                      {
+                        "seq": 7,
+                        "t_ns": 54645,
+                        "event_seq": 6,
+                        "u": 0,
+                        "n": 8,
+                        "command": {
+                          "run": 0,
+                          "vpid": 1073741825,
+                          "seq": 67
+                        },
+                        "vpid": 1073741825,
+                        "kind": "CmdExpanded",
+                        "argv": [],
+                        "assigns": [],
+                        "resolved": "intrinsic",
+                        "redirs": []
+                      },
+                      {
+                        "seq": 8,
+                        "t_ns": 65504,
+                        "event_seq": 7,
+                        "u": 0,
+                        "n": 8,
+                        "command": {
+                          "run": 0,
+                          "vpid": 1073741825,
+                          "seq": 67
+                        },
+                        "vpid": 1073741825,
+                        "kind": "CmdEnd",
+                        "status": 0,
+                        "dur_ns": 10859,
+                        "pipestatus": []
+                      },
+                      {
+                        "seq": 9,
+                        "t_ns": 159575,
+                        "event_seq": 8,
+                        "u": 0,
+                        "n": 2,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 66
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdExpanded",
+                        "argv": [],
+                        "assigns": [],
+                        "resolved": "intrinsic",
+                        "redirs": []
+                      },
+                      {
+                        "seq": 10,
+                        "t_ns": 186443,
+                        "event_seq": 9,
+                        "u": 0,
+                        "n": 2,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 66
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdEnd",
+                        "status": 0,
+                        "dur_ns": 154956,
+                        "pipestatus": []
+                      },
+                      {
+                        "seq": 11,
+                        "t_ns": 189522,
+                        "event_seq": 10,
+                        "u": 0,
+                        "n": 12,
+                        "vpid": 1073741824,
+                        "kind": "Branch",
+                        "construct": "and",
+                        "taken": true,
+                        "status": 0
+                      },
+                      {
+                        "seq": 12,
+                        "t_ns": 186443,
+                        "event_seq": 11,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdStart"
+                      },
+                      {
+                        "seq": 13,
+                        "t_ns": 186443,
+                        "event_seq": 12,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdExpanded",
+                        "argv": [],
+                        "assigns": [],
+                        "resolved": "native",
+                        "redirs": []
+                      },
+                      {
+                        "seq": 14,
+                        "t_ns": 794577,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "Output",
+                        "text": "STAGE4_BASH_OK_42\n",
+                        "fd": 1
+                      },
+                      {
+                        "seq": 15,
+                        "t_ns": 884438,
+                        "event_seq": 13,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdEnd",
+                        "status": 0,
+                        "dur_ns": 697995,
+                        "pipestatus": []
+                      },
+                      {
+                        "seq": 16,
+                        "t_ns": 890598,
+                        "event_seq": 14,
+                        "vpid": 1073741824,
+                        "kind": "RunEnd",
+                        "status": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "assistant_text": "STAGE4_BASH_OK_42",
+          "error_messages": [],
+          "stderr_tail": "",
+          "ollama_ps_after": []
+        },
+        "effort_levels": {
+          "low": {
+            "pass": true,
+            "expected_reasoning_effort": "low",
+            "observed_reasoning_efforts": [
+              "low"
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "wall_s": 2.027,
+            "usage": {
+              "input": 3082,
+              "output": 188,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 3270,
+              "reasoningTokens": 67,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stop_reason": "stop",
+            "thinking_chars": 117,
+            "assistant_text": "**$0.05**\n\nCheck: ball = $0.05, bat = $0.05 + $1.00 = $1.05. Total = $1.05 + $0.05 = $1.10, and the bat is exactly $1.00 more than the ball. (The intuitive \"$0.10\" fails, since then the bat at $1.10 would be $1.00 more than... $0.00 \u2014 but total would be $1.20.)",
+            "error_messages": [],
+            "stderr_tail": "",
+            "ollama_ps_after": []
+          },
+          "medium": {
+            "pass": true,
+            "expected_reasoning_effort": "medium",
+            "observed_reasoning_efforts": [
+              "medium"
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "wall_s": 1.882,
+            "usage": {
+              "input": 3082,
+              "output": 197,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 3279,
+              "reasoningTokens": 79,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stop_reason": "stop",
+            "thinking_chars": 187,
+            "assistant_text": "The ball costs **$0.05**.\n\nHere's why: if the ball costs $x$, the bat costs $x + 1.00$. Together: $x + (x + 1.00) = 1.10$, so $2x = 0.10$, giving $x = 0.05$.\n\n(The intuitive answer of $0.10$ is wrong \u2014 that would make the bat $1.10$, a $1.00 difference in total of $1.20.)",
+            "error_messages": [],
+            "stderr_tail": "",
+            "ollama_ps_after": []
+          },
+          "high": {
+            "pass": true,
+            "expected_reasoning_effort": "high",
+            "observed_reasoning_efforts": [
+              "high"
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "wall_s": 1.086,
+            "usage": {
+              "input": 4,
+              "output": 206,
+              "cacheRead": 3078,
+              "cacheWrite": 0,
+              "totalTokens": 3288,
+              "reasoningTokens": 74,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stop_reason": "stop",
+            "thinking_chars": 161,
+            "assistant_text": "The ball costs **$0.05**.\n\nLet the ball cost $x$. Then the bat costs $x + \\$1.00$. Together:\n\n$$x + (x + \\$1.00) = \\$1.10$$\n\n$$2x + \\$1.00 = \\$1.10$$\n\n$$2x = \\$0.10$$\n\n$$x = \\$0.05$$\n\nCheck: ball $0.05 + bat $1.05 = $1.10 total, and the bat is exactly $1.00 more than the ball. \u2713",
+            "error_messages": [],
+            "stderr_tail": "",
+            "ollama_ps_after": []
+          }
+        }
+      },
+      "preflight": {
+        "ollama_ps": [],
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576
+      },
+      "strata_model_id": "qwen3.8-flash-next",
+      "strata_cold_start_s": 33.035,
+      "config": "[providers.strata]\nformats = [\"openai-chat\"]\nbase_url = \"http://127.0.0.1:18402/v1\"\n\n[providers.ollama]\nformats = [\"openai-chat\"]\nbase_url = \"http://192.168.16.1:11434/v1\"\n\n[routes.qwen4]\nto = [\"strata/qwen3.8-flash-next\", \"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\"]\ntries = 1\n",
+      "isolated_models_yml": "/tmp/build/c9f8a151/smoke-out/stage4/respan/omp-agent/models.yml"
+    },
+    "gomodel": {
+      "gateway": "gomodel",
+      "pass": true,
+      "tests": {
+        "tool_call_bash": {
+          "pass": true,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_s": 12.435,
+          "marker_text": "STAGE4_BASH_OK_42",
+          "bash_executed": true,
+          "proxy_request_count": 2,
+          "tool_starts": [
+            {
+              "toolName": "bash",
+              "args": {
+                "command": "printf 'STAGE4_BASH_OK_%s\\n' \"$(echo 42)\" > stage4_marker.txt && cat stage4_marker.txt"
+              }
+            }
+          ],
+          "tool_ends": [
+            {
+              "toolName": "bash",
+              "isError": false,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "STAGE4_BASH_OK_42\n"
+                  }
+                ],
+                "details": {
+                  "wallTimeNoticeEmitted": false,
+                  "timeoutSeconds": 300,
+                  "wallTimeMs": 159.44778499999848,
+                  "access": "write",
+                  "trace": {
+                    "v": 1,
+                    "seq": 16,
+                    "status": 0,
+                    "rootVpid": 1073741824,
+                    "t_ns": 878200,
+                    "script": "printf 'STAGE4_BASH_OK_%s\\n' \"$(echo 42)\" > stage4_marker.txt && cat stage4_marker.txt",
+                    "units": [
+                      {
+                        "at": 0,
+                        "line": 1,
+                        "bytes": 86,
+                        "nodes": [
+                          {
+                            "k": "and_or",
+                            "lo": 0,
+                            "hi": 86,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "pipeline",
+                            "lo": 0,
+                            "hi": 61,
+                            "p": 0,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "simple",
+                            "lo": 0,
+                            "hi": 61,
+                            "p": 1,
+                            "state": "ok",
+                            "runs": 1,
+                            "st": 0,
+                            "ns": 180233,
+                            "at": 33037,
+                            "res": "intrinsic",
+                            "end_ns": 213270,
+                            "end_seq": 10
+                          },
+                          {
+                            "k": "word",
+                            "lo": 0,
+                            "hi": 6,
+                            "p": 2,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 7,
+                            "hi": 28,
+                            "p": 2,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 29,
+                            "hi": 41,
+                            "p": 2,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "and_or",
+                            "lo": 32,
+                            "hi": 39,
+                            "p": 5,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "pipeline",
+                            "lo": 32,
+                            "hi": 39,
+                            "p": 6,
+                            "state": "ok"
+                          },
+                          {
+                            "k": "simple",
+                            "lo": 32,
+                            "hi": 39,
+                            "p": 7,
+                            "state": "ok",
+                            "runs": 1,
+                            "st": 0,
+                            "ns": 10759,
+                            "at": 56604,
+                            "res": "intrinsic",
+                            "end_ns": 67363,
+                            "end_seq": 8
+                          },
+                          {
+                            "k": "word",
+                            "lo": 32,
+                            "hi": 36,
+                            "p": 8,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 37,
+                            "hi": 39,
+                            "p": 8,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 44,
+                            "hi": 61,
+                            "p": 2,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "pipeline",
+                            "lo": 65,
+                            "hi": 86,
+                            "p": 0,
+                            "state": "ok",
+                            "taken": true
+                          },
+                          {
+                            "k": "simple",
+                            "lo": 65,
+                            "hi": 86,
+                            "p": 12,
+                            "state": "ok",
+                            "runs": 1,
+                            "st": 0,
+                            "ns": 659840,
+                            "at": 213270,
+                            "res": "native",
+                            "end_ns": 873110,
+                            "end_seq": 15
+                          },
+                          {
+                            "k": "word",
+                            "lo": 65,
+                            "hi": 68,
+                            "p": 13,
+                            "state": "skipped"
+                          },
+                          {
+                            "k": "word",
+                            "lo": 69,
+                            "hi": 86,
+                            "p": 13,
+                            "state": "skipped"
+                          }
+                        ],
+                        "syntax": "AwAAAAAAACFLcHJpbnRmU1RBR0U0X0JBU0hfT0tfJXNcbmVjaG80MmVjaG8gNDJzdGFnZTRfbWFya2VyLnR4dGNhdHN0YWdlNF9tYXJrZXIudHh0IhkAAAYAWQAGEwIAGAMABgEEGAQHFQEEGQAZBAAZAB0CABgJIAQBBBgKJQIBBAUAAAACBAIECCAHAQIDByAHAQICBiAHAQJBAAAAAwECAAAAAAECHAAfBwBZAAAABwIEAlkAAAADAQIYBR0MAQIZACYRABgLLBEBAtYAKhMB/////w8BAgUAAAADJiQIBAIAPQICBAMBAD0BAhkANwMAGQA6EQAYDkEDAQQYD0URAQQFAAAAAgQCBA1BFQECQwxBFQEBAgIAAFYCEAJBAAAAAgECAAAAAAEC"
+                      }
+                    ],
+                    "history": [
+                      {
+                        "seq": 1,
+                        "t_ns": 0,
+                        "event_seq": 0,
+                        "vpid": 1073741824,
+                        "kind": "RunStart"
+                      },
+                      {
+                        "seq": 3,
+                        "t_ns": 33037,
+                        "event_seq": 2,
+                        "u": 0,
+                        "n": 2,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 66
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdStart"
+                      },
+                      {
+                        "seq": 6,
+                        "t_ns": 56604,
+                        "event_seq": 5,
+                        "u": 0,
+                        "n": 8,
+                        "command": {
+                          "run": 0,
+                          "vpid": 1073741825,
+                          "seq": 67
+                        },
+                        "vpid": 1073741825,
+                        "kind": "CmdStart"
+                      },
+                      {
+                        "seq": 7,
+                        "t_ns": 56604,
+                        "event_seq": 6,
+                        "u": 0,
+                        "n": 8,
+                        "command": {
+                          "run": 0,
+                          "vpid": 1073741825,
+                          "seq": 67
+                        },
+                        "vpid": 1073741825,
+                        "kind": "CmdExpanded",
+                        "argv": [],
+                        "assigns": [],
+                        "resolved": "intrinsic",
+                        "redirs": []
+                      },
+                      {
+                        "seq": 8,
+                        "t_ns": 67363,
+                        "event_seq": 7,
+                        "u": 0,
+                        "n": 8,
+                        "command": {
+                          "run": 0,
+                          "vpid": 1073741825,
+                          "seq": 67
+                        },
+                        "vpid": 1073741825,
+                        "kind": "CmdEnd",
+                        "status": 0,
+                        "dur_ns": 10759,
+                        "pipestatus": []
+                      },
+                      {
+                        "seq": 9,
+                        "t_ns": 185963,
+                        "event_seq": 8,
+                        "u": 0,
+                        "n": 2,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 66
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdExpanded",
+                        "argv": [],
+                        "assigns": [],
+                        "resolved": "intrinsic",
+                        "redirs": []
+                      },
+                      {
+                        "seq": 10,
+                        "t_ns": 213270,
+                        "event_seq": 9,
+                        "u": 0,
+                        "n": 2,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 66
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdEnd",
+                        "status": 0,
+                        "dur_ns": 180233,
+                        "pipestatus": []
+                      },
+                      {
+                        "seq": 11,
+                        "t_ns": 216190,
+                        "event_seq": 10,
+                        "u": 0,
+                        "n": 12,
+                        "vpid": 1073741824,
+                        "kind": "Branch",
+                        "construct": "and",
+                        "taken": true,
+                        "status": 0
+                      },
+                      {
+                        "seq": 12,
+                        "t_ns": 213270,
+                        "event_seq": 11,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdStart"
+                      },
+                      {
+                        "seq": 13,
+                        "t_ns": 213270,
+                        "event_seq": 12,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdExpanded",
+                        "argv": [],
+                        "assigns": [],
+                        "resolved": "native",
+                        "redirs": []
+                      },
+                      {
+                        "seq": 14,
+                        "t_ns": 788488,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "Output",
+                        "text": "STAGE4_BASH_OK_42\n",
+                        "fd": 1
+                      },
+                      {
+                        "seq": 15,
+                        "t_ns": 873110,
+                        "event_seq": 13,
+                        "u": 0,
+                        "n": 13,
+                        "command": {
+                          "run": 3,
+                          "vpid": 1073741824,
+                          "seq": 68
+                        },
+                        "vpid": 1073741824,
+                        "kind": "CmdEnd",
+                        "status": 0,
+                        "dur_ns": 659840,
+                        "pipestatus": []
+                      },
+                      {
+                        "seq": 16,
+                        "t_ns": 878200,
+                        "event_seq": 14,
+                        "vpid": 1073741824,
+                        "kind": "RunEnd",
+                        "status": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "assistant_text": "STAGE4_BASH_OK_42",
+          "error_messages": [],
+          "stderr_tail": "",
+          "ollama_ps_after": []
+        },
+        "effort_levels": {
+          "low": {
+            "pass": true,
+            "expected_reasoning_effort": "low",
+            "observed_reasoning_efforts": [
+              "low"
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "wall_s": 1.782,
+            "usage": {
+              "input": 3083,
+              "output": 77,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 3160,
+              "reasoningTokens": 12,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stop_reason": "stop",
+            "thinking_chars": 26,
+            "assistant_text": "The ball costs **$0.05**.\n\n(Bat = $1.05, ball = $0.05; total = $1.10 and difference = $1.00. The intuitive answer of $0.10 would make the difference only $0.90.)",
+            "error_messages": [],
+            "stderr_tail": "",
+            "ollama_ps_after": []
+          },
+          "medium": {
+            "pass": true,
+            "expected_reasoning_effort": "medium",
+            "observed_reasoning_efforts": [
+              "medium"
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "wall_s": 2.131,
+            "usage": {
+              "input": 3083,
+              "output": 165,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "totalTokens": 3248,
+              "reasoningTokens": 59,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stop_reason": "stop",
+            "thinking_chars": 158,
+            "assistant_text": "$0.05\n\nIf the ball cost x, the bat costs x + $1.00, and together they're $1.10:\n\nx + (x + 1.00) = 1.10 \u2192 2x = 0.10 \u2192 x = 0.05\n\nSo the ball is $0.05 and the bat is $1.05 \u2014 a $1.00 difference that sums to $1.10.",
+            "error_messages": [],
+            "stderr_tail": "",
+            "ollama_ps_after": []
+          },
+          "high": {
+            "pass": true,
+            "expected_reasoning_effort": "high",
+            "observed_reasoning_efforts": [
+              "high"
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "wall_s": 1.601,
+            "usage": {
+              "input": 4,
+              "output": 229,
+              "cacheRead": 3079,
+              "cacheWrite": 0,
+              "totalTokens": 3312,
+              "reasoningTokens": 170,
+              "cost": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "total": 0
+              }
+            },
+            "stop_reason": "stop",
+            "thinking_chars": 528,
+            "assistant_text": "The ball costs **$0.05**.\n\n(Bat = $1.05, ball = $0.05 \u2192 $1.05 + $0.05 = $1.10, and the bat is exactly $1.00 more.)",
+            "error_messages": [],
+            "stderr_tail": "",
+            "ollama_ps_after": []
+          }
+        }
+      },
+      "preflight": {
+        "ollama_ps": [],
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576
+      },
+      "strata_model_id": "qwen3.8-flash-next",
+      "strata_cold_start_s": 34.392,
+      "config": "server:\n  port: \"18415\"\nresilience:\n  retry:\n    max_retries: 1\n    initial_backoff: 200ms\n    max_backoff: 1s\nproviders:\n  vllm:\n    type: vllm\n    base_url: \"http://127.0.0.1:18412/v1\"\n    models: [\"qwen3.8-flash-next\"]\n  ollama:\n    type: ollama\n    base_url: \"http://192.168.16.1:11434/v1\"\n    models: [\"hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\"]\nvirtual_models:\n  - source: qwen4\n    strategy: failover\n    failover: true\n    session_affinity: false\n    targets:\n      - { model: \"vllm/qwen3.8-flash-next\" }\n      - { model: \"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\" }\n",
+      "isolated_models_yml": "/tmp/build/c9f8a151/smoke-out/stage4/gomodel/omp-agent/models.yml"
+    }
+  }
+}

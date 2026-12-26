@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [Respan v0.4.0 and GoModel v0.2.15 pass OpenAI-only gateway fidelity, failover, and omp integration over Strata; TensorZero fails Stage 1](2026-12-25-gateway-bakeoff-openai-only-strata-ollama.html)
+
 - [None of GoModel, Respan, or TensorZero passes lossless gateway passthrough in front of Strata; go direct](2026-12-25-gateway-bakeoff-strata-ollama.html)
 
 - [Strata decodes Qwen4-35B-A3B 1.50–2.65× faster than Ollama on one RTX 3090; neither no-drafter Strata arm is plain decode](2026-12-25-strata-vs-ollama-qwen4-3090.html)

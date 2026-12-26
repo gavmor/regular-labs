@@ -1,0 +1,343 @@
+{
+  "cells": [
+    {
+      "ctx": 32768,
+      "prompt": "P1-diverse-4k",
+      "arm": "strata-dflash2",
+      "n": 3,
+      "wall_s_median": 1.746,
+      "decode_median": 195.7,
+      "decode_min": 162.1,
+      "decode_max": 209.5,
+      "decode_first_rep_median": 162.1,
+      "decode_later_reps_median": 202.6,
+      "prefill_median": 3806.2,
+      "prefill_min": 594.9,
+      "prefill_max": 3870.3,
+      "ttft_ms_median": 1104.0,
+      "draft_accept_median": 0.7191011235955056,
+      "distinct_outputs": 3
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P1-diverse-4k",
+      "arm": "tensorzero-strata",
+      "n": 3,
+      "wall_s_median": 1.612,
+      "decode_median": null,
+      "decode_min": null,
+      "decode_max": null,
+      "decode_first_rep_median": null,
+      "decode_later_reps_median": null,
+      "prefill_median": null,
+      "prefill_min": null,
+      "prefill_max": null,
+      "ttft_ms_median": null,
+      "draft_accept_median": null,
+      "distinct_outputs": 3
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2-repeated-14k",
+      "arm": "strata-dflash2",
+      "n": 3,
+      "wall_s_median": 3.56,
+      "decode_median": 203.7,
+      "decode_min": 201.9,
+      "decode_max": 209.0,
+      "decode_first_rep_median": 203.7,
+      "decode_later_reps_median": 205.45,
+      "prefill_median": 5047.6,
+      "prefill_min": 4983.9,
+      "prefill_max": 5049.1,
+      "ttft_ms_median": 2912.1,
+      "draft_accept_median": 0.7528089887640449,
+      "distinct_outputs": 3
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2-repeated-14k",
+      "arm": "tensorzero-strata",
+      "n": 3,
+      "wall_s_median": 3.533,
+      "decode_median": null,
+      "decode_min": null,
+      "decode_max": null,
+      "decode_first_rep_median": null,
+      "decode_later_reps_median": null,
+      "prefill_median": null,
+      "prefill_min": null,
+      "prefill_max": null,
+      "ttft_ms_median": null,
+      "draft_accept_median": null,
+      "distinct_outputs": 1
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2L-repeated-31k",
+      "arm": "strata-dflash2",
+      "n": 3,
+      "wall_s_median": 7.011,
+      "decode_median": 209.8,
+      "decode_min": 205.1,
+      "decode_max": 230.5,
+      "decode_first_rep_median": 209.8,
+      "decode_later_reps_median": 217.8,
+      "prefill_median": 5092.3,
+      "prefill_min": 5091.4,
+      "prefill_max": 5106.4,
+      "ttft_ms_median": 6391.2,
+      "draft_accept_median": 0.7764705882352941,
+      "distinct_outputs": 3
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2L-repeated-31k",
+      "arm": "tensorzero-strata",
+      "n": 3,
+      "wall_s_median": 7.003,
+      "decode_median": null,
+      "decode_min": null,
+      "decode_max": null,
+      "decode_first_rep_median": null,
+      "decode_later_reps_median": null,
+      "prefill_median": null,
+      "prefill_min": null,
+      "prefill_max": null,
+      "ttft_ms_median": null,
+      "draft_accept_median": null,
+      "distinct_outputs": 1
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3-diverse-14k",
+      "arm": "strata-dflash2",
+      "n": 3,
+      "wall_s_median": 3.412,
+      "decode_median": 260.6,
+      "decode_min": 237.0,
+      "decode_max": 266.7,
+      "decode_first_rep_median": 237.0,
+      "decode_later_reps_median": 263.65,
+      "prefill_median": 4925.3,
+      "prefill_min": 2289.3,
+      "prefill_max": 4932.0,
+      "ttft_ms_median": 2906.4,
+      "draft_accept_median": 0.7857142857142857,
+      "distinct_outputs": 3
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3-diverse-14k",
+      "arm": "tensorzero-strata",
+      "n": 3,
+      "wall_s_median": 3.459,
+      "decode_median": null,
+      "decode_min": null,
+      "decode_max": null,
+      "decode_first_rep_median": null,
+      "decode_later_reps_median": null,
+      "prefill_median": null,
+      "prefill_min": null,
+      "prefill_max": null,
+      "ttft_ms_median": null,
+      "draft_accept_median": null,
+      "distinct_outputs": 3
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3L-diverse-31k",
+      "arm": "strata-dflash2",
+      "n": 3,
+      "wall_s_median": 6.968,
+      "decode_median": 208.4,
+      "decode_min": 199.9,
+      "decode_max": 213.2,
+      "decode_first_rep_median": 213.2,
+      "decode_later_reps_median": 204.15,
+      "prefill_median": 5022.3,
+      "prefill_min": 5005.4,
+      "prefill_max": 5030.1,
+      "ttft_ms_median": 6310.6,
+      "draft_accept_median": 0.7380952380952381,
+      "distinct_outputs": 3
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3L-diverse-31k",
+      "arm": "tensorzero-strata",
+      "n": 3,
+      "wall_s_median": 6.906,
+      "decode_median": null,
+      "decode_min": null,
+      "decode_max": null,
+      "decode_first_rep_median": null,
+      "decode_later_reps_median": null,
+      "prefill_median": null,
+      "prefill_min": null,
+      "prefill_max": null,
+      "ttft_ms_median": null,
+      "draft_accept_median": null,
+      "distinct_outputs": 1
+    }
+  ],
+  "ratios": [],
+  "stages": [
+    {
+      "id": "s1-strata-dflash2-32k",
+      "arm": "strata-dflash2",
+      "ctx": 32768,
+      "status": "ok",
+      "load_s": 36.03,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.2,
+      "min_mem_avail_gib": 30.55
+    },
+    {
+      "id": "s2-tensorzero-strata-32k",
+      "arm": "tensorzero-strata",
+      "ctx": 32768,
+      "status": "harness_error",
+      "load_s": 34.01,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.18,
+      "min_mem_avail_gib": 29.86
+    }
+  ],
+  "fidelity": [
+    {
+      "gateway": "tensorzero",
+      "check": "a_stream_usage",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL"
+      ],
+      "problems": [
+        "s2-tensorzero-strata-32k: finish_reason differs: direct='length' via='stop'",
+        "s2-tensorzero-strata-32k: usage counts differ: direct={'prompt_tokens': 73, 'completion_tokens': 64, 'total_tokens': 137, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'} via={'prompt_tokens': 73, 'completion_tokens': 29, 'total_tokens': 102, 'prompt_tokens_details': {'cached_tokens': 69}, 'tensorzero_cost': None}",
+        "s2-tensorzero-strata-32k: content_type differs: direct='text/event-stream; charset=utf-8' via='text/event-stream'",
+        "s2-tensorzero-strata-32k: streaming looks buffered: direct 67 chunks, via 27",
+        "s2-tensorzero-strata-32k: content differs",
+        "s2-tensorzero-strata-32k: reasoning_content differs"
+      ]
+    },
+    {
+      "gateway": "tensorzero",
+      "check": "b_reasoning",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL"
+      ],
+      "problems": [
+        "s2-tensorzero-strata-32k: dropped or renamed field: choices[].message.reasoning_content",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.completion_tokens_details",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.completion_tokens_details.reasoning_tokens",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.service_tier",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].insert_index",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].provider_type",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].text",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].type",
+        "s2-tensorzero-strata-32k: content differs: direct='## Answer: $0.05\\n\\n**Setup:**\\n- Let the ball cost $x$\\n- Then the bat costs $x + 1.00$\\n- Together: $x + (x + 1.00) = 1.10$\\n\\n**Solve:**\\n\\n$$2x + 1.00 = 1.10$$\\n$$2x = 0.10$$\\n$$x = 0.05$$\\n\\n**Check:** Ball = $0.05, Bat = $1.05 \u2192 total = $1.10 \u2713 and difference = $1.00 \u2713\\n\\n**Why it feels wrong:** The intuitive answer is $0.10, but that makes the bat $1.10, giving a total of $1.20 \u2014 ten cents too much. The $1.00 gap must be split so that the *extra* dollar sits entirely on the bat while the remaining 10 cents is divided evenly between them.' via='## Answer: $0.05\\n\\n**Setup:**\\n- Let the ball cost $x$\\n- Then the bat costs $x + 1.00$\\n- Together: $x + (x + 1.00) = 1.10$\\n\\n**Solve:**\\n\\n$$2x + 1.00 = 1.10$$\\n$$2x = 0.10$$\\n$$x = 0.05$$\\n\\n**Check:** Ball = $0.05, Bat = $1.05 \u2192 sum = $1.10 \u2713 and difference = $1.00 \u2713\\n\\n**Why the trap works:** The intuitive answer is $0.10, but that makes the bat $1.10, for a total of $1.20 \u2014 and the bat would only be $1.00 more... wait, it *would* be $1.00 more, but the total is wrong. The $0.10 split fails the total, which is the constraint people drop when answering fast.'",
+        "s2-tensorzero-strata-32k: reasoning_content differs: direct='The classic CRT problem. Ball = 0.05, bat = 1.05.\\n\\nLet me present the solution clearly.\\n\\nBall = x, bat = x + 1.00, total 2x + 1.00 = 1.10, so 2x = 0.10, x = 0.05.\\n\\nThe intuitive wrong answer is $0.10.\\n\\nI should give the answer with brief reasoning.' via=None",
+        "s2-tensorzero-strata-32k: completion_tokens differs: direct=321 via=335",
+        "s2-tensorzero-strata-32k: total_tokens differs: direct=414 via=428"
+      ]
+    },
+    {
+      "gateway": "tensorzero",
+      "check": "c1_tool_call",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL"
+      ],
+      "problems": [
+        "s2-tensorzero-strata-32k: dropped or renamed field: choices[].message.reasoning_content",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.completion_tokens_details",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.completion_tokens_details.reasoning_tokens",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.service_tier",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].insert_index",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].provider_type",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].text",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].type",
+        "s2-tensorzero-strata-32k: reasoning_content differs: direct=\"The user is asking for the weather in Paris. I'll use the tool.\" via=None"
+      ]
+    },
+    {
+      "gateway": "tensorzero",
+      "check": "c2_messages_tool_use",
+      "verdict": "SKIP",
+      "loads": [
+        "SKIP"
+      ],
+      "problems": [
+        "s2-tensorzero-strata-32k: OpenAI-only gateway (Stage 0 verified /v1/messages 404)"
+      ]
+    },
+    {
+      "gateway": "tensorzero",
+      "check": "d_finish_tokens",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL"
+      ],
+      "problems": [
+        "s2-tensorzero-strata-32k: [length] dropped or renamed field: choices[].message.reasoning_content",
+        "s2-tensorzero-strata-32k: [length] dropped or renamed field: usage.completion_tokens_details",
+        "s2-tensorzero-strata-32k: [length] dropped or renamed field: usage.completion_tokens_details.reasoning_tokens",
+        "s2-tensorzero-strata-32k: [length] dropped or renamed field: usage.service_tier",
+        "s2-tensorzero-strata-32k: [length] field added by gateway: choices[].message.tensorzero_extra_content",
+        "s2-tensorzero-strata-32k: [length] field added by gateway: choices[].message.tensorzero_extra_content[].insert_index",
+        "s2-tensorzero-strata-32k: [length] field added by gateway: choices[].message.tensorzero_extra_content[].provider_type",
+        "s2-tensorzero-strata-32k: [length] field added by gateway: choices[].message.tensorzero_extra_content[].text",
+        "s2-tensorzero-strata-32k: [length] field added by gateway: choices[].message.tensorzero_extra_content[].type",
+        "s2-tensorzero-strata-32k: [length] reasoning_content differs: direct='The user wants me to count from ' via=None",
+        "s2-tensorzero-strata-32k: [stop] dropped or renamed field: choices[].message.reasoning_content",
+        "s2-tensorzero-strata-32k: [stop] dropped or renamed field: usage.completion_tokens_details",
+        "s2-tensorzero-strata-32k: [stop] dropped or renamed field: usage.completion_tokens_details.reasoning_tokens",
+        "s2-tensorzero-strata-32k: [stop] dropped or renamed field: usage.service_tier",
+        "s2-tensorzero-strata-32k: [stop] field added by gateway: choices[].message.tensorzero_extra_content",
+        "s2-tensorzero-strata-32k: [stop] field added by gateway: choices[].message.tensorzero_extra_content[].insert_index",
+        "s2-tensorzero-strata-32k: [stop] field added by gateway: choices[].message.tensorzero_extra_content[].provider_type",
+        "s2-tensorzero-strata-32k: [stop] field added by gateway: choices[].message.tensorzero_extra_content[].text",
+        "s2-tensorzero-strata-32k: [stop] field added by gateway: choices[].message.tensorzero_extra_content[].type",
+        "s2-tensorzero-strata-32k: [stop] reasoning_content differs: direct='The user wants a single word reply: OK.' via=None"
+      ]
+    },
+    {
+      "gateway": "tensorzero",
+      "check": "e_prompt_64k",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL"
+      ],
+      "problems": [
+        "s2-tensorzero-strata-32k: dropped or renamed field: choices[].message.reasoning_content",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.completion_tokens_details",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.completion_tokens_details.reasoning_tokens",
+        "s2-tensorzero-strata-32k: dropped or renamed field: usage.service_tier",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].insert_index",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].provider_type",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].text",
+        "s2-tensorzero-strata-32k: field added by gateway: choices[].message.tensorzero_extra_content[].type",
+        "s2-tensorzero-strata-32k: reasoning_content differs: direct='The user asks: \"In two sentences, what is the main topic of the' via=None"
+      ]
+    },
+    {
+      "gateway": "tensorzero",
+      "check": "f_abort_frees_slot",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL"
+      ],
+      "problems": [
+        "s2-tensorzero-strata-32k: backend /metrics still reports activity 6s after abort: ['\"expert_slots\": 9095', '\"expert_slots_primary\": 9095', '\"conversation_cache_slots\": 4', '\"slots\": 4']",
+        "s2-tensorzero-strata-32k: backend active-slot metric is unverified"
+      ]
+    }
+  ]
+}

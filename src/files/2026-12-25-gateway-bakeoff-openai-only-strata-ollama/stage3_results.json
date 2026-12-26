@@ -1,0 +1,212 @@
+{
+  "ollama_url": "http://192.168.16.1:11434",
+  "ollama_model": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "gateways": {
+    "respan": {
+      "gateway": "respan",
+      "gates": {
+        "baseline": {
+          "pass": true,
+          "status": 200,
+          "wall_s": 0.285,
+          "ollama_ps_after": [],
+          "error": null,
+          "strata_log_slice": "[strata] done: 32 tokens in 0 s (195.0 tok/s) (length, cancel=False), expert cache 90.1% hit (+0.1% of the routed experts over PCIe) [request 74a93a32b17c, 2026-12-26 06:52:35]\n[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer\n"
+        },
+        "a_conn_refused": {
+          "pass": true,
+          "strata_port_closed": true,
+          "pre_vram_used_mib": 460,
+          "status": 200,
+          "cold_start_wall_s": 33.274,
+          "ollama_ps_after": [
+            {
+              "name": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "model": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "size": 34250466260,
+              "digest": "b0e667e764df3ebe70b2e41b8c23f85f5bd7810d4eb86849de82f329b91b63a5",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen4exp",
+                "families": [
+                  "qwen4exp"
+                ],
+                "parameter_size": "56.4B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-25T23:53:13.569864147-08:00",
+              "size_vram": 22690345777,
+              "context_length": 65536,
+              "runner": "llamacpp"
+            }
+          ],
+          "failover_log_lines": [
+            "{\"id\":\"r_000003\",\"started_at\":\"2026-12-26T06:52:40.309Z\",\"method\":\"POST\",\"path\":\"/v1/chat/completions\",\"format\":\"openai-chat\",\"kind\":\"chat\",\"model\":\"qwen4\",\"provider\":\"ollama\",\"status\":200,\"duration_ms\":33272,\"ttfb_ms\":33272,\"stream\":false,\"usage\":{\"input_tokens\":34,\"output_tokens\":32},\"error\":null,\"ts\":\"2026-12-26T06:53:13.582Z\",\"level\":\"info\",\"msg\":\"request\"}"
+          ],
+          "error": null
+        },
+        "b_strata_503": {
+          "pass": true,
+          "strata_503_start_s": 35.188,
+          "strata_unload_status": 200,
+          "pre_vram_used_mib": 460,
+          "status": 200,
+          "cold_start_wall_s": 32.6071,
+          "saw_503_in_logs": false,
+          "ollama_ps_after": [
+            {
+              "name": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "model": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "size": 34250466260,
+              "digest": "b0e667e764df3ebe70b2e41b8c23f85f5bd7810d4eb86849de82f329b91b63a5",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen4exp",
+                "families": [
+                  "qwen4exp"
+                ],
+                "parameter_size": "56.4B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-25T23:54:26.191186218-08:00",
+              "size_vram": 22690345777,
+              "context_length": 65536,
+              "runner": "llamacpp"
+            }
+          ],
+          "failover_log_lines": [
+            "{\"id\":\"r_000004\",\"started_at\":\"2026-12-26T06:53:53.598Z\",\"method\":\"POST\",\"path\":\"/v1/chat/completions\",\"format\":\"openai-chat\",\"kind\":\"chat\",\"model\":\"qwen4\",\"provider\":\"ollama\",\"status\":200,\"duration_ms\":32593,\"ttfb_ms\":32593,\"stream\":false,\"usage\":{\"input_tokens\":34,\"output_tokens\":32},\"error\":null,\"ts\":\"2026-12-26T06:54:26.192Z\",\"level\":\"info\",\"msg\":\"request\"}"
+          ],
+          "error": null
+        },
+        "c_recovery_to_strata": {
+          "pass": true,
+          "pre_vram_used_mib": 460,
+          "strata_recovery_cold_start_s": 33.015,
+          "status": 200,
+          "wall_s": 0.3089,
+          "ollama_ps_after": [],
+          "gateway_restarted": false,
+          "error": null
+        }
+      },
+      "dropped": false,
+      "preflight": {
+        "ollama_ps": [],
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576
+      },
+      "strata_model_id": "qwen3.8-flash-next",
+      "strata_initial_cold_start_s": 33.034,
+      "config": "[providers.strata]\nformats = [\"openai-chat\"]\nbase_url = \"http://127.0.0.1:18301/v1\"\n\n[providers.ollama]\nformats = [\"openai-chat\"]\nbase_url = \"http://192.168.16.1:11434/v1\"\n\n[routes.qwen4]\nto = [\"strata/qwen3.8-flash-next\", \"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\"]\ntries = 1\n"
+    },
+    "gomodel": {
+      "gateway": "gomodel",
+      "gates": {
+        "baseline": {
+          "pass": true,
+          "status": 200,
+          "wall_s": 0.2975,
+          "ollama_ps_after": [],
+          "error": null,
+          "strata_log_slice": "[strata] done: 32 tokens in 0 s (189.9 tok/s) (length, cancel=False), expert cache 90.1% hit (+0.1% of the routed experts over PCIe) [request 66b3a129b210, 2026-12-26 06:55:38]\n[strata] the reply reached max tokens while still thinking, so it has no answer: a thinking budget (reasoning_budget_tokens, in the request or in strata-<model>.json for every request) leaves room to answer\n"
+        },
+        "a_conn_refused": {
+          "pass": true,
+          "strata_port_closed": true,
+          "pre_vram_used_mib": 460,
+          "status": 200,
+          "cold_start_wall_s": 34.0689,
+          "ollama_ps_after": [
+            {
+              "name": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "model": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "size": 34250466260,
+              "digest": "b0e667e764df3ebe70b2e41b8c23f85f5bd7810d4eb86849de82f329b91b63a5",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen4exp",
+                "families": [
+                  "qwen4exp"
+                ],
+                "parameter_size": "56.4B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-25T23:56:17.305346831-08:00",
+              "size_vram": 22690345777,
+              "context_length": 65536,
+              "runner": "llamacpp"
+            }
+          ],
+          "failover_log_lines": [
+            "{\"time\":\"2026-12-26T06:55:43.237985624Z\",\"level\":\"WARN\",\"msg\":\"provider request failed\",\"provider\":\"vllm\",\"endpoint\":\"/chat/completions\",\"error\":\"Post \\\"http://127.0.0.1:18311/v1/chat/completions\\\": dial tcp 127.0.0.1:18311: connect: connection refused\"}",
+            "{\"time\":\"2026-12-26T06:55:43.428054494Z\",\"level\":\"WARN\",\"msg\":\"provider request failed\",\"provider\":\"vllm\",\"endpoint\":\"/chat/completions\",\"error\":\"Post \\\"http://127.0.0.1:18311/v1/chat/completions\\\": dial tcp 127.0.0.1:18311: connect: connection refused\"}",
+            "{\"time\":\"2026-12-26T06:55:43.428195305Z\",\"level\":\"WARN\",\"msg\":\"primary model attempt failed, trying failover\",\"request_id\":\"0fcb52db-b6d1-417c-a0b3-edceaf99e8e9\",\"from\":\"vllm/qwen3.8-flash-next\",\"to\":\"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\",\"provider_type\":\"ollama\",\"error\":\"[vllm] provider_error: provider refused the connection\"}",
+            "{\"time\":\"2026-12-26T06:56:17.30550916Z\",\"level\":\"INFO\",\"msg\":\"failover model attempt succeeded\",\"request_id\":\"0fcb52db-b6d1-417c-a0b3-edceaf99e8e9\",\"from\":\"vllm/qwen3.8-flash-next\",\"to\":\"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\",\"provider_type\":\"ollama\"}"
+          ],
+          "error": null
+        },
+        "b_strata_503": {
+          "pass": true,
+          "strata_503_start_s": 32.035,
+          "strata_unload_status": 200,
+          "pre_vram_used_mib": 460,
+          "status": 200,
+          "cold_start_wall_s": 34.9878,
+          "saw_503_in_logs": true,
+          "ollama_ps_after": [
+            {
+              "name": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "model": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+              "size": 34250466260,
+              "digest": "b0e667e764df3ebe70b2e41b8c23f85f5bd7810d4eb86849de82f329b91b63a5",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen4exp",
+                "families": [
+                  "qwen4exp"
+                ],
+                "parameter_size": "56.4B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-25T23:57:29.125936827-08:00",
+              "size_vram": 22690345777,
+              "context_length": 65536,
+              "runner": "llamacpp"
+            }
+          ],
+          "failover_log_lines": [
+            "{\"time\":\"2026-12-26T06:57:09.54858975Z\",\"level\":\"WARN\",\"msg\":\"primary model attempt failed, trying failover\",\"request_id\":\"5a8d5b9f-f1f7-41b3-a086-560302e99428\",\"from\":\"vllm/qwen3.8-flash-next\",\"to\":\"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\",\"provider_type\":\"ollama\",\"error\":\"[vllm] provider_error: the GPU is in use by another program: 23658 MiB of VRAM free, the model needs 99999 (min_free_vram_mib) - it stays unloaded until that is free\"}",
+            "{\"time\":\"2026-12-26T06:57:29.12632642Z\",\"level\":\"INFO\",\"msg\":\"failover model attempt succeeded\",\"request_id\":\"5a8d5b9f-f1f7-41b3-a086-560302e99428\",\"from\":\"vllm/qwen3.8-flash-next\",\"to\":\"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\",\"provider_type\":\"ollama\"}"
+          ],
+          "error": null
+        },
+        "c_recovery_to_strata": {
+          "pass": true,
+          "pre_vram_used_mib": 460,
+          "strata_recovery_cold_start_s": 32.016,
+          "status": 200,
+          "wall_s": 0.2957,
+          "ollama_ps_after": [],
+          "gateway_restarted": false,
+          "error": null
+        }
+      },
+      "dropped": false,
+      "preflight": {
+        "ollama_ps": [],
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576
+      },
+      "strata_model_id": "qwen3.8-flash-next",
+      "strata_initial_cold_start_s": 31.014,
+      "config": "server:\n  port: \"18315\"\nresilience:\n  retry:\n    max_retries: 1\n    initial_backoff: 200ms\n    max_backoff: 1s\nproviders:\n  vllm:\n    type: vllm\n    base_url: \"http://127.0.0.1:18311/v1\"\n    models: [\"qwen3.8-flash-next\"]\n  ollama:\n    type: ollama\n    base_url: \"http://192.168.16.1:11434/v1\"\n    models: [\"hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\"]\nvirtual_models:\n  - source: qwen4\n    strategy: failover\n    failover: true\n    session_affinity: false\n    targets:\n      - { model: \"vllm/qwen3.8-flash-next\" }\n      - { model: \"ollama/hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M\" }\n"
+    }
+  }
+}
