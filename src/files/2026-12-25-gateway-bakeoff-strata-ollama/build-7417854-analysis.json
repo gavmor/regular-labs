@@ -1,0 +1,750 @@
+{
+  "cells": [
+    {
+      "ctx": 32768,
+      "prompt": "P1-diverse-4k",
+      "arm": "gomodel-strata",
+      "n": 6,
+      "decode_median": 250.8,
+      "decode_min": 228.9,
+      "decode_max": 281.1,
+      "decode_first_rep_median": 230.85000000000002,
+      "decode_later_reps_median": 267.65,
+      "prefill_median": 3823.65,
+      "prefill_min": 3800.0,
+      "prefill_max": 3892.8,
+      "ttft_ms_median": 1100.25,
+      "draft_accept_median": 0.8286021505376344,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P1-diverse-4k",
+      "arm": "respan-strata",
+      "n": 6,
+      "decode_median": 243.25,
+      "decode_min": 201.9,
+      "decode_max": 260.1,
+      "decode_first_rep_median": 218.4,
+      "decode_later_reps_median": 252.45,
+      "prefill_median": 3857.3500000000004,
+      "prefill_min": 3834.3,
+      "prefill_max": 3889.6,
+      "ttft_ms_median": 1090.65,
+      "draft_accept_median": 0.7708968012185834,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P1-diverse-4k",
+      "arm": "strata-dflash2",
+      "n": 6,
+      "decode_median": 214.15,
+      "decode_min": 186.1,
+      "decode_max": 241.5,
+      "decode_first_rep_median": 208.45,
+      "decode_later_reps_median": 219.75,
+      "prefill_median": 3849.1000000000004,
+      "prefill_min": 623.5,
+      "prefill_max": 3905.3,
+      "ttft_ms_median": 1093.0,
+      "draft_accept_median": 0.771475835991965,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2-repeated-14k",
+      "arm": "gomodel-strata",
+      "n": 6,
+      "decode_median": 214.05,
+      "decode_min": 207.0,
+      "decode_max": 224.3,
+      "decode_first_rep_median": 214.25,
+      "decode_later_reps_median": 214.05,
+      "prefill_median": 4992.35,
+      "prefill_min": 4972.8,
+      "prefill_max": 5002.2,
+      "ttft_ms_median": 2945.3,
+      "draft_accept_median": 0.7757936507936508,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2-repeated-14k",
+      "arm": "respan-strata",
+      "n": 6,
+      "decode_median": 209.0,
+      "decode_min": 186.3,
+      "decode_max": 214.1,
+      "decode_first_rep_median": 209.25,
+      "decode_later_reps_median": 205.85000000000002,
+      "prefill_median": 4996.65,
+      "prefill_min": 4967.1,
+      "prefill_max": 5066.0,
+      "ttft_ms_median": 2942.8,
+      "draft_accept_median": 0.7590218109715796,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2-repeated-14k",
+      "arm": "strata-dflash2",
+      "n": 6,
+      "decode_median": 211.35,
+      "decode_min": 196.6,
+      "decode_max": 214.1,
+      "decode_first_rep_median": 205.35,
+      "decode_later_reps_median": 211.35,
+      "prefill_median": 5006.65,
+      "prefill_min": 4962.4,
+      "prefill_max": 5043.7,
+      "ttft_ms_median": 2936.9,
+      "draft_accept_median": 0.7919680530440024,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2L-repeated-31k",
+      "arm": "gomodel-strata",
+      "n": 6,
+      "decode_median": 216.2,
+      "decode_min": 198.5,
+      "decode_max": 224.5,
+      "decode_first_rep_median": 212.15,
+      "decode_later_reps_median": 217.39999999999998,
+      "prefill_median": 5091.15,
+      "prefill_min": 5074.5,
+      "prefill_max": 5112.0,
+      "ttft_ms_median": 6393.45,
+      "draft_accept_median": 0.7771029258098223,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2L-repeated-31k",
+      "arm": "respan-strata",
+      "n": 6,
+      "decode_median": 208.4,
+      "decode_min": 198.7,
+      "decode_max": 239.5,
+      "decode_first_rep_median": 201.25,
+      "decode_later_reps_median": 218.65,
+      "prefill_median": 5078.95,
+      "prefill_min": 5057.5,
+      "prefill_max": 5126.0,
+      "ttft_ms_median": 6408.85,
+      "draft_accept_median": 0.7650602409638554,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P2L-repeated-31k",
+      "arm": "strata-dflash2",
+      "n": 6,
+      "decode_median": 213.9,
+      "decode_min": 206.8,
+      "decode_max": 220.7,
+      "decode_first_rep_median": 211.8,
+      "decode_later_reps_median": 213.9,
+      "prefill_median": 5090.75,
+      "prefill_min": 5060.1,
+      "prefill_max": 5104.4,
+      "ttft_ms_median": 6393.950000000001,
+      "draft_accept_median": 0.8154761904761905,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3-diverse-14k",
+      "arm": "gomodel-strata",
+      "n": 6,
+      "decode_median": 234.25,
+      "decode_min": 219.6,
+      "decode_max": 247.1,
+      "decode_first_rep_median": 227.89999999999998,
+      "decode_later_reps_median": 238.60000000000002,
+      "prefill_median": 4889.799999999999,
+      "prefill_min": 4860.7,
+      "prefill_max": 4923.5,
+      "ttft_ms_median": 2928.55,
+      "draft_accept_median": 0.7819072164948453,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3-diverse-14k",
+      "arm": "respan-strata",
+      "n": 6,
+      "decode_median": 234.85,
+      "decode_min": 212.4,
+      "decode_max": 241.6,
+      "decode_first_rep_median": 241.25,
+      "decode_later_reps_median": 227.0,
+      "prefill_median": 4900.6,
+      "prefill_min": 4878.7,
+      "prefill_max": 4937.1,
+      "ttft_ms_median": 2922.1000000000004,
+      "draft_accept_median": 0.8023018648018647,
+      "distinct_outputs": 5
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3-diverse-14k",
+      "arm": "strata-dflash2",
+      "n": 6,
+      "decode_median": 234.05,
+      "decode_min": 217.5,
+      "decode_max": 251.5,
+      "decode_first_rep_median": 235.3,
+      "decode_later_reps_median": 234.05,
+      "prefill_median": 4913.7,
+      "prefill_min": 2428.8,
+      "prefill_max": 4929.8,
+      "ttft_ms_median": 2914.2,
+      "draft_accept_median": 0.7586842105263158,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3L-diverse-31k",
+      "arm": "gomodel-strata",
+      "n": 6,
+      "decode_median": 211.5,
+      "decode_min": 199.4,
+      "decode_max": 215.0,
+      "decode_first_rep_median": 212.45,
+      "decode_later_reps_median": 206.55,
+      "prefill_median": 5021.1,
+      "prefill_min": 4989.8,
+      "prefill_max": 5113.2,
+      "ttft_ms_median": 6313.0,
+      "draft_accept_median": 0.7153038259564891,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3L-diverse-31k",
+      "arm": "respan-strata",
+      "n": 6,
+      "decode_median": 203.0,
+      "decode_min": 195.2,
+      "decode_max": 216.1,
+      "decode_first_rep_median": 197.5,
+      "decode_later_reps_median": 203.7,
+      "prefill_median": 5009.4,
+      "prefill_min": 4987.1,
+      "prefill_max": 5063.3,
+      "ttft_ms_median": 6327.75,
+      "draft_accept_median": 0.6907504937458855,
+      "distinct_outputs": 6
+    },
+    {
+      "ctx": 32768,
+      "prompt": "P3L-diverse-31k",
+      "arm": "strata-dflash2",
+      "n": 6,
+      "decode_median": 208.4,
+      "decode_min": 184.3,
+      "decode_max": 211.6,
+      "decode_first_rep_median": 203.95,
+      "decode_later_reps_median": 208.4,
+      "prefill_median": 5039.1,
+      "prefill_min": 4985.0,
+      "prefill_max": 5048.0,
+      "ttft_ms_median": 6290.4,
+      "draft_accept_median": 0.7292989741084515,
+      "distinct_outputs": 6
+    }
+  ],
+  "ratios": [
+    {
+      "arm": "gomodel-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P1-diverse-4k",
+      "decode_ratio": 1.171,
+      "prefill_ratio": 0.993,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "respan-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P1-diverse-4k",
+      "decode_ratio": 1.136,
+      "prefill_ratio": 1.002,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "gomodel-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P2-repeated-14k",
+      "decode_ratio": 1.013,
+      "prefill_ratio": 0.997,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "respan-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P2-repeated-14k",
+      "decode_ratio": 0.989,
+      "prefill_ratio": 0.998,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "gomodel-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P2L-repeated-31k",
+      "decode_ratio": 1.011,
+      "prefill_ratio": 1.0,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "respan-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P2L-repeated-31k",
+      "decode_ratio": 0.974,
+      "prefill_ratio": 0.998,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "gomodel-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P3-diverse-14k",
+      "decode_ratio": 1.001,
+      "prefill_ratio": 0.995,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "respan-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P3-diverse-14k",
+      "decode_ratio": 1.003,
+      "prefill_ratio": 0.997,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "gomodel-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P3L-diverse-31k",
+      "decode_ratio": 1.015,
+      "prefill_ratio": 0.996,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    },
+    {
+      "arm": "respan-strata",
+      "baseline": "strata-dflash2",
+      "ctx": 32768,
+      "prompt": "P3L-diverse-31k",
+      "decode_ratio": 0.974,
+      "prefill_ratio": 0.994,
+      "ranges_overlap_decode": true,
+      "ranges_overlap_prefill": true,
+      "decode_effect": false,
+      "prefill_effect": false,
+      "outputs_identical_across_arms": false
+    }
+  ],
+  "stages": [
+    {
+      "id": "s1-strata-dflash2-32k",
+      "arm": "strata-dflash2",
+      "ctx": 32768,
+      "status": "ok",
+      "load_s": 36.03,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.2,
+      "min_mem_avail_gib": 29.3
+    },
+    {
+      "id": "s2-gomodel-strata-32k",
+      "arm": "gomodel-strata",
+      "ctx": 32768,
+      "status": "ok",
+      "load_s": 34.01,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.18,
+      "min_mem_avail_gib": 29.33
+    },
+    {
+      "id": "s3-respan-strata-32k",
+      "arm": "respan-strata",
+      "ctx": 32768,
+      "status": "ok",
+      "load_s": 30.01,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.18,
+      "min_mem_avail_gib": 28.75
+    },
+    {
+      "id": "s4-respan-strata-32k",
+      "arm": "respan-strata",
+      "ctx": 32768,
+      "status": "ok",
+      "load_s": 32.01,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.18,
+      "min_mem_avail_gib": 28.29
+    },
+    {
+      "id": "s5-gomodel-strata-32k",
+      "arm": "gomodel-strata",
+      "ctx": 32768,
+      "status": "ok",
+      "load_s": 30.01,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.18,
+      "min_mem_avail_gib": 28.65
+    },
+    {
+      "id": "s6-strata-dflash2-32k",
+      "arm": "strata-dflash2",
+      "ctx": 32768,
+      "status": "ok",
+      "load_s": 32.02,
+      "abort_reason": null,
+      "n_requests": 15,
+      "peak_rss_gib": 0.18,
+      "min_mem_avail_gib": 28.88
+    }
+  ],
+  "fidelity": [
+    {
+      "gateway": "gomodel",
+      "check": "a_stream_usage",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s2-gomodel-strata-32k: stream payload differs",
+        "s2-gomodel-strata-32k: usage differs: direct={'prompt_tokens': 77, 'completion_tokens': 64, 'total_tokens': 141, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'} via={'prompt_tokens': 77, 'completion_tokens': 64, 'total_tokens': 141, 'prompt_tokens_details': {'cached_tokens': 73}, 'completion_tokens_details': {'reasoning_tokens': 60}, 'service_tier': 'standard'}",
+        "s2-gomodel-strata-32k: content_type differs: direct='text/event-stream; charset=utf-8' via='text/event-stream'",
+        "s2-gomodel-strata-32k: content differs",
+        "s2-gomodel-strata-32k: reasoning_content differs",
+        "s5-gomodel-strata-32k: stream payload differs",
+        "s5-gomodel-strata-32k: usage differs: direct={'prompt_tokens': 77, 'completion_tokens': 64, 'total_tokens': 141, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'} via={'prompt_tokens': 77, 'completion_tokens': 64, 'total_tokens': 141, 'prompt_tokens_details': {'cached_tokens': 73}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'}",
+        "s5-gomodel-strata-32k: content_type differs: direct='text/event-stream; charset=utf-8' via='text/event-stream'"
+      ]
+    },
+    {
+      "gateway": "gomodel",
+      "check": "b_reasoning",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s2-gomodel-strata-32k: field added by gateway: provider",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s2-gomodel-strata-32k: content differs: direct=\"**The ball costs $0.05** (and the bat costs $1.05).\\n\\n**Why:**\\n\\nLet the ball's price be *x*. Then the bat costs *x* + 1.00.\\n\\nx + (x + 1.00) = 1.10\\n2x = 0.10\\nx = 0.05\\n\\n**Check:** $0.05 + $1.05 = $1.10 \u2713 and $1.05 \u2212 $0.05 = $1.00 \u2713\\n\\nThe tempting answer is $0.10, but that fails: if the ball were $0.10, the bat would be $1.10, totaling $1.20 \u2014 and the difference would be $1.00, not... well, the total is wrong. The $1.00 gap must be split so that the *extra* dollar sits entirely in the bat, leaving only 5\u00a2 each side of the midpoint.\" via=\"**The ball costs $0.05** (and the bat costs $1.05).\\n\\n**Why:**\\n\\nLet the ball's price be *x*. Then the bat is *x* + 1.00.\\n\\nx + (x + 1.00) = 1.10\\n2x = 0.10\\nx = **0.05**\\n\\n**Check:** $0.05 + $1.05 = $1.10 \u2713 and $1.05 \u2212 $0.05 = $1.00 \u2713\\n\\nThe tempting answer is $0.10, but that fails: if the ball were $0.10, the bat would be $1.10, totaling $1.20 \u2014 and the difference would be $1.00, not... well, the total would be wrong. The $1.00 gap must be split so that the *extra* dollar sits entirely in the bat, leaving only 5\u00a2 each to divide evenly.\"",
+        "s2-gomodel-strata-32k: reasoning_content differs: direct='The classic bat and ball problem. Ball = $0.05, bat = $1.05.\\n\\nLet me verify: bat + ball = 1.10, bat = ball + 1.00. So 2*ball + 1.00 = 1.10, ball = 0.05.\\n\\nThe bracket tag suggests some kind of fidelity test \u2014 I should just answer correctly, not the intuitive wrong answer of $0.10.' via='The classic bat and ball problem. Ball = $0.05, bat = $1.05.\\n\\nLet me verify: bat + ball = 1.10, bat = ball + 1.00. So 2*ball + 1.00 = 1.10, ball = 0.05.\\n\\nThe bracket tag suggests some kind of fidelity/model routing context, but the question is just the classic CRT problem. I should answer clearly and show the reasoning, noting the intuitive wrong answer of $0.10.'",
+        "s2-gomodel-strata-32k: completion_tokens differs: direct=326 via=342",
+        "s2-gomodel-strata-32k: total_tokens differs: direct=423 via=439",
+        "s5-gomodel-strata-32k: field added by gateway: provider",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s5-gomodel-strata-32k: content differs: direct='## Answer: $0.05\\n\\n**Setup:**\\n- Let the ball cost $x$\\n- Then the bat costs $x + 1.00$\\n- Together: $x + (x + 1.00) = 1.10$\\n\\n**Solve:**\\n$$2x + 1.00 = 1.10$$\\n$$2x = 0.10$$\\n$$x = 0.05$$\\n\\n**Check:** Ball = $0.05, Bat = $1.05 \u2192 total = $1.10 \u2713 and the bat costs exactly $1.00 more \u2713\\n\\n**Why the trap works:** The intuitive answer is $0.10, but that fails \u2014 if the ball were $0.10, the bat would be $1.10, giving a total of $1.20 and a difference of only $1.00... wait, the difference *is* $1.00, but the total overshoots to $1.20. The $0.10 must be split between the two items, so the ball gets half of it.' via='## Answer: $0.05\\n\\n**Setup:**\\n- Let the ball cost $x$\\n- Then the bat costs $x + 1.00$\\n- Together: $x + (x + 1.00) = 1.10$\\n\\n**Solve:**\\n$$2x + 1.00 = 1.10$$\\n$$2x = 0.10$$\\n$$x = 0.05$$\\n\\n**Check:** Ball = $0.05, Bat = $1.05 \u2192 total = $1.10 \u2713 and the bat costs exactly $1.00 more \u2713\\n\\n**Why the trap works:** The intuitive answer is $0.10, but that fails \u2014 if the ball were $0.10, the bat would be $1.10, giving a total of $1.20 and a difference of only $1.00... wait, the difference *would* be $1.00, but the total overshoots to $1.20. The $0.10 gap has to be split between the two items, so the ball gets half of it.'",
+        "s5-gomodel-strata-32k: completion_tokens differs: direct=345 via=348",
+        "s5-gomodel-strata-32k: total_tokens differs: direct=442 via=445"
+      ]
+    },
+    {
+      "gateway": "gomodel",
+      "check": "c1_tool_call",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s2-gomodel-strata-32k: field added by gateway: provider",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: provider",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s5-gomodel-strata-32k: reasoning_content differs: direct=\"The user is asking about the weather in Paris. I'll use the tool.\" via=\"The user is asking for the weather in Paris. I'll use the tool.\""
+      ]
+    },
+    {
+      "gateway": "gomodel",
+      "check": "c2_messages_tool_use",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s2-gomodel-strata-32k: dropped or renamed field: usage.cache_creation_input_tokens",
+        "s2-gomodel-strata-32k: dropped or renamed field: usage.service_tier",
+        "s2-gomodel-strata-32k: native tool-result round trip was not compared",
+        "s5-gomodel-strata-32k: dropped or renamed field: usage.cache_creation_input_tokens",
+        "s5-gomodel-strata-32k: dropped or renamed field: usage.service_tier",
+        "s5-gomodel-strata-32k: native tool-result round trip was not compared"
+      ]
+    },
+    {
+      "gateway": "gomodel",
+      "check": "d_finish_tokens",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s2-gomodel-strata-32k: [length] field added by gateway: provider",
+        "s2-gomodel-strata-32k: [length] field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s2-gomodel-strata-32k: [length] field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: [length] field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s2-gomodel-strata-32k: [length] field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: [length] field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s2-gomodel-strata-32k: [length] field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s2-gomodel-strata-32k: [stop] field added by gateway: provider",
+        "s2-gomodel-strata-32k: [stop] field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s2-gomodel-strata-32k: [stop] field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: [stop] field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s2-gomodel-strata-32k: [stop] field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: [stop] field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s2-gomodel-strata-32k: [stop] field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s5-gomodel-strata-32k: [length] field added by gateway: provider",
+        "s5-gomodel-strata-32k: [length] field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s5-gomodel-strata-32k: [length] field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: [length] field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s5-gomodel-strata-32k: [length] field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: [length] field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s5-gomodel-strata-32k: [length] field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s5-gomodel-strata-32k: [stop] field added by gateway: provider",
+        "s5-gomodel-strata-32k: [stop] field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s5-gomodel-strata-32k: [stop] field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: [stop] field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s5-gomodel-strata-32k: [stop] field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: [stop] field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s5-gomodel-strata-32k: [stop] field added by gateway: usage.prompt_tokens_details.text_tokens"
+      ]
+    },
+    {
+      "gateway": "gomodel",
+      "check": "e_prompt_64k",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s2-gomodel-strata-32k: field added by gateway: provider",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s2-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.text_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: provider",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.accepted_prediction_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.completion_tokens_details.rejected_prediction_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.audio_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.image_tokens",
+        "s5-gomodel-strata-32k: field added by gateway: usage.prompt_tokens_details.text_tokens"
+      ]
+    },
+    {
+      "gateway": "gomodel",
+      "check": "f_abort_frees_slot",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s2-gomodel-strata-32k: backend /metrics still reports activity 6s after abort: ['\"expert_slots\": 9095', '\"expert_slots_primary\": 9095', '\"conversation_cache_slots\": 4', '\"slots\": 4']",
+        "s2-gomodel-strata-32k: backend active-slot metric is unverified",
+        "s5-gomodel-strata-32k: backend /metrics still reports activity 6s after abort: ['\"expert_slots\": 9095', '\"expert_slots_primary\": 9095', '\"conversation_cache_slots\": 4', '\"slots\": 4']",
+        "s5-gomodel-strata-32k: backend active-slot metric is unverified"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "check": "a_stream_usage",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s3-respan-strata-32k: stream payload differs",
+        "s3-respan-strata-32k: usage differs: direct={'prompt_tokens': 76, 'completion_tokens': 64, 'total_tokens': 140, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'} via={'prompt_tokens': 76, 'completion_tokens': 64, 'total_tokens': 140, 'prompt_tokens_details': {'cached_tokens': 72}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'}",
+        "s3-respan-strata-32k: content_type differs: direct='text/event-stream; charset=utf-8' via='text/event-stream'",
+        "s3-respan-strata-32k: reasoning_content differs",
+        "s4-respan-strata-32k: stream payload differs",
+        "s4-respan-strata-32k: usage differs: direct={'prompt_tokens': 76, 'completion_tokens': 64, 'total_tokens': 140, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'} via={'prompt_tokens': 76, 'completion_tokens': 64, 'total_tokens': 140, 'prompt_tokens_details': {'cached_tokens': 72}, 'completion_tokens_details': {'reasoning_tokens': 64}, 'service_tier': 'standard'}",
+        "s4-respan-strata-32k: content_type differs: direct='text/event-stream; charset=utf-8' via='text/event-stream'",
+        "s4-respan-strata-32k: reasoning_content differs"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "check": "b_reasoning",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s3-respan-strata-32k: content differs: direct='## Answer: $0.05\\n\\n**Setup**\\n\\nLet $b$ = ball price. Then the bat costs $b + 1.00$.\\n\\n$$b + (b + 1.00) = 1.10$$\\n$$2b = 0.10$$\\n$$b = 0.05$$\\n\\n**Check:** ball = $0.05, bat = $1.05 \u2192 total = $1.10 \u2713 and difference = $1.00 \u2713\\n\\n**Why the gut answer fails**\\n\\nMost people blurt out **$0.10**, because \"1.10\" and \"1.00\" invite a quick subtraction. But if the ball were $0.10, the bat would be $1.10 (a dollar more), giving a total of **$1.20** \u2014 ten cents too much.\\n\\nThis is the classic Cognitive Reflection Test item: the intuitive response is retrieved automatically, while the correct answer requires suppressing it and doing the deliberate algebra.' via='**The ball costs $0.05** (and the bat costs $1.05).\\n\\n**Why:**\\n\\nLet the ball cost *x*. Then the bat costs *x* + 1.00.\\n\\n- x + (x + 1.00) = 1.10\\n- 2x = 0.10\\n- x = 0.05\\n\\n**Check:** $0.05 + $1.05 = $1.10 \u2713 and $1.05 \u2212 $0.05 = $1.00 \u2713\\n\\nThe tempting answer is $0.10, but that would make the bat $1.10 \u2014 a $1.00 difference is right, yet the total would be $1.20, not $1.10.'",
+        "s3-respan-strata-32k: reasoning_content differs: direct='The classic CRT problem. Ball = 0.05.\\n\\nLet me show the reasoning: bat = ball + 1.00, ball + bat = 1.10 \u2192 2*ball + 1.00 = 1.10 \u2192 ball = 0.05.\\n\\nThe intuitive wrong answer is $0.10.\\n\\nLet me present clearly.' via='The classic CRT problem. Ball = 0.05.\\n\\nBat + ball = 1.10, bat = ball + 1.00. So 2*ball + 1.00 = 1.10, ball = 0.05.\\n\\nThe prompt has some odd prefix \"[fidelity ...]\" which looks like an injected tag \u2014 I should just answer the question. Let me give the answer with reasoning, and note the intuitive wrong answer of $0.10.'",
+        "s3-respan-strata-32k: completion_tokens differs: direct=309 via=287",
+        "s3-respan-strata-32k: total_tokens differs: direct=405 via=383",
+        "s4-respan-strata-32k: content differs: direct='## Answer: $0.05\\n\\n**Setup:**\\n- Let the ball cost $x$\\n- The bat costs $x + 1.00$\\n- Together: $x + (x + 1.00) = 1.10$\\n\\n**Solve:**\\n\\n$$2x + 1.00 = 1.10$$\\n$$2x = 0.10$$\\n$$x = 0.05$$\\n\\n**Check:** Ball = $0.05, Bat = $1.05 \u2192 total = $1.10 \u2713 and the bat costs exactly $1.00 more \u2713\\n\\n**Why the trap works:** The intuitive answer is $0.10, but that fails \u2014 if the ball were $0.10, the bat would be $1.10, making the total $1.20 and the difference only $1.00... wait, the difference *is* $1.00, but the total overshoots to $1.20. The $1.00 gap must be split so that the *extra* dollar sits entirely in the bat while the remaining $0.10 is divided evenly between the two items.' via='## Answer: $0.05\\n\\n**Setup:**\\n- Let the ball cost $x$\\n- Then the bat costs $x + 1.00$\\n- Together: $x + (x + 1.00) = 1.10$\\n\\n**Solve:**\\n$$2x + 1.00 = 1.10$$\\n$$2x = 0.10$$\\n$$x = 0.05$$\\n\\n**Check:** Ball = $0.05, Bat = $1.05. Sum = $1.10 \u2713 Difference = $1.00 \u2713\\n\\n**Why the trap works:** The intuitive answer is $0.10, but that makes the bat $1.10 \u2014 a total of $1.20, and a difference of only $1.00... wait, the difference *is* $1.00, but the total overshoots by $0.10. The $1.00 difference must be split so that the *extra* dollar sits entirely on the bat while the shared base cost is divided evenly between both items.'",
+        "s4-respan-strata-32k: completion_tokens differs: direct=361 via=343",
+        "s4-respan-strata-32k: total_tokens differs: direct=457 via=439"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "check": "c1_tool_call",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s3-respan-strata-32k: reasoning_content differs: direct=\"The user is asking for the weather in Paris. I'll use the tool.\" via=\"The user is asking about the weather in Paris. I'll use the tool.\"",
+        "s4-respan-strata-32k: reasoning_content differs: direct=\"The user is asking for the weather in Paris. I'll use the tool.\" via=\"The user is asking about the weather in Paris. I'll use the tool.\""
+      ]
+    },
+    {
+      "gateway": "respan",
+      "check": "c2_messages_tool_use",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s3-respan-strata-32k: dropped or renamed field: content[].signature",
+        "s3-respan-strata-32k: dropped or renamed field: usage.cache_creation_input_tokens",
+        "s3-respan-strata-32k: dropped or renamed field: usage.service_tier",
+        "s3-respan-strata-32k: field added by gateway: usage.output_tokens_details",
+        "s3-respan-strata-32k: field added by gateway: usage.output_tokens_details.thinking_tokens",
+        "s3-respan-strata-32k: native tool-result round trip was not compared",
+        "s4-respan-strata-32k: dropped or renamed field: content[].signature",
+        "s4-respan-strata-32k: dropped or renamed field: usage.cache_creation_input_tokens",
+        "s4-respan-strata-32k: dropped or renamed field: usage.service_tier",
+        "s4-respan-strata-32k: field added by gateway: usage.output_tokens_details",
+        "s4-respan-strata-32k: field added by gateway: usage.output_tokens_details.thinking_tokens",
+        "s4-respan-strata-32k: native tool-result round trip was not compared"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "check": "d_finish_tokens",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s3-respan-strata-32k: [length] response fields differ (see raw diff)",
+        "s3-respan-strata-32k: [stop] response fields differ (see raw diff)",
+        "s4-respan-strata-32k: [length] response fields differ (see raw diff)",
+        "s4-respan-strata-32k: [stop] response fields differ (see raw diff)"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "check": "e_prompt_64k",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s3-respan-strata-32k: response fields differ (see raw diff)",
+        "s4-respan-strata-32k: response fields differ (see raw diff)"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "check": "f_abort_frees_slot",
+      "verdict": "FAIL",
+      "loads": [
+        "FAIL",
+        "FAIL"
+      ],
+      "problems": [
+        "s3-respan-strata-32k: backend /metrics still reports activity 6s after abort: ['\"expert_slots\": 9095', '\"expert_slots_primary\": 9095', '\"conversation_cache_slots\": 4', '\"slots\": 4']",
+        "s3-respan-strata-32k: backend active-slot metric is unverified",
+        "s4-respan-strata-32k: backend /metrics still reports activity 6s after abort: ['\"expert_slots\": 9095', '\"expert_slots_primary\": 9095', '\"conversation_cache_slots\": 4', '\"slots\": 4']",
+        "s4-respan-strata-32k: backend active-slot metric is unverified"
+      ]
+    }
+  ]
+}

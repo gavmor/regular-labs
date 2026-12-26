@@ -13,6 +13,8 @@ Updates to labs write-ups, in reverse chronological order.
 
 ## 2026-12-25
 
+- [None of GoModel, Respan, or TensorZero passes lossless gateway passthrough in front of Strata; go direct](2026-12-25-gateway-bakeoff-strata-ollama.html) — GoModel v0.2.15 and respan-gateway v0.4.0 both fail Stage 1 `/v1/messages` passthrough fidelity over Strata (`qwen4-gateway-fidelity/engine-ab #4`), and reserve TensorZero 2026.6.0 fails Stage 0 (`404` on `/v1/messages` and `/v1/chat/completions`); Respan v0.4.0 passed all `/v1/chat/completions` checks cleanly and is the fallback if `/v1/messages` is waived.
+
 - [Strata decodes Qwen4-35B-A3B 1.50–2.65× faster than Ollama on one RTX 3090; neither no-drafter Strata arm is plain decode](2026-12-25-strata-vs-ollama-qwen4-3090.html) — on one UD-Q4_K_M GGUF at 32,768 context, packing from Unsloth's original shards (the earlier failure came from our rank-4 `llama-gguf-split --merge`), Strata's two no-drafter arms decode at 1.50–1.70× Ollama and its DFlash2 arm at 2.26–2.65×, prefill 1.13–1.54×; repeatability floor 16.4% decode, 1.74% prefill. Arms B1 and B2 still run suffix/prompt-lookup drafting, and omp replay and malformed tool-call rate were not measured.
 
 - [Strata versus Ollama on Qwen4: the target cannot be tested with the pinned prebuilt](2026-12-25-strata-ollama-qwen4-not-testable.html) — expert packing fails before serving; the comparison is not run and no speed ratio is available. A different-quant smoke loads the drafter but does not establish target compatibility. Corrected by the measured comparison above: the failure came from the merged rank-4 copy, not from Strata or Qwen4.

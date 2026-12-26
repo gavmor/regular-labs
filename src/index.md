@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [None of GoModel, Respan, or TensorZero passes lossless gateway passthrough in front of Strata; go direct](2026-12-25-gateway-bakeoff-strata-ollama.html)
+
 - [Strata decodes Qwen4-35B-A3B 1.50–2.65× faster than Ollama on one RTX 3090; neither no-drafter Strata arm is plain decode](2026-12-25-strata-vs-ollama-qwen4-3090.html)
 
 - [Strata versus Ollama on Qwen4: the target cannot be tested with the pinned prebuilt](2026-12-25-strata-ollama-qwen4-not-testable.html)
