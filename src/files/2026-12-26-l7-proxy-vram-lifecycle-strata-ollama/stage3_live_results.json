@@ -1,0 +1,302 @@
+{
+  "preflight": {
+    "vram_used_mib": 460,
+    "vram_free_mib": 23659,
+    "vram_total_mib": 24576,
+    "ollama_ps": []
+  },
+  "modes": {
+    "ollama_keep_alive_5m": {
+      "mode": "ollama_keep_alive_5m",
+      "preflight": {
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576,
+        "ollama_ps": []
+      },
+      "min_free_vram_mib": 20000,
+      "strata_cold_start_s": 46.02,
+      "baseline": {
+        "status": 200,
+        "t_start_iso": "2026-12-26T16:29:16.381482Z",
+        "t_end_iso": "2026-12-26T16:29:16.606310Z",
+        "wall_s": 0.2248,
+        "vram_used_mib": 23194,
+        "ollama_ps": []
+      },
+      "failover": {
+        "status": 200,
+        "t_start_iso": "2026-12-26T16:29:21.160555Z",
+        "t_end_iso": "2026-12-26T16:29:49.244359Z",
+        "wall_s": 28.0838,
+        "vram_used_mib": 23148,
+        "ollama_ps": [
+          {
+            "name": "qwen3.8-flash-next:latest",
+            "model": "qwen3.8-flash-next:latest",
+            "size": 23068944628,
+            "digest": "6b5547da35560f4d58ccd6b9a401a5df67744542fda3107e340fec769169b04f",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen4exp",
+              "families": [
+                "qwen4exp"
+              ],
+              "parameter_size": "56.4B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-12-26T09:29:49.243912012-08:00",
+            "size_vram": 23068944628,
+            "context_length": 32768,
+            "runner": "llamacpp"
+          }
+        ],
+        "keepalive0_proxy_requests": null
+      },
+      "recovery": {
+        "t_strata_restart_iso": "2026-12-26T16:29:49.266476Z",
+        "t_req2_end_iso": "2026-12-26T16:30:02.369956Z",
+        "strata_restart_s": 6.0034,
+        "recovery_window_s": 13.1035,
+        "vram_at_strata_ready_mib": 23148,
+        "ollama_ps_at_strata_ready": [
+          {
+            "name": "qwen3.8-flash-next:latest",
+            "model": "qwen3.8-flash-next:latest",
+            "size": 23068944628,
+            "digest": "6b5547da35560f4d58ccd6b9a401a5df67744542fda3107e340fec769169b04f",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen4exp",
+              "families": [
+                "qwen4exp"
+              ],
+              "parameter_size": "56.4B",
+              "quantization_level": "Q4_K_M"
+            },
+            "expires_at": "2026-12-26T09:29:49.243912012-08:00",
+            "size_vram": 23068944628,
+            "context_length": 32768,
+            "runner": "llamacpp"
+          }
+        ],
+        "req1": {
+          "status": 200,
+          "t_start_iso": "2026-12-26T16:29:55.291634Z",
+          "t_end_iso": "2026-12-26T16:29:55.812872Z",
+          "wall_s": 0.5212,
+          "vram_used_mib": 23148,
+          "ollama_ps": [
+            {
+              "name": "qwen3.8-flash-next:latest",
+              "model": "qwen3.8-flash-next:latest",
+              "size": 23068944628,
+              "digest": "6b5547da35560f4d58ccd6b9a401a5df67744542fda3107e340fec769169b04f",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen4exp",
+                "families": [
+                  "qwen4exp"
+                ],
+                "parameter_size": "56.4B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-26T09:29:55.812482369-08:00",
+              "size_vram": 23068944628,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ]
+        },
+        "req2": {
+          "status": 200,
+          "t_start_iso": "2026-12-26T16:30:01.834985Z",
+          "t_end_iso": "2026-12-26T16:30:02.369933Z",
+          "wall_s": 0.5349,
+          "vram_used_mib": 23180,
+          "ollama_ps": [
+            {
+              "name": "qwen3.8-flash-next:latest",
+              "model": "qwen3.8-flash-next:latest",
+              "size": 23068944628,
+              "digest": "6b5547da35560f4d58ccd6b9a401a5df67744542fda3107e340fec769169b04f",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen4exp",
+                "families": [
+                  "qwen4exp"
+                ],
+                "parameter_size": "56.4B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-26T09:30:02.369567523-08:00",
+              "size_vram": 23068944628,
+              "context_length": 32768,
+              "runner": "llamacpp"
+            }
+          ],
+          "strata_requests_total": null
+        },
+        "strata_restart_error": "Strata (ollama_keep_alive_5m-rec) exited early rc=1: els/strata-work/pack-trunk40 --native /models/strata-work/trunk40.gguf --native-dense-gguf /models/strata-work/trunk40.gguf --ple-gguf /models/strata-work/shard2/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf --expert-profile /models/strata-work/expert-profile.bin --expert-cache auto --prefill 4096 --max-context 131072 --kv int8 --kv-resident 73728 --vram-reserve-mib 768 --spec 5 --draft dflash2 --draft-model /models/strata-work/dflash2-q4-selector.pack --draft-fallback none --mtp-draft-vocab /strata-dist/control/data/draft_vocab.bin --draft-conf 0.5 --draft-tap block-input --tail-role-token 8678\n  strata: sm_86 AMPERE: 31 speed switches on by default (STRATA_SM86_PERF=0 turns them off; a switch you set is kept): ADAPT_LAG CPU_IQ_ALL_EXACT1 SIDE_MIXER ATTN_DAILY GR_UP75 GU_SWIGLU QSA_ROWS B6_MMVQ_ROWS DEQUANT_SIDE LFUSE PLE_COMPACT PLE_COPY_STREAM HC_UPMIX Q80_ROWS1 EXP_MODE PREFILL_CPU_SHARE_NT QFUSE SMALL_UNR RTX30_Q4 KQP_CUDA KQP_CUDA_FAST HC_BF16TC K256_CPASYNC PA_I8_TR DQ_FAST Q8_V70 MMVQ_IL_86Q ATTN_PF UC_SWZ VHEAD_BITPLANE VERIFY_DEVICE_HITS\n  strata generate: memory guard: limit 62.7 GiB (source: meminfo), current 6.9 GiB, reclaimable cache credited 0.0 GiB; available 55.9 GiB (MemAvailable 55.9 GiB), floor 2560 MiB\n  strata: a model with K-quant experts (Unsloth UD-Q4/Q5/Q6_K_XL) reads its prompt on Strata's own kernels (Q4_K and Q5_K gate/up with a Q5_1 or Q8_0 down); the 'prompt kernels' line below gives the counts\n  strata generate: PCIe probe: 13.1 GB/s host->device (best of 13.0 13.1) -> pcie_frac 0.36 (default 0.55)\n  strata generate: CPU expert kernels: AVX-2\n  strata generate: native pack: /models/strata-work/pack-trunk40 experts (largest blob 2.30 MB), token embedding Q5_K in mapped host memory (333 MiB, 0.4 s)\n  strata generate: 132 MiB of weights loaded from /models/strata-work/pack-trunk40 in 0.1 s (412 canonical tensors skipped: served natively)\n  strata generate: native dense projections: native dense upload blk.12.attn_qkv.weight: out of memory\n",
+        "saw_min_free_vram_503": false,
+        "saw_cuda_oom": true,
+        "strata_recovered_unassisted": false,
+        "llama_swap_unload_lines": []
+      },
+      "post_mode_clean_gpu": {
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576,
+        "ollama_ps": []
+      }
+    },
+    "ollama_keep_alive_0": {
+      "mode": "ollama_keep_alive_0",
+      "preflight": {
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576,
+        "ollama_ps": []
+      },
+      "min_free_vram_mib": 20000,
+      "strata_cold_start_s": 47.071,
+      "baseline": {
+        "status": 200,
+        "t_start_iso": "2026-12-26T16:30:51.335002Z",
+        "t_end_iso": "2026-12-26T16:30:51.601170Z",
+        "wall_s": 0.2662,
+        "vram_used_mib": 23194,
+        "ollama_ps": []
+      },
+      "failover": {
+        "status": 200,
+        "t_start_iso": "2026-12-26T16:30:56.660491Z",
+        "t_end_iso": "2026-12-26T16:31:05.947322Z",
+        "wall_s": 9.2868,
+        "vram_used_mib": 23148,
+        "ollama_ps": [],
+        "keepalive0_proxy_requests": [
+          {
+            "timestamp": "2026-12-26T16:31:05.945045Z",
+            "method": "POST",
+            "path": "/v1/chat/completions",
+            "injected_keep_alive_0": true,
+            "status": 200
+          }
+        ]
+      },
+      "recovery": {
+        "t_strata_restart_iso": "2026-12-26T16:31:06.153916Z",
+        "t_req2_end_iso": "2026-12-26T16:31:47.779897Z",
+        "strata_restart_s": 35.027,
+        "recovery_window_s": 41.626,
+        "vram_at_strata_ready_mib": 23194,
+        "ollama_ps_at_strata_ready": [],
+        "req1": {
+          "status": 200,
+          "t_start_iso": "2026-12-26T16:31:41.203473Z",
+          "t_end_iso": "2026-12-26T16:31:41.555037Z",
+          "wall_s": 0.3516,
+          "vram_used_mib": 23194,
+          "ollama_ps": []
+        },
+        "req2": {
+          "status": 200,
+          "t_start_iso": "2026-12-26T16:31:47.580286Z",
+          "t_end_iso": "2026-12-26T16:31:47.779862Z",
+          "wall_s": 0.1996,
+          "vram_used_mib": 23194,
+          "ollama_ps": [],
+          "strata_requests_total": null
+        },
+        "strata_restart_error": null,
+        "saw_min_free_vram_503": false,
+        "saw_cuda_oom": false,
+        "strata_recovered_unassisted": true,
+        "llama_swap_unload_lines": []
+      },
+      "post_mode_clean_gpu": {
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576,
+        "ollama_ps": []
+      }
+    },
+    "llama_swap_ttl": {
+      "mode": "llama_swap_ttl",
+      "preflight": {
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576,
+        "ollama_ps": []
+      },
+      "min_free_vram_mib": 20000,
+      "strata_cold_start_s": 34.016,
+      "baseline": {
+        "status": 200,
+        "t_start_iso": "2026-12-26T16:32:26.785395Z",
+        "t_end_iso": "2026-12-26T16:32:26.992326Z",
+        "wall_s": 0.2069,
+        "vram_used_mib": 23194,
+        "ollama_ps": []
+      },
+      "failover": {
+        "status": 200,
+        "t_start_iso": "2026-12-26T16:32:31.275248Z",
+        "t_end_iso": "2026-12-26T16:32:50.240550Z",
+        "wall_s": 18.9653,
+        "vram_used_mib": 4044,
+        "ollama_ps": [],
+        "keepalive0_proxy_requests": null
+      },
+      "recovery": {
+        "t_strata_restart_iso": "2026-12-26T16:32:50.260974Z",
+        "t_req2_end_iso": "2026-12-26T16:33:26.786450Z",
+        "strata_restart_s": 30.014,
+        "recovery_window_s": 36.5255,
+        "vram_at_strata_ready_mib": 23194,
+        "ollama_ps_at_strata_ready": [],
+        "req1": {
+          "status": 200,
+          "t_start_iso": "2026-12-26T16:33:20.295172Z",
+          "t_end_iso": "2026-12-26T16:33:20.574137Z",
+          "wall_s": 0.279,
+          "vram_used_mib": 23194,
+          "ollama_ps": []
+        },
+        "req2": {
+          "status": 200,
+          "t_start_iso": "2026-12-26T16:33:26.596911Z",
+          "t_end_iso": "2026-12-26T16:33:26.786423Z",
+          "wall_s": 0.1895,
+          "vram_used_mib": 23194,
+          "ollama_ps": [],
+          "strata_requests_total": null
+        },
+        "strata_restart_error": null,
+        "saw_min_free_vram_503": false,
+        "saw_cuda_oom": false,
+        "strata_recovered_unassisted": true,
+        "llama_swap_unload_lines": [
+          "[INFO] <qwen3.8-flash-next> Unloading model, TTL of 1s reached"
+        ]
+      },
+      "post_mode_clean_gpu": {
+        "vram_used_mib": 460,
+        "vram_free_mib": 23659,
+        "vram_total_mib": 24576,
+        "ollama_ps": []
+      }
+    }
+  },
+  "post_all_gpu": {
+    "vram_used_mib": 460,
+    "vram_free_mib": 23659,
+    "vram_total_mib": 24576,
+    "ollama_ps": []
+  }
+}

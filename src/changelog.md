@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-26
+
+- [Caddy and nginx pass lossless dual-API L7 passthrough over Strata, and `keep_alive: 0` or `llama-swap` resolves single-GPU VRAM livelock](2026-12-26-l7-proxy-vram-lifecycle-strata-ollama.html) — `nginx` and `Caddy v2.11.9` pass 7/7 dual-API (`/v1/chat/completions` and `/v1/messages`) passthrough checks over Strata (`+0.056–0.284 ms` CPU-only TTFT overhead, `77.0%` DFlash2 acceptance); `keep_alive: 0` (`0.68 s` VRAM release) and `llama-swap v286` `ttl: 1` (`1.81 s` release) resolve the 5-minute Ollama VRAM livelock (`22.65 GiB` Strata + `21.48 GiB` Ollama) for unassisted Strata recovery; `omp v19.8.4` and `Hermes Agent` (`ChatCompletionsTransport`) pass wire audits on both Strata and Ollama (`num_ctx=32768`, `keep_alive=0`), while `hermes` CLI rejects `32,768 < 64,000` context on Ollama.
+
 ## 2026-12-25
 
 - [Respan v0.4.0 and GoModel v0.2.15 pass OpenAI-only gateway fidelity, failover, and omp integration over Strata; TensorZero fails Stage 1](2026-12-25-gateway-bakeoff-openai-only-strata-ollama.html) — under an OpenAI-only `/v1/chat/completions` gate, `respan-gateway v0.4.0` ranks #1 (zero JSON mutations, `-2.35 ms` 4K TTFT delta, Stage 3 Strata↔Ollama failover, Stage 4 `omp` bash/effort passthrough in `3.471 s`, 3-line TOML, `13,360 KiB` idle RSS, Apache-2.0), `GoModel v0.2.15` ranks #2 (passes all gates with additive `"provider":"vllm"` + 6 zeroed usage subfields, `12.435 s` `omp` bash, MIT), and `TensorZero 2026.6.0` is dropped at Stage 1 (`reasoning_content` rewritten to `tensorzero_extra_content`, `cache_prompt: false` and `timings` stripped).

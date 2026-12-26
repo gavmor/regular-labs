@@ -1,0 +1,72 @@
+{
+  "caddy_turn2_replayed_reasoning_content_count": 4,
+  "respan_turn2_replayed_reasoning_content_count": 5,
+  "respan_drops_turn2_reasoning_content": false,
+  "caddy_turn2_efforts": [
+    "high",
+    "high"
+  ],
+  "respan_turn2_efforts": [
+    "high",
+    "high"
+  ],
+  "caddy_assistant_keys": [
+    [
+      "content",
+      "reasoning_content",
+      "role",
+      "tool_calls"
+    ],
+    [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    [
+      "content",
+      "reasoning_content",
+      "role",
+      "tool_calls"
+    ],
+    [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    [
+      "content",
+      "role",
+      "tool_calls"
+    ]
+  ],
+  "respan_assistant_keys": [
+    [
+      "content",
+      "reasoning_content",
+      "role",
+      "tool_calls"
+    ],
+    [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    [
+      "content",
+      "reasoning_content",
+      "role",
+      "tool_calls"
+    ],
+    [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    [
+      "content",
+      "reasoning_content",
+      "role",
+      "tool_calls"
+    ]
+  ]
+}

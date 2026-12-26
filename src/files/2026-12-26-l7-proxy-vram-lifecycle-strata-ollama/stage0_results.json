@@ -1,0 +1,168 @@
+{
+  "validations": {
+    "caddy_passthrough": {
+      "rc": 0,
+      "stdout": "Valid configuration\n",
+      "stderr": "{\"level\":\"info\",\"ts\":1798301151.2669516,\"msg\":\"using config from file\",\"file\":\"/mnt/DataLinux/data/l7-proxy-stage0-scratch/run/Caddyfile.pass\"}\n{\"level\":\"info\",\"ts\":1798301151.2674503,\"msg\":\"adapted config to JSON\",\"adapter\":\"caddyfile\"}\n{\"level\":\"info\",\"ts\":1798301151.2676623,\"logger\":\"http.auto_https\",\"msg\":\"automatic HTTPS is completely disabled for server\",\"server_name\":\"srv0\"}\n{\"level\":\"info\",\"ts\":1798301151.2676964,\"logger\":\"tls.cache.maintenance\",\"msg\":\"started background certificate maintenance\",\"cache\":\"0xebf8be8dd80\"}\n{\"level\":\"info\",\"ts\":1798301151.2677662,\"logger\":\"tls.cache.maintenance\",\"msg\":\"stopped background certificate maintenance\",\"cache\":\"0xebf8be8dd80\"}\n{\"level\":\"info\",\"ts\":1798301151.26778,\"logger\":\"http\",\"msg\":\"servers shutting down with eternal grace period\"}\n"
+    },
+    "caddy_failover": {
+      "rc": 0,
+      "stdout": "Valid configuration\n",
+      "stderr": "{\"level\":\"info\",\"ts\":1798301151.2914975,\"msg\":\"using config from file\",\"file\":\"/mnt/DataLinux/data/l7-proxy-stage0-scratch/run/Caddyfile.fail\"}\n{\"level\":\"info\",\"ts\":1798301151.2920818,\"msg\":\"adapted config to JSON\",\"adapter\":\"caddyfile\"}\n{\"level\":\"info\",\"ts\":1798301151.2923136,\"logger\":\"http.auto_https\",\"msg\":\"automatic HTTPS is completely disabled for server\",\"server_name\":\"srv0\"}\n{\"level\":\"info\",\"ts\":1798301151.2923367,\"logger\":\"tls.cache.maintenance\",\"msg\":\"started background certificate maintenance\",\"cache\":\"0x19fc3bd9c900\"}\n{\"level\":\"info\",\"ts\":1798301151.2924373,\"logger\":\"http\",\"msg\":\"servers shutting down with eternal grace period\"}\n{\"level\":\"info\",\"ts\":1798301151.292471,\"logger\":\"tls.cache.maintenance\",\"msg\":\"stopped background certificate maintenance\",\"cache\":\"0x19fc3bd9c900\"}\n"
+    },
+    "nginx_passthrough": {
+      "rc": 0,
+      "stdout": "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration\n/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh\n10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf\n10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf\n/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh\n/docker-entrypoint.sh: Configuration complete; ready for start up\n",
+      "stderr": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n"
+    },
+    "nginx_failover": {
+      "rc": 0,
+      "stdout": "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration\n/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh\n10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf\n10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf\n/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh\n/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh\n/docker-entrypoint.sh: Configuration complete; ready for start up\n",
+      "stderr": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful\n"
+    },
+    "llama_swap": {
+      "rc": 0,
+      "stdout": "config is valid: 1 model(s), 0 peer(s)\n",
+      "stderr": ""
+    }
+  },
+  "direct_baseline": {
+    "reps": 20,
+    "ttft_median_ms": 0.409,
+    "ttft_p95_ms": 0.6176,
+    "ttft_min_ms": 0.3949,
+    "ttft_max_ms": 0.8864,
+    "chunk_jitter_stdev_median_ms": 0.0081,
+    "chunk_gap_p95_median_ms": 0.0196
+  },
+  "candidates": {
+    "caddy": {
+      "chat_rc": 0,
+      "messages_rc": 0,
+      "abort_frees_slot": {
+        "passed": true,
+        "curl_rc": 28,
+        "freed_within_ms": 51.53,
+        "slots_before": {
+          "active_slots": 0,
+          "total_requests": 22,
+          "aborted_requests": 0
+        },
+        "slots_after": {
+          "active_slots": 0,
+          "total_requests": 23,
+          "aborted_requests": 1
+        },
+        "sample_head": "HTTP/1.1 200 OK\nCache-Control: no-cache\nContent-Type: text/event-stream; charset=utf-8\nDate: Sat, 26 Dec 2026 16:05:52 GMT\nServer: BaseHTTP Python/3.15.2\nVia: 1.1 Caddy\nTransfer-Encoding: chunked\n\ndata: {\"id\": \"chatcmpl-mock-01\", \"object\": \"chat.completion.chunk\", \"created\": 1700000000, \"model\": \"qwen3.8-flash-next\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"t0 \"}, \"finish_reason\": null}]}\n\nd"
+      },
+      "perf": {
+        "reps": 20,
+        "ttft_median_ms": 0.6927,
+        "ttft_p95_ms": 0.9133,
+        "ttft_min_ms": 0.6205,
+        "ttft_max_ms": 1.3158,
+        "chunk_jitter_stdev_median_ms": 0.0078,
+        "chunk_gap_p95_median_ms": 0.024,
+        "ttft_overhead_ms": 0.2837
+      }
+    },
+    "nginx": {
+      "chat_rc": 0,
+      "messages_rc": 0,
+      "abort_frees_slot": {
+        "passed": true,
+        "curl_rc": 28,
+        "freed_within_ms": 51.96,
+        "slots_before": {
+          "active_slots": 0,
+          "total_requests": 45,
+          "aborted_requests": 1
+        },
+        "slots_after": {
+          "active_slots": 0,
+          "total_requests": 46,
+          "aborted_requests": 2
+        },
+        "sample_head": "HTTP/1.1 200 OK\nServer: nginx/1.30.9\nDate: Sat, 26 Dec 2026 16:05:53 GMT\nContent-Type: text/event-stream; charset=utf-8\nTransfer-Encoding: chunked\nConnection: keep-alive\nCache-Control: no-cache\n\ndata: {\"id\": \"chatcmpl-mock-01\", \"object\": \"chat.completion.chunk\", \"created\": 1700000000, \"model\": \"qwen3.8-flash-next\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"t0 \"}, \"finish_reason\": null}]}\n\ndat"
+      },
+      "perf": {
+        "reps": 20,
+        "ttft_median_ms": 0.4652,
+        "ttft_p95_ms": 0.4948,
+        "ttft_min_ms": 0.4325,
+        "ttft_max_ms": 0.6877,
+        "chunk_jitter_stdev_median_ms": 0.0078,
+        "chunk_gap_p95_median_ms": 0.0236,
+        "ttft_overhead_ms": 0.0562
+      },
+      "failover_healthy_check": "{\"id\": \"chatcmpl-mock-01\", \"object\": \"chat.completion\", \"created\": 1700000000, \"model\": \"qwen3.8-flash-next\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"mock-ok-primary\", \"r"
+    },
+    "llama-swap": {
+      "health": "OK",
+      "models": "{\"data\":[{\"id\":\"qwen3.8-flash-next\",\"object\":\"model\",\"created\":1798301153,\"owned_by\":\"llama-swap\",\"meta\":{\"llamaswap\":{\"type\":\"model\"}},\"status\":{\"value\":\"unloaded\"}}],\"object\":\"list\"}",
+      "chat_rc": 0,
+      "messages_rc": 0,
+      "abort_frees_slot": {
+        "passed": true,
+        "curl_rc": 28,
+        "freed_within_ms": 51.77,
+        "slots_before": {
+          "active_slots": 0,
+          "total_requests": 68,
+          "aborted_requests": 2
+        },
+        "slots_after": {
+          "active_slots": 0,
+          "total_requests": 69,
+          "aborted_requests": 3
+        },
+        "sample_head": "HTTP/1.1 200 OK\nCache-Control: no-cache\nContent-Type: text/event-stream; charset=utf-8\nDate: Sat, 26 Dec 2026 16:05:54 GMT\nServer: BaseHTTP Python/3.15.2\nX-Accel-Buffering: no\nTransfer-Encoding: chunked\n\ndata: {\"id\": \"chatcmpl-mock-01\", \"object\": \"chat.completion.chunk\", \"created\": 1700000000, \"model\": \"qwen3.8-flash-next\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"t0 \"}, \"finish_reason\": nul"
+      },
+      "perf": {
+        "reps": 20,
+        "ttft_median_ms": 0.6805,
+        "ttft_p95_ms": 0.92,
+        "ttft_min_ms": 0.6293,
+        "ttft_max_ms": 1.0183,
+        "chunk_jitter_stdev_median_ms": 0.0094,
+        "chunk_gap_p95_median_ms": 0.0289,
+        "ttft_overhead_ms": 0.2715
+      }
+    },
+    "gomodel_openai": {
+      "chat_rc": 0,
+      "messages_rc": 0,
+      "nonstream_body": "{\"id\":\"chatcmpl-mock-01\",\"object\":\"chat.completion\",\"model\":\"qwen3.8-flash-next\",\"provider\":\"strata\",\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"mock-ok-primary\",\"reasoning_content\":\"mock-thought\"},\"finish_reason\":\"stop\",\"index\":0}],\"usage\":{\"prompt_tokens\":10,\"completion_tokens\":5,\"total_tokens\":15,\"completion_tokens_details\":{\"reasoning_tokens\":2,\"audio_tokens\":0,\"accepted_prediction_tokens\":0,\"rejected_prediction_tokens\":0}},\"created\":1700000000}\n",
+      "abort_frees_slot": {
+        "passed": true,
+        "curl_rc": 28,
+        "freed_within_ms": 51.63,
+        "slots_before": {
+          "active_slots": 0,
+          "total_requests": 90,
+          "aborted_requests": 3
+        },
+        "slots_after": {
+          "active_slots": 0,
+          "total_requests": 91,
+          "aborted_requests": 4
+        },
+        "sample_head": "HTTP/1.1 200 OK\nCache-Control: no-cache\nConnection: keep-alive\nContent-Type: text/event-stream\nX-Request-Id: ef8767e9-7555-47dc-872f-79199bc6b782\nDate: Sat, 26 Dec 2026 16:05:54 GMT\nTransfer-Encoding: chunked\n\ndata: {\"id\": \"chatcmpl-mock-01\", \"object\": \"chat.completion.chunk\", \"created\": 1700000000, \"model\": \"qwen3.8-flash-next\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"t0 \"}, \"finish_reason"
+      },
+      "perf": {
+        "reps": 20,
+        "ttft_median_ms": 0.8004,
+        "ttft_p95_ms": 0.9845,
+        "ttft_min_ms": 0.7385,
+        "ttft_max_ms": 1.2071,
+        "chunk_jitter_stdev_median_ms": 0.0115,
+        "chunk_gap_p95_median_ms": 0.028,
+        "ttft_overhead_ms": 0.3914
+      }
+    }
+  },
+  "failover_primary_down": {
+    "nginx": "{\"id\": \"chatcmpl-mock-01\", \"object\": \"chat.completion\", \"created\": 1700000000, \"model\": \"qwen3.8-flash-next\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"mock-ok-fallback\", \"reasoning_content\": \"mock-thought\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 10, \"comp",
+    "caddy": "{\"id\": \"chatcmpl-mock-01\", \"object\": \"chat.completion\", \"created\": 1700000000, \"model\": \"qwen3.8-flash-next\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"mock-ok-fallback\", \"reasoning_content\": \"mock-thought\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 10, \"comp"
+  }
+}

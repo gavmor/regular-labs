@@ -1,0 +1,405 @@
+{
+  "l7_proxies": {
+    "nginx": {
+      "checks": {
+        "a_stream_usage": {
+          "verdict": "PASS",
+          "direct_chunks": 68,
+          "via_chunks": 68,
+          "dropped_keys": [],
+          "added_keys": [],
+          "done_marker": true
+        },
+        "b_reasoning": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            }
+          ]
+        },
+        "c1_tool_call": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": [],
+              "tool_calls": [
+                [
+                  [
+                    "get_weather",
+                    {
+                      "city": "Paris"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    "get_weather",
+                    {
+                      "city": "Paris"
+                    }
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "d_finish_tokens": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            },
+            {
+              "pair": "stop_direct vs stop_via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            }
+          ]
+        },
+        "e_prompt_64k": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": [],
+              "prompt_tokens": [
+                65022,
+                65022
+              ]
+            }
+          ]
+        },
+        "c2_messages_tool_use": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_msgs vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            },
+            {
+              "pair": "direct_roundtrip_msgs vs via_roundtrip",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            }
+          ]
+        },
+        "f_abort_frees_slot": {
+          "verdict": "PASS",
+          "aborted": true,
+          "chunks_read": 5,
+          "live_state_after_abort": "idle",
+          "last_request_finish": "disconnect",
+          "probe_status": 200,
+          "probe_wall_s": 0.0647
+        }
+      },
+      "all_pass": true,
+      "dflash2_prometheus": {
+        "drafts_offered_before": 0,
+        "drafts_offered_after": 1858,
+        "drafts_offered_delta": 1858,
+        "drafts_accepted_before": 0,
+        "drafts_accepted_after": 1431,
+        "drafts_accepted_delta": 1431,
+        "acceptance_rate": 0.7702
+      }
+    },
+    "caddy": {
+      "checks": {
+        "a_stream_usage": {
+          "verdict": "PASS",
+          "direct_chunks": 68,
+          "via_chunks": 68,
+          "dropped_keys": [],
+          "added_keys": [],
+          "done_marker": true
+        },
+        "b_reasoning": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            }
+          ]
+        },
+        "c1_tool_call": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": [],
+              "tool_calls": [
+                [
+                  [
+                    "get_weather",
+                    {
+                      "city": "Paris"
+                    }
+                  ]
+                ],
+                [
+                  [
+                    "get_weather",
+                    {
+                      "city": "Paris"
+                    }
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        "d_finish_tokens": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            },
+            {
+              "pair": "stop_direct vs stop_via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            }
+          ]
+        },
+        "e_prompt_64k": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_a vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": [],
+              "prompt_tokens": [
+                65022,
+                65022
+              ]
+            }
+          ]
+        },
+        "c2_messages_tool_use": {
+          "verdict": "PASS",
+          "details": [
+            {
+              "pair": "direct_msgs vs via",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            },
+            {
+              "pair": "direct_roundtrip_msgs vs via_roundtrip",
+              "status": [
+                200,
+                200
+              ],
+              "dropped_keys": [],
+              "added_keys": []
+            }
+          ]
+        },
+        "f_abort_frees_slot": {
+          "verdict": "PASS",
+          "aborted": true,
+          "chunks_read": 5,
+          "live_state_after_abort": "idle",
+          "last_request_finish": "disconnect",
+          "probe_status": 200,
+          "probe_wall_s": 0.058
+        }
+      },
+      "all_pass": true,
+      "dflash2_prometheus": {
+        "drafts_offered_before": 1858,
+        "drafts_offered_after": 3601,
+        "drafts_offered_delta": 1743,
+        "drafts_accepted_before": 1431,
+        "drafts_accepted_after": 2773,
+        "drafts_accepted_delta": 1342,
+        "acceptance_rate": 0.7699
+      }
+    }
+  },
+  "ollama_failover_leg": {
+    "alias_model": "qwen3.8-flash-next",
+    "base_model": "hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+    "checks": {
+      "a_stream_usage": {
+        "pass": true,
+        "status": 200,
+        "n_chunks": 61,
+        "done_marker": true,
+        "usage": {
+          "prompt_tokens": 48,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 64,
+          "total_tokens": 112
+        },
+        "finish_reason": "length",
+        "delta_keys": [
+          "content",
+          "reasoning",
+          "role"
+        ]
+      },
+      "b_reasoning": {
+        "pass": true,
+        "status": 200,
+        "message_keys": [
+          "content",
+          "reasoning",
+          "role"
+        ],
+        "has_reasoning_content": false,
+        "has_reasoning": true,
+        "usage": {
+          "prompt_tokens": 68,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 292,
+          "total_tokens": 360
+        }
+      },
+      "c1_tool_call": {
+        "pass": true,
+        "auto_status": 200,
+        "auto_tool_calls": [
+          [
+            "get_weather",
+            {
+              "city": "Paris"
+            }
+          ]
+        ],
+        "forced_status": 200,
+        "forced_tool_calls": [
+          [
+            "get_weather",
+            {
+              "city": "Paris"
+            }
+          ]
+        ],
+        "forced_error": null
+      },
+      "d_finish_tokens": {
+        "pass": true,
+        "length_status": 200,
+        "length_finish_reason": "length",
+        "stop_status": 200,
+        "stop_finish_reason": "stop"
+      },
+      "e_prompt_gt16k": {
+        "pass": true,
+        "status": 200,
+        "prompt_tokens": 23548,
+        "truncated_to_4096": false,
+        "confirmed_gt_16k": true
+      }
+    },
+    "wire_field_gaps": [
+      {
+        "field": "message.reasoning vs message.reasoning_content",
+        "strata": "choices[0].message.reasoning_content & delta.reasoning_content",
+        "ollama": "choices[0].message.reasoning & delta.reasoning (reasoning_content absent)",
+        "impact": "Clients reading reasoning_content (e.g. omp) see empty reasoning on Ollama failover unless mapped or tolerant."
+      },
+      {
+        "field": "usage.completion_tokens_details.reasoning_tokens & usage.service_tier",
+        "strata": "Present on /v1/chat/completions",
+        "ollama": "Absent on /v1/chat/completions",
+        "impact": "Cosmetic/accounting gap; prompt_tokens, completion_tokens, total_tokens are present."
+      },
+      {
+        "field": "tool_choice (auto vs forced function)",
+        "strata": "Supports auto and forced function",
+        "ollama": "Both tool_choice='auto' and forced {'type':'function','function':{'name':'get_weather'}} returned HTTP 200 with get_weather tool_call.",
+        "impact": "No hard error on forced tool_choice in Ollama v0.40.21."
+      },
+      {
+        "field": "Replayed reasoning_content in assistant turn",
+        "strata": "Consumes reasoning_content",
+        "ollama": "HTTP 200 (accepts/ignores reasoning_content in input messages without 400 error).",
+        "impact": "Multi-turn history with Strata's reasoning_content does not break Ollama failover."
+      },
+      {
+        "field": "/v1/messages",
+        "strata": "Native Anthropic /v1/messages with thinking + tool_use",
+        "ollama": "Native Anthropic /v1/messages HTTP 200 with thinking + tool_use (stop_reason='tool_use').",
+        "impact": "Both backends speak /v1/messages natively behind an L7 proxy."
+      },
+      {
+        "field": "num_ctx default (4096 vs 32768)",
+        "strata": "--max-context 131072 (65022 prompt_tokens verified)",
+        "ollama": "Requires OLLAMA_CONTEXT_LENGTH=32768 or alias Modelfile num_ctx=32768; verified 23548 prompt_tokens with no 4096 truncation.",
+        "impact": "Without explicit 32K context, Ollama silently truncates >4K prompts."
+      }
+    ]
+  }
+}

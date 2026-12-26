@@ -1,0 +1,8 @@
+healthCheckTimeout: 120
+logLevel: info
+models:
+  "{{MODEL_ID}}":
+    cmd: "{{UPSTREAM_CMD}}"
+    proxy: "{{UPSTREAM_URL}}"
+    ttl: {{TTL}}
+    checkEndpoint: /health
