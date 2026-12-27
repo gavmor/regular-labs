@@ -43,7 +43,7 @@ jobs:
           if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
             before="${{ github.sha }}^"
           fi
-          changed="$(git diff --name-only "$before" "${{ github.sha }}" -- 'src/*.md' || true)"
+          changed="$(git diff --diff-filter=ACMR --name-only "$before" "${{ github.sha }}" -- 'src/*.md' || true)"
           rc=0; found=0
           while IFS= read -r f; do
             [ -z "$f" ] && continue
