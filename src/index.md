@@ -10,7 +10,6 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
-- [Parrot flags 21 items in twelve diffs; static scanning adds about 64 ms per paired run](2026-12-26-parrot-static-scan.html)
 
 - [Caddy and nginx pass lossless dual-API L7 passthrough over Strata, and `keep_alive: 0` or `llama-swap` resolves single-GPU VRAM livelock](2026-12-26-l7-proxy-vram-lifecycle-strata-ollama.html)
 
