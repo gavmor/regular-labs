@@ -13,6 +13,8 @@ Updates to labs write-ups, in reverse chronological order.
 
 ## 2026-12-26
 
+- [Parrot flags 21 items in twelve diffs; static scanning adds about 64 ms per paired run](2026-12-26-parrot-static-scan.html) — 21 flags, four reviewed coverage gaps; two runs show 63.741 and 63.718 ms median paired overhead against a Git-only null, with median within-case null ranges of 0.124 and 0.091 ms.
+
 - [Caddy and nginx pass lossless dual-API L7 passthrough over Strata, and `keep_alive: 0` or `llama-swap` resolves single-GPU VRAM livelock](2026-12-26-l7-proxy-vram-lifecycle-strata-ollama.html) — `nginx` and `Caddy v2.11.9` pass 7/7 dual-API (`/v1/chat/completions` and `/v1/messages`) passthrough checks over Strata (`+0.056–0.284 ms` CPU-only TTFT overhead, `77.0%` DFlash2 acceptance); `keep_alive: 0` (`0.68 s` VRAM release) and `llama-swap v286` `ttl: 1` (`1.81 s` release) resolve the 5-minute Ollama VRAM livelock (`22.65 GiB` Strata + `21.48 GiB` Ollama) for unassisted Strata recovery; `omp v19.8.4` and `Hermes Agent` (`ChatCompletionsTransport`) pass wire audits on both Strata and Ollama (`num_ctx=32768`, `keep_alive=0`), while `hermes` CLI rejects `32,768 < 64,000` context on Ollama.
 
 ## 2026-12-25
