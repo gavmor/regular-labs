@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [GNM fixed-ROI GPU inference on one RTX 3090](2026-12-27-gnm-cpu-gpu-controlled.html)
+
 
 - [Caddy and nginx pass lossless dual-API L7 passthrough over Strata, and `keep_alive: 0` or `llama-swap` resolves single-GPU VRAM livelock](2026-12-26-l7-proxy-vram-lifecycle-strata-ollama.html)
 

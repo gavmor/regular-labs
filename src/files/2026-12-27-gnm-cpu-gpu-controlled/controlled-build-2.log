@@ -1,0 +1,469 @@
+[1mselected worker:[0m gpu-worker
+Identity added: /tmp/git-resource-private-key (userface@userplace)
+acquiring lock on: gpu
+waiting for lock
+
+acquired!
+[1mselected worker:[0m gpu-worker
+Identity added: /tmp/git-resource-private-key (userface@userplace)
+Cloning into '/tmp/build/get'...
+521c33f claiming: gpu-lock Build URL: https://tower-1.tail4e3622.ts.net:8443/teams/main/pipelines/gnm-controlled-20261227/jobs/controlled/builds/2
+[1minitializing[0m
+[1minitializing check:[0m image
+[1mselected worker:[0m gpu-worker
+[1mselected worker:[0m gpu-worker
+[1;36mINFO: found existing resource cache[0m
+
+[1mselected worker:[0m gpu-worker
+[1mrunning /bin/sh -ec date -u -Is
+df -h / /dev/shm /models
+apt-get update -qq && apt-get install -y -qq libgl1 libegl1 libglib2.0-0 libvulkan1 libgomp1 time vulkan-tools libx11-6 libxext6 libxcb1 > /dev/null
+nvidia-smi
+mkdir -p /usr/share/glvnd/egl_vendor.d "$XDG_RUNTIME_DIR"
+chmod 700 "$XDG_RUNTIME_DIR"
+printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"libGLX_nvidia.so.0","api_version":"1.3.0"}}' > /dev/shm/nvidia_icd.json
+export VK_ICD_FILENAMES=/dev/shm/nvidia_icd.json
+vulkaninfo --summary > /dev/shm/vulkan.log 2>&1
+cat /dev/shm/vulkan.log
+grep -q 'deviceName.*NVIDIA GeForce RTX 3090' /dev/shm/vulkan.log
+printf '%s\n' '48d65a45ef8816984395b2700c4709969353d7a7c53067fcf046536a2c3b7ec8  /models/gnm-smoke/runtime/controlled-experiment.py' | sha256sum -c -
+failed=0
+for campaign in 1 2; do
+  echo "CAMPAIGN_START $campaign $(date -u -Is)"
+  CAMPAIGN="$campaign" /usr/bin/time -v python -u /models/gnm-smoke/runtime/controlled-experiment.py || failed=1
+  echo "CAMPAIGN_END $campaign $(date -u -Is)"
+done
+exit "$failed"
+[0m
+2026-12-28T01:14:14+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         938G  856G   63G  94% /
+shm              32G     0   32G   0% /dev/shm
+/dev/nvme1n1p1  1.5T  1.3T   46G  97% /models
+debconf: delaying package configuration, since apt-utils is not installed
+Mon Dec 28 01:14:38 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        Off |   00000000:0E:00.0  On |                  N/A |
+| 30%   25C    P8             31W /  350W |     460MiB /  24576MiB |     27%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+'DISPLAY' environment variable not set... skipping surface info
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.3.239
+
+
+Instance Extensions: count = 22
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_surface_maintenance1            : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+VK_KHR_external_semaphore_capabilities : extension revision 1
+VK_KHR_get_display_properties2         : extension revision 1
+VK_KHR_get_physical_device_properties2 : extension revision 2
+VK_KHR_get_surface_capabilities2       : extension revision 1
+VK_KHR_portability_enumeration         : extension revision 1
+VK_KHR_surface                         : extension revision 25
+VK_KHR_surface_protected_capabilities  : extension revision 1
+VK_KHR_wayland_surface                 : extension revision 6
+VK_KHR_xcb_surface                     : extension revision 6
+VK_KHR_xlib_surface                    : extension revision 6
+
+Instance Layers: count = 3
+--------------------------
+VK_LAYER_INTEL_nullhw       INTEL NULL HW                1.1.73   version 1
+VK_LAYER_MESA_device_select Linux device selection layer 1.3.211  version 1
+VK_LAYER_MESA_overlay       Mesa Overlay layer           1.3.211  version 1
+
+Devices:
+========
+GPU0:
+	apiVersion         = 1.4.329
+	driverVersion      = 595.112.7.448
+	vendorID           = 0x10de
+	deviceID           = 0x2204
+	deviceType         = PHYSICAL_DEVICE_TYPE_DISCRETE_GPU
+	deviceName         = NVIDIA GeForce RTX 3090
+	driverID           = DRIVER_ID_NVIDIA_PROPRIETARY
+	driverName         = NVIDIA
+	driverInfo         = 595.112.07
+	conformanceVersion = 1.4.3.3
+	deviceUUID         = 425e29c4-f9cd-38f9-32a4-31f5e6ab4b2c
+	driverUUID         = 91801ac2-0b75-5373-8809-23a595684e36
+/models/gnm-smoke/runtime/controlled-experiment.py: OK
+CAMPAIGN_START 1 2026-12-28T01:14:38+00:00
+{"campaign": "1", "gpu_memory_mib_before": "460, 24576", "image_sha256": "c8c42ca63878000c98455c202ca73772cfec908b1a0bd1ac640a3793f63f20bf", "image_shape": [480, 384, 3], "kind": "environment", "model_sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174", "platform": "Linux-6.17.0-42-generic-x86_64-with-glibc2.36", "python": "3.12.16"}
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a2196c2c0, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a2187dfc0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a2191cf90, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a21889a20, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+{"arm": "cpu", "delegation": "{'total_node_count': 577, 'accelerators': [{'accelerator_name': 'CpuAccelerator', 'hardware_type': 1, 'delegated_node_count': 573, 'partition_count': 3}]}", "fully_non_cpu": false, "kind": "load", "seconds": 0.075945038}
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a21c85f20, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a21968ad0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [delegate_webgpu.cc:369] Create WebGPU environment (use_low_power=0, enable_host_mapped_pointer=1)
+WARNING: Logging before InitGoogle() is written to STDERR
+I0000 00:00:1798420480.541204     955 environment.cc:565] Selected adapter: NVIDIA GeForce RTX 3090, arch=ampere, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU
+INFO: [delegate_webgpu.cc:390] Created a WebGPU environment.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+INFO: [gpu_environment.h:174] Created LiteRT GpuEnvironment.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+I0000 00:00:1798420480.650870     955 delegate_webgpu.cc:809] # of threads to upload weights = 0
+I0000 00:00:1798420480.650885     955 delegate_webgpu.cc:817] # of threads to compile kernels = 0
+I0000 00:00:1798420480.684091     955 delegate_kernel.cc:1287] Initializing WebGPU-based API from graph.
+{"arm": "gpu", "delegation": "{'total_node_count': 577, 'accelerators': [{'accelerator_name': 'GPU WebGPU', 'hardware_type': 2, 'delegated_node_count': 577, 'partition_count': 1}]}", "fully_non_cpu": true, "kind": "load", "seconds": 2.011351353}
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a25586fa0, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x5a1a293551a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+{"box": "BoundingBox(top_left=array([67.89407 , 52.685444], dtype=float32), size=array([273.71045, 461.59396], dtype=float32), confidence=0.9949181350295009)", "kind": "detection", "roi": "ROI(source_rectangle=BoundingBox(top_left=array([-72.20709  ,   6.5260315], dtype=float32), size=array([553.9128, 553.9128], dtype=float32), confidence=0.9949181350295009), destination_rectangle=Rectangle(top_left=array([0., 0.], dtype=float32), size=array([448., 448.], dtype=float32)))", "seconds": 0.304880026}
+{"arm": "cpu", "kind": "arm_resource", "pair": 0, "process_cpu_seconds": 0.110046495, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 0, "process_cpu_seconds": 0.012361894, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.098838139, "gpu_seconds": 0.005564602, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000248127, "pair": 0}
+{"arm": "gpu", "kind": "arm_resource", "pair": 1, "process_cpu_seconds": 0.013722268, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 1, "process_cpu_seconds": 0.107766009, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099619388, "gpu_seconds": 0.005100185, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000272815, "pair": 1}
+{"arm": "cpu", "kind": "arm_resource", "pair": 2, "process_cpu_seconds": 0.110095256, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 2, "process_cpu_seconds": 0.012136895, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.09971341, "gpu_seconds": 0.005979235, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000383105, "pair": 2}
+{"arm": "gpu", "kind": "arm_resource", "pair": 3, "process_cpu_seconds": 0.014494657, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 3, "process_cpu_seconds": 0.108805591, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100421345, "gpu_seconds": 0.004991625, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000239898, "pair": 3}
+{"arm": "cpu", "kind": "arm_resource", "pair": 4, "process_cpu_seconds": 0.11207062, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 4, "process_cpu_seconds": 0.011810043, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100975795, "gpu_seconds": 0.005735086, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000270815, "pair": 4}
+{"arm": "gpu", "kind": "arm_resource", "pair": 5, "process_cpu_seconds": 0.013694233, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 5, "process_cpu_seconds": 0.107249398, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099110145, "gpu_seconds": 0.004949248, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000224679, "pair": 5}
+{"arm": "cpu", "kind": "arm_resource", "pair": 6, "process_cpu_seconds": 0.111169872, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 6, "process_cpu_seconds": 0.012084231, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100277608, "gpu_seconds": 0.005417785, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000288043, "pair": 6}
+{"arm": "gpu", "kind": "arm_resource", "pair": 7, "process_cpu_seconds": 0.014006634, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 7, "process_cpu_seconds": 0.114864121, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.106325317, "gpu_seconds": 0.005117603, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000242188, "pair": 7}
+{"arm": "cpu", "kind": "arm_resource", "pair": 8, "process_cpu_seconds": 0.111749801, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 8, "process_cpu_seconds": 0.012050563, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100459692, "gpu_seconds": 0.005394998, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000302633, "pair": 8}
+{"arm": "gpu", "kind": "arm_resource", "pair": 9, "process_cpu_seconds": 0.01356988, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 9, "process_cpu_seconds": 0.107386045, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099112095, "gpu_seconds": 0.005541804, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.00021944, "pair": 9}
+{"arm": "cpu", "kind": "arm_resource", "pair": 10, "process_cpu_seconds": 0.110002078, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 10, "process_cpu_seconds": 0.01692539, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.098774246, "gpu_seconds": 0.018852469, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000264776, "pair": 10}
+{"arm": "gpu", "kind": "arm_resource", "pair": 11, "process_cpu_seconds": 0.017738923, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 11, "process_cpu_seconds": 0.108060612, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.098827811, "gpu_seconds": 0.01862697, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000257297, "pair": 11}
+{"arm": "cpu", "kind": "arm_resource", "pair": 12, "process_cpu_seconds": 0.109804875, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 12, "process_cpu_seconds": 0.014957541, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099012565, "gpu_seconds": 0.019082738, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000268065, "pair": 12}
+{"arm": "gpu", "kind": "arm_resource", "pair": 13, "process_cpu_seconds": 0.017020412, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 13, "process_cpu_seconds": 0.107326622, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.098936851, "gpu_seconds": 0.01873941, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000203162, "pair": 13}
+{"arm": "cpu", "kind": "arm_resource", "pair": 14, "process_cpu_seconds": 0.112185296, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 14, "process_cpu_seconds": 0.013542852, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100885844, "gpu_seconds": 0.019700223, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000271995, "pair": 14}
+{"arm": "gpu", "kind": "arm_resource", "pair": 15, "process_cpu_seconds": 0.015465531, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 15, "process_cpu_seconds": 0.107997589, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099780384, "gpu_seconds": 0.019087158, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000201871, "pair": 15}
+{"arm": "cpu", "kind": "arm_resource", "pair": 16, "process_cpu_seconds": 0.109975152, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 16, "process_cpu_seconds": 0.015462515, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099140363, "gpu_seconds": 0.018067831, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000303603, "pair": 16}
+{"arm": "gpu", "kind": "arm_resource", "pair": 17, "process_cpu_seconds": 0.01803612, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 17, "process_cpu_seconds": 0.108052997, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099835429, "gpu_seconds": 0.020037292, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000241028, "pair": 17}
+{"arm": "cpu", "kind": "arm_resource", "pair": 18, "process_cpu_seconds": 0.111943014, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 18, "process_cpu_seconds": 0.013816388, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100361881, "gpu_seconds": 0.020375501, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000279994, "pair": 18}
+{"arm": "gpu", "kind": "arm_resource", "pair": 19, "process_cpu_seconds": 0.014821068, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 19, "process_cpu_seconds": 0.108331802, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099942899, "gpu_seconds": 0.020013563, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000258856, "pair": 19}
+{"arm": "cpu", "kind": "arm_resource", "pair": 20, "process_cpu_seconds": 0.110504328, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 20, "process_cpu_seconds": 0.014038948, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099560415, "gpu_seconds": 0.020428066, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000275235, "pair": 20}
+{"arm": "gpu", "kind": "arm_resource", "pair": 21, "process_cpu_seconds": 0.015901469, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 21, "process_cpu_seconds": 0.106823275, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.098675965, "gpu_seconds": 0.020887804, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000263066, "pair": 21}
+{"arm": "cpu", "kind": "arm_resource", "pair": 22, "process_cpu_seconds": 0.109932367, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 22, "process_cpu_seconds": 0.013155905, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.0991684, "gpu_seconds": 0.021474191, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000278965, "pair": 22}
+{"arm": "gpu", "kind": "arm_resource", "pair": 23, "process_cpu_seconds": 0.014927111, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 23, "process_cpu_seconds": 0.107199771, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.098492232, "gpu_seconds": 0.020779034, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000259006, "pair": 23}
+{"arm": "cpu", "kind": "arm_resource", "pair": 24, "process_cpu_seconds": 0.110881586, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 24, "process_cpu_seconds": 0.014549524, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099663095, "gpu_seconds": 0.020792123, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000290253, "pair": 24}
+{"arm": "gpu", "kind": "arm_resource", "pair": 25, "process_cpu_seconds": 0.016357158, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 25, "process_cpu_seconds": 0.108372799, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.0999398, "gpu_seconds": 0.021296146, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000273475, "pair": 25}
+{"arm": "cpu", "kind": "arm_resource", "pair": 26, "process_cpu_seconds": 0.110946264, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 26, "process_cpu_seconds": 0.014286668, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099670625, "gpu_seconds": 0.021524246, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000292303, "pair": 26}
+{"arm": "gpu", "kind": "arm_resource", "pair": 27, "process_cpu_seconds": 0.014397533, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 27, "process_cpu_seconds": 0.109127243, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100877245, "gpu_seconds": 0.021593429, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000246847, "pair": 27}
+{"arm": "cpu", "kind": "arm_resource", "pair": 28, "process_cpu_seconds": 0.113985045, "process_peak_rss_kib": 635876}
+{"arm": "gpu", "kind": "arm_resource", "pair": 28, "process_cpu_seconds": 0.015232384, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.100795841, "gpu_seconds": 0.02268844, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000299122, "pair": 28}
+{"arm": "gpu", "kind": "arm_resource", "pair": 29, "process_cpu_seconds": 0.015479224, "process_peak_rss_kib": 635876}
+{"arm": "cpu", "kind": "arm_resource", "pair": 29, "process_cpu_seconds": 0.108323542, "process_peak_rss_kib": 635876}
+{"cpu_seconds": 0.099744598, "gpu_seconds": 0.021955417, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000254597, "pair": 29}
+{"cpu_median_seconds": 0.09969201750000001, "falsifies": false, "gpu_median_seconds": 0.019084947999999997, "gpu_memory_mib_after": "592, 24576", "kind": "summary", "max_abs_difference_pixels": 0.00048065185546875, "n": 30, "null_floor_seconds": 9.26794e-05, "paired_saving_median_seconds": 0.0800919105, "peak_process_rss_kib": 635876, "supports": true, "valid": true}
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x5a1a2196c2c0, name=GPU WebGPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x5a1a2187dfc0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x5a1a21c85f20, name=GPU WebGPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x5a1a21968ad0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x5a1a25586fa0, name=GPU WebGPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x5a1a293551a0, name=CpuAccelerator
+	Command being timed: "python -u /models/gnm-smoke/runtime/controlled-experiment.py"
+	User time (seconds): 9.26
+	System time (seconds): 2.45
+	Percent of CPU this job got: 145%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 635876
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 119831
+	Voluntary context switches: 2155
+	Involuntary context switches: 3968
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 10856
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+CAMPAIGN_END 1 2026-12-28T01:14:46+00:00
+CAMPAIGN_START 2 2026-12-28T01:14:46+00:00
+{"campaign": "2", "gpu_memory_mib_before": "460, 24576", "image_sha256": "c8c42ca63878000c98455c202ca73772cfec908b1a0bd1ac640a3793f63f20bf", "image_shape": [480, 384, 3], "kind": "environment", "model_sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174", "platform": "Linux-6.17.0-42-generic-x86_64-with-glibc2.36", "python": "3.12.16"}
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5b7915e30, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5b7a2ed40, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5b79fcb70, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5b79704b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+{"arm": "cpu", "delegation": "{'total_node_count': 577, 'accelerators': [{'accelerator_name': 'CpuAccelerator', 'hardware_type': 1, 'delegated_node_count': 573, 'partition_count': 3}]}", "fully_non_cpu": false, "kind": "load", "seconds": 0.078993072}
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(/models/gnm-smoke/runtime/lib/python3.12/site-packages/ai_edge_litert/libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5b7bf5c60, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5b778a010, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [delegate_webgpu.cc:369] Create WebGPU environment (use_low_power=0, enable_host_mapped_pointer=1)
+WARNING: Logging before InitGoogle() is written to STDERR
+I0000 00:00:1798420488.127703    1029 environment.cc:565] Selected adapter: NVIDIA GeForce RTX 3090, arch=ampere, vendor=nvidia, backend=Vulkan, adapterType=Discrete GPU
+INFO: [delegate_webgpu.cc:390] Created a WebGPU environment.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+INFO: [gpu_environment.h:174] Created LiteRT GpuEnvironment.
+INFO: [environment.cc:47] Adding options to the existing LiteRT environment
+I0000 00:00:1798420488.232714    1029 delegate_webgpu.cc:809] # of threads to upload weights = 0
+I0000 00:00:1798420488.232727    1029 delegate_webgpu.cc:817] # of threads to compile kernels = 0
+I0000 00:00:1798420488.260008    1029 delegate_kernel.cc:1287] Initializing WebGPU-based API from graph.
+{"arm": "gpu", "delegation": "{'total_node_count': 577, 'accelerators': [{'accelerator_name': 'GPU WebGPU', 'hardware_type': 2, 'delegated_node_count': 577, 'partition_count': 1}]}", "fully_non_cpu": true, "kind": "load", "seconds": 2.030889452}
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+INFO: [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtWebGpuAccelerator.so).
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5bcd02b50, name=GPU WebGPU
+INFO: [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtWebGpuAccelerator.so) registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x62d5bf77f130, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+{"box": "BoundingBox(top_left=array([67.89407 , 52.685444], dtype=float32), size=array([273.71045, 461.59396], dtype=float32), confidence=0.9949181350295009)", "kind": "detection", "roi": "ROI(source_rectangle=BoundingBox(top_left=array([-72.20709  ,   6.5260315], dtype=float32), size=array([553.9128, 553.9128], dtype=float32), confidence=0.9949181350295009), destination_rectangle=Rectangle(top_left=array([0., 0.], dtype=float32), size=array([448., 448.], dtype=float32)))", "seconds": 0.304744163}
+{"arm": "cpu", "kind": "arm_resource", "pair": 0, "process_cpu_seconds": 0.109749821, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 0, "process_cpu_seconds": 0.012862662, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099377282, "gpu_seconds": 0.006099044, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000236979, "pair": 0}
+{"arm": "gpu", "kind": "arm_resource", "pair": 1, "process_cpu_seconds": 0.016027407, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 1, "process_cpu_seconds": 0.109576124, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.101507997, "gpu_seconds": 0.005314135, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000256726, "pair": 1}
+{"arm": "cpu", "kind": "arm_resource", "pair": 2, "process_cpu_seconds": 0.110501875, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 2, "process_cpu_seconds": 0.011847201, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099803234, "gpu_seconds": 0.005418036, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000287814, "pair": 2}
+{"arm": "gpu", "kind": "arm_resource", "pair": 3, "process_cpu_seconds": 0.014225857, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 3, "process_cpu_seconds": 0.107514252, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099283191, "gpu_seconds": 0.005171978, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.00021173, "pair": 3}
+{"arm": "cpu", "kind": "arm_resource", "pair": 4, "process_cpu_seconds": 0.111912753, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 4, "process_cpu_seconds": 0.012314736, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.100207346, "gpu_seconds": 0.005541014, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000308572, "pair": 4}
+{"arm": "gpu", "kind": "arm_resource", "pair": 5, "process_cpu_seconds": 0.013132827, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 5, "process_cpu_seconds": 0.108230549, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099424468, "gpu_seconds": 0.004970376, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000267325, "pair": 5}
+{"arm": "cpu", "kind": "arm_resource", "pair": 6, "process_cpu_seconds": 0.110833916, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 6, "process_cpu_seconds": 0.012437748, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.100072199, "gpu_seconds": 0.005628136, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000395224, "pair": 6}
+{"arm": "gpu", "kind": "arm_resource", "pair": 7, "process_cpu_seconds": 0.013902274, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 7, "process_cpu_seconds": 0.107858565, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099446516, "gpu_seconds": 0.005083306, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000272006, "pair": 7}
+{"arm": "cpu", "kind": "arm_resource", "pair": 8, "process_cpu_seconds": 0.111336267, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 8, "process_cpu_seconds": 0.012548321, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099665796, "gpu_seconds": 0.005554703, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000389405, "pair": 8}
+{"arm": "gpu", "kind": "arm_resource", "pair": 9, "process_cpu_seconds": 0.014781856, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 9, "process_cpu_seconds": 0.108996119, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.100382831, "gpu_seconds": 0.005092195, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000261816, "pair": 9}
+{"arm": "cpu", "kind": "arm_resource", "pair": 10, "process_cpu_seconds": 0.113329979, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 10, "process_cpu_seconds": 0.012667458, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.102285907, "gpu_seconds": 0.005525936, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000318241, "pair": 10}
+{"arm": "gpu", "kind": "arm_resource", "pair": 11, "process_cpu_seconds": 0.014017028, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 11, "process_cpu_seconds": 0.108027688, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.09950723, "gpu_seconds": 0.005660154, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000264096, "pair": 11}
+{"arm": "cpu", "kind": "arm_resource", "pair": 12, "process_cpu_seconds": 0.112664716, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 12, "process_cpu_seconds": 0.012122403, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.100967077, "gpu_seconds": 0.005381479, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000289484, "pair": 12}
+{"arm": "gpu", "kind": "arm_resource", "pair": 13, "process_cpu_seconds": 0.013842057, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 13, "process_cpu_seconds": 0.108001968, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099553277, "gpu_seconds": 0.005073727, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000232829, "pair": 13}
+{"arm": "cpu", "kind": "arm_resource", "pair": 14, "process_cpu_seconds": 0.114207453, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 14, "process_cpu_seconds": 0.016479478, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.102515306, "gpu_seconds": 0.018583915, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000306012, "pair": 14}
+{"arm": "gpu", "kind": "arm_resource", "pair": 15, "process_cpu_seconds": 0.017744901, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 15, "process_cpu_seconds": 0.10960818, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.101364031, "gpu_seconds": 0.018121557, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000248777, "pair": 15}
+{"arm": "cpu", "kind": "arm_resource", "pair": 16, "process_cpu_seconds": 0.110118976, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 16, "process_cpu_seconds": 0.016189632, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099328257, "gpu_seconds": 0.018715612, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000275015, "pair": 16}
+{"arm": "gpu", "kind": "arm_resource", "pair": 17, "process_cpu_seconds": 0.017409104, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 17, "process_cpu_seconds": 0.107590058, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099209528, "gpu_seconds": 0.018234846, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000264335, "pair": 17}
+{"arm": "cpu", "kind": "arm_resource", "pair": 18, "process_cpu_seconds": 0.110483573, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 18, "process_cpu_seconds": 0.013809342, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099541197, "gpu_seconds": 0.019390361, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000272266, "pair": 18}
+{"arm": "gpu", "kind": "arm_resource", "pair": 19, "process_cpu_seconds": 0.01545043, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 19, "process_cpu_seconds": 0.107794549, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099221346, "gpu_seconds": 0.01840694, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000267165, "pair": 19}
+{"arm": "cpu", "kind": "arm_resource", "pair": 20, "process_cpu_seconds": 0.11038136, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 20, "process_cpu_seconds": 0.014511521, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099700943, "gpu_seconds": 0.017944923, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000292904, "pair": 20}
+{"arm": "gpu", "kind": "arm_resource", "pair": 21, "process_cpu_seconds": 0.016316418, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 21, "process_cpu_seconds": 0.10827718, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099490772, "gpu_seconds": 0.019589722, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000245557, "pair": 21}
+{"arm": "cpu", "kind": "arm_resource", "pair": 22, "process_cpu_seconds": 0.109432823, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 22, "process_cpu_seconds": 0.013740742, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.098950741, "gpu_seconds": 0.020099796, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000285873, "pair": 22}
+{"arm": "gpu", "kind": "arm_resource", "pair": 23, "process_cpu_seconds": 0.015280505, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 23, "process_cpu_seconds": 0.107224319, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.098771958, "gpu_seconds": 0.019826281, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000236488, "pair": 23}
+{"arm": "cpu", "kind": "arm_resource", "pair": 24, "process_cpu_seconds": 0.112912575, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 24, "process_cpu_seconds": 0.014321455, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.100904263, "gpu_seconds": 0.019965089, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000380636, "pair": 24}
+{"arm": "gpu", "kind": "arm_resource", "pair": 25, "process_cpu_seconds": 0.016838543, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 25, "process_cpu_seconds": 0.108575355, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.099655708, "gpu_seconds": 0.019155432, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000291343, "pair": 25}
+{"arm": "cpu", "kind": "arm_resource", "pair": 26, "process_cpu_seconds": 0.112707432, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 26, "process_cpu_seconds": 0.013758962, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.101440945, "gpu_seconds": 0.02038894, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000311922, "pair": 26}
+{"arm": "gpu", "kind": "arm_resource", "pair": 27, "process_cpu_seconds": 0.015569369, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 27, "process_cpu_seconds": 0.108880862, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.100276761, "gpu_seconds": 0.019584273, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000251557, "pair": 27}
+{"arm": "cpu", "kind": "arm_resource", "pair": 28, "process_cpu_seconds": 0.114595209, "process_peak_rss_kib": 634108}
+{"arm": "gpu", "kind": "arm_resource", "pair": 28, "process_cpu_seconds": 0.012970776, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.10368236, "gpu_seconds": 0.024139048, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.000292424, "pair": 28}
+{"arm": "gpu", "kind": "arm_resource", "pair": 29, "process_cpu_seconds": 0.014610012, "process_peak_rss_kib": 634108}
+{"arm": "cpu", "kind": "arm_resource", "pair": 29, "process_cpu_seconds": 0.109723129, "process_peak_rss_kib": 634108}
+{"cpu_seconds": 0.101247492, "gpu_seconds": 0.0196135, "kind": "pair", "max_abs_difference_pixels": 0.00048065185546875, "null_seconds": 0.00021473, "pair": 29}
+{"cpu_median_seconds": 0.09968336950000001, "falsifies": false, "gpu_median_seconds": 0.01803324, "gpu_memory_mib_after": "592, 24576", "kind": "summary", "max_abs_difference_pixels": 0.00048065185546875, "n": 30, "null_floor_seconds": 0.0001625844, "paired_saving_median_seconds": 0.08358693249999999, "peak_process_rss_kib": 634108, "supports": true, "valid": true}
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x62d5b7915e30, name=GPU WebGPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x62d5b7a2ed40, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x62d5b7bf5c60, name=GPU WebGPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x62d5b778a010, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x62d5bcd02b50, name=GPU WebGPU
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x62d5bf77f130, name=CpuAccelerator
+	Command being timed: "python -u /models/gnm-smoke/runtime/controlled-experiment.py"
+	User time (seconds): 8.84
+	System time (seconds): 2.44
+	Percent of CPU this job got: 150%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 634108
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 118020
+	Voluntary context switches: 2134
+	Involuntary context switches: 8600
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+CAMPAIGN_END 2 2026-12-28T01:14:54+00:00
+[1mselected worker:[0m gpu-worker
+Identity added: /tmp/git-resource-private-key (userface@userplace)
+releasing lock: gpu-lock on pool: gpu
+[1mselected worker:[0m gpu-worker
+Identity added: /tmp/git-resource-private-key (userface@userplace)
+Cloning into '/tmp/build/get'...
+e7092d0 unclaiming: gpu-lock Build URL: https://tower-1.tail4e3622.ts.net:8443/teams/main/pipelines/gnm-controlled-20261227/jobs/controlled/builds/2
+succeeded

@@ -1,0 +1,2652 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Every timed call from controlled GNM campaigns",
+  "data": {
+    "values": [
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 0,
+        "arm": "CPU",
+        "latency_ms": 99.572249
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 0,
+        "arm": "GPU",
+        "latency_ms": 5.397634999999999
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 0,
+        "arm": "NULL",
+        "latency_ms": 0.23240899999999998
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 1,
+        "arm": "CPU",
+        "latency_ms": 99.190634
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 1,
+        "arm": "GPU",
+        "latency_ms": 4.984544
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 1,
+        "arm": "NULL",
+        "latency_ms": 0.233009
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 2,
+        "arm": "CPU",
+        "latency_ms": 99.814566
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 2,
+        "arm": "GPU",
+        "latency_ms": 6.076134000000001
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 2,
+        "arm": "NULL",
+        "latency_ms": 0.367196
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 3,
+        "arm": "CPU",
+        "latency_ms": 100.695457
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 3,
+        "arm": "GPU",
+        "latency_ms": 5.217842
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 3,
+        "arm": "NULL",
+        "latency_ms": 0.301462
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 4,
+        "arm": "CPU",
+        "latency_ms": 100.970931
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 4,
+        "arm": "GPU",
+        "latency_ms": 5.970453
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 4,
+        "arm": "NULL",
+        "latency_ms": 0.27251499999999995
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 5,
+        "arm": "CPU",
+        "latency_ms": 100.894647
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 5,
+        "arm": "GPU",
+        "latency_ms": 5.184135
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 5,
+        "arm": "NULL",
+        "latency_ms": 0.247817
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 6,
+        "arm": "CPU",
+        "latency_ms": 101.12865599999999
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 6,
+        "arm": "GPU",
+        "latency_ms": 5.375406999999999
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 6,
+        "arm": "NULL",
+        "latency_ms": 0.272995
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 7,
+        "arm": "CPU",
+        "latency_ms": 99.046267
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 7,
+        "arm": "GPU",
+        "latency_ms": 5.336031
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 7,
+        "arm": "NULL",
+        "latency_ms": 0.22146000000000002
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 8,
+        "arm": "CPU",
+        "latency_ms": 99.096653
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 8,
+        "arm": "GPU",
+        "latency_ms": 21.338796
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 8,
+        "arm": "NULL",
+        "latency_ms": 0.26701600000000003
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 9,
+        "arm": "CPU",
+        "latency_ms": 100.205111
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 9,
+        "arm": "GPU",
+        "latency_ms": 18.256468
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 9,
+        "arm": "NULL",
+        "latency_ms": 0.290993
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 10,
+        "arm": "CPU",
+        "latency_ms": 99.44762
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 10,
+        "arm": "GPU",
+        "latency_ms": 18.858453
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 10,
+        "arm": "NULL",
+        "latency_ms": 0.275795
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 11,
+        "arm": "CPU",
+        "latency_ms": 100.065114
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 11,
+        "arm": "GPU",
+        "latency_ms": 17.752903
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 11,
+        "arm": "NULL",
+        "latency_ms": 0.24818699999999996
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 12,
+        "arm": "CPU",
+        "latency_ms": 99.184845
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 12,
+        "arm": "GPU",
+        "latency_ms": 18.45416
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 12,
+        "arm": "NULL",
+        "latency_ms": 0.29769300000000004
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 13,
+        "arm": "CPU",
+        "latency_ms": 98.91954899999999
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 13,
+        "arm": "GPU",
+        "latency_ms": 17.176766
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 13,
+        "arm": "NULL",
+        "latency_ms": 0.25309699999999996
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 14,
+        "arm": "CPU",
+        "latency_ms": 98.922279
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 14,
+        "arm": "GPU",
+        "latency_ms": 19.230729
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 14,
+        "arm": "NULL",
+        "latency_ms": 0.280015
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 15,
+        "arm": "CPU",
+        "latency_ms": 100.292823
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 15,
+        "arm": "GPU",
+        "latency_ms": 19.573407
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 15,
+        "arm": "NULL",
+        "latency_ms": 0.239608
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 16,
+        "arm": "CPU",
+        "latency_ms": 99.189345
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 16,
+        "arm": "GPU",
+        "latency_ms": 19.549409
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 16,
+        "arm": "NULL",
+        "latency_ms": 0.292724
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 17,
+        "arm": "CPU",
+        "latency_ms": 99.522714
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 17,
+        "arm": "GPU",
+        "latency_ms": 18.781189
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 17,
+        "arm": "NULL",
+        "latency_ms": 0.22288
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 18,
+        "arm": "CPU",
+        "latency_ms": 99.321982
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 18,
+        "arm": "GPU",
+        "latency_ms": 19.520412
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 18,
+        "arm": "NULL",
+        "latency_ms": 0.29395400000000005
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 19,
+        "arm": "CPU",
+        "latency_ms": 99.564361
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 19,
+        "arm": "GPU",
+        "latency_ms": 19.005698000000002
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 19,
+        "arm": "NULL",
+        "latency_ms": 0.233109
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 20,
+        "arm": "CPU",
+        "latency_ms": 99.081265
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 20,
+        "arm": "GPU",
+        "latency_ms": 19.572947
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 20,
+        "arm": "NULL",
+        "latency_ms": 0.274504
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 21,
+        "arm": "CPU",
+        "latency_ms": 99.45323
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 21,
+        "arm": "GPU",
+        "latency_ms": 20.52325
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 21,
+        "arm": "NULL",
+        "latency_ms": 0.235619
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 22,
+        "arm": "CPU",
+        "latency_ms": 100.828384
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 22,
+        "arm": "GPU",
+        "latency_ms": 20.346197
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 22,
+        "arm": "NULL",
+        "latency_ms": 0.299182
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 23,
+        "arm": "CPU",
+        "latency_ms": 98.91782
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 23,
+        "arm": "GPU",
+        "latency_ms": 19.713774
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 23,
+        "arm": "NULL",
+        "latency_ms": 0.269355
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 24,
+        "arm": "CPU",
+        "latency_ms": 99.063726
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 24,
+        "arm": "GPU",
+        "latency_ms": 20.529799
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 24,
+        "arm": "NULL",
+        "latency_ms": 0.294943
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 25,
+        "arm": "CPU",
+        "latency_ms": 99.646643
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 25,
+        "arm": "GPU",
+        "latency_ms": 22.200306
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 25,
+        "arm": "NULL",
+        "latency_ms": 0.251647
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 26,
+        "arm": "CPU",
+        "latency_ms": 99.224191
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 26,
+        "arm": "GPU",
+        "latency_ms": 20.609693
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 26,
+        "arm": "NULL",
+        "latency_ms": 0.41227199999999997
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 27,
+        "arm": "CPU",
+        "latency_ms": 98.33541199999999
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 27,
+        "arm": "GPU",
+        "latency_ms": 20.08106
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 27,
+        "arm": "NULL",
+        "latency_ms": 0.232039
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 28,
+        "arm": "CPU",
+        "latency_ms": 99.938387
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 28,
+        "arm": "GPU",
+        "latency_ms": 21.07407
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 28,
+        "arm": "NULL",
+        "latency_ms": 0.280895
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 29,
+        "arm": "CPU",
+        "latency_ms": 99.293716
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 29,
+        "arm": "GPU",
+        "latency_ms": 23.248461000000002
+      },
+      {
+        "build": 1,
+        "campaign": 1,
+        "pair": 29,
+        "arm": "NULL",
+        "latency_ms": 0.232318
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 0,
+        "arm": "CPU",
+        "latency_ms": 105.061918
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 0,
+        "arm": "GPU",
+        "latency_ms": 5.328652
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 0,
+        "arm": "NULL",
+        "latency_ms": 0.21097100000000002
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 1,
+        "arm": "CPU",
+        "latency_ms": 101.39084399999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 1,
+        "arm": "GPU",
+        "latency_ms": 4.851356
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 1,
+        "arm": "NULL",
+        "latency_ms": 0.20713099999999998
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 2,
+        "arm": "CPU",
+        "latency_ms": 101.927605
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 2,
+        "arm": "GPU",
+        "latency_ms": 5.397716
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 2,
+        "arm": "NULL",
+        "latency_ms": 0.293433
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 3,
+        "arm": "CPU",
+        "latency_ms": 98.698041
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 3,
+        "arm": "GPU",
+        "latency_ms": 4.9125499999999995
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 3,
+        "arm": "NULL",
+        "latency_ms": 0.185443
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 4,
+        "arm": "CPU",
+        "latency_ms": 100.492126
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 4,
+        "arm": "GPU",
+        "latency_ms": 5.982042
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 4,
+        "arm": "NULL",
+        "latency_ms": 0.29673299999999997
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 5,
+        "arm": "CPU",
+        "latency_ms": 99.155389
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 5,
+        "arm": "GPU",
+        "latency_ms": 4.988104
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 5,
+        "arm": "NULL",
+        "latency_ms": 0.22574
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 6,
+        "arm": "CPU",
+        "latency_ms": 99.748515
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 6,
+        "arm": "GPU",
+        "latency_ms": 5.616156
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 6,
+        "arm": "NULL",
+        "latency_ms": 0.31418100000000004
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 7,
+        "arm": "CPU",
+        "latency_ms": 99.54975300000001
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 7,
+        "arm": "GPU",
+        "latency_ms": 5.485748
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 7,
+        "arm": "NULL",
+        "latency_ms": 0.22941899999999998
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 8,
+        "arm": "CPU",
+        "latency_ms": 99.053109
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 8,
+        "arm": "GPU",
+        "latency_ms": 5.4412210000000005
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 8,
+        "arm": "NULL",
+        "latency_ms": 0.289764
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 9,
+        "arm": "CPU",
+        "latency_ms": 101.034797
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 9,
+        "arm": "GPU",
+        "latency_ms": 5.100413
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 9,
+        "arm": "NULL",
+        "latency_ms": 0.243088
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 10,
+        "arm": "CPU",
+        "latency_ms": 100.485578
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 10,
+        "arm": "GPU",
+        "latency_ms": 5.909789
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 10,
+        "arm": "NULL",
+        "latency_ms": 0.282544
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 11,
+        "arm": "CPU",
+        "latency_ms": 100.425293
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 11,
+        "arm": "GPU",
+        "latency_ms": 4.91281
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 11,
+        "arm": "NULL",
+        "latency_ms": 0.203451
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 12,
+        "arm": "CPU",
+        "latency_ms": 102.407092
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 12,
+        "arm": "GPU",
+        "latency_ms": 19.072653
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 12,
+        "arm": "NULL",
+        "latency_ms": 0.314842
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 13,
+        "arm": "CPU",
+        "latency_ms": 100.02422
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 13,
+        "arm": "GPU",
+        "latency_ms": 17.789500999999998
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 13,
+        "arm": "NULL",
+        "latency_ms": 0.24972699999999998
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 14,
+        "arm": "CPU",
+        "latency_ms": 100.175636
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 14,
+        "arm": "GPU",
+        "latency_ms": 19.149856
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 14,
+        "arm": "NULL",
+        "latency_ms": 0.263256
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 15,
+        "arm": "CPU",
+        "latency_ms": 101.619414
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 15,
+        "arm": "GPU",
+        "latency_ms": 18.509815
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 15,
+        "arm": "NULL",
+        "latency_ms": 0.29390299999999997
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 16,
+        "arm": "CPU",
+        "latency_ms": 99.82265799999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 16,
+        "arm": "GPU",
+        "latency_ms": 11.712126999999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 16,
+        "arm": "NULL",
+        "latency_ms": 0.257467
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 17,
+        "arm": "CPU",
+        "latency_ms": 99.22613299999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 17,
+        "arm": "GPU",
+        "latency_ms": 10.186627999999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 17,
+        "arm": "NULL",
+        "latency_ms": 0.24924700000000002
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 18,
+        "arm": "CPU",
+        "latency_ms": 99.80193
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 18,
+        "arm": "GPU",
+        "latency_ms": 12.601996000000002
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 18,
+        "arm": "NULL",
+        "latency_ms": 0.35791700000000004
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 19,
+        "arm": "CPU",
+        "latency_ms": 99.430754
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 19,
+        "arm": "GPU",
+        "latency_ms": 11.974624
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 19,
+        "arm": "NULL",
+        "latency_ms": 0.21646100000000001
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 20,
+        "arm": "CPU",
+        "latency_ms": 100.101223
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 20,
+        "arm": "GPU",
+        "latency_ms": 12.256226999999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 20,
+        "arm": "NULL",
+        "latency_ms": 0.515973
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 21,
+        "arm": "CPU",
+        "latency_ms": 101.431251
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 21,
+        "arm": "GPU",
+        "latency_ms": 11.762033
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 21,
+        "arm": "NULL",
+        "latency_ms": 0.313481
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 22,
+        "arm": "CPU",
+        "latency_ms": 102.43289899999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 22,
+        "arm": "GPU",
+        "latency_ms": 12.478348
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 22,
+        "arm": "NULL",
+        "latency_ms": 0.28411400000000003
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 23,
+        "arm": "CPU",
+        "latency_ms": 99.663843
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 23,
+        "arm": "GPU",
+        "latency_ms": 13.103810000000001
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 23,
+        "arm": "NULL",
+        "latency_ms": 0.22044999999999998
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 24,
+        "arm": "CPU",
+        "latency_ms": 99.827158
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 24,
+        "arm": "GPU",
+        "latency_ms": 13.841143
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 24,
+        "arm": "NULL",
+        "latency_ms": 0.260146
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 25,
+        "arm": "CPU",
+        "latency_ms": 99.52130600000001
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 25,
+        "arm": "GPU",
+        "latency_ms": 13.417241
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 25,
+        "arm": "NULL",
+        "latency_ms": 0.268005
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 26,
+        "arm": "CPU",
+        "latency_ms": 99.91824000000001
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 26,
+        "arm": "GPU",
+        "latency_ms": 21.341085999999997
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 26,
+        "arm": "NULL",
+        "latency_ms": 0.28586300000000003
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 27,
+        "arm": "CPU",
+        "latency_ms": 99.59754899999999
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 27,
+        "arm": "GPU",
+        "latency_ms": 20.831573
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 27,
+        "arm": "NULL",
+        "latency_ms": 0.24035800000000002
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 28,
+        "arm": "CPU",
+        "latency_ms": 99.889323
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 28,
+        "arm": "GPU",
+        "latency_ms": 24.327862
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 28,
+        "arm": "NULL",
+        "latency_ms": 0.355618
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 29,
+        "arm": "CPU",
+        "latency_ms": 99.821139
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 29,
+        "arm": "GPU",
+        "latency_ms": 21.419039
+      },
+      {
+        "build": 1,
+        "campaign": 2,
+        "pair": 29,
+        "arm": "NULL",
+        "latency_ms": 0.236908
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 0,
+        "arm": "CPU",
+        "latency_ms": 98.83813900000001
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 0,
+        "arm": "GPU",
+        "latency_ms": 5.564602
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 0,
+        "arm": "NULL",
+        "latency_ms": 0.24812700000000001
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 1,
+        "arm": "CPU",
+        "latency_ms": 99.619388
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 1,
+        "arm": "GPU",
+        "latency_ms": 5.100185
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 1,
+        "arm": "NULL",
+        "latency_ms": 0.272815
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 2,
+        "arm": "CPU",
+        "latency_ms": 99.71341
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 2,
+        "arm": "GPU",
+        "latency_ms": 5.979235
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 2,
+        "arm": "NULL",
+        "latency_ms": 0.38310500000000003
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 3,
+        "arm": "CPU",
+        "latency_ms": 100.421345
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 3,
+        "arm": "GPU",
+        "latency_ms": 4.991625
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 3,
+        "arm": "NULL",
+        "latency_ms": 0.239898
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 4,
+        "arm": "CPU",
+        "latency_ms": 100.97579499999999
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 4,
+        "arm": "GPU",
+        "latency_ms": 5.735086000000001
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 4,
+        "arm": "NULL",
+        "latency_ms": 0.270815
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 5,
+        "arm": "CPU",
+        "latency_ms": 99.110145
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 5,
+        "arm": "GPU",
+        "latency_ms": 4.949248
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 5,
+        "arm": "NULL",
+        "latency_ms": 0.22467900000000002
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 6,
+        "arm": "CPU",
+        "latency_ms": 100.277608
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 6,
+        "arm": "GPU",
+        "latency_ms": 5.417784999999999
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 6,
+        "arm": "NULL",
+        "latency_ms": 0.288043
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 7,
+        "arm": "CPU",
+        "latency_ms": 106.325317
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 7,
+        "arm": "GPU",
+        "latency_ms": 5.117603
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 7,
+        "arm": "NULL",
+        "latency_ms": 0.24218800000000001
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 8,
+        "arm": "CPU",
+        "latency_ms": 100.459692
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 8,
+        "arm": "GPU",
+        "latency_ms": 5.394998
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 8,
+        "arm": "NULL",
+        "latency_ms": 0.30263300000000004
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 9,
+        "arm": "CPU",
+        "latency_ms": 99.112095
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 9,
+        "arm": "GPU",
+        "latency_ms": 5.541804
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 9,
+        "arm": "NULL",
+        "latency_ms": 0.21944
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 10,
+        "arm": "CPU",
+        "latency_ms": 98.77424599999999
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 10,
+        "arm": "GPU",
+        "latency_ms": 18.852469
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 10,
+        "arm": "NULL",
+        "latency_ms": 0.264776
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 11,
+        "arm": "CPU",
+        "latency_ms": 98.827811
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 11,
+        "arm": "GPU",
+        "latency_ms": 18.62697
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 11,
+        "arm": "NULL",
+        "latency_ms": 0.25729700000000005
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 12,
+        "arm": "CPU",
+        "latency_ms": 99.012565
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 12,
+        "arm": "GPU",
+        "latency_ms": 19.082738
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 12,
+        "arm": "NULL",
+        "latency_ms": 0.268065
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 13,
+        "arm": "CPU",
+        "latency_ms": 98.936851
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 13,
+        "arm": "GPU",
+        "latency_ms": 18.739410000000003
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 13,
+        "arm": "NULL",
+        "latency_ms": 0.203162
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 14,
+        "arm": "CPU",
+        "latency_ms": 100.885844
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 14,
+        "arm": "GPU",
+        "latency_ms": 19.700222999999998
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 14,
+        "arm": "NULL",
+        "latency_ms": 0.271995
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 15,
+        "arm": "CPU",
+        "latency_ms": 99.780384
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 15,
+        "arm": "GPU",
+        "latency_ms": 19.087158
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 15,
+        "arm": "NULL",
+        "latency_ms": 0.201871
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 16,
+        "arm": "CPU",
+        "latency_ms": 99.140363
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 16,
+        "arm": "GPU",
+        "latency_ms": 18.067830999999998
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 16,
+        "arm": "NULL",
+        "latency_ms": 0.303603
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 17,
+        "arm": "CPU",
+        "latency_ms": 99.835429
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 17,
+        "arm": "GPU",
+        "latency_ms": 20.037292
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 17,
+        "arm": "NULL",
+        "latency_ms": 0.24102800000000002
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 18,
+        "arm": "CPU",
+        "latency_ms": 100.361881
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 18,
+        "arm": "GPU",
+        "latency_ms": 20.375501
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 18,
+        "arm": "NULL",
+        "latency_ms": 0.27999399999999997
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 19,
+        "arm": "CPU",
+        "latency_ms": 99.942899
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 19,
+        "arm": "GPU",
+        "latency_ms": 20.013563
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 19,
+        "arm": "NULL",
+        "latency_ms": 0.25885600000000003
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 20,
+        "arm": "CPU",
+        "latency_ms": 99.560415
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 20,
+        "arm": "GPU",
+        "latency_ms": 20.428066
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 20,
+        "arm": "NULL",
+        "latency_ms": 0.27523499999999995
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 21,
+        "arm": "CPU",
+        "latency_ms": 98.675965
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 21,
+        "arm": "GPU",
+        "latency_ms": 20.887804
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 21,
+        "arm": "NULL",
+        "latency_ms": 0.263066
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 22,
+        "arm": "CPU",
+        "latency_ms": 99.1684
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 22,
+        "arm": "GPU",
+        "latency_ms": 21.474191
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 22,
+        "arm": "NULL",
+        "latency_ms": 0.278965
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 23,
+        "arm": "CPU",
+        "latency_ms": 98.492232
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 23,
+        "arm": "GPU",
+        "latency_ms": 20.779034
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 23,
+        "arm": "NULL",
+        "latency_ms": 0.259006
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 24,
+        "arm": "CPU",
+        "latency_ms": 99.663095
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 24,
+        "arm": "GPU",
+        "latency_ms": 20.792123
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 24,
+        "arm": "NULL",
+        "latency_ms": 0.290253
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 25,
+        "arm": "CPU",
+        "latency_ms": 99.93979999999999
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 25,
+        "arm": "GPU",
+        "latency_ms": 21.296145999999997
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 25,
+        "arm": "NULL",
+        "latency_ms": 0.273475
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 26,
+        "arm": "CPU",
+        "latency_ms": 99.670625
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 26,
+        "arm": "GPU",
+        "latency_ms": 21.524246
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 26,
+        "arm": "NULL",
+        "latency_ms": 0.292303
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 27,
+        "arm": "CPU",
+        "latency_ms": 100.877245
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 27,
+        "arm": "GPU",
+        "latency_ms": 21.593429
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 27,
+        "arm": "NULL",
+        "latency_ms": 0.246847
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 28,
+        "arm": "CPU",
+        "latency_ms": 100.795841
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 28,
+        "arm": "GPU",
+        "latency_ms": 22.68844
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 28,
+        "arm": "NULL",
+        "latency_ms": 0.299122
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 29,
+        "arm": "CPU",
+        "latency_ms": 99.74459800000001
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 29,
+        "arm": "GPU",
+        "latency_ms": 21.955417
+      },
+      {
+        "build": 2,
+        "campaign": 1,
+        "pair": 29,
+        "arm": "NULL",
+        "latency_ms": 0.254597
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 0,
+        "arm": "CPU",
+        "latency_ms": 99.377282
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 0,
+        "arm": "GPU",
+        "latency_ms": 6.099043999999999
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 0,
+        "arm": "NULL",
+        "latency_ms": 0.236979
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 1,
+        "arm": "CPU",
+        "latency_ms": 101.507997
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 1,
+        "arm": "GPU",
+        "latency_ms": 5.314135
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 1,
+        "arm": "NULL",
+        "latency_ms": 0.25672599999999995
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 2,
+        "arm": "CPU",
+        "latency_ms": 99.803234
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 2,
+        "arm": "GPU",
+        "latency_ms": 5.418036
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 2,
+        "arm": "NULL",
+        "latency_ms": 0.287814
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 3,
+        "arm": "CPU",
+        "latency_ms": 99.283191
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 3,
+        "arm": "GPU",
+        "latency_ms": 5.171978
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 3,
+        "arm": "NULL",
+        "latency_ms": 0.21173
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 4,
+        "arm": "CPU",
+        "latency_ms": 100.207346
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 4,
+        "arm": "GPU",
+        "latency_ms": 5.5410140000000006
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 4,
+        "arm": "NULL",
+        "latency_ms": 0.308572
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 5,
+        "arm": "CPU",
+        "latency_ms": 99.424468
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 5,
+        "arm": "GPU",
+        "latency_ms": 4.970376
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 5,
+        "arm": "NULL",
+        "latency_ms": 0.267325
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 6,
+        "arm": "CPU",
+        "latency_ms": 100.072199
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 6,
+        "arm": "GPU",
+        "latency_ms": 5.628136
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 6,
+        "arm": "NULL",
+        "latency_ms": 0.395224
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 7,
+        "arm": "CPU",
+        "latency_ms": 99.446516
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 7,
+        "arm": "GPU",
+        "latency_ms": 5.083306
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 7,
+        "arm": "NULL",
+        "latency_ms": 0.27200599999999997
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 8,
+        "arm": "CPU",
+        "latency_ms": 99.665796
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 8,
+        "arm": "GPU",
+        "latency_ms": 5.554703
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 8,
+        "arm": "NULL",
+        "latency_ms": 0.389405
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 9,
+        "arm": "CPU",
+        "latency_ms": 100.38283100000001
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 9,
+        "arm": "GPU",
+        "latency_ms": 5.092195
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 9,
+        "arm": "NULL",
+        "latency_ms": 0.261816
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 10,
+        "arm": "CPU",
+        "latency_ms": 102.285907
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 10,
+        "arm": "GPU",
+        "latency_ms": 5.525936000000001
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 10,
+        "arm": "NULL",
+        "latency_ms": 0.318241
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 11,
+        "arm": "CPU",
+        "latency_ms": 99.50723
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 11,
+        "arm": "GPU",
+        "latency_ms": 5.6601539999999995
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 11,
+        "arm": "NULL",
+        "latency_ms": 0.264096
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 12,
+        "arm": "CPU",
+        "latency_ms": 100.967077
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 12,
+        "arm": "GPU",
+        "latency_ms": 5.381479
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 12,
+        "arm": "NULL",
+        "latency_ms": 0.289484
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 13,
+        "arm": "CPU",
+        "latency_ms": 99.553277
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 13,
+        "arm": "GPU",
+        "latency_ms": 5.073727
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 13,
+        "arm": "NULL",
+        "latency_ms": 0.23282899999999998
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 14,
+        "arm": "CPU",
+        "latency_ms": 102.515306
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 14,
+        "arm": "GPU",
+        "latency_ms": 18.583915
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 14,
+        "arm": "NULL",
+        "latency_ms": 0.306012
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 15,
+        "arm": "CPU",
+        "latency_ms": 101.364031
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 15,
+        "arm": "GPU",
+        "latency_ms": 18.121557
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 15,
+        "arm": "NULL",
+        "latency_ms": 0.248777
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 16,
+        "arm": "CPU",
+        "latency_ms": 99.32825700000001
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 16,
+        "arm": "GPU",
+        "latency_ms": 18.715612
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 16,
+        "arm": "NULL",
+        "latency_ms": 0.275015
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 17,
+        "arm": "CPU",
+        "latency_ms": 99.209528
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 17,
+        "arm": "GPU",
+        "latency_ms": 18.234845999999997
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 17,
+        "arm": "NULL",
+        "latency_ms": 0.264335
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 18,
+        "arm": "CPU",
+        "latency_ms": 99.541197
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 18,
+        "arm": "GPU",
+        "latency_ms": 19.390361
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 18,
+        "arm": "NULL",
+        "latency_ms": 0.272266
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 19,
+        "arm": "CPU",
+        "latency_ms": 99.221346
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 19,
+        "arm": "GPU",
+        "latency_ms": 18.40694
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 19,
+        "arm": "NULL",
+        "latency_ms": 0.267165
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 20,
+        "arm": "CPU",
+        "latency_ms": 99.700943
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 20,
+        "arm": "GPU",
+        "latency_ms": 17.944923000000003
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 20,
+        "arm": "NULL",
+        "latency_ms": 0.29290400000000005
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 21,
+        "arm": "CPU",
+        "latency_ms": 99.490772
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 21,
+        "arm": "GPU",
+        "latency_ms": 19.589722000000002
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 21,
+        "arm": "NULL",
+        "latency_ms": 0.24555699999999997
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 22,
+        "arm": "CPU",
+        "latency_ms": 98.950741
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 22,
+        "arm": "GPU",
+        "latency_ms": 20.099796
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 22,
+        "arm": "NULL",
+        "latency_ms": 0.28587300000000004
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 23,
+        "arm": "CPU",
+        "latency_ms": 98.77195800000001
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 23,
+        "arm": "GPU",
+        "latency_ms": 19.826281
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 23,
+        "arm": "NULL",
+        "latency_ms": 0.236488
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 24,
+        "arm": "CPU",
+        "latency_ms": 100.904263
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 24,
+        "arm": "GPU",
+        "latency_ms": 19.965089
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 24,
+        "arm": "NULL",
+        "latency_ms": 0.38063600000000003
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 25,
+        "arm": "CPU",
+        "latency_ms": 99.65570799999999
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 25,
+        "arm": "GPU",
+        "latency_ms": 19.155432
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 25,
+        "arm": "NULL",
+        "latency_ms": 0.291343
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 26,
+        "arm": "CPU",
+        "latency_ms": 101.440945
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 26,
+        "arm": "GPU",
+        "latency_ms": 20.38894
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 26,
+        "arm": "NULL",
+        "latency_ms": 0.31192200000000003
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 27,
+        "arm": "CPU",
+        "latency_ms": 100.27676100000001
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 27,
+        "arm": "GPU",
+        "latency_ms": 19.584273
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 27,
+        "arm": "NULL",
+        "latency_ms": 0.25155700000000003
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 28,
+        "arm": "CPU",
+        "latency_ms": 103.68236
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 28,
+        "arm": "GPU",
+        "latency_ms": 24.139048
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 28,
+        "arm": "NULL",
+        "latency_ms": 0.292424
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 29,
+        "arm": "CPU",
+        "latency_ms": 101.247492
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 29,
+        "arm": "GPU",
+        "latency_ms": 19.6135
+      },
+      {
+        "build": 2,
+        "campaign": 2,
+        "pair": 29,
+        "arm": "NULL",
+        "latency_ms": 0.21473
+      }
+    ]
+  },
+  "title": {
+    "text": "GNM fixed-ROI latency on one image",
+    "subtitle": "Each dot is one of 30 calls; lines are arm medians. Null is ROI extraction only."
+  },
+  "width": 650,
+  "height": 120,
+  "facet": {
+    "row": {
+      "field": "build",
+      "type": "ordinal",
+      "title": "Build"
+    },
+    "column": {
+      "field": "campaign",
+      "type": "ordinal",
+      "title": "Campaign"
+    }
+  },
+  "spec": {
+    "layer": [
+      {
+        "mark": {
+          "type": "point",
+          "filled": true,
+          "opacity": 0.45,
+          "size": 22
+        },
+        "encoding": {
+          "x": {
+            "field": "latency_ms",
+            "type": "quantitative",
+            "scale": {
+              "type": "log",
+              "domain": [
+                0.01,
+                300
+              ]
+            },
+            "title": "Wall time (ms, log scale)"
+          },
+          "y": {
+            "field": "arm",
+            "type": "nominal",
+            "sort": [
+              "CPU",
+              "GPU",
+              "NULL"
+            ],
+            "title": null
+          },
+          "color": {
+            "field": "arm",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "CPU",
+                "GPU",
+                "NULL"
+              ],
+              "range": [
+                "#cb5441",
+                "#2867b2",
+                "#65856a"
+              ]
+            },
+            "legend": null
+          },
+          "tooltip": [
+            {
+              "field": "pair",
+              "type": "ordinal"
+            },
+            {
+              "field": "latency_ms",
+              "type": "quantitative",
+              "format": ".3f"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "type": "tick",
+          "color": "black",
+          "thickness": 3,
+          "size": 25
+        },
+        "encoding": {
+          "x": {
+            "aggregate": "median",
+            "field": "latency_ms",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "arm",
+            "type": "nominal",
+            "sort": [
+              "CPU",
+              "GPU",
+              "NULL"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "config": {
+    "font": "sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFontSize": 12,
+      "titleFontSize": 12
+    },
+    "title": {
+      "fontSize": 19,
+      "subtitleFontSize": 12
+    },
+    "header": {
+      "labelFontSize": 13,
+      "titleFontSize": 13
+    }
+  }
+}

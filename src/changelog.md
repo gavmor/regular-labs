@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-27
+
+- [GNM fixed-ROI GPU inference on one RTX 3090](2026-12-27-gnm-cpu-gpu-controlled.html) — paired median savings are 81.02% and 88.66% in two primary campaigns; ROI-only null floors are 0.111 and 0.152 ms.
+
 ## 2026-12-26
 
 - The Parrot review moved to [Regular Reviews](https://regular-reviews.pages.dev/parrot.html).

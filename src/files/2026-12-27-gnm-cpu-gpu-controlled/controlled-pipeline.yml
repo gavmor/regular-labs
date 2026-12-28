@@ -1,0 +1,60 @@
+resources:
+- name: gpu-lock
+  type: pool
+  source:
+    uri: git@github.com:gavmor/concourse-locks.git
+    branch: main
+    pool: gpu
+    private_key: ((gpu_lock_repo_private_key))
+jobs:
+- name: controlled
+  serial: true
+  plan:
+  - put: gpu-lock
+    params: {acquire: true}
+  - do:
+    - task: campaigns
+      timeout: 20m
+      config:
+        platform: linux
+        image_resource:
+          type: registry-image
+          source: {repository: python, tag: 3.12-slim-bookworm}
+        params:
+          NVIDIA_VISIBLE_DEVICES: all
+          NVIDIA_DRIVER_CAPABILITIES: all
+          JAX_PLATFORMS: cpu
+          GNM_PREDICTION_CACHE_DIR: /models/gnm-smoke
+          PYTHONPATH: /models/gnm-smoke/runtime:/models/gnm-smoke/runtime/lib/python3.12/site-packages
+          HOME: /dev/shm
+          TMPDIR: /dev/shm
+          XDG_CACHE_HOME: /dev/shm/cache
+          XDG_RUNTIME_DIR: /dev/shm/xdg
+        run:
+          path: /bin/sh
+          args:
+          - -ec
+          - |
+            date -u -Is
+            df -h / /dev/shm /models
+            apt-get update -qq && apt-get install -y -qq libgl1 libegl1 libglib2.0-0 libvulkan1 libgomp1 time vulkan-tools libx11-6 libxext6 libxcb1 > /dev/null
+            nvidia-smi
+            mkdir -p /usr/share/glvnd/egl_vendor.d "$XDG_RUNTIME_DIR"
+            chmod 700 "$XDG_RUNTIME_DIR"
+            printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+            printf '%s\n' '{"file_format_version":"1.0.0","ICD":{"library_path":"libGLX_nvidia.so.0","api_version":"1.3.0"}}' > /dev/shm/nvidia_icd.json
+            export VK_ICD_FILENAMES=/dev/shm/nvidia_icd.json
+            vulkaninfo --summary > /dev/shm/vulkan.log 2>&1
+            cat /dev/shm/vulkan.log
+            grep -q 'deviceName.*NVIDIA GeForce RTX 3090' /dev/shm/vulkan.log
+            printf '%s\n' '48d65a45ef8816984395b2700c4709969353d7a7c53067fcf046536a2c3b7ec8  /models/gnm-smoke/runtime/controlled-experiment.py' | sha256sum -c -
+            failed=0
+            for campaign in 1 2; do
+              echo "CAMPAIGN_START $campaign $(date -u -Is)"
+              CAMPAIGN="$campaign" /usr/bin/time -v python -u /models/gnm-smoke/runtime/controlled-experiment.py || failed=1
+              echo "CAMPAIGN_END $campaign $(date -u -Is)"
+            done
+            exit "$failed"
+    ensure:
+      put: gpu-lock
+      params: {release: gpu-lock}
