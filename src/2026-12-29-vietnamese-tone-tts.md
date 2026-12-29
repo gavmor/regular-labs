@@ -23,8 +23,8 @@ The [storysatchel/alt-viet](https://github.com/storysatchel/alt-viet) rewrite (P
 | Arm | Link / license | Role | Outcome |
 |---|---|---|---|
 | Kanti Tiny | [kantiai/kanti-tts](https://github.com/kantiai/kanti-tts), Apache-2.0 | English-only negative comparison for tone; phoneme-ID path to probe | Ran, 36 samples |
-| Kokoro-82M | [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0 | Mandatory roster; phoneme input to probe; Mandarin voices | Ran, 36 samples (pitch-arrow proxy, see below) |
-| SanoTTS (vi-vais1000-nano) | [ampixa/sanoTTS](https://huggingface.co/ampixa/sanoTTS), GPL-3.0 repository, MIT core runtime, per-voice terms vary | Vietnamese voice | Ran, 36 samples |
+| Kokoro-82M | [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0 | Fixed roster; phoneme input to probe; Mandarin voices | Ran, 36 samples (pitch-arrow proxy, see below) |
+| SanoTTS (vi-vais1000-nano) | [ampixa/sanoTTS](https://huggingface.co/ampixa/sanoTTS), GPL-3.0 repository, MIT core runtime, per-voice terms vary | Fixed roster; Vietnamese voice | Ran, 36 samples |
 | loudkit/LoudR | [loudreader/loudkit](https://github.com/loudreader/loudkit), Apache-2.0 code and loudr-1 weights | Ten European languages; negative comparison for tone | Ran, 36 samples |
 | JustinJoshi/mms-tts-vie | [HF](https://huggingface.co/JustinJoshi/mms-tts-vie/tree/9281d03e9a26a9b5eaef1b2c926dbf595815c9f9), CC-BY-NC-4.0 (non-commercial) | Added Vietnamese VITS research comparator | Ran, 36 samples |
 | Audio8-TTS-Preview-0.6B | [Audio8/Audio8-TTS-Preview-0.6b](https://huggingface.co/Audio8/Audio8-TTS-Preview-0.6b), Apache-2.0 | Fixed roster | **Dropped before synthesis**: requires a consented Cantonese/Chinese voice profile (reference codes, metadata and transcript) that is unavailable. No build, no WAVs, no scores. |
@@ -63,7 +63,7 @@ The [storysatchel/alt-viet](https://github.com/storysatchel/alt-viet) rewrite (P
 
 **No engine has nonzero recall on 5 or more tones; the maximum is 3 tones (loudkit, SanoTTS).** The classifier predictions collapse: Kanti and MMS predict only ngang and huyền, Kokoro only huyền, loudkit ngang/sắc/huyền/hỏi (hỏi is predicted once for an intended ngang, never correctly), SanoTTS ngang/sắc/huyền. Hỏi, ngã and nặng are never predicted correctly by any engine, and for Kanti, Kokoro, MMS and SanoTTS they are never predicted at all.
 
-**Confusion matrices.** Rows are the intended tone, columns the predicted tone, order `ngang, sắc, huyền, hỏi, ngã, nặng`. Counts are across all 3 seeds; classifer failures are excluded from the denominator and listed below each matrix.
+**Confusion matrices.** Rows are the intended tone, columns the predicted tone, order `ngang, sắc, huyền, hỏi, ngã, nặng`. Counts are across all 3 seeds; classifier failures are excluded from the denominator and listed below each matrix.
 
 *Kanti Tiny* (36/36 scored, 0 failed):
 
