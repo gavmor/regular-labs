@@ -1,0 +1,74 @@
+{
+  "task": "t_8cc05fc8",
+  "parent_card": "t_a8198e14",
+  "generated_at_utc": "2026-12-29T23:14:56.105731+00:00",
+  "protocol_hash": "sha256:b7328c66203b680e2ab7e820558667893603bcc76d437958e8712840bc1def57",
+  "workflow_commit": "3718de64247c1b0f05e90c0de5d8498cccfddd84",
+  "workflow_commit_note": "Merge of wt/t_da8a115c (arm implementations and runs) and wt/t_cab187d6 (VIVOS tone classifier) into wt/t_8cc05fc8; scoring artifacts are committed on top of this commit.",
+  "synthesis_execution": {
+    "where": "Concourse CPU tasks (tags: [cpu], no gpu-lock, no GPU) on the CPU workers, one build per arm as recorded in each ARM-*-REPORT.md; outputs scored from the S3/MinIO raw archives. This card did not re-run synthesis.",
+    "builds": {
+      "kanti": "vietnamese-tone-tts/kanti/2 (7418232)",
+      "kokoro": "vietnamese-tone-tts/kokoro/2 (7419609)",
+      "loudkit": "vietnamese-tone-tts/loudkit/3 (7420094)",
+      "mms": "vietnamese-tone-tts/mms/4 (7420091)",
+      "sano": "vietnamese-tone-tts/sano/4 (7419463)"
+    },
+    "archives_sha256_verified": {
+      "kanti": "67d38c4f3769ca999639ea9753a4c8636072f284c1adbb54f0d677cf461a93e1",
+      "kokoro": "1f37a4d55e4cd929cc760daff86a6844d04d4cee5773641ba76a776c0b491bf7",
+      "loudkit": "9da9f5250dbb2718f672277f7760f815e0d16780128fb67b64e30b7d071911f1",
+      "mms": "135d2ac1506c3b60b29d1f36432cebd07e223e153de21dc8efe7710b6c7931c9",
+      "sano": "76228fba1d00865c339cf112d82c30cbb96809163e6aa3c9f57e7d619a9d0625"
+    }
+  },
+  "scoring_execution": {
+    "host": "tower (CPU-only session; no GPU used)",
+    "cpu_count": 16,
+    "tone_classifier": {
+      "source": "projects/vivos-tone at commit 84840a449d8151d066c0d1c3c2c30d1594b6463b",
+      "model": "projects/vivos-tone/model.json (pYIN log-F0 contour logistic regression, VIVOS speaker-disjoint train)",
+      "entrypoint": "projects/vivos-tone/score.py tone-labels.csv",
+      "python": "3.11.15",
+      "librosa": "0.10.2.post1",
+      "scikit-learn": "1.5.2",
+      "numpy": "1.26.4",
+      "reference_evaluation": {
+        "held_out_accuracy": 0.66048,
+        "held_out_voiced_syllables": 539,
+        "source_corpus": "VIVOS via Nghe Go aligned corpus, CC BY-NC-SA 4.0 (academic-use statement)"
+      },
+      "limitation": "Reference accuracy is utterance-context VIVOS read speech. Isolated TTS clips are scored using the clip own median voiced F0 (distribution shift); the classifier is not validated as a reliable primary metric for isolated TTS syllables. Predictions collapse onto a subset of tone classes; inspect the confusion matrices."
+    },
+    "asr": {
+      "model": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "implementation": "transformers.WhisperForConditionalGeneration + WhisperProcessor",
+      "transformers_version": "5.27.1",
+      "torch_version": "2.16.0+cpu",
+      "device": "cpu",
+      "torch_threads": 8,
+      "language": "vi",
+      "task": "transcribe",
+      "decoding": {
+        "num_beams": 1,
+        "do_sample": false,
+        "temperature": "default (1.0; no fallback triggered)"
+      },
+      "audio_preprocessing": "librosa.load(path, sr=16000, mono=True)",
+      "normalization": {
+        "exact_nfc_full_string": "unicodedata.normalize(\"NFC\", transcript).strip() == NFC(expected).strip() (protocol-literal full-string comparison; case and punctuation preserved)",
+        "tone_recovery_full_syllable": "NFC, strip outer whitespace, lowercase, collapse whitespace, strip leading/trailing punctuation, then compare full syllable including tone mark against expected"
+      }
+    }
+  },
+  "deviations_log": [
+    "Arms were not re-executed by this card: the committed runners already ran in the per-arm Concourse CPU builds listed under synthesis_execution.builds (all 36-sample arms: kanti, kokoro, loudkit, mms, sano). This card downloaded the S3 raw archives, verified archive SHA-256 and per-WAV SHA-256 against the committed manifests, and scored them.",
+    "Whisper scoring used transformers 5.27.1 WhisperForConditionalGeneration loaded from openai/whisper-small at the pinned revision 973afd24965f72e36ca33b3055d56a652f456b4d on CPU. Decoding: language=vi, task=transcribe, num_beams=1, do_sample=False.",
+    "Protocol-literal NFC full-string exact match (case and punctuation preserved) is reported as 0/36 for every engine; the supplementary tone-recovery metric lowercases and strips outer punctuation/whitespace before comparing the full syllable including tone mark, because Whisper emits sentence-capitalized text and punctuation. Both counts are in whisper-roundtrip.json.",
+    "IPA probe WAVs from kanti and kokoro (file ipa-probe.wav, not a protocol stimulus) were excluded from tone accuracy (180 scored samples = 5 engines x 36 stimuli).",
+    "Kokoro 36 stimuli were the pre-registered pitch-arrow proxy through a Mandarin voice (ARM-kokoro-REPORT.md), not Vietnamese text input; tone scores for kokoro describe that proxy only.",
+    "SanoTTS IPA path was not probed in the arm build and no IPA probe was run by this card (no documented IPA API); recorded as not_probed.",
+    "Audio8 was dropped before synthesis by its arm card (missing consented Cantonese/Chinese voice profile); no WAVs or scores exist for it."
+  ]
+}

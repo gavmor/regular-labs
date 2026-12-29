@@ -1,0 +1,1448 @@
+# Push the protocol, verifier and runner to this branch before deployment.
+resource_types:
+  - name: build-metadata
+    type: registry-image
+    source: { repository: olhtbr/metadata-resource, tag: "2.0.1" }
+resources:
+  - name: workflow-repo
+    type: git
+    source:
+      uri: git@github.com:gavmor/comfyui-workflows.git
+      branch: wt/t_da8a115c
+      private_key: ((workflow_repo_private_key))
+  - name: build-metadata
+    type: build-metadata
+  - name: gpu-lock
+    type: pool
+    source:
+      uri: git@github.com:gavmor/concourse-locks.git
+      branch: main
+      pool: gpu
+      private_key: ((gpu_lock_repo_private_key))
+  - name: kanti-archive
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/kanti-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+# refused_by: statement_fold · collision: none (no common ancestor text)
+  - name: audio8-archive
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/audio8-(b[0-9]+)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: audio8-report-clips
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/audio8-clips-(b[0-9]+)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: loudkit-archive
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/loudkit-(b[0-9]+-[0-9]+)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: loudkit-report-clips
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/loudkit-clips-(b[0-9]+-[0-9]+)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: sano-archive
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/sano-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: sano-report-clips
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/sano-clips-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: kokoro-archive
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/kokoro-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: kokoro-report-clips
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/kokoro-clips-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: mms-archive
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/mms-raw-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+  - name: mms-report-clips
+    type: s3
+    source:
+      endpoint: ((minio_endpoint))
+      bucket: ((splat_smoke_bucket))
+      regexp: vietnamese-tone-tts/mms-clips-(.*)\.tar\.gz
+      access_key_id: ((minio_access_key))
+      secret_access_key: ((minio_secret_key))
+      region_name: us-east-1
+      disable_ssl: true
+jobs:
+  - name: kanti
+    serial: true
+    plan:
+      - get: workflow-repo
+      - put: build-metadata
+      - task: preflight
+        tags: [cpu]
+        timeout: 5m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: build-metadata
+          outputs:
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                python3 workflow-repo/experiments/vietnamese-tone-tts/verify_protocol.py
+                test -f workflow-repo/experiments/vietnamese-tone-tts/kanti_runner.py
+                command -v cc
+                sh workflow-repo/concourse/scripts/compute_stamp.sh
+      - load_var: stamp
+        file: stamp/STAMP
+        format: trim
+      - put: gpu-lock
+        params: { acquire: true }
+      # Even CPU synthesis is generative work and uses the shared mutex.
+      - do:
+          - task: run-kanti
+            tags: [cpu]
+            timeout: 2h
+            config:
+              platform: linux
+              image_resource:
+                type: registry-image
+                source: { repository: python, tag: "3.12-bookworm" }
+              inputs:
+                - name: workflow-repo
+              outputs:
+                - name: kanti-output
+              run:
+                path: sh
+                args:
+                  - -ec
+                  - |
+                    export TMPDIR="$(mktemp -d)"
+                    trap 'rm -rf "$TMPDIR"' EXIT
+                    export HOME="$TMPDIR/home"
+                    export XDG_CACHE_HOME="$TMPDIR/cache"
+                    export HF_HOME="$TMPDIR/huggingface"
+                    mkdir -p "$HOME" "$XDG_CACHE_HOME" "$HF_HOME"
+                    export BUILD_ID='((.:stamp))'
+                    export BUILD_PIPELINE_NAME=vietnamese-tone-tts
+                    python3 workflow-repo/experiments/vietnamese-tone-tts/kanti_runner.py --output "$TMPDIR/kanti"
+                    cp "$TMPDIR/kanti/manifest.json" kanti-output/
+                    cp -r "$TMPDIR/kanti/wav" kanti-output/
+                    test -s kanti-output/manifest.json
+        ensure:
+          do:
+            - put: gpu-lock
+              params: { release: gpu-lock }
+      - task: archive
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: kanti-output
+            - name: stamp
+          outputs:
+            - name: archive
+            - name: digest
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                tar -czf "archive/kanti-${STAMP}.tar.gz" -C kanti-output .
+                test -s "archive/kanti-${STAMP}.tar.gz"
+                sha256sum "archive/kanti-${STAMP}.tar.gz" | cut -d ' ' -f 1 > digest/sha256
+      - put: kanti-archive
+        params:
+          file: archive/kanti-*.tar.gz
+      # The put's implicit get retrieves the exact version just published.
+      - task: verify-readback
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: kanti-archive
+            - name: digest
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                FILE="kanti-archive/kanti-${STAMP}.tar.gz"
+                test -s "$FILE"
+                EXPECTED=$(cat digest/sha256)
+                ACTUAL=$(sha256sum "$FILE" | cut -d ' ' -f 1)
+                test "$EXPECTED" = "$ACTUAL" || { echo 'FAIL: archive SHA-256 mismatch'; exit 1; }
+                tar -tzf "$FILE" >/dev/null
+                echo "Verified S3 readback SHA-256: $ACTUAL"
+
+  # Audio8-TTS-Preview-0.6B arm. CPU only, deliberately NO gpu-lock (task t_1c55dfbc).
+  # Needs experiments/vietnamese-tone-tts/audio8_runner.py (contract: --models DIR --output DIR;
+  # writes DIR/manifest.json with results[] {mode,text,seed,wav,sha256,status} and DIR/wav/*.wav,
+  # same shape as kanti_runner.py). Audio never goes to Immich; no Immich step here.
+  - name: audio8
+    serial: true
+    plan:
+      - get: workflow-repo
+      - put: build-metadata
+      - task: preflight
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: build-metadata
+          outputs:
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                python3 $E/verify_protocol.py
+                test -f $E/audio8_runner.py
+                python3 workflow-repo/concourse/scripts/audio8_models.py preflight $E/arms/audio8/preflight.json
+                sh workflow-repo/concourse/scripts/compute_stamp.sh
+      - load_var: stamp
+        file: stamp/STAMP
+        format: trim
+      - task: run-audio8
+        tags: [cpu]
+        timeout: 3h
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+          outputs:
+            - name: audio8-output
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                export TMPDIR="$(mktemp -d)"
+                trap 'rm -rf "$TMPDIR"' EXIT
+                export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache" HF_HOME="$TMPDIR/huggingface"
+                mkdir -p "$HOME" "$XDG_CACHE_HOME" "$HF_HOME"
+                export BUILD_ID='((.:stamp))'
+                export BUILD_PIPELINE_NAME=vietnamese-tone-tts
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                python3 workflow-repo/concourse/scripts/audio8_models.py preflight $E/arms/audio8/preflight.json
+                python3 workflow-repo/concourse/scripts/audio8_models.py fetch $E/arms/audio8/preflight.json "$TMPDIR/models"
+                python3 $E/audio8_runner.py --models "$TMPDIR/models" --output "$TMPDIR/audio8"
+                cp "$TMPDIR/audio8/manifest.json" audio8-output/
+                cp -r "$TMPDIR/audio8/wav" audio8-output/
+                test -s audio8-output/manifest.json
+      - task: archive
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: audio8-output
+            - name: stamp
+          outputs:
+            - name: archive
+            - name: digest
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                tar -czf "archive/audio8-${STAMP}.tar.gz" -C audio8-output .
+                test -s "archive/audio8-${STAMP}.tar.gz"
+                sha256sum "archive/audio8-${STAMP}.tar.gz" | cut -d ' ' -f 1 > digest/sha256
+      - put: audio8-archive
+        params:
+          file: archive/audio8-*.tar.gz
+      # The put's implicit get re-downloads the object just published; compare the
+      # archive hash and every WAV hash against the manifest.
+      - task: verify-readback
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: audio8-archive
+            - name: digest
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                FILE="audio8-archive/audio8-${STAMP}.tar.gz"
+                test -s "$FILE"
+                EXPECTED=$(cat digest/sha256)
+                ACTUAL=$(sha256sum "$FILE" | cut -d ' ' -f 1)
+                test "$EXPECTED" = "$ACTUAL" || { echo 'FAIL: archive SHA-256 mismatch'; exit 1; }
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "$FILE" -C "$D"
+                python3 - "$D" <<'PY'
+                import hashlib, json, sys
+                from pathlib import Path
+                d = Path(sys.argv[1])
+                m = json.loads((d / 'manifest.json').read_text())
+                n = 0
+                for r in m['results']:
+                    if r.get('status') != 'ok':
+                        continue
+                    h = hashlib.sha256((d / 'wav' / Path(r['wav']).name).read_bytes()).hexdigest()
+                    assert h == r['sha256'], 'WAV hash mismatch: ' + r['wav']
+                    n += 1
+                assert n > 0, 'no ok results'
+                print('verified', n, 'WAV hashes against manifest')
+                PY
+                echo "Verified S3 readback SHA-256: $ACTUAL"
+      # Report clips: one seed (11) per stimulus for this arm, from the read-back copy; max 25 MB.
+      - task: select-clips
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: audio8-archive
+            - name: stamp
+          outputs:
+            - name: clips
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "audio8-archive/audio8-${STAMP}.tar.gz" -C "$D"
+                mkdir -p clips/stage/audio8
+                python3 - "$D" clips/stage <<'PY'
+                import hashlib, json, shutil, sys
+                from pathlib import Path
+                d, stage = Path(sys.argv[1]), Path(sys.argv[2])
+                out = stage / 'audio8'
+                rows = [r for r in json.loads((d / 'manifest.json').read_text())['results']
+                        if r['mode'] == 'text' and r['seed'] == 11 and r['status'] == 'ok']
+                assert len(rows) == 12, f'expected 12 clips (1 seed x 12 stimuli), got {len(rows)}'
+                clips = []
+                for r in rows:
+                    src = d / 'wav' / Path(r['wav']).name
+                    dst = out / src.name
+                    shutil.copyfile(src, dst)
+                    h = hashlib.sha256(dst.read_bytes()).hexdigest()
+                    assert h == r['sha256']
+                    clips.append({'stimulus': r['text'], 'seed': 11, 'path': 'audio8/' + dst.name, 'sha256': h, 'bytes': dst.stat().st_size})
+                assert sum(c['bytes'] for c in clips) <= 25_000_000, 'clips exceed 25 MB'
+                (stage / 'audio8-report-manifest.json').write_text(json.dumps({'arm': 'audio8', 'clips': clips}, ensure_ascii=False, indent=2) + '\n')
+                print('selected', len(clips), 'clips')
+                PY
+                tar -czf "clips/audio8-clips-${STAMP}.tar.gz" -C clips/stage .
+      - put: audio8-report-clips
+        params:
+          file: clips/audio8-clips-*.tar.gz
+
+  # loudkit/LoudR (loudreader/loudr-1) arm. CPU only, deliberately NO gpu-lock (task t_ef4511f6).
+  # Needs experiments/vietnamese-tone-tts/{loudkit_runner.py,loudkit_budget.py,arms/loudkit/runtime-wheels.json}.
+  # The runner contract is subcommands: run / egress / clips (loudkit_runner.py run writes DIR/manifest.json
+  # with results[] {mode,text,seed,wav,sha256,status,rtf,peak_ram_bytes,model_commit} and DIR/wav/*.wav).
+  # Combined runtime+scoring 3 GB gate is evaluated in the preflight task by loudkit_budget.py gate:
+  # model snapshot (loudkit/preflight.json) + loudkit source at the pinned toolkit commit + hash-pinned
+  # CPU wheels (arms/loudkit/runtime-wheels.json) + Whisper-small scoring inventory. It fails closed;
+  # DROPPED is a recorded result (manifest status=dropped, zero results) that still flows through
+  # archive, read-back and clips so the drop is auditable in S3, instead of a failed build.
+  # Convention (as audio8): nothing is git-committed by the job; manifest + curated clips go to S3.
+  - name: loudkit
+    serial: true
+    plan:
+      - get: workflow-repo
+      - put: build-metadata
+      - task: preflight
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: build-metadata
+          outputs:
+            - name: stamp
+            - name: gate
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                export PYTHONDONTWRITEBYTECODE=1
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                python3 $E/verify_protocol.py
+                test -f $E/loudkit_runner.py
+                test -f $E/loudkit_budget.py
+                test -f $E/arms/loudkit/runtime-wheels.json
+                test -f $E/arms/sano-vi-nano.scoring-inventory.json
+                python3 -m unittest discover -s $E -p 'test_loudkit*.py' -v
+                # Fail closed: non-zero exit, unparsable JSON, or a verdict other than PASS/DROPPED fails the build.
+                python3 $E/loudkit/preflight.py > gate/preflight.json
+                python3 - gate/preflight.json <<'PY'
+                import json, sys
+                r = json.load(open(sys.argv[1]))
+                assert r['verdict'] in ('PASS', 'DROPPED'), 'unknown verdict: ' + repr(r['verdict'])
+                if r['verdict'] == 'PASS':
+                    assert r['total_bytes'] is not None and r['total_bytes'] < r['limit_bytes_exclusive'], 'PASS inconsistent with 3 GB gate'
+                print('loudkit model preflight verdict:', r['verdict'], '-', r['reason'])
+                PY
+                sh workflow-repo/concourse/scripts/compute_stamp.sh
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                # Combined runtime + scoring gate: model snapshot + loudkit source at the pinned toolkit
+                # commit + hash-pinned CPU wheels + Whisper-small scoring inventory, summed against the
+                # same exclusive 3 GB limit. Any HEAD failure or unknown size drops the arm (recorded, exit 0).
+                python3 $E/loudkit_budget.py gate --preflight gate/preflight.json --wheels $E/arms/loudkit/runtime-wheels.json --scoring-inventory $E/arms/sano-vi-nano.scoring-inventory.json --build-id "$STAMP" --output gate
+                test -s gate/verdict.json
+      - load_var: stamp
+        file: stamp/STAMP
+        format: trim
+      - task: run-loudkit
+        tags: [cpu]
+        timeout: 3h
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: gate
+          outputs:
+            - name: loudkit-output
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                export TMPDIR="$(mktemp -d)"
+                trap 'rm -rf "$TMPDIR"' EXIT
+                export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache" HF_HOME="$TMPDIR/huggingface"
+                export PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 CUDA_VISIBLE_DEVICES=
+                mkdir -p "$HOME" "$XDG_CACHE_HOME" "$HF_HOME"
+                export BUILD_ID='((.:stamp))'
+                export BUILD_PIPELINE_NAME=vietnamese-tone-tts
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                VERDICT=$(python3 - gate/verdict.json <<'PY'
+                import json, sys
+                print(json.load(open(sys.argv[1]))['verdict'])
+                PY
+                )
+                if [ "$VERDICT" != PASS ]; then
+                  # Dropped by the combined gate: record the result; do NOT install, download or synthesize anything.
+                  python3 - gate/verdict.json gate/preflight.json loudkit-output/manifest.json <<'PY'
+                import json, sys
+                g = json.load(open(sys.argv[1]))
+                pre = json.load(open(sys.argv[2]))
+                assert g['verdict'] == 'DROPPED', 'unknown verdict: ' + repr(g['verdict'])
+                json.dump({'arm': 'loudkit/LoudR', 'status': 'dropped', 'verdict': g['verdict'], 'reason': g['reason'],
+                           'preflight': pre, 'gate': g, 'results': []}, open(sys.argv[3], 'w'), ensure_ascii=False, indent=2)
+                PY
+                  test -s loudkit-output/manifest.json
+                  exit 0
+                fi
+                # Install the exact hash-pinned runtime closure counted by the gate (CPU torch wheel).
+                python3 -m pip install --quiet --no-warn-script-location --require-hashes --no-deps --target "$TMPDIR/site" -r gate/requirements.txt
+                # Fetch the counted loudkit source files at the pinned toolkit commit (length-checked).
+                python3 $E/loudkit_budget.py fetch --approval gate/approval.json --source-files gate/source-files.json --dest "$TMPDIR/src"
+                PYTHONPATH="$TMPDIR/src:$TMPDIR/site" python3 $E/loudkit_runner.py run --preflight gate/preflight.json --output "$TMPDIR/loudkit"
+                cp "$TMPDIR/loudkit/manifest.json" loudkit-output/
+                cp -r "$TMPDIR/loudkit/wav" loudkit-output/
+                test -s loudkit-output/manifest.json
+      - task: archive
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: loudkit-output
+            - name: stamp
+          outputs:
+            - name: archive
+            - name: digest
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                tar -czf "archive/loudkit-${STAMP}.tar.gz" -C loudkit-output .
+                test -s "archive/loudkit-${STAMP}.tar.gz"
+                sha256sum "archive/loudkit-${STAMP}.tar.gz" | cut -d ' ' -f 1 > digest/sha256
+      - put: loudkit-archive
+        params:
+          file: archive/loudkit-*.tar.gz
+      # Read-back: archive hash and, unless dropped, every WAV hash against the manifest.
+      - task: verify-readback
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: loudkit-archive
+            - name: digest
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                FILE="loudkit-archive/loudkit-${STAMP}.tar.gz"
+                test -s "$FILE"
+                EXPECTED=$(cat digest/sha256)
+                ACTUAL=$(sha256sum "$FILE" | cut -d ' ' -f 1)
+                test "$EXPECTED" = "$ACTUAL" || { echo 'FAIL: archive SHA-256 mismatch'; exit 1; }
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "$FILE" -C "$D"
+                python3 - "$D" <<'PY'
+                import hashlib, json, sys
+                from pathlib import Path
+                d = Path(sys.argv[1])
+                m = json.loads((d / 'manifest.json').read_text())
+                if m.get('status') == 'dropped':
+                    assert not m.get('results'), 'dropped manifest must have no results'
+                    assert m.get('verdict') == 'DROPPED' and m.get('reason'), 'dropped manifest must record verdict and reason'
+                    print('recorded DROPPED result:', m['reason'])
+                    sys.exit(0)
+                assert m.get('status') == 'complete', 'unexpected manifest status: ' + repr(m.get('status'))
+                assert m['model']['commit'] == '7b12fa77eb68e42a207239cf9750aa3be4fb1862', 'model commit not pinned'
+                assert m['model']['device'] == 'cpu', 'non-CPU device recorded'
+                assert len(m['results']) == 36, 'expected 36 results (12 stimuli x 3 seeds)'
+                n = 0
+                for r in m['results']:
+                    assert r.get('status') == 'ok', 'non-ok result in complete manifest'
+                    assert r.get('rtf') is not None and r['rtf'] > 0, 'missing RTF: ' + r['wav']
+                    assert r.get('peak_ram_bytes', 0) > 0, 'missing peak RAM: ' + r['wav']
+                    assert r.get('model_commit') == m['model']['commit'], 'row model commit mismatch'
+                    h = hashlib.sha256((d / 'wav' / Path(r['wav']).name).read_bytes()).hexdigest()
+                    assert h == r['sha256'], 'WAV hash mismatch: ' + r['wav']
+                    n += 1
+                print('verified', n, 'WAV hashes against manifest')
+                PY
+                echo "Verified S3 readback SHA-256: $ACTUAL"
+      # Report clips: one seed (11) per stimulus, from the read-back copy; max 25 MB.
+      # A dropped arm gets an empty clip manifest so the drop is recorded alongside the clips.
+      - task: select-clips
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: loudkit-archive
+            - name: stamp
+            - name: workflow-repo
+            - name: audio8-report-clips
+              optional: true
+            - name: sano-report-clips
+              optional: true
+            - name: kokoro-report-clips
+              optional: true
+          outputs:
+            - name: clips
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "loudkit-archive/loudkit-${STAMP}.tar.gz" -C "$D"
+                EXISTS=$(python3 - "$E/report-clips" audio8-report-clips sano-report-clips kokoro-report-clips <<'PY'
+                import sys, tarfile
+                from pathlib import Path
+                total = 0
+                for d in sys.argv[1:]:
+                    p = Path(d)
+                    if not p.exists():
+                        continue
+                    if p.is_dir():
+                        total += sum(f.stat().st_size for f in p.rglob('*.wav'))
+                    for t in p.glob('*.tar.gz'):
+                        with tarfile.open(t) as tf:
+                            total += sum(m.size for m in tf.getmembers() if m.isfile() and m.name.endswith('.wav'))
+                print(total)
+                PY
+                )
+                echo "existing report clip bytes: $EXISTS"
+                mkdir -p clips/stage/loudkit
+                python3 - "$D" clips/stage "$EXISTS" <<'PY'
+                import hashlib, json, shutil, sys
+                from pathlib import Path
+                d, stage, existing = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
+                out = stage / 'loudkit'
+                m = json.loads((d / 'manifest.json').read_text())
+                clips = []
+                if m.get('status') == 'dropped':
+                    note = {'arm': 'loudkit', 'status': 'dropped', 'reason': m['reason'], 'clips': clips}
+                else:
+                    rows = [r for r in m['results'] if r['mode'] == 'text' and r['seed'] == 11 and r['status'] == 'ok']
+                    assert len(rows) == 12, f'expected 12 clips (1 seed x 12 stimuli), got {len(rows)}'
+                    for r in rows:
+                        src = d / 'wav' / Path(r['wav']).name
+                        dst = out / src.name
+                        shutil.copyfile(src, dst)
+                        h = hashlib.sha256(dst.read_bytes()).hexdigest()
+                        assert h == r['sha256']
+                        clips.append({'stimulus': r['text'], 'seed': 11, 'path': 'loudkit/' + dst.name, 'sha256': h, 'bytes': dst.stat().st_size})
+                    total = existing + sum(c['bytes'] for c in clips)
+                    assert total <= 25_000_000, f'report clips exceed shared 25 MB cap: {total}'
+                    note = {'arm': 'loudkit', 'clips': clips, 'shared_bytes': total}
+                (stage / 'loudkit-report-manifest.json').write_text(json.dumps(note, ensure_ascii=False, indent=2) + '\n')
+                print('selected', len(clips), 'clips')
+                PY
+                tar -czf "clips/loudkit-clips-${STAMP}.tar.gz" -C clips/stage .
+      - put: loudkit-report-clips
+        params:
+          file: clips/loudkit-clips-*.tar.gz
+
+  # SanoTTS vi-nano (ampixa/sanoTTS) arm. CPU only, deliberately NO gpu-lock and no GPU tags (task t_380dfbfb).
+  # Needs: experiments/vietnamese-tone-tts/{sano_runner.py,sano_budget.py,arms/sano-vi-nano.pins.yml} and
+  # arms/sano-vi-nano.scoring-inventory.json naming every scoring-model file the protocol will fetch
+  # (openai/whisper-small at pinned revision, per scoring_amendment_2026_12_29).
+  # Gate (not relaxed): HEAD Content-Length on every voice, sanotts source, wheel and scoring file, sum
+  # must be < 3,000,000,000; HEAD failure / missing length / sum >= limit => recorded DROPPED manifest
+  # (flows through archive + read-back, no synthesis, as in loudkit). Voice-only preflight is not enough.
+  # Convention (as audio8/loudkit): nothing is git-committed by the job; manifest + curated clips go to S3
+  # (sano-archive, sano-report-clips) and are committed from there. Audio never goes to Immich.
+  - name: sano
+    serial: true
+    plan:
+      - get: workflow-repo
+      - put: build-metadata
+      - task: non-synthesis-tests
+        tags: [cpu]
+        timeout: 15m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                export PYTHONDONTWRITEBYTECODE=1
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                python3 -m pip install --quiet --disable-pip-version-check numpy
+                python3 $E/verify_protocol.py
+                python3 -m unittest discover -s $E -p 'test_sano*.py' -v
+      - task: size-gate
+        tags: [cpu]
+        timeout: 15m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: build-metadata
+          outputs:
+            - name: stamp
+            - name: gate
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                sh workflow-repo/concourse/scripts/compute_stamp.sh
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                test -f $E/arms/sano-vi-nano.scoring-inventory.json || { echo 'FAIL: scoring-model inventory not committed; gate cannot be evaluated'; exit 1; }
+                # Resolve the runtime dependency closure (no install, no download of wheels) for the same image the run uses.
+                python3 -m pip install --quiet --disable-pip-version-check --dry-run --ignore-installed --only-binary=:all: --report gate/pip-report.json 'numpy>=1.24' 'piper-tts>=1.9.2,<2'
+                python3 $E/sano_budget.py gate --pins $E/arms/sano-vi-nano.pins.yml --scoring-inventory $E/arms/sano-vi-nano.scoring-inventory.json --pip-report gate/pip-report.json --build-id "$STAMP" --output gate
+                test -s gate/verdict.json
+      - load_var: stamp
+        file: stamp/STAMP
+        format: trim
+      # Do not try: get the audio8/loudkit clip resources here. They have no versions yet,
+      # and an optional get on a zero-version resource leaves the build pending forever.
+      # Existing clip bytes are taken from the committed report-clips directory instead.
+      - task: run-sano
+        tags: [cpu]
+        timeout: 3h
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: gate
+          outputs:
+            - name: sano-output
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                export TMPDIR="$(mktemp -d)"
+                trap 'rm -rf "$TMPDIR"' EXIT
+                export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache" HF_HOME="$TMPDIR/huggingface" PIP_DISABLE_PIP_VERSION_CHECK=1
+                mkdir -p "$HOME" "$XDG_CACHE_HOME" "$HF_HOME"
+                export BUILD_ID='((.:stamp))'
+                export BUILD_PIPELINE_NAME=vietnamese-tone-tts
+                export CUDA_VISIBLE_DEVICES=
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                VERDICT=$(python3 -c "import json;print(json.load(open('gate/verdict.json'))['verdict'])")
+                if [ "$VERDICT" != PASS ]; then
+                  # Dropped: record the result; do NOT synthesize or download anything.
+                  python3 - gate/verdict.json sano-output/manifest.json <<'PY'
+                import json, sys
+                g = json.load(open(sys.argv[1]))
+                assert g['verdict'] == 'DROPPED', 'unknown verdict: ' + repr(g['verdict'])
+                json.dump({'arm': 'SanoTTS vi-nano', 'status': 'dropped', 'verdict': g['verdict'], 'reason': g['reason'], 'results': []},
+                          open(sys.argv[2], 'w'), ensure_ascii=False, indent=2)
+                PY
+                  test -s sano-output/manifest.json
+                  exit 0
+                fi
+                # Install exactly the counted runtime: hash-pinned wheels + sanotts source files at the pinned commit.
+                python3 -m pip install --quiet --no-deps --target "$TMPDIR/site" -r gate/requirements.txt
+                python3 $E/sano_budget.py fetch --approval gate/approval.json --source-files gate/source-files.json --dest "$TMPDIR/src"
+                # Report-clip bytes already claimed by other arms: committed report clips
+                # (Kanti is committed; audio8/loudkit have no S3 clip versions yet).
+                EXISTING=$(python3 - "$E/report-clips" <<'PY'
+                import sys
+                from pathlib import Path
+                total = sum(p.stat().st_size for p in Path(sys.argv[1]).rglob('*.wav'))
+                print(total)
+                PY
+                )
+                echo "existing report clip bytes: $EXISTING"
+                PYTHONPATH="$TMPDIR/src:$TMPDIR/site" python3 $E/sano_runner.py --pins $E/arms/sano-vi-nano.pins.yml --budget-approval gate/approval.json --existing-clip-bytes "$EXISTING" --output "$TMPDIR/sano"
+                cp "$TMPDIR/sano/manifest.json" sano-output/
+                cp -r "$TMPDIR/sano/wav" sano-output/
+                test -s sano-output/manifest.json
+      - task: archive
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: sano-output
+            - name: stamp
+          outputs:
+            - name: archive
+            - name: digest
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                tar -czf "archive/sano-${STAMP}.tar.gz" -C sano-output .
+                test -s "archive/sano-${STAMP}.tar.gz"
+                sha256sum "archive/sano-${STAMP}.tar.gz" | cut -d ' ' -f 1 > digest/sha256
+      # Full raw WAV set (plus manifest) to lab S3/MinIO.
+      - put: sano-archive
+        params:
+          file: archive/sano-*.tar.gz
+      # Read-back: the put's implicit get downloads the object from S3; check archive hash and every WAV hash.
+      - task: verify-readback
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: sano-archive
+            - name: digest
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                FILE="sano-archive/sano-${STAMP}.tar.gz"
+                test -s "$FILE"
+                EXPECTED=$(cat digest/sha256)
+                ACTUAL=$(sha256sum "$FILE" | cut -d ' ' -f 1)
+                test "$EXPECTED" = "$ACTUAL" || { echo 'FAIL: archive SHA-256 mismatch'; exit 1; }
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "$FILE" -C "$D"
+                python3 - "$D" <<'PY'
+                import hashlib, json, sys
+                from pathlib import Path
+                d = Path(sys.argv[1])
+                m = json.loads((d / 'manifest.json').read_text())
+                if m.get('status') == 'dropped':
+                    assert not m['results'], 'dropped manifest must have no results'
+                    print('recorded DROPPED result:', m['reason'])
+                    sys.exit(0)
+                assert m.get('status') == 'complete', 'unexpected manifest status: ' + repr(m.get('status'))
+                assert len(m['results']) == 36, 'expected 36 results (12 stimuli x 3 seeds)'
+                assert {(r['stimulus_index'], r['seed']) for r in m['results']} == {(i, s) for i in range(12) for s in (11, 23, 47)}, 'unexpected result grid'
+                for r in m['results']:
+                    assert r.get('status') == 'ok', 'non-ok result in complete manifest'
+                    h = hashlib.sha256((d / 'wav' / Path(r['wav']).name).read_bytes()).hexdigest()
+                    assert h == r['sha256'], 'WAV hash mismatch: ' + r['wav']
+                print('verified', len(m['results']), 'WAV hashes against manifest')
+                PY
+                echo "Verified S3 readback SHA-256: $ACTUAL"
+      # Report clips: seed 11 (one seed per stimulus) from the read-back copy; max 25 MB across arms.
+      # The runner enforces the cross-arm budget and fails selection over it.
+      - task: select-clips
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: sano-archive
+            - name: stamp
+          outputs:
+            - name: clips
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "sano-archive/sano-${STAMP}.tar.gz" -C "$D"
+                mkdir -p clips/stage/sano
+                python3 - "$D" clips/stage <<'PY'
+                import hashlib, json, shutil, sys
+                from pathlib import Path
+                d, stage = Path(sys.argv[1]), Path(sys.argv[2])
+                out = stage / 'sano'
+                m = json.loads((d / 'manifest.json').read_text())
+                clips = []
+                if m.get('status') == 'dropped':
+                    note = {'arm': 'sano', 'status': 'dropped', 'reason': m['reason'], 'clips': clips}
+                else:
+                    assert m.get('status') == 'complete'
+                    rows = [r for r in m['results'] if r['seed'] == 11 and r['status'] == 'ok']
+                    assert len(rows) == 12, f'expected 12 clips (seed 11 x 12 stimuli), got {len(rows)}'
+                    for r in rows:
+                        src = d / 'wav' / Path(r['wav']).name
+                        dst = out / src.name
+                        shutil.copyfile(src, dst)
+                        h = hashlib.sha256(dst.read_bytes()).hexdigest()
+                        assert h == r['sha256']
+                        clips.append({'stimulus': r['text'], 'seed': 11, 'path': 'sano/' + dst.name, 'sha256': h, 'bytes': dst.stat().st_size})
+                    assert sum(c['bytes'] for c in clips) <= 25_000_000, 'clips exceed 25 MB'
+                    note = {'arm': 'sano', 'clips': clips}
+                (stage / 'sano-report-manifest.json').write_text(json.dumps(note, ensure_ascii=False, indent=2) + '\n')
+                print('selected', len(clips), 'clips')
+                PY
+                tar -czf "clips/sano-clips-${STAMP}.tar.gz" -C clips/stage .
+      - put: sano-report-clips
+        params:
+          file: clips/sano-clips-*.tar.gz
+  - name: kokoro
+    serial: true
+    plan:
+      - get: workflow-repo
+      - put: build-metadata
+      - task: preflight-kokoro
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: build-metadata
+          outputs:
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                python3 workflow-repo/experiments/vietnamese-tone-tts/verify_protocol.py
+                test -f workflow-repo/experiments/vietnamese-tone-tts/kokoro_runner.py
+                test -f workflow-repo/experiments/vietnamese-tone-tts/kokoro-requirements.lock
+                test -f workflow-repo/experiments/vietnamese-tone-tts/kokoro-dependency-pins.json
+                test -f workflow-repo/experiments/vietnamese-tone-tts/kokoro-phoneme-map.json
+                sh workflow-repo/concourse/scripts/compute_stamp.sh
+                python3 workflow-repo/experiments/vietnamese-tone-tts/kokoro_size_preflight.py stamp/model-sizes.json
+      - load_var: stamp
+        file: stamp/STAMP
+        format: trim
+      - do:
+          - task: run-kokoro
+            tags: [cpu]
+            timeout: 2h
+            config:
+              platform: linux
+              image_resource:
+                type: registry-image
+                source: { repository: python, tag: "3.12-bookworm" }
+              inputs:
+                - name: workflow-repo
+              outputs:
+                - name: kokoro-output
+              run:
+                path: sh
+                args:
+                  - -ec
+                  - |
+                    export TMPDIR="$(mktemp -d)"
+                    trap 'rm -rf "$TMPDIR"' EXIT
+                    export HOME="$TMPDIR/home"
+                    export XDG_CACHE_HOME="$TMPDIR/cache"
+                    export HF_HOME="$TMPDIR/huggingface"
+                    mkdir -p "$HOME" "$XDG_CACHE_HOME" "$HF_HOME"
+                    export BUILD_ID='((.:stamp))'
+                    export BUILD_PIPELINE_NAME=vietnamese-tone-tts
+                    python3 -m pip install --no-input --disable-pip-version-check --require-hashes --no-deps -r workflow-repo/experiments/vietnamese-tone-tts/kokoro-requirements.lock
+                    python3 workflow-repo/experiments/vietnamese-tone-tts/kokoro_runner.py --output "$TMPDIR/kokoro" --phoneme-map workflow-repo/experiments/vietnamese-tone-tts/kokoro-phoneme-map.json --spectrograms
+                    cp "$TMPDIR/kokoro/manifest.json" kokoro-output/
+                    cp -r "$TMPDIR/kokoro/wav" kokoro-output/
+                    if [ -d "$TMPDIR/kokoro/spectrograms" ]; then cp -r "$TMPDIR/kokoro/spectrograms" kokoro-output/; fi
+                    test -s kokoro-output/manifest.json
+      - task: archive-kokoro
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: kokoro-output
+            - name: stamp
+          outputs:
+            - name: archive
+            - name: digest
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                tar -czf "archive/kokoro-${STAMP}.tar.gz" -C kokoro-output .
+                test -s "archive/kokoro-${STAMP}.tar.gz"
+                sha256sum "archive/kokoro-${STAMP}.tar.gz" | cut -d ' ' -f 1 > digest/sha256
+      - put: kokoro-archive
+        params:
+          file: archive/kokoro-*.tar.gz
+      - task: verify-kokoro-readback
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: kokoro-archive
+            - name: digest
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                FILE="kokoro-archive/kokoro-${STAMP}.tar.gz"
+                test -s "$FILE"
+                EXPECTED=$(cat digest/sha256)
+                ACTUAL=$(sha256sum "$FILE" | cut -d ' ' -f 1)
+                test "$EXPECTED" = "$ACTUAL" || { echo 'FAIL: archive SHA-256 mismatch'; exit 1; }
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "$FILE" -C "$D"
+                python3 - "$D" <<'PY'
+                import hashlib, json, sys
+                from pathlib import Path
+                d = Path(sys.argv[1])
+                m = json.loads((d / 'manifest.json').read_text())
+                assert m.get('revision') == 'f3ff3571791e39611d31c381e3a41a3af07b4987', 'revision not pinned'
+                assert m.get('status') == 'complete', 'unexpected manifest status: ' + repr(m.get('status'))
+                assert len(m['results']) == 37, 'expected 37 results (12 stimuli x 3 seeds + ipa probe)'
+                wavs = 0
+                for r in m['results']:
+                    assert r.get('status') == 'ok', 'non-ok result in complete manifest: ' + repr(r.get('stimulus'))
+                    assert r.get('rtf') is not None and r.get('peak_rss_bytes', 0) > 0
+                    h = hashlib.sha256((d / 'wav' / Path(r['wav']).name).read_bytes()).hexdigest()
+                    assert h == r['sha256'], 'WAV hash mismatch: ' + r['wav']
+                    wavs += 1
+                specs = m.get('spectrograms') or []
+                assert len(specs) == 12, f'expected 12 spectrograms, got {len(specs)}'
+                for s in specs:
+                    assert s.get('status') == 'ok', 'failed spectrogram: ' + repr(s.get('stimulus'))
+                    h = hashlib.sha256((d / 'spectrograms' / Path(s['png']).name).read_bytes()).hexdigest()
+                    assert h == s['sha256'], 'spectrogram hash mismatch: ' + s['png']
+                print('verified', wavs, 'WAV hashes and', len(specs), 'spectrogram hashes against manifest')
+                PY
+                echo "Verified S3 readback SHA-256: $ACTUAL"
+      # Report clips: one seed (11) per stimulus, hash-verified, max 25 MB total across arms.
+      - task: select-clips
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: kokoro-archive
+            - name: stamp
+            - name: workflow-repo
+            - name: audio8-report-clips
+              optional: true
+            - name: loudkit-report-clips
+              optional: true
+            - name: sano-report-clips
+              optional: true
+            - name: mms-report-clips
+              optional: true
+          outputs:
+            - name: clips
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "kokoro-archive/kokoro-${STAMP}.tar.gz" -C "$D"
+                EXISTS=$(python3 - "$E/report-clips" audio8-report-clips loudkit-report-clips sano-report-clips mms-report-clips <<'PY'
+                import sys, tarfile
+                from pathlib import Path
+                total = 0
+                for d in sys.argv[1:]:
+                    p = Path(d)
+                    if not p.exists():
+                        continue
+                    if p.is_dir():
+                        total += sum(f.stat().st_size for f in p.rglob('*.wav'))
+                    for t in p.glob('*.tar.gz'):
+                        with tarfile.open(t) as tf:
+                            total += sum(m.size for m in tf.getmembers() if m.isfile() and m.name.endswith('.wav'))
+                print(total)
+                PY
+                )
+                echo "existing report clip bytes: $EXISTS"
+                mkdir -p clips/stage/kokoro
+                python3 - "$D" clips/stage "$EXISTS" <<'PY'
+                import hashlib, json, shutil, sys
+                from pathlib import Path
+                d, stage, existing = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
+                m = json.loads((d / 'manifest.json').read_text())
+                assert m.get('status') == 'complete', 'unexpected status: ' + repr(m.get('status'))
+                rows = [r for r in m['results'] if r.get('seed') == 11 and r.get('stimulus') is not None]
+                assert len(rows) == 12, f'expected 12 seed-11 stimulus rows, got {len(rows)}'
+                clips = []
+                total = 0
+                for r in rows:
+                    src = d / 'wav' / Path(r['wav']).name
+                    dst = stage / 'kokoro' / src.name
+                    shutil.copyfile(src, dst)
+                    h = hashlib.sha256(dst.read_bytes()).hexdigest()
+                    assert h == r['sha256'], 'clip hash mismatch: ' + src.name
+                    size = dst.stat().st_size
+                    total += size
+                    clips.append({'stimulus': r['stimulus'], 'seed': 11, 'path': 'kokoro/' + dst.name,
+                                  'sha256': h, 'bytes': size})
+                assert existing + total <= 25_000_000, f'clips exceed 25 MB across arms: {existing + total}'
+                note = {'arm': 'kokoro', 'existing_bytes_other_arms': existing, 'added_bytes': total,
+                        'total_bytes_all_arms': existing + total, 'clips': clips}
+                (stage / 'kokoro-report-manifest.json').write_text(json.dumps(note, ensure_ascii=False, indent=2) + '\n')
+                print('selected', len(clips), 'clips;', existing + total, 'bytes across arms')
+                PY
+                tar -czf "clips/kokoro-clips-${STAMP}.tar.gz" -C clips/stage .
+      - put: kokoro-report-clips
+        params:
+          file: clips/kokoro-clips-*.tar.gz
+
+  # MMS-vie (JustinJoshi/mms-tts-vie) arm. CPU only, deliberately NO gpu-lock (task t_63596e25).
+  # Needs experiments/vietnamese-tone-tts/mms_runner.py, mms_preflight.py (shared preflight),
+  # arms/mms/{runtime-budget.json,fallback-budget.json,requirements-mms.lock}.
+  # Size gate: shared pinned-repository preflight + HEAD of every counted PyPI/PyTorch runtime wheel
+  # (404,449,901 bytes, includes torchcodec==0.9.1 for coqui-tts on torch 2.9) + fallback facebook/mms-tts-vie files (145,274,419 bytes) must total < 3 GB.
+  # A DROPPED verdict is a recorded result: gate-only writes manifest status=dropped with zero results,
+  # run-mms copies it without installing/downloading, and it flows through archive/read-back/clips.
+  # Primary inference is coqui-tts VITS.load_fairseq_checkpoint; only if that real attempt fails is the
+  # official Transformers facebook/mms-tts-vie checkpoint substituted (recorded in manifest.substitution).
+  # Convention (as other CPU arms): nothing is git-committed by the job; raw archive + curated clips go
+  # to S3. WAV/audio NEVER goes to Immich; spectrogram PNGs (runner --spectrograms) may.
+  - name: mms
+    serial: true
+    plan:
+      - get: workflow-repo
+      - put: build-metadata
+      - task: preflight
+        tags: [cpu]
+        timeout: 15m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: build-metadata
+          outputs:
+            - name: stamp
+            - name: gate
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                export PYTHONDONTWRITEBYTECODE=1
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                python3 $E/verify_protocol.py
+                test -f $E/mms_runner.py
+                test -f $E/mms_preflight.py
+                test -f $E/arms/mms/runtime-budget.json
+                test -f $E/arms/mms/fallback-budget.json
+                test -f $E/arms/mms/requirements-mms.lock
+                python3 -m unittest discover -s $E -p 'test_mms*.py' -v
+                sh workflow-repo/concourse/scripts/compute_stamp.sh
+                STAMP=$(cat stamp/STAMP)
+                export TMPDIR="$(mktemp -d)"
+                trap 'rm -rf "$TMPDIR"' EXIT
+                export BUILD_ID="$STAMP" BUILD_PIPELINE_NAME=vietnamese-tone-tts
+                python3 $E/mms_runner.py --gate-only --output "$TMPDIR/gate"
+                cp -r "$TMPDIR/gate/." gate/
+                test -s gate/preflight.json
+                python3 - gate/preflight.json <<'PY'
+                import json, sys
+                r = json.load(open(sys.argv[1]))
+                assert r['verdict'] in ('PASS', 'DROPPED'), 'unknown verdict: ' + repr(r['verdict'])
+                if r['verdict'] == 'PASS':
+                    assert r['total_bytes'] is not None and r['total_bytes'] < r['limit_bytes_exclusive'], 'PASS inconsistent with 3 GB gate'
+                print('mms preflight verdict:', r['verdict'], '-', r.get('reason'))
+                PY
+      - load_var: stamp
+        file: stamp/STAMP
+        format: trim
+      # Do not try: get the audio8/loudkit/mms clip resources here. audio8 is dropped and loudkit
+      # has no clip archive, so those s3 resources have zero versions; Concourse 8.3 cannot
+      # determine a job's inputs from a zero-version resource and the build stays pending
+      # forever. Existing clip bytes are taken from the committed report-clips directory instead
+      # (same rule as the sano job).
+      - task: run-mms
+        tags: [cpu]
+        timeout: 3h
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: workflow-repo
+            - name: gate
+          outputs:
+            - name: mms-output
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                export TMPDIR="$(mktemp -d)"
+                trap 'rm -rf "$TMPDIR"' EXIT
+                export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache" HF_HOME="$TMPDIR/huggingface"
+                export PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1 CUDA_VISIBLE_DEVICES=
+                mkdir -p "$HOME" "$XDG_CACHE_HOME" "$HF_HOME"
+                export BUILD_ID='((.:stamp))'
+                export BUILD_PIPELINE_NAME=vietnamese-tone-tts
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                VERDICT=$(python3 - gate/preflight.json <<'PY'
+                import json, sys
+                print(json.load(open(sys.argv[1]))['verdict'])
+                PY
+                )
+                if [ "$VERDICT" != PASS ]; then
+                  # Dropped: record the result; do NOT install, download or synthesize anything.
+                  test -s gate/manifest.json
+                  cp gate/manifest.json mms-output/manifest.json
+                  test -s mms-output/manifest.json
+                  exit 0
+                fi
+                # Install the exact hash-pinned runtime closure counted by the size gate.
+                python3 -m pip install --quiet --disable-pip-version-check --no-warn-script-location \
+                  --require-hashes --extra-index-url https://download.pytorch.org/whl/cpu \
+                  -r $E/arms/mms/requirements-mms.lock
+                python3 $E/mms_runner.py --preflight gate/preflight.json --output "$TMPDIR/mms"
+                cp "$TMPDIR/mms/manifest.json" mms-output/
+                test -s mms-output/manifest.json
+                if [ -d "$TMPDIR/mms/wav" ]; then cp -r "$TMPDIR/mms/wav" mms-output/; fi
+      - task: archive
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: mms-output
+            - name: stamp
+          outputs:
+            - name: archive
+            - name: digest
+            - name: manifest-only
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                test -n "$STAMP"
+                tar -czf "archive/mms-raw-${STAMP}.tar.gz" -C mms-output .
+                test -s "archive/mms-raw-${STAMP}.tar.gz"
+                sha256sum "archive/mms-raw-${STAMP}.tar.gz" | cut -d ' ' -f 1 > digest/sha256
+                mkdir -p manifest-only
+                cp mms-output/manifest.json manifest-only/manifest.json
+                test -s manifest-only/manifest.json
+                if find manifest-only -type f -name '*.wav' | grep -q .; then
+                  echo 'FAIL: raw WAV present in manifest-only output'; exit 1
+                fi
+                sha256sum manifest-only/manifest.json | cut -d ' ' -f 1 > manifest-only/manifest.sha256
+      - put: mms-archive
+        params:
+          file: archive/mms-raw-*.tar.gz
+      # Read-back: the put's implicit get downloads the object from S3; verify archive hash,
+      # licence/revision recording and every WAV hash against the manifest.
+      - task: verify-readback
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: mms-archive
+            - name: digest
+            - name: stamp
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                FILE="mms-archive/mms-raw-${STAMP}.tar.gz"
+                test -s "$FILE"
+                EXPECTED=$(cat digest/sha256)
+                ACTUAL=$(sha256sum "$FILE" | cut -d ' ' -f 1)
+                test "$EXPECTED" = "$ACTUAL" || { echo 'FAIL: archive SHA-256 mismatch'; exit 1; }
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "$FILE" -C "$D"
+                python3 - "$D" <<'PY'
+                import hashlib, json, sys
+                from pathlib import Path
+                d = Path(sys.argv[1])
+                m = json.loads((d / 'manifest.json').read_text())
+                assert m.get('license') == 'CC-BY-NC-4.0', 'licence not recorded'
+                assert m.get('revision') == '9281d03e9a26a9b5eaef1b2c926dbf595815c9f9'
+                if m.get('status') == 'dropped':
+                    assert m.get('verdict') == 'DROPPED' and not m.get('results'), 'dropped manifest must have no results'
+                    print('recorded DROPPED result:', m.get('reason'))
+                    sys.exit(0)
+                assert m.get('status') == 'complete', 'unexpected manifest status: ' + repr(m.get('status'))
+                assert len(m['results']) == 36, 'expected 36 results (12 stimuli x 3 seeds)'
+                for r in m['results']:
+                    assert r.get('status') == 'ok', 'non-ok result in complete manifest'
+                    assert r.get('rtf') is not None and r.get('peak_rss_bytes', 0) > 0
+                    h = hashlib.sha256((d / 'wav' / Path(r['wav']).name).read_bytes()).hexdigest()
+                    assert h == r['sha256'], 'WAV hash mismatch: ' + r['wav']
+                print('verified', len(m['results']), 'WAV hashes against manifest')
+                PY
+                echo "Verified S3 readback SHA-256: $ACTUAL"
+      # Report clips: one seed (11) per stimulus, hash-verified, max 25 MB total across arms.
+      - task: select-clips
+        tags: [cpu]
+        timeout: 10m
+        config:
+          platform: linux
+          image_resource:
+            type: registry-image
+            source: { repository: python, tag: "3.12-bookworm" }
+          inputs:
+            - name: mms-archive
+            - name: stamp
+            - name: workflow-repo
+          outputs:
+            - name: clips
+          run:
+            path: sh
+            args:
+              - -ec
+              - |
+                STAMP=$(cat stamp/STAMP)
+                E=workflow-repo/experiments/vietnamese-tone-tts
+                D=$(mktemp -d)
+                trap 'rm -rf "$D"' EXIT
+                tar -xzf "mms-archive/mms-raw-${STAMP}.tar.gz" -C "$D"
+                EXISTS=$(python3 - "$E/report-clips" <<'PY'
+                import sys
+                from pathlib import Path
+                total = sum(p.stat().st_size for p in Path(sys.argv[1]).rglob('*.wav'))
+                print(total)
+                PY
+                )
+                echo "existing report clip bytes: $EXISTS"
+                mkdir -p clips/stage
+                PYTHONPATH="$E" python3 - "$D" clips/stage "$EXISTS" <<'PY'
+                import json, sys
+                from pathlib import Path
+                import mms_runner
+                d, stage, existing = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
+                m = json.loads((d / 'manifest.json').read_text())
+                clips = []
+                if m.get('status') == 'dropped':
+                    note = {'arm': 'mms', 'status': 'dropped', 'reason': m.get('reason'), 'clips': clips}
+                else:
+                    assert m.get('status') == 'complete', 'unexpected status: ' + repr(m.get('status'))
+                    seed_rows = [r for r in m['results'] if r.get('seed') == 11]
+                    expected = [r['text'] for r in seed_rows]
+                    rows = [r for r in seed_rows if r.get('status') == 'ok']
+                    assert len(rows) == 12, f'expected 12 clips (1 seed x 12 stimuli), got {len(rows)}'
+                    clips = mms_runner.copy_report_clips(rows, d / 'wav', stage / 'mms', seed=11,
+                                                         existing_bytes=existing, path_prefix='mms/',
+                                                         expected_stimuli=expected)
+                    note = {'arm': 'mms', 'clips': clips}
+                (stage / 'mms-report-manifest.json').write_text(json.dumps(note, ensure_ascii=False, indent=2) + '\n')
+                print('selected', len(clips), 'clips')
+                PY
+                tar -czf "clips/mms-clips-${STAMP}.tar.gz" -C clips/stage .
+      - put: mms-report-clips
+        params:
+          file: clips/mms-clips-*.tar.gz

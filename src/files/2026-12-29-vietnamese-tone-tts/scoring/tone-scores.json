@@ -1,0 +1,381 @@
+{
+  "tones": [
+    "ngang",
+    "sac",
+    "huyen",
+    "hoi",
+    "nga",
+    "nang"
+  ],
+  "tones_model_file_order": [
+    "ngang",
+    "huyen",
+    "sac",
+    "hoi",
+    "nga",
+    "nang"
+  ],
+  "note": "Matrices reordered from model tone order to protocol tone order; rows intended, columns predicted.",
+  "engines": {
+    "kanti": {
+      "total": 36,
+      "failed": 0,
+      "denominator": 36,
+      "correct": 5,
+      "accuracy": 0.1388888888888889,
+      "per_tone_recall": {
+        "ngang": 0.3333333333333333,
+        "sac": 0.0,
+        "huyen": 0.5,
+        "hoi": 0.0,
+        "nga": 0.0,
+        "nang": 0.0
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failures": []
+    },
+    "kokoro": {
+      "total": 36,
+      "failed": 0,
+      "denominator": 36,
+      "correct": 6,
+      "accuracy": 0.16666666666666666,
+      "per_tone_recall": {
+        "ngang": 0.0,
+        "sac": 0.0,
+        "huyen": 1.0,
+        "hoi": 0.0,
+        "nga": 0.0,
+        "nang": 0.0
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failures": []
+    },
+    "loudkit": {
+      "total": 36,
+      "failed": 3,
+      "denominator": 33,
+      "correct": 7,
+      "accuracy": 0.21212121212121213,
+      "per_tone_recall": {
+        "ngang": 0.2,
+        "sac": 0.6,
+        "huyen": 0.6,
+        "hoi": 0.0,
+        "nga": 0.0,
+        "nang": 0.0
+      },
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failures": [
+        {
+          "wav": "ext/loudkit-b3-7420094/wav/06-23.wav",
+          "error": "insufficient voiced context or invalid interval"
+        },
+        {
+          "wav": "ext/loudkit-b3-7420094/wav/07-23.wav",
+          "error": "insufficient voiced context or invalid interval"
+        },
+        {
+          "wav": "ext/loudkit-b3-7420094/wav/08-23.wav",
+          "error": "insufficient voiced context or invalid interval"
+        }
+      ]
+    },
+    "mms": {
+      "total": 36,
+      "failed": 4,
+      "denominator": 32,
+      "correct": 6,
+      "accuracy": 0.1875,
+      "per_tone_recall": {
+        "ngang": 0.4,
+        "sac": 0.0,
+        "huyen": 1.0,
+        "hoi": 0.0,
+        "nga": 0.0,
+        "nang": 0.0
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failures": [
+        {
+          "wav": "ext/mms-raw-b4-7420091/wav/00-23.wav",
+          "error": "insufficient voiced context or invalid interval"
+        },
+        {
+          "wav": "ext/mms-raw-b4-7420091/wav/08-23.wav",
+          "error": "insufficient voiced context or invalid interval"
+        },
+        {
+          "wav": "ext/mms-raw-b4-7420091/wav/08-47.wav",
+          "error": "insufficient voiced context or invalid interval"
+        },
+        {
+          "wav": "ext/mms-raw-b4-7420091/wav/09-47.wav",
+          "error": "insufficient voiced context or invalid interval"
+        }
+      ]
+    },
+    "sano": {
+      "total": 36,
+      "failed": 0,
+      "denominator": 36,
+      "correct": 15,
+      "accuracy": 0.4166666666666667,
+      "per_tone_recall": {
+        "ngang": 1.0,
+        "sac": 1.0,
+        "huyen": 0.5,
+        "hoi": 0.0,
+        "nga": 0.0,
+        "nang": 0.0
+      },
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failures": []
+    }
+  }
+}

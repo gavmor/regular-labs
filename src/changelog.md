@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-29
+
+- [No open-weight CPU TTS engine separates six Vietnamese tones; alt-viet approximates with Kanti](2026-12-29-vietnamese-tone-tts.html) — five open-weight engines on CPU, 12 stimuli × 3 seeds each: best tone-classifier accuracy 41.7% (SanoTTS, 15/36, 3 of 6 classes predicted), no engine reaches 5 distinguishable tones, Kanti and Kokoro accept phoneme IDs but drop IPA tone letters, Whisper-small tone recovery is 0–5/36 per engine; hypothesis not supported, recommend approximating with Kanti from quốc ngữ text and saying so.
+
 ## 2026-12-27
 
 - [GNM fixed-ROI GPU inference on one RTX 3090](2026-12-27-gnm-cpu-gpu-controlled.html) — paired median savings are 81.02% and 88.66% in two primary campaigns; ROI-only null floors are 0.111 and 0.152 ms.

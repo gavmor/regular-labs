@@ -1,0 +1,305 @@
+{
+  "note": "Six-tone (ma) seed-11 samples per engine that ran, copied from the committed report-clips/<engine>/ files; hashes verified against raw manifests.",
+  "samples": [
+    {
+      "engine": "kanti",
+      "path": "samples/kanti/00-ngang.wav",
+      "stimulus": "ma",
+      "seed": 11,
+      "tone": "ngang",
+      "sha256": "4f3dcd607cb416212fe8f2cf4b549a89a6a62564524a23f376658d31331e628b",
+      "bytes": 25388,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kanti-b2-7418232.tar.gz"
+    },
+    {
+      "engine": "kanti",
+      "path": "samples/kanti/01-sac.wav",
+      "stimulus": "má",
+      "seed": 11,
+      "tone": "sac",
+      "sha256": "d17bd1f647d49acc62c632a3c5ef1a9cf47b3daf596794f60137d66b711101f8",
+      "bytes": 22316,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kanti-b2-7418232.tar.gz"
+    },
+    {
+      "engine": "kanti",
+      "path": "samples/kanti/02-huyen.wav",
+      "stimulus": "mà",
+      "seed": 11,
+      "tone": "huyen",
+      "sha256": "d17bd1f647d49acc62c632a3c5ef1a9cf47b3daf596794f60137d66b711101f8",
+      "bytes": 22316,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kanti-b2-7418232.tar.gz"
+    },
+    {
+      "engine": "kanti",
+      "path": "samples/kanti/03-hoi.wav",
+      "stimulus": "mả",
+      "seed": 11,
+      "tone": "hoi",
+      "sha256": "d17bd1f647d49acc62c632a3c5ef1a9cf47b3daf596794f60137d66b711101f8",
+      "bytes": 22316,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kanti-b2-7418232.tar.gz"
+    },
+    {
+      "engine": "kanti",
+      "path": "samples/kanti/04-nga.wav",
+      "stimulus": "mã",
+      "seed": 11,
+      "tone": "nga",
+      "sha256": "d17bd1f647d49acc62c632a3c5ef1a9cf47b3daf596794f60137d66b711101f8",
+      "bytes": 22316,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kanti-b2-7418232.tar.gz"
+    },
+    {
+      "engine": "kanti",
+      "path": "samples/kanti/05-nang.wav",
+      "stimulus": "mạ",
+      "seed": 11,
+      "tone": "nang",
+      "sha256": "d17bd1f647d49acc62c632a3c5ef1a9cf47b3daf596794f60137d66b711101f8",
+      "bytes": 22316,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kanti-b2-7418232.tar.gz"
+    },
+    {
+      "engine": "kokoro",
+      "path": "samples/kokoro/00-ngang.wav",
+      "stimulus": "ma",
+      "seed": 11,
+      "tone": "ngang",
+      "sha256": "46c0df17ece7cf6caf3b3c29d1bdec1998f78f9a5623db66ba610325493b95b9",
+      "bytes": 75644,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kokoro-b2-7419609.tar.gz"
+    },
+    {
+      "engine": "kokoro",
+      "path": "samples/kokoro/01-sac.wav",
+      "stimulus": "má",
+      "seed": 11,
+      "tone": "sac",
+      "sha256": "91ef80cb622176cfc8ea413faf4099d78f28c04f9d3db75a5a3e149bf599a332",
+      "bytes": 80444,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kokoro-b2-7419609.tar.gz"
+    },
+    {
+      "engine": "kokoro",
+      "path": "samples/kokoro/02-huyen.wav",
+      "stimulus": "mà",
+      "seed": 11,
+      "tone": "huyen",
+      "sha256": "933e60f0cb7469923354b0a24657184a292b3a557200d21f55aa94f0836dbfa7",
+      "bytes": 67244,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kokoro-b2-7419609.tar.gz"
+    },
+    {
+      "engine": "kokoro",
+      "path": "samples/kokoro/03-hoi.wav",
+      "stimulus": "mả",
+      "seed": 11,
+      "tone": "hoi",
+      "sha256": "8056cc5fc2dee1eb8ceabe5ebb30881f7aeaa89ed76916401305a1d3c7b29deb",
+      "bytes": 93644,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kokoro-b2-7419609.tar.gz"
+    },
+    {
+      "engine": "kokoro",
+      "path": "samples/kokoro/04-nga.wav",
+      "stimulus": "mã",
+      "seed": 11,
+      "tone": "nga",
+      "sha256": "bcc29d6b7d210ac7aee4f3724e99d9babdfcb9e72f1faf407d383c4e39add35a",
+      "bytes": 87644,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kokoro-b2-7419609.tar.gz"
+    },
+    {
+      "engine": "kokoro",
+      "path": "samples/kokoro/05-nang.wav",
+      "stimulus": "mạ",
+      "seed": 11,
+      "tone": "nang",
+      "sha256": "b5cb7afb94db3c6d3873072075472ca4c94dbf2e22cf388b9b4b3cf8ff9e41b8",
+      "bytes": 81644,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/kokoro-b2-7419609.tar.gz"
+    },
+    {
+      "engine": "loudkit",
+      "path": "samples/loudkit/00-ngang.wav",
+      "stimulus": "ma",
+      "seed": 11,
+      "tone": "ngang",
+      "sha256": "738e1837d94991c74c2059951a9c4570076bffa567ea878786df4bbfcb0d3ad5",
+      "bytes": 51038,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/loudkit-b3-7420094.tar.gz"
+    },
+    {
+      "engine": "loudkit",
+      "path": "samples/loudkit/01-sac.wav",
+      "stimulus": "má",
+      "seed": 11,
+      "tone": "sac",
+      "sha256": "100dc5e5033493cfef52940abad93cc692c7149282b307074ae44938aabf84bd",
+      "bytes": 64478,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/loudkit-b3-7420094.tar.gz"
+    },
+    {
+      "engine": "loudkit",
+      "path": "samples/loudkit/02-huyen.wav",
+      "stimulus": "mà",
+      "seed": 11,
+      "tone": "huyen",
+      "sha256": "8ec963224b2bb114ff865be867e27135ed6c8ad8268023914dba77435b986b31",
+      "bytes": 52958,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/loudkit-b3-7420094.tar.gz"
+    },
+    {
+      "engine": "loudkit",
+      "path": "samples/loudkit/03-hoi.wav",
+      "stimulus": "mả",
+      "seed": 11,
+      "tone": "hoi",
+      "sha256": "d433c08ea7a9ec795b411b645a2edbb604325ffe42d533085154f1b784ebfcb1",
+      "bytes": 49118,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/loudkit-b3-7420094.tar.gz"
+    },
+    {
+      "engine": "loudkit",
+      "path": "samples/loudkit/04-nga.wav",
+      "stimulus": "mã",
+      "seed": 11,
+      "tone": "nga",
+      "sha256": "02dbe9e3c9d3c7c571e6da1c6571b54e4646189a0e2acff968e24106b8f8828f",
+      "bytes": 52958,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/loudkit-b3-7420094.tar.gz"
+    },
+    {
+      "engine": "loudkit",
+      "path": "samples/loudkit/05-nang.wav",
+      "stimulus": "mạ",
+      "seed": 11,
+      "tone": "nang",
+      "sha256": "44e0b11455a1d2e81791104a9f588dc79e34e01685e4519946798ade0adcdefb",
+      "bytes": 52958,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/loudkit-b3-7420094.tar.gz"
+    },
+    {
+      "engine": "mms",
+      "path": "samples/mms/00-ngang.wav",
+      "stimulus": "ma",
+      "seed": 11,
+      "tone": "ngang",
+      "sha256": "6c81e3d1c2c184623c7e1cfb8f62305be94b846ac8b42020df00e9edffaac3f3",
+      "bytes": 23084,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/mms-raw-b4-7420091.tar.gz"
+    },
+    {
+      "engine": "mms",
+      "path": "samples/mms/01-sac.wav",
+      "stimulus": "má",
+      "seed": 11,
+      "tone": "sac",
+      "sha256": "652ea1a9372aab00004ead70ed65fb729ab3eccc8ead54a94553f320d863e93d",
+      "bytes": 22060,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/mms-raw-b4-7420091.tar.gz"
+    },
+    {
+      "engine": "mms",
+      "path": "samples/mms/02-huyen.wav",
+      "stimulus": "mà",
+      "seed": 11,
+      "tone": "huyen",
+      "sha256": "87295212131848e9eda8057c0b19f77e8dfe2ab16c03d38b448575be89a26ba6",
+      "bytes": 22572,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/mms-raw-b4-7420091.tar.gz"
+    },
+    {
+      "engine": "mms",
+      "path": "samples/mms/03-hoi.wav",
+      "stimulus": "mả",
+      "seed": 11,
+      "tone": "hoi",
+      "sha256": "8f33ec7b296f846b5b2621ee65c1de55546655276e47cf5d75801bfaacdbac20",
+      "bytes": 24620,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/mms-raw-b4-7420091.tar.gz"
+    },
+    {
+      "engine": "mms",
+      "path": "samples/mms/04-nga.wav",
+      "stimulus": "mã",
+      "seed": 11,
+      "tone": "nga",
+      "sha256": "14cecd554a0cdff1f098fce3d364a32f4ccb0dc22dd9d913b84fb9916ce28102",
+      "bytes": 25132,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/mms-raw-b4-7420091.tar.gz"
+    },
+    {
+      "engine": "mms",
+      "path": "samples/mms/05-nang.wav",
+      "stimulus": "mạ",
+      "seed": 11,
+      "tone": "nang",
+      "sha256": "c06d1867ac47a19b1d369dbb78a73e8bff6f540bf50ec73dff1e0c94abd4f957",
+      "bytes": 22572,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/mms-raw-b4-7420091.tar.gz"
+    },
+    {
+      "engine": "sano",
+      "path": "samples/sano/00-ngang.wav",
+      "stimulus": "ma",
+      "seed": 11,
+      "tone": "ngang",
+      "sha256": "872798b31d3da54893006e5f5c9d5a19e0c55e370a2af29b04a90ab9bd5cbed3",
+      "bytes": 10796,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/sano-b4-7419463.tar.gz"
+    },
+    {
+      "engine": "sano",
+      "path": "samples/sano/01-sac.wav",
+      "stimulus": "má",
+      "seed": 11,
+      "tone": "sac",
+      "sha256": "e9ef7b4e0e8a5b7f4946aa575a79c2c6410be68ee967409df2cf0f9ad50ff5f8",
+      "bytes": 10284,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/sano-b4-7419463.tar.gz"
+    },
+    {
+      "engine": "sano",
+      "path": "samples/sano/02-huyen.wav",
+      "stimulus": "mà",
+      "seed": 11,
+      "tone": "huyen",
+      "sha256": "50452205a97e59be36d9c81435ec0841383aedbb766d91112cb4ab5ae7ef44d3",
+      "bytes": 9772,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/sano-b4-7419463.tar.gz"
+    },
+    {
+      "engine": "sano",
+      "path": "samples/sano/03-hoi.wav",
+      "stimulus": "mả",
+      "seed": 11,
+      "tone": "hoi",
+      "sha256": "d621d6c5d0705ab83f5423cfc212b85c89c59fa689081cf4797f84a89c6ffb7e",
+      "bytes": 9772,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/sano-b4-7419463.tar.gz"
+    },
+    {
+      "engine": "sano",
+      "path": "samples/sano/04-nga.wav",
+      "stimulus": "mã",
+      "seed": 11,
+      "tone": "nga",
+      "sha256": "ae0cd79970349a7edfc377a1cf92886d6baba45c6a2dfe9fd184b068cc251d3f",
+      "bytes": 10284,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/sano-b4-7419463.tar.gz"
+    },
+    {
+      "engine": "sano",
+      "path": "samples/sano/05-nang.wav",
+      "stimulus": "mạ",
+      "seed": 11,
+      "tone": "nang",
+      "sha256": "f0da2a1bac6c926981818330032fdf49fb2e4c2eb199c0b231bc067ca3230b05",
+      "bytes": 9772,
+      "raw_archive": "s3://blades68-3d/vietnamese-tone-tts/sano-b4-7419463.tar.gz"
+    }
+  ]
+}

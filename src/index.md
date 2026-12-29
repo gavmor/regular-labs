@@ -10,6 +10,8 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [No open-weight CPU TTS engine separates six Vietnamese tones; alt-viet approximates with Kanti](2026-12-29-vietnamese-tone-tts.html)
+
 - [GNM fixed-ROI GPU inference on one RTX 3090](2026-12-27-gnm-cpu-gpu-controlled.html)
 
 

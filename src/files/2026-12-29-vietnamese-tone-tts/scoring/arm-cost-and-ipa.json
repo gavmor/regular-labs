@@ -1,0 +1,200 @@
+{
+  "kanti": {
+    "protocol_arm": "Kanti Tiny",
+    "archive_dir": "kanti-b2-7418232",
+    "archive_uri": "s3://blades68-3d/vietnamese-tone-tts/kanti-b2-7418232.tar.gz",
+    "archive_sha256": "67d38c4f3769ca999639ea9753a4c8636072f284c1adbb54f0d677cf461a93e1",
+    "samples_ok": 36,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "rtf": {
+      "median": 0.06100963577586206,
+      "mean": 0.06148181985839115,
+      "min": 0.06009326102941176,
+      "max": 0.0731581625
+    },
+    "ram": {
+      "field": "peak_rss_bytes",
+      "median": 29855744.0,
+      "max": 29855744,
+      "min": 29855744
+    },
+    "rtf_method": "CLOCK_MONOTONIC around kt_say/kt_ids including sink writes, divided by PCM duration; kt_init excluded",
+    "rss_method": "Linux getrusage(RUSAGE_SELF).ru_maxrss * 1024; single-threaded harness process, includes loading",
+    "top_level_peak_rss_bytes": null,
+    "load_seconds": null,
+    "setup": null,
+    "seed_policy": "kt_say supports seed; effect on audio not assumed",
+    "ipa_path": "partial",
+    "probe_input": "ŋɔːj˨˩",
+    "call_used": "kt_ids([0, 31, 34, 50, 16, 0], 6, 11, sink, out); via kanti-harness ids 11 'ŋɔːj˨˩' out.wav",
+    "mapping": {
+      "ŋ": 31,
+      "ɔ": 34,
+      "ː": 50,
+      "j": 16
+    },
+    "unsupported": [
+      "˨",
+      "˩"
+    ],
+    "result": "Partial phoneme-ID call returned audio (ipa-probe.wav, 12288 samples, sha256 97d39c91747906297db3e0f9cc5552f0e4877e64c84419834a48cef462f8ec4d). Full ŋɔːj˨˩ input not supported: tone letters lack mappings. Not evidence of tone realization.",
+    "source": "kanti-raw-manifest.json probe; KANTI-REPORT.md"
+  },
+  "kokoro": {
+    "protocol_arm": "Kokoro-82M",
+    "archive_dir": "kokoro-b2-7419609",
+    "archive_uri": "s3://blades68-3d/vietnamese-tone-tts/kokoro-b2-7419609.tar.gz",
+    "archive_sha256": "1f37a4d55e4cd929cc760daff86a6844d04d4cee5773641ba76a776c0b491bf7",
+    "samples_ok": 36,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "rtf": {
+      "median": 0.9914209691013642,
+      "mean": 1.0082085561791772,
+      "min": 0.8894307917949053,
+      "max": 1.3711714539683257
+    },
+    "ram": {
+      "field": "peak_rss_bytes",
+      "median": 1282246656.0,
+      "max": 1282887680,
+      "min": 1277698048
+    },
+    "rtf_method": "monotonic wall time consuming pipeline generator / audio duration; model and voice loading excluded",
+    "rss_method": "Linux sampled simultaneous process-tree RSS at 10ms plus worker ru_maxrss; includes loading; short-lived children may be missed",
+    "top_level_peak_rss_bytes": null,
+    "load_seconds": null,
+    "setup": null,
+    "seed_policy": "torch.manual_seed per sample; seed effect not assumed",
+    "ipa_path": "partial",
+    "probe_input": "ŋɔːj˨˩",
+    "call_used": "pipeline.generate_from_tokens(text, voice=voice, speed=1) (KPipeline, Kokoro-82M vocab); phoneme string / mapping recorded in manifest",
+    "mapping": {
+      "ŋ": 112,
+      "ɔ": 76,
+      "ː": 158,
+      "j": 52
+    },
+    "result": "Lookup [112, 76, 158, 52]; unsupported tone letters ˨ ˩ dropped; probe call returned audio (ipa-probe.wav). Vocabulary drops all IPA tone letters and four of five Vietnamese tone-mark combining chars; 36 stimuli used pre-registered pitch-arrow proxy through Mandarin voice zf_xiaobei.",
+    "source": "kokoro-raw-manifest.json probe/phoneme_map; ARM-kokoro-REPORT.md",
+    "unsupported": [
+      "˨",
+      "˩"
+    ]
+  },
+  "loudkit": {
+    "protocol_arm": "loudkit/LoudR",
+    "archive_dir": "loudkit-b3-7420094",
+    "archive_uri": "s3://blades68-3d/vietnamese-tone-tts/loudkit-b3-7420094.tar.gz",
+    "archive_sha256": "9da9f5250dbb2718f672277f7760f815e0d16780128fb67b64e30b7d071911f1",
+    "samples_ok": 36,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "rtf": {
+      "median": 15.920722033152277,
+      "mean": 15.557391921104509,
+      "min": 9.541607449999958,
+      "max": 18.266232507500035
+    },
+    "ram": {
+      "field": "peak_ram_bytes",
+      "median": 1721147392.0,
+      "max": 1781735424,
+      "min": 1719734272
+    },
+    "rtf_method": "perf_counter around engine.synthesize() only (text funnel through vocoder, result in memory), divided by output audio seconds; model load, warm-up and WAV writing excluded",
+    "rss_method": "Linux /proc/self/status VmHWM (peak resident set) after resetting the high-water mark via /proc/self/clear_refs (5) before each sample; single process, torch threads in-process; includes activation memory, excludes nothing else; model weights resident from load",
+    "top_level_peak_rss_bytes": null,
+    "load_seconds": null,
+    "setup": {
+      "download_seconds": 45.75396100399985,
+      "load_seconds": 4.100891865000449
+    },
+    "seed_policy": "engine.synthesize(seed=) is deterministic on one build/device; three seeds are not assumed to be independent samples",
+    "ipa_path": "no",
+    "probe_input": null,
+    "call_used": null,
+    "result": "Text-only funnel (engine.synthesize(text=..., language=\"pt\", voice=...)); no documented IPA/phoneme or phoneme-ID input API; no IPA probe run.",
+    "source": "loudkit_runner.py; ARM-loudkit-REPORT.md"
+  },
+  "mms": {
+    "protocol_arm": "MMS-vie",
+    "archive_dir": "mms-raw-b4-7420091",
+    "archive_uri": "s3://blades68-3d/vietnamese-tone-tts/mms-raw-b4-7420091.tar.gz",
+    "archive_sha256": "135d2ac1506c3b60b29d1f36432cebd07e223e153de21dc8efe7710b6c7931c9",
+    "samples_ok": 36,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "rtf": {
+      "median": 0.5114995142046579,
+      "mean": 0.5160844506111962,
+      "min": 0.4849037614793379,
+      "max": 0.5638764519230148
+    },
+    "ram": {
+      "field": "peak_rss_bytes",
+      "median": 638957568.0,
+      "max": 640118784,
+      "min": 634163200
+    },
+    "rtf_method": "monotonic wall time around backend.synthesize only, divided by output audio seconds; model loading/WAV writing excluded",
+    "rss_method": "per sample: summed Linux procfs resident bytes over process tree sampled every 10ms during synthesis; top-level peak_rss_bytes is RUSAGE_SELF lifetime high-water",
+    "top_level_peak_rss_bytes": 654655488,
+    "load_seconds": 2.737404236999737,
+    "setup": null,
+    "seed_policy": null,
+    "ipa_path": "no",
+    "probe_input": "ŋɔːj˨˩",
+    "call_used": null,
+    "result": "Manifest ipa_probe.status = not_supported: character-input VITS model; no documented IPA/phoneme-ID API exposed; no probe sample run.",
+    "source": "mms-raw-manifest.json ipa_probe; ARM-mms-REPORT.md"
+  },
+  "sano": {
+    "protocol_arm": "SanoTTS",
+    "archive_dir": "sano-b4-7419463",
+    "archive_uri": "s3://blades68-3d/vietnamese-tone-tts/sano-b4-7419463.tar.gz",
+    "archive_sha256": "76228fba1d00865c339cf112d82c30cbb96809163e6aa3c9f57e7d619a9d0625",
+    "samples_ok": 36,
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "rtf": {
+      "median": 0.014905246323624593,
+      "mean": 0.015546022004944513,
+      "min": 0.013022174107289532,
+      "max": 0.019562935096272528
+    },
+    "ram": {
+      "field": "peak_rss_bytes",
+      "median": 111894528.0,
+      "max": 111898624,
+      "min": 111878144
+    },
+    "rtf_method": "monotonic wall time for PiperFront.sentences(text) + synth.synthesize_ids(ids, seed=seed) / audio duration; model loading, per-seed cache/phonemizer warmup and WAV writing excluded",
+    "rss_method": "Per sample: sum Linux procfs resident pages over process and descendants, sampled every 10ms during synthesis; short peaks and short-lived children can be missed. Top-level peak_rss_bytes is RUSAGE_SELF high-water, not tree RSS.",
+    "top_level_peak_rss_bytes": 186363904,
+    "load_seconds": 0.07304914200000212,
+    "setup": null,
+    "seed_policy": "all three protocol seeds rendered per stimulus through Synthesizer.synthesize_ids(ids, seed=seed); PiperFront supplies per-sentence ids",
+    "ipa_path": "not_probed",
+    "probe_input": "ŋɔːj˨˩",
+    "call_used": "internal synth.synthesize_ids(synth._piper_front.sentences(text)[...], seed=seed) used for text synthesis; no IPA interface probed",
+    "result": "No IPA-path probe was attempted in the arm card; no documented IPA input API. Internal phoneme-ID method accepts PiperFront-produced IDs, not IPA text. IPA path unverified.",
+    "source": "ARM-sano-REPORT.md; sano-raw-manifest.json"
+  }
+}

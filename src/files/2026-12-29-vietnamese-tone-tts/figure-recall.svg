@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="446" viewBox="0 0 884 446" font-family="Helvetica, Arial, sans-serif">
+<rect width="884" height="446" fill="#ffffff"/>
+<text x="24" y="34" font-size="17" font-weight="bold" fill="#111">Per-tone recall, six Vietnamese tones on “ma”–“mạ”, five CPU TTS engines</text>
+<text x="24" y="56" font-size="12" fill="#444">Recall = correct predictions / intended-tone samples (36 per engine; 33 loudkit, 32 MMS after classifier failures). Darker = higher.</text>
+<text x="24" y="74" font-size="12" fill="#444">No engine reaches 5 of 6 tones with nonzero recall: the hypothesis threshold is not met anywhere.</text>
+<text x="227.0" y="84" font-size="13" text-anchor="middle" fill="#222">ngang</text>
+<text x="301.0" y="84" font-size="13" text-anchor="middle" fill="#222">sắc</text>
+<text x="375.0" y="84" font-size="13" text-anchor="middle" fill="#222">huyền</text>
+<text x="449.0" y="84" font-size="13" text-anchor="middle" fill="#222">hỏi</text>
+<text x="523.0" y="84" font-size="13" text-anchor="middle" fill="#222">ngã</text>
+<text x="597.0" y="84" font-size="13" text-anchor="middle" fill="#222">nặng</text>
+<text x="660" y="84" font-size="13" fill="#222">tones recall &gt; 0</text>
+<text x="782" y="84" font-size="13" fill="#222">classes predicted</text>
+<text x="176" y="121.0" font-size="13" text-anchor="end" fill="#111">Kanti Tiny</text>
+<rect x="190" y="96" width="70" height="40" rx="3" fill="#aec7e6" stroke="#cbd5e1"/>
+<text x="225.0" y="121.0" font-size="13" text-anchor="middle" fill="#111111">0.33</text>
+<rect x="264" y="96" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="299.0" y="121.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="338" y="96" width="70" height="40" rx="3" fill="#8aaddb" stroke="#cbd5e1"/>
+<text x="373.0" y="121.0" font-size="13" text-anchor="middle" fill="#111111">0.50</text>
+<rect x="412" y="96" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="447.0" y="121.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="486" y="96" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="521.0" y="121.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="560" y="96" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="595.0" y="121.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<text x="674" y="121.0" font-size="13" text-anchor="middle" fill="#111">2 / 6</text>
+<text x="812" y="121.0" font-size="13" text-anchor="middle" fill="#111">2 / 6</text>
+<text x="176" y="169.0" font-size="13" text-anchor="end" fill="#111">Kokoro-82M</text>
+<rect x="190" y="144" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="225.0" y="169.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="264" y="144" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="299.0" y="169.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="338" y="144" width="70" height="40" rx="3" fill="#1e5fbb" stroke="#cbd5e1"/>
+<text x="373.0" y="169.0" font-size="13" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="412" y="144" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="447.0" y="169.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="486" y="144" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="521.0" y="169.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="560" y="144" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="595.0" y="169.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<text x="674" y="169.0" font-size="13" text-anchor="middle" fill="#111">1 / 6</text>
+<text x="812" y="169.0" font-size="13" text-anchor="middle" fill="#111">1 / 6</text>
+<text x="176" y="217.0" font-size="13" text-anchor="end" fill="#111">loudkit/LoudR</text>
+<rect x="190" y="192" width="70" height="40" rx="3" fill="#cbdbef" stroke="#cbd5e1"/>
+<text x="225.0" y="217.0" font-size="13" text-anchor="middle" fill="#111111">0.20</text>
+<rect x="264" y="192" width="70" height="40" rx="3" fill="#749dd5" stroke="#cbd5e1"/>
+<text x="299.0" y="217.0" font-size="13" text-anchor="middle" fill="#ffffff">0.60</text>
+<rect x="338" y="192" width="70" height="40" rx="3" fill="#749dd5" stroke="#cbd5e1"/>
+<text x="373.0" y="217.0" font-size="13" text-anchor="middle" fill="#ffffff">0.60</text>
+<rect x="412" y="192" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="447.0" y="217.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="486" y="192" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="521.0" y="217.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="560" y="192" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="595.0" y="217.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<text x="674" y="217.0" font-size="13" text-anchor="middle" fill="#111">3 / 6</text>
+<text x="812" y="217.0" font-size="13" text-anchor="middle" fill="#111">4 / 6</text>
+<text x="176" y="265.0" font-size="13" text-anchor="end" fill="#111">MMS-vie</text>
+<rect x="190" y="240" width="70" height="40" rx="3" fill="#a0bce2" stroke="#cbd5e1"/>
+<text x="225.0" y="265.0" font-size="13" text-anchor="middle" fill="#111111">0.40</text>
+<rect x="264" y="240" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="299.0" y="265.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="338" y="240" width="70" height="40" rx="3" fill="#1e5fbb" stroke="#cbd5e1"/>
+<text x="373.0" y="265.0" font-size="13" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="412" y="240" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="447.0" y="265.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="486" y="240" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="521.0" y="265.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="560" y="240" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="595.0" y="265.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<text x="674" y="265.0" font-size="13" text-anchor="middle" fill="#111">2 / 6</text>
+<text x="812" y="265.0" font-size="13" text-anchor="middle" fill="#111">2 / 6</text>
+<text x="176" y="313.0" font-size="13" text-anchor="end" fill="#111">SanoTTS</text>
+<rect x="190" y="288" width="70" height="40" rx="3" fill="#1e5fbb" stroke="#cbd5e1"/>
+<text x="225.0" y="313.0" font-size="13" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="264" y="288" width="70" height="40" rx="3" fill="#1e5fbb" stroke="#cbd5e1"/>
+<text x="299.0" y="313.0" font-size="13" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="338" y="288" width="70" height="40" rx="3" fill="#8aaddb" stroke="#cbd5e1"/>
+<text x="373.0" y="313.0" font-size="13" text-anchor="middle" fill="#111111">0.50</text>
+<rect x="412" y="288" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="447.0" y="313.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="486" y="288" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="521.0" y="313.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<rect x="560" y="288" width="70" height="40" rx="3" fill="#f7fbfc" stroke="#cbd5e1"/>
+<text x="595.0" y="313.0" font-size="13" text-anchor="middle" fill="#111111">0.00</text>
+<text x="674" y="313.0" font-size="13" text-anchor="middle" fill="#111">3 / 6</text>
+<text x="812" y="313.0" font-size="13" text-anchor="middle" fill="#111">3 / 6</text>
+<rect x="190" y="404" width="220" height="14" fill="url(#g)"/>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f7fbfc"/><stop offset="1" stop-color="#1e4fb8"/></linearGradient></defs>
+<text x="180" y="416" font-size="12" text-anchor="end" fill="#444">0.0</text>
+<text x="422" y="416" font-size="12" fill="#444">1.0 recall</text>
+</svg>
