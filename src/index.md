@@ -10,6 +10,7 @@ automation, and whatever else comes out of the generative-ops workbench.
 
 ## Reports
 
+- [Both Qwen4-35B-A3B builds serve a 250K-token prompt on one 24 GB RTX 3090, but the Q3_K build's decode speed collapses past 32K](2026-12-30-qwen4-256k-context-3090.html)
 - [No CPU text-to-speech engine we tested produces Vietnamese tones a classifier can reliably hear; SanoTTS comes closest at 42%, on three of six tones](2026-12-29-vietnamese-tone-tts.html)
 
 - [GNM fixed-ROI GPU inference on one RTX 3090](2026-12-27-gnm-cpu-gpu-controlled.html)

@@ -1,0 +1,46 @@
+hashing model file 1/1: trunk40-GSQ-RCO-Q3_K.gguf
+[1/22] warmup (up to 128 tokens)
+    truncated: prompt 300.065232 tok/s, decode 228.980322 tok/s, first token 0.167063 s
+[2/22] performance-short-r1 (up to 512 tokens)
+    truncated: prompt 353.982301 tok/s, decode 251.26368 tok/s, first token 0.144013 s
+[3/22] performance-prompt-4k-r1 (up to 512 tokens)
+    truncated: prompt 4819.734345 tok/s, decode 232.674392 tok/s, first token 0.853745 s
+[4/22] performance-prompt-16k-r1 (up to 512 tokens)
+    truncated: prompt 5889.256912 tok/s, decode 247.582205 tok/s, first token 2.796653 s
+[5/22] performance-short-r2 (up to 512 tokens)
+    truncated: prompt 276.976342 tok/s, decode 304.381428 tok/s, first token 0.181568 s
+[6/22] performance-prompt-4k-r2 (up to 512 tokens)
+    truncated: prompt 4813.454933 tok/s, decode 254.182594 tok/s, first token 0.854422 s
+[7/22] performance-prompt-16k-r2 (up to 512 tokens)
+    truncated: prompt 5853.222171 tok/s, decode 234.830069 tok/s, first token 2.813062 s
+[8/22] performance-short-r3 (up to 512 tokens)
+    truncated: prompt 283.687943 tok/s, decode 302.17186 tok/s, first token 0.177759 s
+[9/22] performance-prompt-4k-r3 (up to 512 tokens)
+    truncated: prompt 4840.400191 tok/s, decode 264.873254 tok/s, first token 0.850361 s
+[10/22] performance-prompt-16k-r3 (up to 512 tokens)
+    truncated: prompt 5897.112369 tok/s, decode 259.621723 tok/s, first token 2.792341 s
+[11/22] sanity-I1 (up to 2048 tokens)
+    completed: prompt 260.955194 tok/s, decode 288.297093 tok/s, first token 0.212093 s
+[12/22] sanity-I2 (up to 2048 tokens)
+    completed: prompt 364.396655 tok/s, decode 402.597403 tok/s, first token 0.175521 s
+[13/22] sanity-I3 (up to 2048 tokens)
+    completed: prompt 350.218887 tok/s, decode 269.254853 tok/s, first token 0.167353 s
+[14/22] sanity-I4 (up to 2048 tokens)
+    completed: prompt 313.901345 tok/s, decode 260.617761 tok/s, first token 0.14296 s
+[15/22] sanity-R1 (up to 2048 tokens)
+    completed: prompt 4802.460374 tok/s, decode 277.280859 tok/s, first token 0.856102 s
+[16/22] sanity-R2 (up to 2048 tokens)
+    completed: prompt 4732.486304 tok/s, decode 303.030303 tok/s, first token 0.868387 s
+[17/22] sanity-R3 (up to 2048 tokens)
+    completed: prompt 5823.925353 tok/s, decode 380.0 tok/s, first token 2.825549 s
+[18/22] sanity-R4 (up to 2048 tokens)
+    completed: prompt 5817.451287 tok/s, decode 261.403738 tok/s, first token 2.830926 s
+[19/22] sanity-T1 (up to 2048 tokens)
+    completed: prompt 935.700576 tok/s, decode 269.984119 tok/s, first token 0.216488 s
+[20/22] sanity-T2 (up to 2048 tokens)
+    completed: prompt 1097.430407 tok/s, decode 264.623955 tok/s, first token 0.194638 s
+[21/22] sanity-T3 (up to 2048 tokens)
+    completed: prompt 1204.557786 tok/s, decode 229.574612 tok/s, first token 0.192017 s
+[22/22] sanity-T4 (up to 2048 tokens)
+    completed: prompt 1102.320675 tok/s, decode 269.57164 tok/s, first token 0.197189 s
+{"schema_version": 1, "ok": true, "path": "/runstrata/bench-results/2026-12-30-standard-rtx-3090-9a6609ae/results.json", "status": "complete", "engine_stop_error": null, "quality": {"passed": 10, "total": 12, "categories": {"instruction": {"passed": 3, "total": 4}, "retrieval": {"passed": 3, "total": 4}, "tool_call": {"passed": 4, "total": 4}}}, "summaries": [{"phase": "performance", "case_id": "short", "concurrency": 1, "metric": "prompt_tps", "unit": "tokens/s", "median": 283.687943, "min": 276.976342, "max": 353.982301, "n": 3, "included_request_ids": ["performance-short-r1", "performance-short-r2", "performance-short-r3"], "excluded": []}, {"phase": "performance", "case_id": "short", "concurrency": 1, "metric": "decode_tps", "unit": "tokens/s", "median": 302.17186, "min": 251.26368, "max": 304.381428, "n": 3, "included_request_ids": ["performance-short-r1", "performance-short-r2", "performance-short-r3"], "excluded": []}, {"phase": "performance", "case_id": "short", "concurrency": 1, "metric": "ttft_s", "unit": "s", "median": 0.177759, "min": 0.144013, "max": 0.181568, "n": 3, "included_request_ids": ["performance-short-r1", "performance-short-r2", "performance-short-r3"], "excluded": []}, {"phase": "performance", "case_id": "short", "concurrency": 1, "metric": "first_answer_s", "unit": "s", "median": null, "min": null, "max": null, "n": 0, "included_request_ids": [], "excluded": [{"request_id": "performance-short-r1", "reason": "first_answer_s is not available for this request"}, {"request_id": "performance-short-r2", "reason": "first_answer_s is not available for this request"}, {"request_id": "performance-short-r3", "reason": "first_answer_s is not available for this request"}]}, {"phase": "performance", "case_id": "short", "concurrency": 1, "metric": "total_s", "unit": "s", "median": 1.865835, "min": 1.857816, "max": 2.176133, "n": 3, "included_request_ids": ["performance-short-r1", "performance-short-r2", "performance-short-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-4k", "concurrency": 1, "metric": "prompt_tps", "unit": "tokens/s", "median": 4819.734345, "min": 4813.454933, "max": 4840.400191, "n": 3, "included_request_ids": ["performance-prompt-4k-r1", "performance-prompt-4k-r2", "performance-prompt-4k-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-4k", "concurrency": 1, "metric": "decode_tps", "unit": "tokens/s", "median": 254.182594, "min": 232.674392, "max": 264.873254, "n": 3, "included_request_ids": ["performance-prompt-4k-r1", "performance-prompt-4k-r2", "performance-prompt-4k-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-4k", "concurrency": 1, "metric": "ttft_s", "unit": "s", "median": 0.853745, "min": 0.850361, "max": 0.854422, "n": 3, "included_request_ids": ["performance-prompt-4k-r1", "performance-prompt-4k-r2", "performance-prompt-4k-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-4k", "concurrency": 1, "metric": "first_answer_s", "unit": "s", "median": 2.301364, "min": 2.301364, "max": 2.301364, "n": 1, "included_request_ids": ["performance-prompt-4k-r2"], "excluded": [{"request_id": "performance-prompt-4k-r1", "reason": "first_answer_s is not available for this request"}, {"request_id": "performance-prompt-4k-r3", "reason": "first_answer_s is not available for this request"}]}, {"phase": "performance", "case_id": "prompt-4k", "concurrency": 1, "metric": "total_s", "unit": "s", "median": 2.862576, "min": 2.7769, "max": 3.048433, "n": 3, "included_request_ids": ["performance-prompt-4k-r1", "performance-prompt-4k-r2", "performance-prompt-4k-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-16k", "concurrency": 1, "metric": "prompt_tps", "unit": "tokens/s", "median": 5889.256912, "min": 5853.222171, "max": 5897.112369, "n": 3, "included_request_ids": ["performance-prompt-16k-r1", "performance-prompt-16k-r2", "performance-prompt-16k-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-16k", "concurrency": 1, "metric": "decode_tps", "unit": "tokens/s", "median": 247.582205, "min": 234.830069, "max": 259.621723, "n": 3, "included_request_ids": ["performance-prompt-16k-r1", "performance-prompt-16k-r2", "performance-prompt-16k-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-16k", "concurrency": 1, "metric": "ttft_s", "unit": "s", "median": 2.796653, "min": 2.792341, "max": 2.813062, "n": 3, "included_request_ids": ["performance-prompt-16k-r1", "performance-prompt-16k-r2", "performance-prompt-16k-r3"], "excluded": []}, {"phase": "performance", "case_id": "prompt-16k", "concurrency": 1, "metric": "first_answer_s", "unit": "s", "median": null, "min": null, "max": null, "n": 0, "included_request_ids": [], "excluded": [{"request_id": "performance-prompt-16k-r1", "reason": "first_answer_s is not available for this request"}, {"request_id": "performance-prompt-16k-r2", "reason": "first_answer_s is not available for this request"}, {"request_id": "performance-prompt-16k-r3", "reason": "first_answer_s is not available for this request"}]}, {"phase": "performance", "case_id": "prompt-16k", "concurrency": 1, "metric": "total_s", "unit": "s", "median": 4.857898, "min": 4.757954, "max": 4.986949, "n": 3, "included_request_ids": ["performance-prompt-16k-r1", "performance-prompt-16k-r2", "performance-prompt-16k-r3"], "excluded": []}]}

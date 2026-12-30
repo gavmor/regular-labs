@@ -1,0 +1,32 @@
+{
+  "description": "Production Strata C profile (Q4_K_M trunk, DFlash2) with --max-context raised to 262144 for the 256K test. Everything else is unchanged.",
+  "exe": "/strata-dist/engine/strata",
+  "log": "/runstrata/engine.log",
+  "model_name": "qwen4-35b-a3b",
+  "args": [
+    "--pack", "/models/strata-work/pack-trunk40",
+    "--native", "/models/strata-work/trunk40.gguf",
+    "--native-dense-gguf", "/models/strata-work/trunk40.gguf",
+    "--ple-gguf", "/models/strata-work/shard2/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+    "--expert-profile", "/models/strata-work/expert-profile.bin",
+    "--expert-cache", "auto",
+    "--prefill", "4096",
+    "--max-context", "262144",
+    "--kv", "int8",
+    "--kv-resident", "73728",
+    "--vram-reserve-mib", "768",
+    "--spec", "5",
+    "--draft-conf", "0.5",
+    "--draft-fallback", "none"
+  ],
+  "gpu": [0],
+  "tokenizer": "/models/strata-work/pack-trunk40/tokenizer",
+  "env": {"CUDA_DEVICE_ORDER": "PCI_BUS_ID", "STRATA_NO_ARENA_THP": "1"},
+  "drafting": "dflash2",
+  "user_args": ["--spec", "5", "--draft-conf", "0.5"],
+  "dflash2": {
+    "pack": "/models/strata-work/dflash2-q4-selector.pack",
+    "family": "qwen4",
+    "tap": "block-input"
+  }
+}

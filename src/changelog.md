@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-30
+
+- [Both Qwen4-35B-A3B builds serve a 250K-token prompt on one RTX 3090; Q3_K decodes at 26 tok/s there against 200 for Q4_K_M](2026-12-30-qwen4-256k-context-3090.html) — 18 needle-in-a-haystack requests, 18 correct; Strata only, Ollama untested.
+
 ## 2026-12-29
 
 - [No CPU TTS engine we tested produces Vietnamese tones a classifier can reliably hear; SanoTTS comes closest at 42%](2026-12-29-vietnamese-tone-tts.html) — five engines, 36 samples each, scored by an independent F0-contour tone classifier with Whisper small as a secondary round trip.
