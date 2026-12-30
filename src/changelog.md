@@ -11,6 +11,10 @@ language: en-us
 
 Updates to labs write-ups, in reverse chronological order.
 
+## 2026-12-29
+
+- [No CPU TTS engine we tested produces Vietnamese tones a classifier can reliably hear; SanoTTS comes closest at 42%](2026-12-29-vietnamese-tone-tts.html) — five engines, 36 samples each, scored by an independent F0-contour tone classifier with Whisper small as a secondary round trip.
+
 ## 2026-12-27
 
 - [GNM fixed-ROI GPU inference on one RTX 3090](2026-12-27-gnm-cpu-gpu-controlled.html) — paired median savings are 81.02% and 88.66% in two primary campaigns; ROI-only null floors are 0.111 and 0.152 ms.

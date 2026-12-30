@@ -1,0 +1,39 @@
+{
+  "experiment": "vietnamese-tone-tts",
+  "board_card": "t_a8198e14",
+  "design": "matched-control",
+  "baseline": "Kanti Tiny",
+  "hash_spec": "SHA-256 over UTF-8 NFC arm names in declared order followed by stimulus strings in declared order, joined by LF (U+000A), no final LF. Other protocol fields are not covered.",
+  "prompt_hash": "sha256:b7328c66203b680e2ab7e820558667893603bcc76d437958e8712840bc1def57",
+  "seed": [11, 23, 47],
+  "seed_policy": "Use all three seeds where supported; otherwise record the deterministic or unsupported-seed case and do not claim three independent samples.",
+  "axes": {
+    "under_test": ["TTS engine and voice"],
+    "held_constant": ["12 stimuli and tone labels", "CPU execution", "scoring and normalization", "seed list where supported"]
+  },
+  "arms": [
+    {"name": "Kanti Tiny", "url": "https://github.com/kantiai/kanti-tts", "license": "Apache-2.0", "role": "English-only negative comparison for tone; phoneme ID path to probe"},
+    {"name": "Audio8-TTS-Preview-0.6B", "url": "https://huggingface.co/Audio8/Audio8-TTS-Preview-0.6b", "license": "Apache-2.0", "role": "fixed roster; Vietnamese not listed; CPU ONNX option requires separate feasibility and download-size check"},
+    {"name": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "license": "Apache-2.0", "role": "fixed roster; phoneme input to probe"},
+    {"name": "SanoTTS", "url": "https://huggingface.co/ampixa/sanoTTS", "license": "GPL-3.0 repository; MIT core Python runtime; voice and frontend licenses vary", "role": "fixed roster; Vietnamese vi-nano is available; verify voice lineage and license separately", "license_url": "https://huggingface.co/ampixa/sanoTTS/blob/main/README.md"},
+    {"name": "loudkit/LoudR", "url": "https://github.com/loudreader/loudkit", "model_url": "https://huggingface.co/loudreader/loudr-1", "license": "Apache-2.0 code and loudr-1 weights", "role": "fixed roster; ten European languages; negative comparison for tone"},
+    {"name": "JustinJoshi/mms-tts-vie", "url": "https://huggingface.co/JustinJoshi/mms-tts-vie/tree/9281d03e9a26a9b5eaef1b2c926dbf595815c9f9", "license": "CC-BY-NC-4.0, non-commercial", "weight_bytes": 145528297, "size_scope": "model.pth only; config and runtime dependencies extra", "size_source": "https://huggingface.co/JustinJoshi/mms-tts-vie/commit/9281d03e9a26a9b5eaef1b2c926dbf595815c9f9", "role": "additional Vietnamese VITS research comparator; non-commercial license prevents assuming commercial deployability"}
+  ],
+  "stimuli": ["ma", "má", "mà", "mả", "mã", "mạ", "ba", "bá", "bà", "bả", "bã", "bạ"],
+  "tone_order": ["ngang", "sắc", "huyền", "hỏi", "ngã", "nặng"],
+  "metrics": {
+    "primary": "Independent six-class F0-contour tone classifier accuracy and 6x6 confusion matrix, per arm, with rows as intended tone and columns as predicted tone. Report sample counts, failures and unvoiced exclusions; never train and evaluate on the same synthesized samples. Report per-tone recall and distinguishability separately; do not equate aggregate accuracy alone with five separable tones.",
+    "secondary": "Whisper small or medium on CPU round-trip tone-mark recovery: NFC-normalize transcript, compare full expected syllable including tone mark, report exact-match counts and denominator per arm; record model and decoding settings. ASR is supplementary, not ground truth.",
+    "ipa_path": "Probe input ŋɔːj˨˩ through any documented phoneme/IPA or phoneme-ID API; record exact call, IDs/mapping and result, including unsupported symbols and tone marks. An accepted call is not proof of faithful phoneme or tone realization.",
+    "cost": "Per synthesis: real-time factor = elapsed synthesis wall seconds / output audio seconds; peak CPU process-tree resident memory in bytes, measured with method and scope recorded. Report per-arm sample count and aggregation. Exclude download/loading from RTF; report setup separately."
+  },
+  "execution": {
+    "device": "CPU only; no GPU or nvidia-smi dependency",
+    "scratch": "$TMPDIR, including model caches and temporary downloads; clean up after egress",
+    "download_limit_bytes_exclusive": 3000000000,
+    "budget_policy": "Amendment 2026-12-29: before each arm, HEAD Content-Length each named model, dependency and scoring-model file and sum; drop the arm if the total is at least 3000000000 bytes or a size cannot be established. This is a pre-run budget check, not a network-byte meter. Do not download whole multi-backend model repositories.",
+    "egress_amendment_2026_12_29": "Store the full raw WAV set in lab S3/MinIO and verify by read-back. Commit a curated report-embedded subset of one seed per arm per stimulus, at most 25 MB total, together with a manifest of paths, SHA-256 and sizes and the report.",
+    "scoring_amendment_2026_12_29": "Scoring ASR is fixed to Whisper small (openai/whisper-small) at Hugging Face revision 973afd24965f72e36ca33b3055d56a652f456b4d. The scoring model inventory is arms/sano-vi-nano.scoring-inventory.json and its bytes are counted in each arm's size gate; Whisper medium is not used.",
+    "run_policy": "Commit this protocol and its hash verifier before running any engine; run generation only through the approved Concourse path. One retry per arm. Record pinned versions, actual calls, runtime environment and all failures."
+  }
+}
